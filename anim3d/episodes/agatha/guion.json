@@ -1,0 +1,34 @@
+{
+  "canal": "misterios",
+  "orden": 12,
+  "titulo": "Los once días en que desapareció Agatha Christie",
+  "resumen": "en mil novecientos veintiséis agatha christie desaparece once días, su auto aparece abandonado cerca de un lago y la encuentran en un hotel de harrogate con el apellido de la amante de su marido",
+  "pregunta": "¿Perdió la memoria o lo planeó todo?",
+  "fuente": "https://en.wikipedia.org/wiki/Agatha_Christie ; https://www.nationalgeographic.com/history/article/agatha-christie-mystery-disappearance-theories ; https://www.countryfile.com/famous-people/agatha-christie-disappearance ; https://daily.jstor.org/agatha-christies-mysterious-disappearance (leídas el 27-nov-2026)",
+  "rate": "+12%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "La reina del misterio DESAPARECIÓ 11 días… y nunca contó por qué",
+    "resumen": "En diciembre de 1926 Agatha Christie salió de noche de su casa y su auto apareció abandonado cerca del Silent Pool. La buscaron unas 15.000 personas y 11 días después apareció en un hotel de Harrogate, registrada con el apellido de la amante de su marido."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Cifras de la búsqueda (más de 1.000 policías, unos 15.000 voluntarios, aviones) según Wikipedia y Countryfile; otras fuentes dan menos voluntarios.",
+    "El médium del guante (Horace Leaf) era un hombre: por eso dice 'un médium'. El nombre del registro varía según la fuente (Teresa/Tressa Neele); el cartel dice solo 'NEELE'.",
+    "'Once días' es la cifra clásica (3 al 14 de diciembre)."
+  ],
+  "frases": [
+    "En mil novecientos veintiséis, Agatha Christie, la reina del misterio, desaparece durante once días. Y nunca se supo bien por qué.",
+    "Una noche de diciembre sale de su casa en su auto. Y no vuelve.",
+    "A la mañana siguiente, el auto aparece abandonado al borde de una pendiente, con las luces prendidas y su ropa adentro.",
+    "Muy cerca hay un lago, el Silent Pool. Así que lo dragan. Pero no aparece nada.",
+    "La buscan más de mil policías, miles de voluntarios, perros y hasta aviones.",
+    "Los diarios no hablan de otra cosa. Y Arthur Conan Doyle, el creador de Sherlock Holmes, le lleva un guante de ella a un médium.",
+    "Once días después, la encuentran en un hotel de Harrogate, a más de trescientos kilómetros.",
+    "Está registrada con otro nombre. Y el apellido es el de la amante de su marido.",
+    "Los médicos dicen que perdió la memoria. Otros creen que lo planeó todo.",
+    "Ella casi nunca habló del tema. Y en su autobiografía, ni lo menciona.",
+    "La reina del misterio se llevó su propio misterio a la tumba."
+  ]
+}

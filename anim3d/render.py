@@ -32,8 +32,50 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "out"
-REVISION = ROOT / "revision" / "27-nov"
+REVISION = ROOT / "revision"          # + el "lote" del guion (por defecto 27-nov)
 CARPETA = {"historia": "historia", "misterios": "misterios", "faceless": "en60seg"}
+
+
+def _vivo(pid: int) -> bool:
+    """¿Sigue corriendo ese proceso? (sin os.kill: en Windows os.kill MATA el proceso)."""
+    import ctypes
+    k = ctypes.windll.kernel32
+    h = k.OpenProcess(0x1000, False, pid)            # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return False
+    code = ctypes.c_ulong(); k.GetExitCodeProcess(h, ctypes.byref(code)); k.CloseHandle(h)
+    return code.value == 259                         # STILL_ACTIVE
+
+
+@contextmanager
+def turno_en_orden(ep: str):
+    """Fila por orden de llegada para el render completo (el candado solo no la respeta: el 26-nov un
+    episodio encolado a las 23:20 recién entró a la 01:38). Cada pedido deja un número con su PID y espera
+    a que no quede ninguno más viejo vivo."""
+    fila = OUT / ".fila_full"; fila.mkdir(parents=True, exist_ok=True)
+    mio = fila / f"{time.time_ns()}_{ep}"
+    mio.write_text(str(os.getpid()))
+    try:
+        while True:
+            antes = []
+            for t in sorted(fila.iterdir()):
+                if t.name >= mio.name:
+                    break
+                try:
+                    pid = int(t.read_text())
+                except (OSError, ValueError):
+                    continue
+                if _vivo(pid):
+                    antes.append(t)
+                else:
+                    t.unlink(missing_ok=True)        # número de un proceso que ya no existe
+            if not antes:
+                break
+            _estado(ep, mensaje=f"en la fila: {len(antes)} antes")
+            time.sleep(5)
+        yield
+    finally:
+        mio.unlink(missing_ok=True)
 
 
 @contextmanager
@@ -89,9 +131,22 @@ def stills(ep: str, tiempos: list[str], cols: int | None = None) -> Path:
 
 def _estado(ep: str, **kw) -> None:
     p = OUT / ep / "render_status.json"
-    st = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    st = {}
+    for _ in range(20):                              # si justo se estaba escribiendo, reintentar
+        try:
+            st = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}; break
+        except (ValueError, OSError):
+            time.sleep(0.25)
     st.update(kw, actualizado=f"{datetime.now():%H:%M:%S}")
-    p.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp = p.with_suffix(f".{os.getpid()}.tmp")       # escritura atómica: wait() puede estar leyendo justo ahora
+    tmp.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+    for intento in range(40):                        # en Windows falla si alguien lo está leyendo justo ahora
+        try:
+            os.replace(tmp, p); break
+        except PermissionError:
+            time.sleep(0.25)
+    else:
+        tmp.unlink(missing_ok=True)                   # no se pudo: se pierde esta actualización, el render sigue
 
 
 def _worker(ep: str) -> None:
@@ -100,7 +155,7 @@ def _worker(ep: str) -> None:
         log.write(f"\n==== {datetime.now():%Y-%m-%d %H:%M:%S} render de {ep}\n"); log.flush()
         try:
             _estado(ep, estado="en_cola", mensaje="esperando turno de render")
-            with candado("full", espera_max=6 * 3600):
+            with turno_en_orden(ep), candado("full", espera_max=8 * 3600):
                 _estado(ep, estado="renderizando", inicio=f"{datetime.now():%H:%M:%S}", mensaje="capturando cuadros")
                 t0 = time.time()
                 _node(["--page", f"{ep}.html", "--out", f"{ep}/video.mp4"], log)
@@ -112,7 +167,7 @@ def _worker(ep: str) -> None:
             from anim3d.medir import medir
             m = medir(str(final))
             guion = json.loads((HERE / "episodes" / ep / "guion.json").read_text(encoding="utf-8"))
-            carpeta = REVISION / CARPETA.get(guion["canal"], guion["canal"])
+            carpeta = REVISION / guion.get("lote", "27-nov") / CARPETA.get(guion["canal"], guion["canal"])
             carpeta.mkdir(parents=True, exist_ok=True)
             for viejo in carpeta.glob(f"*_{ep}.mp4"):
                 viejo.unlink()
@@ -139,7 +194,12 @@ def full(ep: str) -> None:
 
 def status(ep: str) -> dict:
     p = OUT / ep / "render_status.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"estado": "sin_render"}
+    for _ in range(20):                              # si justo se estaba escribiendo, reintentar
+        try:
+            return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"estado": "sin_render"}
+        except (ValueError, OSError):
+            time.sleep(0.25)
+    return {"estado": "desconocido", "mensaje": "no se pudo leer render_status.json"}
 
 
 def wait(ep: str, max_s: float = 540) -> dict:

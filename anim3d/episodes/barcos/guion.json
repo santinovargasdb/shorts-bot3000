@@ -1,0 +1,36 @@
+{
+  "canal": "faceless",
+  "orden": 12,
+  "titulo": "Por qué flota un barco de acero",
+  "resumen": "un clavo de acero se hunde y un portaaviones de cien mil toneladas flota: lo que importa es la forma hueca llena de aire y el agua que desplaza",
+  "pregunta": "¿Quién iba a decir que el secreto era el aire?",
+  "fuente": "https://en.wikipedia.org/wiki/Archimedes%27_principle ; https://en.wikipedia.org/wiki/Buoyancy ; https://en.wikipedia.org/wiki/Eureka_(word) ; https://en.wikipedia.org/wiki/USS_Gerald_R._Ford ; https://gard.no/en/insights/why-do-ships-float ; https://www.scientificamerican.com/article/bring-science-home-how-metal-boats-float/ (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un clavo se hunde… y un barco de 100.000 toneladas FLOTA",
+    "resumen": "El acero pesa unas 8 veces más que el agua, pero un casco hueco lleno de aire empuja tanta agua que el agua lo sostiene: es el principio de Arquímedes. El portaaviones USS Gerald R. Ford desplaza unas 100.000 toneladas."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "100.000 t = desplazamiento a plena carga del USS Gerald R. Ford (Wikipedia); el barco dibujado es un portaaviones genérico, sin marcas reales",
+    "\"8 veces\": ejemplo de Wikipedia (un bloque de hierro de 1 t desplaza 1/8 t de agua); el acero ronda 7,8 veces la densidad del agua",
+    "la bañera y el \"¡Eureka!\" van como leyenda (Vitruvio la cuenta 200 años después, y era sobre medir el volumen de una corona)",
+    "la maqueta que se hunde es un modelo en la pecera (no un barco real); en la balanza, el cartel \"100.000 t\" es solo esquemático",
+    "defectos menores: en algún plano el chico del puerto queda cortado en el borde izquierdo y las burbujas del agua se ven algo planas"
+  ],
+  "frases": [
+    "Un clavo de acero se hunde enseguida. Pero un portaaviones de cien mil toneladas, también de acero, flota.",
+    "El secreto no es el material: es la forma.",
+    "El acero pesa unas ocho veces más que el agua, así que una bola maciza se hunde.",
+    "Pero si esa bola se aplasta en forma de bote, empuja mucha más agua.",
+    "Y el agua empuja de vuelta, hacia arriba, con la fuerza del peso del agua que corrió.",
+    "Es el principio de Arquímedes. Según la leyenda, vio subir el agua de su bañera y gritó: ¡Eureka!",
+    "Un barco es una cáscara llena de aire: baja hasta que el agua que corre pesa lo mismo que él.",
+    "Pero si entra agua al casco, el barco pesa más, y se hunde.",
+    "El clavo se hunde por macizo. El barco flota por hueco."
+  ]
+}

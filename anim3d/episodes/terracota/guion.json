@@ -1,0 +1,36 @@
+{
+  "canal": "historia",
+  "orden": 9,
+  "titulo": "El ejército de terracota",
+  "resumen": "cómo en mil novecientos setenta y cuatro unos campesinos chinos que cavaban un pozo encontraron ocho mil soldados de barro, y por qué la tumba del emperador sigue cerrada",
+  "pregunta": "¿Vos la abrirías?",
+  "publicar": {
+    "titulo": "Cavaban un pozo de agua… y encontraron un EJÉRCITO de 8.000 soldados",
+    "resumen": "En 1974, unos campesinos chinos que buscaban agua encontraron más de 8.000 soldados de barro de tamaño real, enterrados hace más de 2.200 años para custodiar la tumba del primer emperador. La tumba, a 1,5 km, todavía no se abrió."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Terracotta_Army ; https://www.nationalgeographic.com/magazine/article/terra-cotta-warriors ; https://www.nbcnews.com/id/wbna48702868 ; https://www.tum.de/en/about-tum/news/press-releases/details/32291/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7319949 (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-2",
+  "notas": [
+    "'15 segundos / 4 minutos' de la pintura sale de National Geographic, que cita 'un estudio'; no encontré el paper original",
+    "La razón de no abrir la tumba es la de las fuentes: falta técnica para conservar lo de adentro + mercurio medido en la tierra; los 'ríos de mercurio' se cuentan como crónica de Sima Qian",
+    "Caballos: 520 de carro + 150 de caballería (estimación 2007) → 'más de seiscientos'"
+  ],
+  "frases": [
+    "En mil novecientos setenta y cuatro, unos campesinos chinos cavaban un pozo de agua. Y encontraron un ejército.",
+    "Yang Zhifa y sus hermanos cavan, hasta que sale una cabeza de barro.",
+    "Llaman a los arqueólogos. Y no paran de salir soldados.",
+    "Son de tamaño real, y no hay dos caras iguales.",
+    "Hoy se calculan más de ocho mil soldados, ciento treinta carros y más de seiscientos caballos.",
+    "Los enterraron hace más de dos mil años, para custodiar la tumba del primer emperador, Qin Shi Huang.",
+    "Y estaban pintados: caras rosadas, ropa roja, verde y violeta.",
+    "Pero al tocar el aire, la pintura se enrosca en quince segundos. Y en cuatro minutos se cae.",
+    "Así que ahora excavan de a poquito, con pinceles, y rocían los colores.",
+    "¿Y la tumba del emperador? Está bajo una colina, a un kilómetro y medio. Y nunca se abrió.",
+    "Una crónica antigua habla de ríos de mercurio adentro. Y la tierra de la colina tiene mercurio de más.",
+    "Así que la dejan cerrada, hasta poder cuidar lo que hay adentro.",
+    "Dos mil años después, el emperador sigue sin visitas."
+  ]
+}

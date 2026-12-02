@@ -1,0 +1,35 @@
+{
+  "canal": "historia",
+  "orden": 15,
+  "titulo": "La heladera de Seward (Alaska)",
+  "resumen": "cómo estados unidos le compró alaska a rusia en mil ochocientos sesenta y siete por siete millones doscientos mil dólares, sus críticos se burlaron, y después apareció oro y petróleo",
+  "pregunta": "¿Vos la hubieras comprado?",
+  "publicar": {
+    "titulo": "Se RIERON de esta compra… y era un tesoro",
+    "resumen": "En 1867, Estados Unidos le compró Alaska a Rusia por 7,2 millones de dólares, unos 2 centavos por acre, y sus críticos la llamaron \"la locura de Seward\" y \"la heladera de Seward\". Después aparecieron el oro de Nome y, en 1968, el petróleo de Prudhoe Bay."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Alaska_Purchase ; https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska ; https://www.rochester.edu/newscenter/sewards-folly-308482/ ; https://en.wikipedia.org/wiki/Klondike_Gold_Rush ; https://en.wikipedia.org/wiki/Nome_Gold_Rush ; https://en.wikipedia.org/wiki/Prudhoe_Bay_Oil_Field (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-2",
+  "notas": [
+    "Burlas: los apodos están documentados, pero según historiadores la mayoría de los diarios apoyó la compra; por eso digo 'sus críticos' y no 'todos'.",
+    "El Klondike queda en Canadá (Yukón): digo 'justo al lado' y que los buscadores cruzan Alaska (Skagway y Dyea). El oro de Nome es de 1898-99.",
+    "'Jardín de osos polares' es de un editorial (Wikipedia EN); el cheque es de 1868 (National Archives), lo muestro como cheque gigante."
+  ],
+  "frases": [
+    "En mil ochocientos sesenta y siete, Estados Unidos le compra Alaska a Rusia. Y sus críticos se ríen de la compra.",
+    "Rusia quiere venderla: está lejísimos, es difícil de defender y teme que los británicos de Canadá se la quiten.",
+    "Además, perdió la guerra de Crimea y necesita plata.",
+    "Así que el embajador ruso Eduard de Stoeckl negocia con el secretario de Estado William Seward.",
+    "Trabajan toda la noche, y firman a las cuatro de la mañana.",
+    "El precio: siete millones doscientos mil dólares. Unos dos centavos por acre.",
+    "Pero los críticos se burlan. La llaman la locura de Seward. Y la heladera de Seward.",
+    "Un diario hasta dice que compraron un jardín de osos polares.",
+    "Hasta que en mil ochocientos noventa y seis aparece oro en el Klondike, justo al lado. Y miles de buscadores cruzan Alaska.",
+    "Poco después hay oro en Nome. Hasta en la arena de la playa.",
+    "Y en mil novecientos sesenta y ocho, aparece petróleo en la bahía de Prudhoe.",
+    "La heladera de Seward estaba llena de tesoros."
+  ]
+}

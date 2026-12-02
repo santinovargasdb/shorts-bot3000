@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 16,
+  "titulo": "Por qué los flamencos son rosas",
+  "resumen": "los flamencos nacen grises y el rosa sale de los carotenoides de lo que comen: algas, artemias, el hígado, las plumas, los zoológicos y la leche de buche",
+  "pregunta": "¿Sabías que nacían grises?",
+  "fuente": "https://en.wikipedia.org/wiki/Flamingo ; https://nationalzoo.si.edu/animals/news/why-are-flamingos-pink-and-other-flamingo-facts (Smithsonian National Zoo) ; https://www.iflscience.com/flamingos-are-pink-because-of-what-they-eat-could-we-make-them-blue-83434 ; https://animals.sandiegozoo.org/node/68 (San Diego Zoo) ; https://www.discoverwildlife.com/animal-facts/birds/why-are-flamingos-pink ; https://en.wikipedia.org/wiki/Carotenoid (leídas el 1-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Los flamencos nacen GRISES… y el rosa se lo comen",
+    "resumen": "El color de los flamencos sale de los carotenoides de las algas y de las artemias que comen: el hígado los procesa y terminan en las plumas, y tardan varios años en ponerse rosas. En los zoológicos les ponen pigmento en la comida, y los padres que crían con leche de buche quedan casi blancos."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Pichones grises/blancos y 'varios años' hasta el rosa: Smithsonian National Zoo. Hígado: Wikipedia ('liver enzymes') e IFLScience.",
+    "Zoológicos: pellet con pigmento (San Diego Zoo; IFLScience nombra la cantaxantina). Si no lo comen se ponen pálidos (Wikipedia).",
+    "Leche de buche 'rosa' y padres 'casi blancos' al final de la cría: Discover Wildlife; San Diego Zoo dice que la recuperan después.",
+    "Medición: movimiento 8,3 (piso 8, objetivo 9), cambio cada 1,5 s, 1 corte fuerte, quieto 0 %. Cuadros revisados sin defectos."
+  ],
+  "frases": [
+    "Los flamencos no nacen rosas. Nacen grises, y el rosa se lo tienen que comer.",
+    "El color sale de unos pigmentos, los carotenoides: los mismos que vuelven naranja a la zanahoria.",
+    "Primero, las algas de la laguna fabrican ese pigmento.",
+    "Después, unos camaroncitos, las artemias, se comen las algas.",
+    "Y el flamenco se come todo junto, filtrando el agua con el pico dado vuelta.",
+    "Su hígado procesa esos pigmentos, y los manda a las plumas.",
+    "Por eso tarda varios años en ponerse rosa del todo.",
+    "Si deja de comerlos, se destiñe: por eso en los zoológicos le ponen pigmento a la comida.",
+    "Y al criar, le dan al pichón una leche rosa que sale del buche. Y los padres quedan casi blancos.",
+    "Un flamenco es, literalmente, lo que come."
+  ]
+}

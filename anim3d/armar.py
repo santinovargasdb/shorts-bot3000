@@ -111,10 +111,11 @@ def armar(episode: str, musica: str | None = None, salida: str = "final.mp4") ->
                    f"loudnorm=I={TARGET_LUFS}:TP=-1.5:LRA=9[a]")
 
     (out / "filtro.txt").write_text(";\n".join(filters), encoding="utf-8")       # demasiado largo para la línea de comandos
-    cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex_script", "filtro.txt", "-map", "[v]", "-map", "[a]",
+    cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", *inputs, "-filter_complex_script", "filtro.txt", "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "44100",
            "-r", "30", "-movflags", "+faststart", "-t", f"{total:.3f}", salida]
-    subprocess.run(cmd, cwd=str(out), check=True)
+    # sin -nostdin ni límite, en el worker desatendido ffmpeg llegó a colgarse 1,5 h esperando la consola (terracota, 30-nov)
+    subprocess.run(cmd, cwd=str(out), check=True, stdin=subprocess.DEVNULL, timeout=900)
     print(f"efectos: {used} ({len(index)} archivos)" + (f" | SIN ARCHIVO: {sorted(missing)}" if missing else "")
           + f" | música: {track.name if track else 'ninguna'} | volumen final {_lufs(out / salida):.1f} LUFS")
     return out / salida

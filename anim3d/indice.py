@@ -1,6 +1,6 @@
 """Arma la página de revisión de un lote: revision/<lote>/index.html con todos los videos para mirarlos uno por uno.
 
-    python -m anim3d.indice
+    python -m anim3d.indice [lote]          (por defecto 27-nov; el lote sale del campo "lote" del guion)
 
 Lee de cada episodio el guion (título, fuente, publicar) y el estado del render (archivo, duración, medición).
 Las notas para revisar (datos dudosos y defectos conocidos) están abajo, en NOTAS.
@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import html
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-LOTE = ROOT / "revision" / "27-nov"
+REVISION = ROOT / "revision"
 CANALES = [("historia", "Historia en 60 Segundos"), ("misterios", "Misterios en 60 Segundos"), ("faceless", "En 60 Segundos")]
 CARPETA = {"historia": "historia", "misterios": "misterios", "faceless": "en60seg"}
 
@@ -69,20 +70,22 @@ code { background: var(--line); padding: 1px 6px; border-radius: 6px; font-size:
 """
 
 
-def main() -> Path:
+def main(lote: str = "27-nov") -> Path:
+    LOTE = REVISION / lote
     bloques = []
     for canal, nombre in CANALES:
         eps = []
         for g in sorted((HERE / "episodes").glob("*/guion.json")):
             guion = json.loads(g.read_text(encoding="utf-8"))
             ep = g.parent.name
-            if guion.get("canal") != canal or ep not in NOTAS:
+            notas = guion.get("notas") or NOTAS.get(ep)
+            if guion.get("canal") != canal or guion.get("lote", "27-nov") != lote or not notas:
                 continue
             st_p = HERE / "out" / ep / "render_status.json"
             st = json.loads(st_p.read_text(encoding="utf-8")) if st_p.exists() else {}
-            eps.append((guion.get("orden", 0), ep, guion, st))
+            eps.append((guion.get("orden", 0), ep, guion, st, notas))
         tarjetas = []
-        for orden, ep, guion, st in sorted(eps):
+        for orden, ep, guion, st, notas in sorted(eps, key=lambda e: e[:2]):
             video = LOTE / CARPETA[canal] / f"{orden}_{ep}.mp4"
             rel = video.relative_to(LOTE).as_posix()
             m = st.get("medicion") or {}
@@ -97,16 +100,16 @@ def main() -> Path:
     <p class="t">{orden}. {html.escape(titulo)}</p>
     <p class="meta"><b>{m.get('duracion', '?')} s</b> · movimiento {m.get('movimiento', '?')} · cambio cada {m.get('cambio_cada_s', '?')} s · {m.get('cortes_fuertes', '?')} cortes · archivo <code>{html.escape(rel)}</code></p>
     {estado}
-    <ul>{''.join(f'<li>{html.escape(n)}</li>' for n in NOTAS[ep])}</ul>
+    <ul>{''.join(f'<li>{html.escape(n)}</li>' for n in notas)}</ul>
     <p class="src">Fuentes: {fuentes_html}</p>
-    <p class="meta">Para publicarlo: <code>python -m anim3d.publicar {ep}</code></p>
+    <p class="meta">Para mandarlo a la cola diaria: <code>python -m anim3d.cola agregar {ep}</code></p>
   </div>
 </article>""")
         bloques.append(f"<h2>{html.escape(nombre)}</h2><div class=\"grid\">{''.join(tarjetas)}</div>")
     pagina = f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Revisión 27-nov</title><style>{CSS}</style></head><body><main>
-<h1>Revisión del 27 de noviembre</h1>
-<p class="sub">15 episodios animados, 5 por canal. Nada publicado todavía. Referencia del episodio aprobado (Torre Eiffel): movimiento 9,3 · cambio cada 3,3 s · 8 cortes.</p>
+<title>Revisión {html.escape(lote)}</title><style>{CSS}</style></head><body><main>
+<h1>Revisión: {html.escape(lote)}</h1>
+<p class="sub">Episodios animados para aprobar. Nada publicado todavía. Referencia del episodio aprobado (Torre Eiffel): movimiento 9,3 · cambio cada 3,3 s · 8 cortes.</p>
 {''.join(bloques)}
 </main></body></html>"""
     destino = LOTE / "index.html"
@@ -116,4 +119,4 @@ def main() -> Path:
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "27-nov")

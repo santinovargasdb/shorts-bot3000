@@ -1,0 +1,35 @@
+{
+  "canal": "historia",
+  "orden": 7,
+  "titulo": "El Turco, la máquina que jugaba al ajedrez",
+  "resumen": "cómo una máquina de ajedrez de mil setecientos setenta engañó a Europa y América durante ochenta y cuatro años con un jugador escondido adentro",
+  "pregunta": "¿Vos te hubieras dado cuenta del truco?",
+  "publicar": {
+    "titulo": "Esta MÁQUINA le ganaba a todos al ajedrez… y tenía un truco",
+    "resumen": "En 1770, Wolfgang von Kempelen presentó en Viena un autómata que jugaba al ajedrez y ganaba. Durante 84 años recorrió Europa y América, enfrentó a Napoleón y nadie supo que adentro se escondía un maestro de ajedrez."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Mechanical_Turk ; https://es.wikipedia.org/wiki/El_Turco ; https://www.ripleys.com/stories/the-mechanical-turk (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-2",
+  "notas": [
+    "Napoleón (1809): las versiones se contradicen; uso la más contada (tres jugadas ilegales y el Turco barre las piezas) y lo digo así.",
+    "Franklin: Ripley's y Wikipedia ES dicen que perdió, Wikipedia EN no da el resultado; por eso solo digo que lo desafió.",
+    "El secreto ya se sospechaba antes (hubo un artículo en 1837); la explicación completa es de Silas Mitchell, 1857."
+  ],
+  "frases": [
+    "En mil setecientos setenta, una máquina le gana a todos al ajedrez. Pero tiene truco.",
+    "Wolfgang von Kempelen la presenta en el palacio de Schönbrunn, ante la emperatriz María Teresa.",
+    "Es un muñeco vestido de turco, sentado sobre un gabinete lleno de engranajes.",
+    "Antes de jugar, abren todas las puertas para mostrar que adentro no hay nadie.",
+    "Y el Turco gana. Una partida tras otra.",
+    "Recorre Europa y América durante ochenta y cuatro años. Y hasta Benjamin Franklin lo desafía.",
+    "En mil ochocientos nueve, Napoleón le hace trampa a propósito. Según la versión más contada, a la tercera, el Turco barre las piezas.",
+    "¿El secreto? Adentro se esconde un maestro de ajedrez.",
+    "Cuando abren una puerta, se desliza en un asiento corredizo hacia el otro lado.",
+    "A la luz de una vela, sigue la partida con imanes, y mueve el brazo del muñeco.",
+    "En mil ochocientos cincuenta y cuatro, el Turco se quema en un incendio en Filadelfia. Y recién después se revela el secreto.",
+    "La máquina más inteligente del mundo era un señor muy apretado."
+  ]
+}

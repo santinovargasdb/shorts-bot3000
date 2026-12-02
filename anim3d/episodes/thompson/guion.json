@@ -1,0 +1,36 @@
+{
+  "canal": "misterios",
+  "orden": 13,
+  "titulo": "Jim Thompson, el rey de la seda que salió a caminar",
+  "resumen": "el estadounidense que hizo famosa la seda tailandesa y que en mil novecientos sesenta y siete salió a dar un paseo por la selva de malasia y nunca volvió",
+  "pregunta": "¿Qué creés que le pasó a Jim Thompson?",
+  "fuente": "https://en.wikipedia.org/wiki/Jim_Thompson_(designer) ; https://en.wikipedia.org/wiki/Disappearance_of_Jim_Thompson ; https://en.wikipedia.org/wiki/Jim_Thompson_House ; https://content.time.com/time/subscriber/article/0,33009,843518,00.html (Time, 1967) ; https://thailandjourney.bangkokpost.com/timeline/1967/thompson-vanishes-in-jungles-of-malaysia (Bangkok Post) ; https://jimthompson.com/pages/timeline (leídas el 27-nov-2026)",
+  "rate": "+12%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Salió a CAMINAR por la selva… y nunca volvió",
+    "resumen": "Jim Thompson, ex agente de la OSS, hizo famosa en el mundo la seda tailandesa. El domingo de Pascua de 1967 salió a caminar en las Tierras Altas de Cameron (Malasia) y, pese a una búsqueda con cientos de soldados, policías, perros y helicópteros, nunca apareció."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Búsqueda: Time (1967) dice 'unos 300 soldados y policías con perros' y helicópteros; Wikipedia dice más de 500 en total y 11 días oficiales. El guion dice 'unos trescientos' + rastreadores de la zona.",
+    "El rey y yo: la seda está documentada en el musical de Broadway de 1951 (Wikipedia); la película de 1956 la citan la empresa y otras fuentes, por eso el guion dice solo 'el musical'.",
+    "Año de fundación de la empresa discutido (1948 según Wikipedia, 1951 según la marca): no se dice.",
+    "Visual: Jim se aleja caminando de costado (nunca de espaldas) en el segundo 5; en la búsqueda hay 3 soldados/policías + 2 rastreadores (no 300: es solo simbólico, el cartel dice 'Unos 300').",
+    "Visual: la persona 'agente de la OSS' (sombrero) es Jim joven, con otra ropa; el mapa de Malasia es un dibujo esquemático, no exacto."
+  ],
+  "frases": [
+    "En mil novecientos sesenta y siete, el rey de la seda tailandesa sale a dar un paseo por la selva. Y nunca vuelve.",
+    "Se llama Jim Thompson. En la Segunda Guerra fue agente de inteligencia de Estados Unidos.",
+    "Después se queda en Bangkok y, con los tejedores de un barrio junto al canal, hace famosa en todo el mundo la seda tailandesa.",
+    "Sus telas de colores brillantes llegan hasta Broadway: visten el musical El rey y yo.",
+    "Para Semana Santa se va de vacaciones a una casa de campo en las Tierras Altas de Cameron, en Malasia.",
+    "El domingo de Pascua, después de almorzar, sale solo a caminar. Tiene sesenta y un años.",
+    "Pero no vuelve a cenar, así que sus amigos llaman a la policía.",
+    "Unos trescientos soldados y policías lo buscan con perros rastreadores, y los helicópteros sobrevuelan la selva.",
+    "Se suman rastreadores de la zona. Pero no encuentran ni un solo rastro.",
+    "¿Se perdió? ¿Lo atacó un animal? ¿Lo secuestraron por su pasado en la inteligencia? Son solo teorías.",
+    "Casi sesenta años después, nadie sabe qué le pasó a Jim Thompson."
+  ]
+}

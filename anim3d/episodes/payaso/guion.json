@@ -1,0 +1,36 @@
+{
+  "canal": "faceless",
+  "orden": 13,
+  "titulo": "Los peces payaso empiezan siendo machos",
+  "resumen": "por qué todos los peces payaso empiezan siendo machos y cómo el macho de la pareja se vuelve hembra cuando ella desaparece",
+  "pregunta": "¿Qué otro animal puede cambiar de sexo?",
+  "fuente": "https://en.wikipedia.org/wiki/Amphiprioninae ; https://utmsi.utexas.edu/?p=4946 (UT Marine Science Institute, 'When Changing Sex Improves Survival') ; https://www.oist.jp/node/45440 (OIST, estudio 2025 en BMC Biology sobre la mucosa sin ácido siálico) (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Todos los peces payaso empiezan siendo MACHOS… y solo uno se vuelve hembra",
+    "resumen": "En cada anémona manda la hembra, la más grande; el segundo es su pareja y el resto son machos chicos que esperan su turno. Si la hembra desaparece, su pareja se convierte en hembra y el siguiente de la fila pasa a ser el nuevo macho."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "\"Empiezan siendo machos\" = son protándricos (maduran primero como machos; de juveniles tienen tejido de los dos sexos). Simplificado, como lo dicen la UT y casi todas las fuentes de divulgación.",
+    "La mucosa: el estudio de OIST (2025) dice que casi no tiene ácido siálico, el azúcar que dispara los aguijones; el mecanismo exacto todavía se discute. En el guion quedó solo 'mucosa especial'.",
+    "\"Buscando a Nemo\" solo en la voz (y por eso en el subtítulo); nada de la película en pantalla.",
+    "Defecto menor: el pez cirujano que se pica (7 s) y la anémona son simples, de dibujo muy esquemático; los tentáculos de la anémona parecen bolitas verdes.",
+    "Tercera persona revisada; el cierre menciona 'Buscando a Nemo' solo hablado (en la peli el padre se haría hembra al morir la madre, por eso 'habría sido muy distinta')."
+  ],
+  "frases": [
+    "Todos los peces payaso empiezan su vida siendo machos. Y solo uno llega a ser hembra.",
+    "Viven entre los tentáculos de una anémona, que pica. Pero a ellos no, gracias a una mucosa especial en la piel.",
+    "Ahí vive un grupo, y el tamaño decide quién manda.",
+    "La más grande es la hembra, la jefa. El segundo es el macho, su pareja.",
+    "Y los demás son machos chicos, que crecen despacio a propósito, para que no los echen.",
+    "Pero si la hembra desaparece, su pareja se convierte en hembra.",
+    "Y el más grande de los chicos sube un lugar y pasa a ser el nuevo macho.",
+    "Así, la anémona nunca se queda sin pareja.",
+    "En la vida real, la película Buscando a Nemo habría sido muy distinta."
+  ]
+}

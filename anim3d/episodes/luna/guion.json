@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 15,
+  "titulo": "La Luna siempre muestra la misma cara",
+  "resumen": "por qué desde la Tierra siempre se ve la misma cara de la Luna, aunque gira sobre sí misma",
+  "pregunta": "¿Quién diría que la Luna sí gira?",
+  "fuente": "https://science.nasa.gov/moon/tidal-locking/ (vía búsqueda) ; https://science.nasa.gov/resource/first-close-up-of-the-far-side-of-moon/ ; https://discovermagazine.com/the-sciences/why-do-we-always-see-the-same-side-of-the-moon (leídas el 30-nov-2026). Rotación = órbita = ~27,3 días (CBS/Discover); Luna 3: primera imagen 7-oct-1959, 29 fotos, ~70% de la cara oculta (NASA)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Por qué siempre se ve la MISMA cara de la Luna",
+    "resumen": "La Luna sí gira sobre sí misma, pero tarda lo mismo en dar una vuelta a su eje que en dar una vuelta a la Tierra (unos 27 días). Por eso siempre muestra el mismo lado. La cara oculta recibe sol igual y se fotografió por primera vez en 1959 con la sonda Luna 3."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "27 días = redondeo de 27,3 (NASA/Discover). La NASA explica el frenado por la flexión de marea; 'al principio giraba más rápido' es la versión simplificada.",
+    "Luna 3 (1959): primeras fotos de la cara oculta, borrosas y de baja resolución; cubrió ~70%. La foto del cartel es un dibujo, no la real.",
+    "Libración: desde la Tierra se llega a ver ~59% de la superficie con el balanceo; no se menciona para simplificar."
+  ],
+  "frases": [
+    "Desde la Tierra, la Luna siempre muestra la misma cara.",
+    "Pero la Luna sí gira sobre sí misma.",
+    "Solo que tarda lo mismo en dar una vuelta sobre sí misma que en dar una vuelta a la Tierra: unos veintisiete días.",
+    "Como quien camina alrededor de una silla sin dejar de mirarla: la silla solo ve su frente.",
+    "Y antes no era así. Al principio, la Luna giraba más rápido.",
+    "Pero la gravedad de la Tierra la fue frenando, hasta sincronizarla. Eso se llama acoplamiento de marea.",
+    "La cara oculta no es oscura: recibe sol igual que la otra.",
+    "Recién en mil novecientos cincuenta y nueve, la sonda soviética Luna Tres le sacó las primeras fotos.",
+    "Entonces, la Luna gira. Solo que al mismo ritmo."
+  ]
+}

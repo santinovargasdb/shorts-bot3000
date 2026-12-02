@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 7,
+  "titulo": "El corazón del camarón está en la cabeza",
+  "resumen": "en el camarón casi todos los órganos van en la cabeza, y la cola que se come es músculo para huir hacia atrás",
+  "pregunta": "¿Vos le sacás la cabeza?",
+  "fuente": "https://lanwebs.lander.edu/faculty/rsfox/invertebrates/farfantepenaeus.html ; https://en.wikipedia.org/wiki/Shrimp ; https://en.wikipedia.org/wiki/Caridoid_escape_reaction ; https://en.wikipedia.org/wiki/Hemocyanin ; https://aquariumbreeder.com/dwarf-shrimp-internal-anatomy/ (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El corazón del camarón está… en la CABEZA",
+    "resumen": "En el camarón, el corazón, el estómago, las branquias y el cerebro van en el cefalotórax, la 'cabeza' que casi todos tiran. La cola es casi todo músculo: con un coletazo sale disparado hacia atrás en unos 20 milisegundos."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "\"cabeza\" = cefalotórax (cabeza + tórax fusionados); el guion lo aclara en la frase 2",
+    "sangre azulada: la hemocianina tiene cobre y se pone azul con oxígeno; sin oxígeno es casi transparente",
+    "\"dos centésimas de segundo\" = latencia de unos 20 ms de la reacción de escape (Wikipedia, caridoid escape reaction)"
+  ],
+  "frases": [
+    "Cuando alguien le saca la cabeza a un camarón, también le saca el corazón.",
+    "Porque en el camarón, casi todo lo importante va adelante, en el cefalotórax: lo que todos llaman la cabeza.",
+    "Ahí late el corazón, arriba, debajo del caparazón.",
+    "Ahí también están el estómago, la glándula digestiva y las branquias.",
+    "Y el cerebro, apenas un nudito de nervios, va entre los ojos.",
+    "¿Y la cola que se come? Es casi todo músculo, y sirve para escapar.",
+    "Si aparece un pez, el camarón dobla la cola de golpe, y en dos centésimas de segundo sale disparado hacia atrás.",
+    "Y su sangre no es roja: tiene cobre, y con oxígeno se pone azulada.",
+    "O sea: lo que se tira es casi todo el camarón. Lo que se come es su motor para huir."
+  ]
+}

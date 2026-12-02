@@ -13,6 +13,10 @@ caricatura con contorno grueso, fondos con textura, sombras largas, cámara siem
 - **Nada de cortes secos dentro del mismo lugar**: ahí se usa el zoom de un tirón (toma sin `cut`) o el viaje (`glide`).
 - **Ojos de rayita como ojo normal** ("todos parecen chinos"). La librería ya lo resuelve: el gesto `neutral` usa ojo
   redondo con pupila. Usá `sly`/`angry` (entrecerrado) solo cuando el personaje desconfía, trama o se enoja.
+- **Partículas u objetos gigantes que tapan media pantalla** (pasó en barcos y en el pez payaso, 30-nov): una malla
+  hecha con geometría de tamaño 1 y achicada con `scale.set(...)`, que después se anima con `scale.setScalar(k)`, pierde
+  el achique y se dibuja de un metro. Creá la geometría del tamaño real (ej. `SphereGeometry(0.04)`) o multiplicá por el
+  tamaño base al animar. Revisá burbujas, gotas, chispas, polvo y flechas en los cuadros.
 - **Bocas o caras "cortadas" o manchas negras**: no escales ni muevas a mano las piezas de la cara; todo sale de `mood`.
 - **Elementos que se pisan** (personaje delante de un objeto que le tapa media cara, un objeto atravesando a otro,
   dos personajes encimados, un cartel tapando una cara). Separá a los personajes al menos 0,6 m y revisalo en los cuadros.
@@ -37,10 +41,14 @@ caricatura con contorno grueso, fondos con textura, sombras largas, cámara siem
   "caption": { "margin_v": 250 },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": { "titulo": "Gancho con UNA palabra en MAYÚSCULAS… y remate", "resumen": "2 frases para la descripción, con cifras en dígitos" },
+  "lote": "lote-2",
+  "notas": ["dato dudoso o simplificado, en una línea", "defecto visual que sabés que quedó, con el segundo"],
   "frases": ["...", "..."]
 }
 ```
 
+- **`lote`** decide la carpeta de `revision/` y **`notas`** (2-4 renglones cortos) aparecen en la página de revisión
+  que mira el usuario: poné ahí lo que tiene que saber (datos discutidos, licencias visuales, defectos que quedaron).
 - **Datos reales y verificados.** Cada dato del guion sale de una fuente que LEÍSTE en esta sesión (WebSearch +
   WebFetch; Wikipedia en español o inglés vale, mejor si además hay otra fuente seria). No inventes detalles
   (nombres, cifras, fechas, diálogos). Si algo es leyenda o está discutido, decilo así ("según la leyenda", "nunca se
@@ -111,17 +119,21 @@ k.run(t => { /* posar todo en el instante t */ });
    por hoja; usá `--cols 6`). Espera su turno si otro episodio está sacando cuadros. MIRÁ la hoja con Read y corregí.
    Si la página tira error, sale en la salida del comando.
 3. `python -m anim3d.render <ep> full` → encola el render completo (tarda ~6 s por segundo de video + la espera de
-   la cola) y vuelve enseguida. Después `python -m anim3d.render <ep> wait` (bloquea hasta ~9 min; si dice que no
-   terminó, correlo de nuevo). Al terminar deja el video en `revision/27-nov/<canal>/`, la medición de ritmo y
+   la cola, que va por orden de llegada) y vuelve enseguida. Después `python -m anim3d.render <ep> wait` (bloquea
+   hasta ~9 min; si dice que no terminó, correlo de nuevo). Corré `wait` en primer plano, NO en segundo plano: con
+   muchos episodios a la vez el sistema mata por memoria las esperas en segundo plano. Al terminar deja el video en
+   `revision/<lote>/<canal>/`, la medición de ritmo y
    `anim3d/out/<ep>/hoja_final.jpg` (12 cuadros del video final, con subtítulos): miralo.
 
 ## Control de calidad antes de dar el episodio por terminado
 
-- Al menos DOS rondas de cuadros (12+ tiempos repartidos por todo el episodio) revisadas y corregidas antes del render.
+- Al menos TRES rondas de cuadros (12+ tiempos repartidos por todo el episodio) revisadas y corregidas antes del render:
+  el render completo es lo caro (unos 8 minutos y de a uno para todos los episodios), los cuadros sueltos son baratos.
 - Medición del render final: igual o mejor que el Eiffel aprobado (movimiento 9,3, quieto 0 %, cambio cada 3,3 s,
   8 cortes en 53 s; medido el 27-nov) y apuntando a la referencia (movimiento 18, cambio cada 1,9 s, 2 cortes): `movimiento` ≥ 9,
-  `quieto_pct` < 1, `cambio_cada_s` ≤ 2,5, `cortes_fuertes` ≤ 8 por minuto. Si no llega, sumá movimiento y volvé a renderizar (máximo 2 renders
-  completos por episodio: la cola es compartida).
+  `quieto_pct` < 1, `cambio_cada_s` ≤ 2,5, `cortes_fuertes` ≤ 8 por minuto. UN SOLO render completo por episodio: renderizá de nuevo
+  SOLO si `movimiento` < 8, `quieto_pct` ≥ 1, o en `hoja_final.jpg` hay un error grave (cara tapada, algo roto, texto
+  ilegible). Si no llega a los números pero se ve bien, dejalo y anotalo en `notas`.
 - En `hoja_final.jpg`: caras visibles y legibles, nada encimado, carteles legibles, el objeto clave con detalle.
 
 ## Prohibido

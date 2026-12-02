@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 14,
+  "titulo": "Por qué los gatos caen de pie",
+  "resumen": "el reflejo de enderezamiento: el oído interno, el giro en dos mitades, la columna flexible, el aterrizaje y desde qué edad lo aprenden",
+  "pregunta": "¿Sabías que giraban en dos mitades?",
+  "fuente": "https://en.wikipedia.org/wiki/Cat_righting_reflex ; https://www.purina.co.uk/articles/cats/behaviour/common-questions/do-cats-land-on-their-feet (leídas el 27-nov-2026). Oído interno (aparato vestibular), giro en dos mitades con patas delanteras encogidas y después las traseras, columna muy flexible y sin clavícula funcional (Wikipedia; Purina: 'no collarbone'), espalda arqueada y patas que amortiguan (Purina), aparece a las 3 semanas y está completo a las 7 (Purina; Wikipedia: 3-4 y 6-9 semanas), igual se lastiman al caer (ambas)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Por qué los gatos SIEMPRE caen de pie… es un giro en dos mitades",
+    "resumen": "Cuando un gato cae de espaldas, el oído interno le dice dónde está el suelo y gira primero la mitad de adelante y después la de atrás. Lo aprende a partir de las 3 semanas de vida, pero igual se puede lastimar al caer."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Edad: Purina dice que aparece a las 3 semanas y está completo a las 7; Wikipedia da 3-4 y 6-9 semanas. Se usó la de Purina.",
+    "'No tiene una clavícula fija': en realidad tiene una clavícula chiquita suelta, sin unir a otros huesos (Wikipedia: 'no functional clavicle').",
+    "La caída es a un almohadón grande; se aclara que igual se pueden lastimar."
+  ],
+  "frases": [
+    "Si un gato se cae de espaldas, casi siempre termina de pie. Y no es suerte.",
+    "Primero, su oído interno le avisa dónde está el suelo.",
+    "Entonces gira la cabeza y la mitad de adelante, con las patas delanteras encogidas.",
+    "Después estira esas patas, encoge las de atrás, y gira la otra mitad.",
+    "Puede retorcerse así porque su columna es muy flexible, y no tiene una clavícula fija.",
+    "Al final, arquea la espalda y estira las patas, que amortiguan el golpe como resortes.",
+    "Los gatitos empiezan a hacerlo a las tres semanas, y a las siete ya lo dominan.",
+    "Pero igual pueden lastimarse al caer, así que nadie debería probarlo.",
+    "Caer de pie no es magia: es un giro en dos mitades."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "canal": "historia",
+  "orden": 12,
+  "titulo": "Charles Ponzi",
+  "resumen": "cómo un inmigrante italiano juntó millones en boston en mil novecientos veinte con unos cupones de correo, y le dio su nombre a la estafa piramidal",
+  "pregunta": "¿Vos le hubieras dado tu plata a Ponzi?",
+  "publicar": {
+    "titulo": "Juntó un MILLÓN de dólares en un día… y no tenía ningún negocio",
+    "resumen": "En 1920, Charles Ponzi prometió en Boston un 50 % de ganancia en 45 días con cupones postales, pero les pagaba a los primeros con la plata de los nuevos. El Boston Post lo destapó y, desde entonces, esta estafa se llama esquema Ponzi."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Charles_Ponzi ; https://ebsco.com/research-starters/law/ponzi-schemes-are-revealed-investment-frauds ; https://mastatelibrary.blogspot.com/2019/07/the-ponzi-scheme.html ; https://crimereads.com/fraud-of-the-century-the-ponzi-scheme-100-years-later/ ; https://www.poynter.org/reporting-editing/2009/what-journalism-owes-to-charles-ponzi/ (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-2",
+  "notas": [
+    "\"Un millón en un solo día\" (fines de julio de 1920) es la cifra de Wikipedia y CrimeReads; otras fuentes dan 250.000 dólares por día el 24 de julio.",
+    "160 millones de cupones necesarios contra unos 27.000 en circulación: cálculo de Clarence Barron publicado por el Boston Post (Wikipedia).",
+    "Pérdidas: unos 20 millones de dólares de 1920 (Wikipedia, State Library de Massachusetts); otras fuentes dicen 10 millones."
+  ],
+  "frases": [
+    "En mil novecientos veinte, un inmigrante italiano junta millones de dólares en Boston. Y no tenía ningún negocio.",
+    "Se llama Charles Ponzi, y dice haber encontrado un truco con unos cupones de correo.",
+    "Esos cupones se compran baratos en Italia, y en Estados Unidos se canjean por más estampillas.",
+    "Así que promete algo increíble: cincuenta por ciento de ganancia en cuarenta y cinco días.",
+    "En enero tiene dieciocho inversores. Pero los primeros cobran, y corren la voz.",
+    "En julio hay filas de miles de personas en la calle, y llega a juntar un millón de dólares en un solo día.",
+    "Pero Ponzi casi no compra cupones. A los primeros les paga con la plata de los nuevos.",
+    "Hasta que un diario, el Boston Post, empieza a investigar.",
+    "Y descubre que para cubrir todo harían falta ciento sesenta millones de cupones. Y en circulación había unos veintisiete mil.",
+    "En agosto de mil novecientos veinte, todo se derrumba. Ponzi termina preso, y la gente pierde unos veinte millones de dólares.",
+    "Desde entonces, esta estafa tiene nombre propio: el esquema Ponzi."
+  ]
+}

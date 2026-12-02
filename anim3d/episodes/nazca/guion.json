@@ -1,0 +1,35 @@
+{
+  "canal": "misterios",
+  "orden": 8,
+  "titulo": "Las líneas de Nazca, dibujos gigantes en el desierto",
+  "resumen": "los dibujos gigantes del desierto de Nazca, en Perú, hechos hace unos dos mil años, que solo se entienden desde el aire, y nadie sabe seguro para qué se hicieron",
+  "pregunta": "¿Para qué creés que hicieron las líneas de Nazca?",
+  "fuente": "https://es.wikipedia.org/wiki/L%C3%ADneas_de_Nazca ; https://en.wikipedia.org/wiki/Nazca_Lines ; https://en.wikipedia.org/wiki/Maria_Reiche ; https://www.nationalgeographic.com/history/article/nasca-lines ; https://mymodernmet.com/new-nazca-geoglyphs-masato-sakai/ ; https://larepublica.pe/opinion/2026/02/11/las-lineas-y-las-estrellas-de-maria-reiche-por-eduardo-gonzalez-viana-hnews-334994 (leídas el 27-nov-2026)",
+  "rate": "+18%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un colibrí GIGANTE en el desierto… y solo se ve desde el cielo",
+    "resumen": "En el desierto de Nazca, en Perú, hay dibujos de hasta cientos de metros hechos hace unos 2.000 años sacando piedras del suelo. En 2024, con drones e inteligencia artificial, se encontraron 303 figuras nuevas."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "\"Hace unos dos mil años\" redondea: las fechan entre el 200 a. C. y el 600 d. C. según la fuente",
+    "La escoba de María Reiche sale de una anécdota en La República; la cinta métrica, de su museo (no leído directo)",
+    "Las 303 figuras nuevas (2024, Universidad de Yamagata + IBM) se sumaron a unas 430 conocidas"
+  ],
+  "frases": [
+    "En un desierto de Perú hay un colibrí de casi cien metros. Y solo se entiende desde el cielo.",
+    "En los años treinta, los aviones empiezan a sobrevolar Nazca. Y desde arriba aparecen dibujos gigantes.",
+    "Un colibrí, un mono con la cola en espiral, una araña. Y cientos de líneas rectas, larguísimas.",
+    "Los hizo el pueblo nazca, hace unos dos mil años.",
+    "¿Cómo? Con estacas y cuerdas marcan el dibujo, y sacan las piedras oscuras de arriba para dejar ver el suelo claro.",
+    "Como casi no llueve ni hay viento, siguen ahí.",
+    "Una alemana, María Reiche, dedica su vida a medirlas. Barre el desierto con una escoba y las cuida más de cincuenta años.",
+    "Pero, ¿para qué las hicieron? Nadie lo sabe seguro.",
+    "Unos dicen que es un calendario del cielo. Otros, rituales para pedir agua, o caminos ceremoniales.",
+    "¿Extraterrestres? No. Un grupo chico con herramientas simples puede hacerlas.",
+    "Y en dos mil veinticuatro, con drones e inteligencia artificial, aparecen trescientas tres figuras nuevas.",
+    "Y nadie sabe cuántas más siguen escondidas en la arena."
+  ]
+}

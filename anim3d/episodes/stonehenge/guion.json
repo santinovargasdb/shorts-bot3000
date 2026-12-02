@@ -1,0 +1,37 @@
+{
+  "canal": "misterios",
+  "orden": 9,
+  "titulo": "Cómo llegaron las piedras de Stonehenge",
+  "resumen": "Stonehenge tiene más de cuatro mil años y sus piedras vinieron de lejos: las azules desde Gales, a más de doscientos kilómetros, y nadie sabe bien cómo las movieron ni de dónde salió la Piedra del Altar",
+  "pregunta": "¿Cómo creés que movieron las piedras?",
+  "fuente": "https://en.wikipedia.org/wiki/Stonehenge ; https://en.wikipedia.org/wiki/Altar_Stone_(Stonehenge) ; https://phys.org/news/2026-11-mystery-iconic-stonehenge-altar-stone.html ; https://www.sci.news/archaeology/stonehenges-altar-stone-15179.html ; https://www.historyhit.com/the-origins-of-stonehenge/ (leídas el 27-nov-2026)",
+  "rate": "+16%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Trajeron piedras de 2 TONELADAS desde 200 km… y nadie sabe cómo",
+    "resumen": "Las piedras azules de Stonehenge viajaron más de 200 km desde Gales hace más de 4.000 años. En 2024 un estudio dijo que la Piedra del Altar venía del norte de Escocia, a unos 700 km, pero en noviembre de 2026 otro estudio lo descartó: su origen sigue siendo un misterio."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Giro nuevo: el estudio de 2024 (Nature, Escocia, ~700 km) fue puesto en duda por Pirrie et al., Journal of the Geological Society, 5-nov-2026; el guion cuenta los dos",
+    "'Hasta ochenta' piedras azules: Wikipedia dice 'up to 80' originalmente (43 hoy); trineos y balsas son teorías, dichas como teorías",
+    "Stonehenge en caricatura: más chico que el real, con algunas piedras caídas; la gente es ilustración. La flecha a Escocia es aproximada (el estudio dice 'norte/noreste de Escocia', no un punto exacto)",
+    "Visual: el sol sale más alto que en la realidad para que se vea sobre las piedras; defectos chicos: al final los turistas se ven de espaldas y chicos, y la gente del solsticio queda tapada por las piedras en los planos de sol"
+  ],
+  "frases": [
+    "Hace más de cuatro mil años, alguien levantó Stonehenge. Y nadie sabe bien cómo trajo las piedras.",
+    "Las gigantes pesan unas veinticinco toneladas, y vinieron de un bosque a veinticinco kilómetros.",
+    "Pero las piedras azules, más chicas, llegaron desde las colinas de Preseli, en Gales. A más de doscientos kilómetros.",
+    "Cada una pesa unas dos toneladas. Y llegaron a ser hasta ochenta.",
+    "Una teoría dice que las arrastraban con sogas, sobre trineos de madera y troncos.",
+    "Otra, que las cargaban en balsas y las llevaban por el mar.",
+    "En dos mil veinticuatro, unos geólogos analizan cristales diminutos de la Piedra del Altar, de seis toneladas.",
+    "Y anuncian que vino del norte de Escocia. A unos setecientos kilómetros.",
+    "Pero en dos mil veintiséis, otro estudio dice que es muy poco probable. Y nadie sabe de dónde salió.",
+    "Lo que sí se sabe es que apunta al sol. En el solsticio de verano, el sol sale justo por su entrada.",
+    "Más de cuatro mil años después, las piedras siguen ahí. Y nadie sabe bien cómo llegaron."
+  ]
+}

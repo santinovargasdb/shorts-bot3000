@@ -1,0 +1,35 @@
+{
+  "canal": "historia",
+  "orden": 10,
+  "titulo": "Los taxis del Marne",
+  "resumen": "cómo en mil novecientos catorce parís mandó unos cuatro mil soldados al frente en seiscientos taxis, con el taxímetro corriendo y el estado pagando la cuenta",
+  "pregunta": "¿Vos te hubieras subido a ese taxi?",
+  "fuente": "https://fr.wikipedia.org/wiki/Taxis_de_la_Marne ; https://en.wikipedia.org/wiki/Renault_Taxi_de_la_Marne ; https://www.musee-armee.fr/en/collections/museum-treasures/marne-taxi.html ; https://spokesman.com/further-review/the-legendary-paris-taxis-of-world-war-one (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "París mandó soldados a la GUERRA… en taxi (y con el taxímetro corriendo)",
+    "resumen": "En septiembre de 1914, con los alemanes cerca de París, el general Gallieni requisó unos 600 taxis Renault para llevar unos 4.000 soldados al frente del Marne, de noche y en caravana. Los taxímetros siguieron corriendo y el Estado pagó unos 70.000 francos, aunque los historiadores dicen que el efecto fue más simbólico que decisivo."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Cifras discutidas: taxis entre 600 y 1.100 según la fuente (630 dice el Museo del Ejército); soldados entre 3.000 y 6.000 (uso 'unos 4.000', Wikipedia en inglés). Fecha: noche del 6 al 7 de sept.",
+    "Total pagado: 70.012 o 70.102 francos según la fuente; digo 'unos setenta mil'.",
+    "Según Wikipedia iban con luces traseras y cada uno seguía al de adelante: por eso la caravana muestra luces rojas atrás y faroles chicos."
+  ],
+  "frases": [
+    "En mil novecientos catorce, París mandó soldados a la guerra. En taxi.",
+    "Es septiembre, y el ejército alemán avanza y ya está cerca de París.",
+    "El general Gallieni, gobernador de la ciudad, necesita llevar soldados al frente. Pero los trenes no alcanzan.",
+    "Así que requisa los taxis de París.",
+    "De noche, unos seiscientos taxis Renault se juntan frente a Los Inválidos.",
+    "En cada uno suben cinco soldados: cuatro atrás y uno al lado del chofer.",
+    "Muchos choferes son señores grandes, porque los jóvenes ya están en la guerra.",
+    "Y salen en caravana por la ruta, siguiendo la luz del taxi de adelante.",
+    "Lo mejor: los taxímetros siguen corriendo todo el viaje. Así que al final el Estado paga la cuenta: unos setenta mil francos.",
+    "Los alemanes retroceden y la batalla del Marne se gana. Pero, ¿la ganaron los taxis?",
+    "Llevaron unos cuatro mil soldados, y casi todo el ejército llegó en tren.",
+    "Los historiadores dicen que fue más simbólico que decisivo. Pero los taxis del Marne se volvieron leyenda."
+  ]
+}

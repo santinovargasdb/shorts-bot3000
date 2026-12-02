@@ -1,0 +1,37 @@
+{
+    "canal":  "misterios",
+    "orden":  11,
+    "titulo":  "Göbekli Tepe, el templo más antiguo del mundo",
+    "resumen":  "en una colina de Turquía apareció un templo de pilares de piedra de más de once mil años, seis mil años más viejo que Stonehenge, levantado por cazadores-recolectores antes de la agricultura, y nadie sabe para qué lo hicieron",
+    "pregunta":  "¿Para qué creés que lo construyeron?",
+    "fuente":  "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe ; https://es.wikipedia.org/wiki/G%C3%B6bekli_Tepe ; https://www.nationalgeographic.com/history/article/gobekli-tepe ; https://www.historyhit.com/locations/gobekli-tepe/ ; https://hurriyetdailynews.com/landowner-recalls-story-of-gobeklitepes-discovery-162873 (leídas el 27-nov-2026)",
+    "rate":  "+14%",
+    "caption":  {
+                    "margin_v":  250
+                },
+    "musica":  "music/explicativo/numbers_temporex_instrumental.mp3",
+    "publicar":  {
+                     "titulo":  "Es 6.000 años MÁS VIEJO que Stonehenge… y nadie sabe para qué lo hicieron",
+                     "resumen":  "Göbekli Tepe, en Turquía, tiene más de 11.000 años: pilares de piedra en forma de T de hasta 5 metros, tallados con zorros, jabalíes y serpientes, levantados por cazadores-recolectores antes de la agricultura, la escritura y la rueda. Solo se excavó una pequeña parte y su función sigue en discusión."
+                 },
+    "lote":  "lote-2",
+    "notas":  [
+                  "Fechas: construido hacia 9500 a. C. (Wikipedia); \u00276.000 años antes que Stonehenge\u0027 (Britannica/HistoryHit; NatGeo dice 7.000); pirámides ~7.000 años después",
+                  "Hallazgo: en 1986 Şavak Yıldız aró piedras talladas y el museo de Şanlıurfa las tomó por \u0027calizas\u0027 (Hürriyet); Schmidt lo reconoció en 1994 (Wikipedia/NatGeo)",
+                  "Enterrado a propósito: NatGeo lo da como hecho (Schmidt), Wikipedia dice que hoy está refutado; el guion lo cuenta como discusión",
+                  "Pilares \u0027de más de cinco metros\u0027: NatGeo dice los más altos ~5,5 m y ~16 t; los pesos varían mucho según la fuente (no se dicen en voz)"
+              ],
+    "frases":  [
+                   "En Turquía, bajo una colina, apareció un templo de piedra de más de once mil años. Y nadie sabe para qué lo hicieron.",
+                   "Por generaciones, los granjeros aran ese campo sin saber qué hay abajo.",
+                   "En mil novecientos ochenta y seis, uno encuentra piedras talladas. Pero en el museo le dicen que son simples piedras.",
+                   "En mil novecientos noventa y cuatro, el arqueólogo Klaus Schmidt se da cuenta de que es algo enorme.",
+                   "Excavan, y aparecen círculos de pilares gigantes en forma de T.",
+                   "Están tallados con zorros, jabalíes, serpientes y buitres.",
+                   "Y lo increíble es la fecha: es seis mil años más viejo que Stonehenge, y siete mil más que las pirámides.",
+                   "Es anterior a la escritura, a la rueda y hasta a la agricultura.",
+                   "Lo levantaron cazadores-recolectores, con herramientas de piedra y sin ruedas.",
+                   "Durante años se creyó que lo enterraron a propósito. Hoy muchos expertos lo dudan.",
+                   "Apenas se excavó una pequeña parte. ¿Templo, lugar de reunión, o algo más? Nadie lo sabe."
+               ]
+}

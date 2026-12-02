@@ -1,0 +1,34 @@
+{
+  "canal": "misterios",
+  "orden": 14,
+  "titulo": "El mapa de Vinland, el mapa vikingo falso",
+  "resumen": "el mapa que la universidad de yale presentó en mil novecientos sesenta y cinco como la prueba de que los vikingos dibujaron américa antes de colón, y que en dos mil veintiuno resultó ser falso por el titanio de su tinta",
+  "pregunta": "¿Quién creés que falsificó el mapa de Vinland?",
+  "fuente": "https://en.wikipedia.org/wiki/Vinland_Map ; https://news.yale.edu/2021/09/01/analysis-unlocks-secret-vinland-map-its-fake ; https://www.nbcnews.com/news/us-news/yale-university-s-controversial-vinland-map-fake-new-study-confirms-n1280449 ; https://en.wikipedia.org/wiki/L%27Anse_aux_Meadows (leídas el 27-nov-2026)",
+  "rate": "+12%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El mapa que PROBABA que los vikingos llegaron antes que Colón… era falso",
+    "resumen": "En 1965 Yale presentó el mapa de Vinland, supuestamente del siglo XV, con un pedazo de América dibujado antes de Colón. En 2021 encontró en toda su tinta un compuesto de titanio que se usa recién desde los años 1920: es falso. Los vikingos sí llegaron: lo prueban las casas de L'Anse aux Meadows, en Terranova."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "El titanio (anatasa) ya lo había detectado McCrone en 1974; Yale lo confirmó en 2021 con escaneo de rayos X en todas las líneas.",
+    "El pergamino SÍ es del siglo XV (carbono 14): lo falso es la tinta del dibujo. El guion dice 'parece del siglo quince'.",
+    "Nunca se probó quién lo falsificó (hay sospechosos, ninguno confirmado)."
+  ],
+  "frases": [
+    "En mil novecientos sesenta y cinco, Yale presenta el mapa que prueba que los vikingos llegaron a América antes que Colón. Y es falso.",
+    "Aparece en los años cincuenta, encuadernado junto a un manuscrito medieval.",
+    "Muestra Europa, Groenlandia y, más al oeste, una isla enorme con un nombre: Vinlanda.",
+    "Parece del siglo quince. Sería el mapa de América más antiguo del mundo.",
+    "Un millonario lo compra y se lo regala a Yale, que lo presenta un día antes del Día de Colón.",
+    "Pero en los años setenta, un químico encuentra algo raro en la tinta: titanio.",
+    "Y empiezan décadas de pelea entre expertos. Unos dicen que es auténtico, otros que es una estafa.",
+    "En dos mil veintiuno, Yale escanea el mapa línea por línea. Hay titanio en todo el dibujo.",
+    "Es un compuesto que se usa en tintas recién desde mil novecientos veinte. El mapa es falso.",
+    "Pero ojo: los vikingos sí llegaron. En Terranova encontraron sus casas, de hace unos mil años.",
+    "Lo falso era el mapa, no el viaje. Y quién lo falsificó, todavía nadie lo sabe."
+  ]
+}

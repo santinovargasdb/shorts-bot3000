@@ -1,0 +1,31 @@
+{
+  "canal": "faceless",
+  "orden": 10,
+  "titulo": "Las abejas dan direcciones bailando",
+  "resumen": "cómo una abeja exploradora le dice a la colmena dónde están las flores con la danza del meneo",
+  "pregunta": "¿Sabías que las abejas bailaban?",
+  "fuente": "https://en.wikipedia.org/wiki/Waggle_dance ; https://content.ces.ncsu.edu/honey-bee-dance-language ; https://en.wikipedia.org/wiki/Karl_von_Frisch (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Las abejas se pasan direcciones… BAILANDO",
+    "resumen": "Cuando una abeja encuentra flores, vuelve a la colmena y baila un ocho: el ángulo del baile marca la dirección respecto del Sol y su duración, la distancia (cerca de 1 segundo por kilómetro). Karl von Frisch lo descifró y ganó el Nobel en 1973."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "\"Casi un segundo por kilómetro\" es aproximado: NC State da 2,5 s ≈ 2625 m; la relación real no es exactamente lineal.",
+    "Simplificado: no todas las que siguen el baile usan el dato (estudios dicen que muchas lo ignoran); el guion dice que la siguen y vuelan hacia allá.",
+    "Nobel 1973 compartido con Lorenz y Tinbergen (no se menciona)."
+  ],
+  "frases": [
+    "Las abejas se pasan la dirección de las flores... bailando.",
+    "Una exploradora encuentra un campo lleno de flores, y vuelve a la colmena.",
+    "Ahí, sobre el panal, hace la danza del meneo: una carrera recta sacudiendo el cuerpo, y una vuelta, en forma de ocho.",
+    "El ángulo de esa carrera, respecto de la vertical, es el ángulo de las flores respecto del Sol.",
+    "Y cuanto más dura el meneo, más lejos están: casi un segundo por cada kilómetro.",
+    "Las otras abejas la siguen de cerca, salen de la colmena y vuelan derecho a las flores.",
+    "Lo descubrió Karl von Frisch, y en mil novecientos setenta y tres ganó el Premio Nobel.",
+    "Un mapa entero... hecho con un baile."
+  ]
+}

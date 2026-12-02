@@ -1,0 +1,37 @@
+{
+  "canal": "misterios",
+  "orden": 10,
+  "titulo": "Cómo se movieron los moai",
+  "resumen": "las más de novecientas estatuas gigantes de la Isla de Pascua que, según la leyenda, llegaron caminando, y la réplica de cuatro toneladas que dieciocho personas hicieron avanzar balanceándola con sogas",
+  "pregunta": "¿Vos creés que los moai caminaron?",
+  "fuente": "https://en.wikipedia.org/wiki/Moai ; https://es.wikipedia.org/wiki/Moái ; https://www.nationalgeographic.com/magazine/2012/07/easter-island/ ; https://www.scientificamerican.com/article/easter-island-statues-might-have-been-walked-out-of-quarry ; https://experts.arizona.edu/en/publications/the-walking-megalithic-statues-moai-of-easter-island/ ; https://www.binghamton.edu/news/story/5830/easter-islands-statues-actually-walked-and-physics-backs-it-up (leídas el 27-nov-2026)",
+  "rate": "+12%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Estatuas de 80 toneladas que CAMINARON… según la leyenda",
+    "resumen": "En la Isla de Pascua hay más de 900 moai, tallados en el volcán Rano Raraku y repartidos por toda la isla sin ruedas ni animales de carga. Hunt y Lipo mostraron que 18 personas con 3 sogas podían hacer 'caminar' una réplica de 4,35 toneladas: 100 metros en unos 40 minutos."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Réplica: el paper (Lipo, Hunt y Rapu, J. Archaeol. Sci. 2013, online 2012) dice 4,35 t; Nat Geo y SciAm redondean a 5 t. Puse 'más de cuatro toneladas'.",
+    "La prueba se hizo en Hawái (NOVA/Nat Geo, publicada en 2012) y no confirmé la fecha exacta: por eso la narración no dice el año.",
+    "El peso típico varía según la fuente (5 t en es.wiki, 12,5 t en en.wiki): dije 'varias toneladas'; el más pesado puesto de pie, Paro, 82 t (en.wiki).",
+    "Teoría discutida: Van Tilburg (UCLA) lo llamó 'un show, no un experimento'; el guion lo dice y no la da por cerrada."
+  ],
+  "frases": [
+    "En la Isla de Pascua hay más de novecientas estatuas gigantes. Y la leyenda dice que llegaron caminando.",
+    "Se llaman moai, y casi todas salen de la cantera del volcán Rano Raraku.",
+    "Ahí todavía quedan cientos, algunas a medio tallar.",
+    "Pesan varias toneladas, y la más grande que pusieron de pie pesa ochenta y dos.",
+    "Pero no hay ruedas ni animales de carga. Y aun así las reparten por toda la isla.",
+    "La tradición rapanui tiene una respuesta: los moai caminaron.",
+    "Los científicos creen que las arrastraron acostadas, sobre troncos.",
+    "Pero junto a los caminos hay decenas de moai caídos, y las pistas dicen que viajaban de pie.",
+    "Así que los arqueólogos Terry Hunt y Carl Lipo arman una réplica de más de cuatro toneladas.",
+    "Le atan tres sogas: una atrás, y una a cada costado.",
+    "Dieciocho personas tiran de un lado, después del otro, y la estatua se balancea y avanza, como si caminara.",
+    "Recorre cien metros en unos cuarenta minutos.",
+    "Algunos expertos lo llaman un show, y el debate sigue. Pero tal vez la leyenda tenía razón."
+  ]
+}

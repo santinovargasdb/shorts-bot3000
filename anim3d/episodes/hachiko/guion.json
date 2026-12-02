@@ -1,0 +1,33 @@
+{
+  "canal": "historia",
+  "orden": 14,
+  "titulo": "Hachikō, el perro que esperó",
+  "resumen": "el perro akita que esperó a su dueño en la estación de shibuya durante más de nueve años",
+  "pregunta": "¿Conocías la historia de Hachikō?",
+  "publicar": {
+    "titulo": "Este perro ESPERÓ a su dueño casi 10 años… en la misma estación",
+    "resumen": "En 1925, el profesor Hidesaburō Ueno no volvió en el tren de la tarde, y su perro Hachikō lo siguió esperando en la estación de Shibuya durante más de 9 años. En 1934 le hicieron una estatua con él presente, y en 2015 la Universidad de Tokio inauguró otra donde los dos por fin se reencuentran."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Hachik%C5%8D ; https://es.wikipedia.org/wiki/Hachik%C5%8D ; https://www.u-tokyo.ac.jp/focus/en/features/z1304_00275.html ; https://www.timeout.com/tokyo/blog/10-things-you-didnt-know-about-hachiko-081915 (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-2",
+  "notas": [
+    "Wikipedia EN dice que el artículo de 1932 (Asahi Shimbun) tenía errores; Time Out dice que lo escribió Hirokichi Saitō. En el guion solo dice 'un diario'.",
+    "Fecha de la estatua de la universidad: 8 de marzo de 2015 según UTokyo (Wikipedia EN dice 9); en el guion solo va el año.",
+    "La muerte del profesor se insinúa (no baja del tren); la de Hachikō se dice como 'hasta el final de su vida'."
+  ],
+  "frases": [
+    "En mil novecientos veinticinco, un perro se queda esperando a su dueño en una estación de Tokio. Y lo espera casi diez años.",
+    "Se llama Hachiko, es un akita, y vive con el profesor Hidesaburo Ueno.",
+    "Todas las mañanas lo acompaña a la estación de Shibuya. Y todas las tardes lo espera a la salida del tren.",
+    "Pero un día de mayo, el profesor se descompone en la universidad. Y esa tarde no baja del tren.",
+    "Hachiko espera, y espera. Y al día siguiente vuelve a la estación.",
+    "Así pasan los cerezos, las lluvias y las nevadas. Y él sigue yendo, todos los días.",
+    "En mil novecientos treinta y dos, un diario cuenta su historia. Y todo Japón conoce al perro que espera.",
+    "Tanto, que en mil novecientos treinta y cuatro le hacen una estatua de bronce en la estación. Y Hachiko está ahí, en la inauguración.",
+    "Lo espera más de nueve años, hasta el final de su vida.",
+    "Y en dos mil quince, la universidad del profesor inaugura otra estatua. La de los dos, por fin juntos."
+  ]
+}

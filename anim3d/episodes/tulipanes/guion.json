@@ -1,0 +1,37 @@
+{
+  "canal": "historia",
+  "orden": 11,
+  "titulo": "La locura de los tulipanes",
+  "resumen": "cómo en la holanda de mil seiscientos treinta y siete un bulbo de tulipán llegó a valer lo mismo que una casa, y por qué la ruina que se contó después fue exagerada",
+  "pregunta": "¿Vos hubieras cambiado tu casa por un tulipán?",
+  "publicar": {
+    "titulo": "Esta FLOR llegó a valer lo mismo que una casa… y después nadie la quiso",
+    "resumen": "En la Holanda de 1636-1637, un bulbo del tulipán Semper Augustus llegó a valer 10.000 florines, lo que costaba una casa sobre un canal de Ámsterdam. En febrero de 1637 nadie apareció a comprar en una subasta de Haarlem y los precios se desplomaron, aunque la historiadora Anne Goldgar mostró que la ruina general fue un mito."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Tulip_mania ; https://es.wikipedia.org/wiki/Tulipomanía ; https://www.amsterdammuseum.nl/en/exhibition/in-de-ban-van-de-tulp/85592 ; https://www.historyhit.com/?p=5168905 ; https://reviews.history.ac.uk/review/666 (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-2",
+  "notas": [
+    "Semper Augustus: el Museo de Ámsterdam y Wikipedia EN dan 10.000 florines (lo que costaba una casa de canal); Wikipedia ES dice 6.000 y otras fuentes 3.000 o 5.500. Uso el pico, 10.000.",
+    "La subasta de Haarlem sin compradores (feb-1637) sale de un panfleto satírico de la época; Goldgar dice que casi todo el relato viene de uno o dos panfletos.",
+    "Goldgar: 'menos de media docena' de comerciantes con problemas (Wikipedia) y 'muy pocas quiebras' atribuibles (Reviews in History). Por eso digo 'casi no encontró quiebras'.",
+    "El cambio de la llave por el bulbo es una dramatización de 'con esa plata se compra una casa'; la gráfica de precios es ilustrativa, no a escala."
+  ],
+  "frases": [
+    "En mil seiscientos treinta y siete, en Holanda, una flor llega a valer lo mismo que una casa.",
+    "Los tulipanes llegan desde el Imperio otomano, y en Holanda se vuelven un lujo.",
+    "Los más buscados tienen los pétalos rayados, como llamas. Hoy se sabe que era por un virus.",
+    "Y nadie sabe cómo lograr que salgan así.",
+    "Así que se venden bulbos que todavía están bajo tierra. Con un simple papel.",
+    "Los comerciantes se juntan en las tabernas, y los contratos pasan de mano en mano.",
+    "Un solo bulbo del Semper Augustus llega a valer diez mil florines.",
+    "Con esa plata, se compra una casa sobre un canal de Ámsterdam.",
+    "Pero en febrero de mil seiscientos treinta y siete, en una subasta en Haarlem, nadie aparece a comprar.",
+    "Los precios se desploman. Y muchos compradores directamente no pagan.",
+    "Durante siglos se contó que Holanda entera quedó en la ruina.",
+    "Pero la historiadora Anne Goldgar revisó los archivos, y casi no encontró quiebras.",
+    "La gran locura de los tulipanes fue, sobre todo, una gran exageración."
+  ]
+}

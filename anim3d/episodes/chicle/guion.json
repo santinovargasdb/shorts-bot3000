@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 6,
+  "titulo": "El chicle tragado y los siete años",
+  "resumen": "qué pasa de verdad cuando alguien se traga un chicle: no se digiere, pero no se queda pegado siete años y sale en unas cuarenta horas",
+  "pregunta": "¿Vos también te creíste lo de los siete años?",
+  "fuente": "https://www.scientificamerican.com/article/fact-or-fiction-chewing-gum-takes-seven-years-to-digest/ ; https://health.clevelandclinic.org/what-happens-when-you-swallow-gum/ ; https://dukehealth.org/blog/myth-or-fact-it-takes-seven-years-digest-chewing-gum (leídas el 27-nov-2026). Mayo Clinic dice lo mismo (página bloqueada al bot, solo vista en el buscador).",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un chicle tragado NO se queda 7 años… ni 7 días",
+    "resumen": "El cuerpo no puede digerir la goma base del chicle, pero tampoco se pega: el estómago y los intestinos la empujan y sale entera en unas 40 horas. El único riesgo es tragar muchísimos seguidos."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "\"40 horas\" es la cifra de Cleveland Clinic; otras fuentes dicen de 2 a 5 días. En chicos puede ser menos.",
+    "Los casos de chicos con una bola de chicle son 3 casos publicados en Pediatrics (1998), citados por Scientific American.",
+    "Viaje por el cuerpo en corte, estilo dibujo: estómago como pileta, intestino como cinta transportadora.",
+    "Defectos chicos: carteles 'Azúcar'/'Sabor' (~9-10 s) quedan cerca del borde; 'Granos de choclo' (~22,5 s) pisa un poco al grano."
+  ],
+  "frases": [
+    "Dicen que si alguien se traga un chicle, le queda pegado en la panza siete años. Pero es mentira.",
+    "El chicle baja al estómago, una pileta de ácido y jugos.",
+    "El azúcar y el sabor se disuelven. Pero la goma, no: el cuerpo no puede digerirla.",
+    "Igual, no se queda pegada. El estómago se aprieta y la empuja hacia los intestinos.",
+    "Ahí avanza como en una cinta, junto a todo lo que no se digiere, como los granos de choclo.",
+    "Y en unas cuarenta horas, sale entera, por el mismo camino que todo lo demás.",
+    "El riesgo es tragarse muchísimos seguidos: hubo casos raros de chicos a los que se les formó una bola que hubo que sacar.",
+    "¿Siete años? Ni siete días."
+  ]
+}

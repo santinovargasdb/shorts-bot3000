@@ -1,0 +1,38 @@
+{
+  "canal": "misterios",
+  "orden": 15,
+  "titulo": "Las esferas de piedra de Costa Rica",
+  "resumen": "las cientos de bolas de piedra casi perfectas que aparecieron en la selva de costa rica en los años treinta, que los buscadores de oro volaron con dinamita, y que nadie sabe para qué se hicieron",
+  "pregunta": "¿Para qué creés que las hicieron?",
+  "fuente": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica ; https://es.wikipedia.org/wiki/Esferas_de_piedra_de_Costa_Rica ; https://www.sciencedaily.com/releases/2010/03/100322143217.htm ; https://daily.jstor.org/objects-wonder-costa-ricas-stone-spheres (leídas el 27-nov-2026)",
+  "rate": "+12%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Encontraron CIENTOS de bolas de piedra perfectas en la selva… y nadie sabe para qué",
+    "resumen": "En los años 30, abriendo la selva de Costa Rica para plantar bananas, aparecieron cientos de esferas de piedra: la más grande mide más de 2,5 metros y pesa unas 16 toneladas. Buscadores de oro las volaron con dinamita, la UNESCO las declaró Patrimonio de la Humanidad en 2014 y su propósito sigue siendo un misterio."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Peso de la más grande: las fuentes dicen 15 o 16 toneladas (se usó 16, ScienceDaily y JSTOR); diámetro 2,57-2,66 m según la fuente.",
+    "Cantidad: unas 300 (inglés) o más de 500 (Wikipedia en español): por eso dice 'cientos'.",
+    "'Adentro solo había piedra' es deducción (son macizas); las fuentes dicen que las dinamitaron por rumores de oro y que algunas se rearmaron en el Museo Nacional.",
+    "Visual: la esfera que vuela con la dinamita se ve como dos mitades abiertas con la cara de corte a la vista (a propósito); en el museo la esfera rota aparece partida y se rearma con un clang.",
+    "Visual: durante la dinamita el buscador del taladro queda de espaldas/perfil (es la acción); las plantas de banana son dibujo estilizado."
+  ],
+  "frases": [
+    "En los años treinta, en la selva de Costa Rica, unos trabajadores encuentran algo imposible: bolas de piedra casi perfectas.",
+    "Están abriendo el monte para plantar bananas, en el delta del Diquís. Y aparecen cientos.",
+    "Hay de pocos centímetros. Y la más grande mide más de dos metros y medio, y pesa unas dieciséis toneladas.",
+    "Las hizo un pueblo que vivió ahí hace siglos, sin máquinas: golpeando la roca con otras piedras y puliéndola con arena.",
+    "Pero los que las encuentran no piensan en historia. Piensan en oro.",
+    "Corre el rumor de que adentro esconden un tesoro. Así que les hacen agujeros y las vuelan con dinamita.",
+    "Adentro no hay nada. Solo piedra.",
+    "Otras terminan de adorno en jardines, y algunas partidas se rearman en el Museo Nacional.",
+    "En dos mil catorce, la UNESCO las declara Patrimonio de la Humanidad.",
+    "Se sabe que estaban en fila frente a las casas de los jefes. Pero ese pueblo no dejó escritos, ni leyendas.",
+    "Y para qué las hicieron, nadie lo sabe."
+  ]
+}

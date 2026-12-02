@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 9,
+  "titulo": "El Everest sigue creciendo",
+  "resumen": "por qué el monte everest sigue subiendo unos dos milímetros por año: el choque de la india contra asia y el río que le saca peso",
+  "pregunta": "¿Sabías que seguía creciendo?",
+  "fuente": "https://en.wikipedia.org/wiki/Mount_Everest ; https://en.wikipedia.org/wiki/Indian_plate ; https://www.sciencedaily.com/releases/2024/09/240930122712.htm (comunicado de UCL sobre el estudio de Nature Geoscience, 30-sep-2024) ; https://eos.org/articles/a-pirate-river-may-be-giving-mount-everest-a-boost (leídas el 27-nov-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El Everest… sigue CRECIENDO",
+    "resumen": "El Everest mide 8848,86 metros (medición de Nepal y China de 2020) y sigue subiendo unos 2 mm por año porque la India sigue empujando contra Asia. Un estudio de 2024 sumó que la erosión del río Arun le quitó peso a la zona y la hizo rebotar entre 15 y 50 metros."
+  },
+  "lote": "lote-2",
+  "notas": [
+    "Cifras prudentes: sube ~2 mm/año (Wikipedia, UCL, Eos; otras fuentes dicen hasta 4 mm). El rebote del río NO se da por año (la prensa dice '2 mm' o '0,2-0,5 mm', contradictorio): solo el total de 15-50 m en ~89.000 años.",
+    "Choque India-Asia 'hace unos 50 millones de años': Wikipedia da 55 Ma y hay autores que dicen 35 Ma; se dice 'unos'.",
+    "El barco al que le sacan carga es una comparación para explicar el rebote isostático (no está en las fuentes literalmente)."
+  ],
+  "frases": [
+    "El Monte Everest, la montaña más alta del mundo, todavía está creciendo.",
+    "Hoy mide ocho mil ochocientos cuarenta y ocho metros, según la medición de dos mil veinte.",
+    "Todo empezó hace unos cincuenta millones de años, cuando la India viajó hacia el norte y chocó contra Asia.",
+    "El choque arrugó la tierra como una alfombra, y así nació el Himalaya.",
+    "Pero la India nunca dejó de empujar, así que el Everest sigue subiendo unos dos milímetros por año.",
+    "Y en dos mil veinticuatro, un estudio encontró otra ayuda: un río cercano, el Arun, se va comiendo el valle.",
+    "Al perder ese peso, la corteza rebota hacia arriba, como un barco cuando le sacan carga.",
+    "Ese rebote le sumó entre quince y cincuenta metros.",
+    "La cima más alta del mundo todavía no terminó de crecer."
+  ]
+}
