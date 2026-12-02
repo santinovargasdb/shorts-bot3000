@@ -139,19 +139,34 @@ concreto de la familia: {familia}. El tema NO puede repetir estos títulos ya us
 Proponé {n} SUJETOS para ese tema: cada uno es el TÍTULO EXACTO de un artículo de la Wikipedia en
 INGLÉS (ej. "Fennec fox", "Olympus Mons", "Emu War"), cuyo dato SORPRENDENTE esté en el PRIMER
 PÁRRAFO del artículo (es lo único que se va a leer). Nada de conceptos de manual (órganos, procesos,
-definiciones): sujetos con algo que haga decir "¿en serio?". Nada de estos sujetos ya usados: {avoid}.
+definiciones): sujetos con algo que haga decir "¿en serio?". Evitá los clásicos que ya conoce todo
+el mundo: preferí sujetos menos conocidos.
 
 Respondé SOLO JSON: {{"tema": "...", "sujetos": ["...", "..."]}}"""
 
+# Groq (plan gratis) tiene un tope de 8.000 tokens POR MINUTO y cada pedido cuenta entrada + la
+# reserva de respuesta (max_tokens). Con max_tokens=8000 fijo, TODO pedido daba 413 "Request too
+# large" (dic-2026: faceless pasó una semana sin generar). La reserva se calcula según el prompt.
+_TPM = 7600
+FUENTE_CHARS = 650       # el dato sorprendente está en el primer párrafo; 1200 inflaba el prompt
 
-def _grounding(client, model, familia: str, avoid: str, titulos: str, extra: dict) -> str:
+
+def _reserva(prompt: str, tope: int = 4000) -> dict:
+    """max_tokens que entra en el tope por minuto junto con el prompt (~3 caracteres por token en
+    español, a lo conservador)."""
+    return {"max_tokens": max(1200, min(tope, _TPM - len(prompt) // 3))}
+
+
+def _grounding(client, model, familia: str, titulos: str, extra: dict, used=frozenset()) -> str:
     """Paso 1 del modo con fuente: el LLM elige tema + sujetos, se baja el intro de Wikipedia de cada
     uno y se arma el bloque FUENTES para que el guion se escriba SOLO desde ahí (de memoria el modelo
-    inventaba un dato de cada cinco y ni el doble juez alcanzaba). '' si no se pudo (modo de antes)."""
+    inventaba un dato de cada cinco y ni el doble juez alcanzaba). '' si no se pudo (modo de antes).
+    Los sujetos ya usados se filtran ACÁ con el dedup local, no mandándole al LLM la lista entera
+    (eran 900+ temas, la mitad del prompt, y en orden alfabético: veía solo los de la A a la M)."""
+    from autoscripts import topics
+    prompt = _PROMPT_SUJETOS.format(familia=familia, titulos=titulos, n=14)
     try:
-        raw = _chat(client, model, _PROMPT_SUJETOS.format(familia=familia, titulos=titulos,
-                                                          avoid=avoid, n=9),
-                    temperature=0.7, **extra)
+        raw = _chat(client, model, prompt, temperature=0.7, **{**extra, **_reserva(prompt, 1500)})
         text = (raw or "").strip()
         data = json.loads(text[text.find("{"):text.rfind("}") + 1])
         tema, sujetos = str(data.get("tema", "")).strip(), data.get("sujetos") or []
@@ -159,11 +174,12 @@ def _grounding(client, model, familia: str, avoid: str, titulos: str, extra: dic
         return ""
     if not tema or not isinstance(sujetos, list):
         return ""
+    sujetos = [s for s in sujetos if not topics.is_used({"topic": str(s), "imgs": [str(s)]}, used)]
     from src.wiki_facts import fetch_summary
     bloques = []
-    for s in sujetos[:10]:
+    for s in sujetos[:9]:
         try:
-            src = fetch_summary(str(s), lang="en", max_chars=1200)
+            src = fetch_summary(str(s), lang="en", max_chars=FUENTE_CHARS)
         except Exception:
             src = None
         if src:
@@ -213,20 +229,26 @@ def reempaque(client, model, datos: list) -> dict:
             "titulo": str(data.get("titulo", "")), "resumen": str(data.get("resumen", ""))}
 
 
-def generate_episode(client, model, avoid_topics: list, n_datos: int = 10,
+def generate_episode(client, model, avoid_topics: list, n_datos: int = 9,
                      avoid_titles: list | None = None, familia: str | None = None) -> dict:
     import random
     familia = familia or random.choice(FAMILIAS)
-    avoid = "; ".join(sorted(avoid_topics)[:400]) or "(ninguno)"   # antes [:60]: el LLM no veía casi nada de lo usado
-    titulos = "; ".join((avoid_titles or [])[-40:]) or "(ninguno)"
-    # gpt-oss razona antes de responder y ese razonamiento gasta el cupo de tokens: con 10 datos la
-    # salida llegaba vacía o cortada a la mitad (JSON roto). Más cupo + razonamiento bajo.
-    extra = {"max_tokens": 8000}
+    titulos = "; ".join((avoid_titles or [])[-25:]) or "(ninguno)"
+    # gpt-oss razona antes de responder y ese razonamiento gasta el cupo de tokens: razonamiento
+    # bajo. El cupo (max_tokens) sale de _reserva: tiene que entrar en el tope por minuto.
+    extra = {}
     if "gpt-oss" in str(model):
         extra["reasoning_effort"] = "low"
-    fuentes = _grounding(client, model, familia, avoid, titulos, extra)
+    fuentes = _grounding(client, model, familia, titulos, extra, used=set(avoid_topics))
+    # Con fuentes, los sujetos ya vienen filtrados contra lo usado. Sin fuentes (modo de memoria)
+    # va una muestra: la lista entera no entra en el tope y el dedup local filtra igual después.
+    if fuentes:
+        avoid = "(los sujetos de arriba ya están filtrados)"
+    else:
+        avoid = "; ".join(random.sample(sorted(avoid_topics), min(80, len(avoid_topics)))) or "(ninguno)"
     prompt = _PROMPT.format(n=n_datos, examples=_fewshot(), max_palabras=MAX_PALABRAS_DATO,
                             familia=familia, avoid=avoid, titulos=titulos, fuentes=fuentes)
+    extra.update(_reserva(prompt))
     for intento in range(3):       # el modelo a veces devuelve JSON roto o vacío -> reintentar
         try:
             ep = parse_episode(_chat(client, model, prompt, temperature=0.6, **extra))

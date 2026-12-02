@@ -105,3 +105,52 @@ def test_chat_temperature_default_y_override():
     assert cap["temperature"] == 0.8
     R._chat(client, "m", "p", temperature=0.4)
     assert cap["temperature"] == 0.4
+
+
+class _PerMinute(Exception):
+    status_code = 429
+
+    def __init__(self):
+        super().__init__("Error code: 429 - Rate limit reached on tokens per minute (TPM): "
+                         "Limit 8000, Used 6000, Requested 4000. Please try again in 1.5s.")
+
+
+class _TooLarge(Exception):
+    status_code = 413
+
+    def __init__(self):
+        super().__init__("Error code: 413 - Request too large ... 'code': 'rate_limit_exceeded'")
+
+
+def test_rotating_no_rota_por_tope_por_minuto():
+    # el tope por minuto se libera solo: rotar quemaba la cuota diaria de la otra clave
+    c1, c2 = _FakeClient([_PerMinute()]), _FakeClient(["B"])
+    with pytest.raises(_PerMinute):
+        R._RotatingCompletions([c1, c2]).create(model="m")
+    assert c2.calls == 0
+
+
+def test_rotating_no_rota_por_pedido_demasiado_grande():
+    c1, c2 = _FakeClient([_TooLarge()]), _FakeClient(["B"])
+    with pytest.raises(_TooLarge):
+        R._RotatingCompletions([c1, c2]).create(model="m")
+    assert c2.calls == 0
+
+
+def test_retry_after_parsea_groq():
+    assert R._retry_after(Exception("Please try again in 1m2.5s.")) == 62.5
+    assert R._retry_after(Exception("try again in 850ms")) == 0.85
+    assert R._retry_after(Exception("sin dato")) == 30.0
+
+
+def test_chat_espera_y_reintenta_en_tope_por_minuto(monkeypatch):
+    import time
+    esperas = []
+    monkeypatch.setattr(time, "sleep", lambda s: esperas.append(s))
+
+    class _Msg:
+        content = "ok"
+    resp = type("R", (), {"choices": [type("C", (), {"message": _Msg()})()]})()
+    client = _FakeClient([_PerMinute(), resp])
+    assert R._chat(client, "m", "p") == "ok"
+    assert client.calls == 2 and esperas == [2.5]

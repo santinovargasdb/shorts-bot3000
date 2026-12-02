@@ -302,18 +302,18 @@ def test_subject_hint_existe_para_ambos():
 
 
 def test_propose_subject_toma_la_primera_linea(monkeypatch):
-    monkeypatch.setattr(N, "_chat", lambda c, m, p: '  "SS Waratah"  \n')
+    monkeypatch.setattr(N, "_chat", lambda c, m, p, **k: '  "SS Waratah"  \n')
     assert N.propose_subject(object(), "m", "hint", ["x"]) == "SS Waratah"
 
 
 def test_propose_subject_saca_bullets(monkeypatch):
-    monkeypatch.setattr(N, "_chat", lambda c, m, p: "- Hiroo Onoda")
+    monkeypatch.setattr(N, "_chat", lambda c, m, p, **k: "- Hiroo Onoda")
     assert N.propose_subject(object(), "m", "hint", []) == "Hiroo Onoda"
 
 
 def test_propose_subject_mete_hint_y_avoid_en_el_prompt(monkeypatch):
     visto = {}
-    def fake(c, m, p):
+    def fake(c, m, p, **k):
         visto["p"] = p
         return "Tema X"
     monkeypatch.setattr(N, "_chat", fake)
@@ -324,7 +324,7 @@ def test_propose_subject_mete_hint_y_avoid_en_el_prompt(monkeypatch):
 def test_propose_subject_manda_todos_los_usados(monkeypatch):
     # Bug real: solo iban los primeros 60 en orden alfabetico; Tunguska (puesto 98) nunca llegaba.
     visto = {}
-    def fake(c, m, p):
+    def fake(c, m, p, **k):
         visto["p"] = p
         return "Tema X"
     monkeypatch.setattr(N, "_chat", fake)
@@ -335,9 +335,30 @@ def test_propose_subject_manda_todos_los_usados(monkeypatch):
 def test_propose_subject_pide_el_titulo_del_articulo(monkeypatch):
     # La fuente ahora se busca por titulo exacto: un nombre descriptivo no encontraria nada.
     visto = {}
-    def fake(c, m, p):
+    def fake(c, m, p, **k):
         visto["p"] = p
         return "Tema X"
     monkeypatch.setattr(N, "_chat", fake)
     N.propose_subject(object(), "m", "h", [])
     assert "título exacto" in visto["p"]
+
+
+def test_propose_subject_razonamiento_bajo(monkeypatch):
+    # gpt-oss sin tope bajo gastaba toda la salida pensando y devolvía vacío (dic-2026)
+    visto = {}
+    def fake(c, m, p, **k):
+        visto.update(k)
+        return "Tema X"
+    monkeypatch.setattr(N, "_chat", fake)
+    N.propose_subject(object(), "openai/gpt-oss-120b", "h", [])
+    assert visto["reasoning_effort"] == "low" and visto["max_tokens"] >= 1000
+
+
+def test_generate_story_sigue_si_el_sujeto_vuelve_vacio(monkeypatch):
+    import json
+    import src.wiki_facts as W
+    respuestas = iter(["", "Caso Real", json.dumps(_STORY, ensure_ascii=False)])
+    monkeypatch.setattr(N, "_chat", lambda c, m, p, **k: next(respuestas))
+    monkeypatch.setattr(W, "fetch_source", lambda subj, **k: "FUENTE")
+    st, src = N.generate_story(object(), "m", __import__("series_misterios"), "instr", [])
+    assert src == "FUENTE"

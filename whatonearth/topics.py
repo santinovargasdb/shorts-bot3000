@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import re
 
-from reddit_pipeline.rewrite import build_client, model_name
+from reddit_pipeline.rewrite import _chat, build_client, model_name
 
 _REQUIRED = ("name", "category", "query", "question_en", "answer_en")
 
@@ -73,9 +73,13 @@ def generate_topics(n: int, category: str = "object", exclude=frozenset()) -> li
     prompt = PROMPT.format(n=n * 2, category=category,
                            q_style=_Q_STYLE.get(category, _Q_STYLE["object"]),
                            exclude=", ".join(sorted(exclude)) or "none")
-    resp = client.chat.completions.create(
-        model=model, messages=[{"role": "user", "content": prompt}], temperature=0.9)
-    parsed = parse_topics(resp.choices[0].message.content)
+    # gpt-oss razona antes de responder: sin tope bajo de razonamiento gastaba los 3.072 tokens de
+    # salida pensando y devolvía VACÍO (dic-2026: backlog en 0 y ~100k tokens/día tirados de la
+    # cuota que comparte con faceless/historia/misterios).
+    extra = {"max_tokens": 4000}
+    if "gpt-oss" in str(model):
+        extra["reasoning_effort"] = "low"
+    parsed = parse_topics(_chat(client, model, prompt, temperature=0.9, **extra) or "")
     # mantené solo la categoría pedida; si el modelo usó otra etiqueta, no descartes todo
     same = [t for t in parsed if t["category"].lower() == category.lower()]
     return same or parsed

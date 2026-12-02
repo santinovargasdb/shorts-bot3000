@@ -93,8 +93,8 @@ def test_grounding_arma_fuentes_con_los_sujetos(monkeypatch):
     import src.wiki_facts as W
     monkeypatch.setattr(g, "_chat", lambda c, m, p, **k: json.dumps(
         {"tema": "animales del desierto", "sujetos": [f"S{i}" for i in range(6)]}))
-    monkeypatch.setattr(W, "fetch_summary", lambda s, lang="en", max_chars=1200: f"texto de {s}")
-    bloque = g._grounding(object(), "m", "animales", "(ninguno)", "(ninguno)", {})
+    monkeypatch.setattr(W, "fetch_summary", lambda s, lang="en", max_chars=650: f"texto de {s}")
+    bloque = g._grounding(object(), "m", "animales", "(ninguno)", {})
     assert "animales del desierto" in bloque and 'FUENTE: """texto de S0"""' in bloque
 
 
@@ -103,7 +103,7 @@ def test_grounding_vacio_si_hay_pocas_fuentes(monkeypatch):
     import src.wiki_facts as W
     monkeypatch.setattr(g, "_chat", lambda c, m, p, **k: json.dumps({"tema": "x", "sujetos": ["A", "B"]}))
     monkeypatch.setattr(W, "fetch_summary", lambda s, **k: "t")
-    assert g._grounding(object(), "m", "f", "", "", {}) == ""   # < 5 fuentes -> modo de antes
+    assert g._grounding(object(), "m", "f", "", {}) == ""   # < 5 fuentes -> modo de antes
 
 
 def test_generate_episode_mete_las_fuentes_en_el_prompt(monkeypatch):
@@ -116,3 +116,42 @@ def test_generate_episode_mete_las_fuentes_en_el_prompt(monkeypatch):
     monkeypatch.setattr(g, "_chat", fake_chat)
     g.generate_episode(client=object(), model="m", avoid_topics=[])
     assert "BLOQUE_FUENTES_XYZ" in visto[-1]
+
+
+def test_grounding_filtra_sujetos_ya_usados_sin_mandarlos_al_llm(monkeypatch):
+    # La lista de usados (900+) ya no viaja en el prompt: se filtra local con el dedup de topics.
+    import json
+    import src.wiki_facts as W
+    prompts = []
+    def fake_chat(c, m, p, **k):
+        prompts.append(p)
+        return json.dumps({"tema": "t", "sujetos": ["Emu War"] + [f"S{i}" for i in range(6)]})
+    monkeypatch.setattr(g, "_chat", fake_chat)
+    monkeypatch.setattr(W, "fetch_summary", lambda s, **k: f"texto de {s}")
+    bloque = g._grounding(object(), "m", "f", "(ninguno)", {}, used={"emu war", "otro usado"})
+    assert "Emu War" not in bloque and "S0" in bloque
+    assert "otro usado" not in prompts[0]
+
+
+def test_reserva_entra_en_el_tope_por_minuto():
+    # Groq cuenta entrada + max_tokens contra el tope de 8000/min: con 8000 fijo todo daba 413.
+    for largo in (3000, 12000, 18000):
+        prompt = "x" * largo
+        assert len(prompt) // 3 + g._reserva(prompt)["max_tokens"] <= 8000 or g._reserva(prompt)["max_tokens"] == 1200
+
+
+def test_prompt_principal_real_entra_en_el_tope(monkeypatch):
+    import json
+    vistos = []
+    monkeypatch.setattr(g, "_grounding", lambda *a, **k: "\n".join(
+        f'- SUJETO: S{i}\n  FUENTE: """{"a" * g.FUENTE_CHARS}"""' for i in range(9)))
+    def fake_chat(c, m, prompt, **k):
+        vistos.append((prompt, k["max_tokens"]))
+        return json.dumps(_OK, ensure_ascii=False)
+    monkeypatch.setattr(g, "_chat", fake_chat)
+    g.generate_episode(client=object(), model="openai/gpt-oss-120b",
+                       avoid_topics=[f"tema {i}" for i in range(950)],
+                       avoid_titles=[f"un titulo bastante largo numero {i}" for i in range(160)])
+    prompt, mt = vistos[-1]
+    assert "tema 5" not in prompt                     # con fuentes no viaja la lista de usados
+    assert len(prompt) // 3 + mt <= 8000 and mt >= 2000

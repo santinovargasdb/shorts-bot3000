@@ -115,3 +115,17 @@ def test_fetch_source_sin_articulo_es_none(monkeypatch):
 def test_fetch_source_capea_a_max_chars(monkeypatch):
     _wire_source(monkeypatch, es={"extract": "x" * 5000})
     assert len(W.fetch_source("Largo", max_chars=1000)) == 1000
+
+
+def test_fetch_source_intro_corto_lee_el_articulo_entero(monkeypatch):
+    # Villisca axe murders: intro de 461 caracteres. Antes -> None y misterios se quedaba sin sujeto.
+    W._CACHE.clear()
+    def fake_get(url, params=None, timeout=None, headers=None):
+        if "es.wikipedia" in url:
+            return _Resp({"query": {"pages": {"1": {"missing": ""}}}})
+        txt = "i" * 461 if params.get("exintro") else "i" * 461 + "c" * 5000
+        return _Resp({"query": {"pages": {"1": {"extract": txt}}}})
+    monkeypatch.setattr(W, "_pace", lambda: None)
+    monkeypatch.setattr(W.requests, "get", fake_get)
+    out = W.fetch_source("Villisca axe murders")
+    assert out and out.startswith("i" * 461) and len(out) == 2000

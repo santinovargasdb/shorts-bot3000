@@ -9,6 +9,7 @@ import re
 import unicodedata
 
 from reddit_pipeline.rewrite import _chat  # cliente compat-OpenAI (reuso, igual que generate.py)
+from autoscripts.generate import _reserva   # max_tokens que entra en el tope por minuto de Groq
 
 # Canal -> módulo de serie + instrucciones de estilo (generador) + consignas del juez.
 MODULE = {"historia": "series_historia", "misterios": "series_misterios"}
@@ -55,7 +56,12 @@ def propose_subject(client, model, hint: str, avoid_subjects: list) -> str:
     """Paso 1 del grounding: el LLM propone un sujeto (nombre propio) para buscar en Wikipedia."""
     prompt = _PROMPT_SUBJECT.format(
         hint=hint, avoid="; ".join(sorted(avoid_subjects)) or "(ninguno)")
-    raw = _chat(client, model, prompt)
+    # gpt-oss razona antes de responder: sin tope bajo, a veces gastaba toda la salida pensando y
+    # devolvía VACÍO (dic-2026). Para elegir un nombre alcanza con razonamiento bajo.
+    extra = {"max_tokens": 1500}
+    if "gpt-oss" in str(model):
+        extra["reasoning_effort"] = "low"
+    raw = _chat(client, model, prompt, **extra)
     for line in (raw or "").splitlines():
         s = line.strip().strip('"\'').lstrip("-*0123456789. ").strip()
         if s:
@@ -258,7 +264,10 @@ def generate_story(client, model, series_module, instr: str, avoid_subjects: lis
     used = set(avoid_subjects)
     avoid = list(avoid_subjects)
     for _ in range(max_subject_tries):
-        subject = propose_subject(client, model, hint, avoid)
+        try:
+            subject = propose_subject(client, model, hint, avoid)
+        except ValueError:
+            continue                       # respuesta vacía -> otro intento, no cortar el episodio
         if is_duplicate(subject, used):
             continue
         used.add(norm(subject))            # no reproponer/re-buscar este sujeto en los siguientes intentos
@@ -271,7 +280,7 @@ def generate_story(client, model, series_module, instr: str, avoid_subjects: lis
         for _ in range(max_parse_tries):       # el modelo a veces devuelve JSON roto -> reintentar
             try:
                 # temperature baja = se pega mas a la fuente y rompe menos el JSON
-                st = parse_story(_chat(client, model, prompt, temperature=0.4))
+                st = parse_story(_chat(client, model, prompt, temperature=0.4, **_reserva(prompt)))
                 validate_story(st)
                 return st, source
             except ValueError:

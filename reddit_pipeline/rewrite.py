@@ -53,10 +53,35 @@ def _llm_keys() -> list[str]:
     return keys
 
 
+def _is_per_minute(exc: Exception) -> bool:
+    """Tope POR MINUTO (TPM/RPM): se libera solo en segundos. No es cuota agotada: se espera y se
+    reintenta con la MISMA clave (rotar quemaba el presupuesto diario de la otra)."""
+    return "per minute" in str(exc).lower()
+
+
+def _is_too_large(exc: Exception) -> bool:
+    """413 'Request too large': el pedido solo ya supera el tope por minuto. Ninguna clave lo
+    acepta, así que rotar o esperar no sirve (dice 'rate_limit_exceeded' pero no es cuota)."""
+    return getattr(exc, "status_code", None) == 413 or "request too large" in str(exc).lower()
+
+
 def _is_rate_limit(exc: Exception) -> bool:
+    """Cuota DIARIA agotada (429): la única que justifica saltar a otra clave."""
+    if _is_per_minute(exc) or _is_too_large(exc):
+        return False
     s = str(exc).lower()
     return (getattr(exc, "status_code", None) == 429
             or "429" in s or "rate limit" in s or "rate_limit" in s or "quota" in s)
+
+
+def _retry_after(exc: Exception) -> float:
+    """Segundos que pide Groq ('try again in 1m2.5s' / '12.3s' / '850ms'); 30 si no lo dice."""
+    import re
+    m = re.search(r"try again in (?:(\d+)m)?([\d.]+)(ms|s)", str(exc))
+    if not m:
+        return 30.0
+    seg = float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    return int(m.group(1) or 0) * 60 + seg
 
 
 class _RotatingCompletions:
@@ -132,13 +157,22 @@ def parse_rewrite(raw: str) -> dict:
 
 def _chat(client, model: str, prompt: str, temperature: float = 0.8, **extra) -> str:
     """`extra` pasa parámetros opcionales al create (ej. max_tokens, reasoning_effort)."""
-    resp = client.chat.completions.create(
-        model=model,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=temperature,
-        **extra,
-    )
-    return resp.choices[0].message.content
+    # Tope por minuto -> espera lo que pide Groq y reintenta (antes cortaba el canal hasta la
+    # próxima corrida como si fuera la cuota del día).
+    import time
+    for intento in range(4):
+        try:
+            resp = client.chat.completions.create(
+                model=model,
+                messages=[{"role": "user", "content": prompt}],
+                temperature=temperature,
+                **extra,
+            )
+            return resp.choices[0].message.content
+        except Exception as e:
+            if not _is_per_minute(e) or intento == 3:
+                raise
+            time.sleep(min(_retry_after(e) + 1, 65))
 
 
 def rewrite_story(post: dict, client, model: str,

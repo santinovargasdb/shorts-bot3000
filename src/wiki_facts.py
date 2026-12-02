@@ -57,12 +57,15 @@ def _fetch_one(subject: str, lang: str) -> str | None:
     return _extract_from_response(_query(lang, params))
 
 
-def _fetch_exact(subject: str, lang: str) -> str | None:
+def _fetch_exact(subject: str, lang: str, intro: bool = True) -> str | None:
     """Intro del articulo cuyo TITULO es `subject` (sigue redirecciones). None si no existe, si es
-    una desambiguacion o si falla. No busca: el 1er resultado de una busqueda puede ser otra cosa."""
+    una desambiguacion o si falla. No busca: el 1er resultado de una busqueda puede ser otra cosa.
+    intro=False trae el articulo entero (texto plano)."""
     params = {"action": "query", "format": "json", "prop": "extracts|pageprops",
-              "ppprop": "disambiguation", "exintro": 1, "explaintext": 1, "redirects": 1,
+              "ppprop": "disambiguation", "explaintext": 1, "redirects": 1,
               "titles": subject}
+    if intro:
+        params["exintro"] = 1
     pages = ((_query(lang, params) or {}).get("query") or {}).get("pages") or {}
     for pg in pages.values():
         if "missing" not in pg and "disambiguation" not in pg.get("pageprops", {}):
@@ -96,8 +99,17 @@ def fetch_source(subject: str, max_chars: int = 2000) -> str | None:
     key = f"source:{subject}"
     if key in _CACHE:
         return _CACHE[key]
-    intros = [t for t in (_fetch_exact(subject, "es"), _fetch_exact(subject, "en")) if t]
-    best = max(intros, key=len, default="")
+    intros = {lang: _fetch_exact(subject, lang) for lang in ("es", "en")}
+    best = max((t for t in intros.values() if t), key=len, default="")
+    # Muchos casos reales tienen un intro de 3-4 frases (Villisca axe murders: 461 caracteres) y se
+    # descartaban: misterios agotaba los 5 sujetos y no generaba nada. Ahí se lee el cuerpo del
+    # articulo: más hechos reales para el relato, no menos.
+    if len(best) < _MIN_SOURCE_CHARS:
+        for lang in ("en", "es"):
+            if intros[lang]:
+                full = _fetch_exact(subject, lang, intro=False) or ""
+                if len(full) > len(best):
+                    best = full
     result = best[:max_chars].strip() if len(best) >= _MIN_SOURCE_CHARS else None
     _CACHE[key] = result
     return result

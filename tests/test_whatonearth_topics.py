@@ -53,8 +53,13 @@ def test_generate_topics_usa_cliente(monkeypatch):
             class completions:
                 @staticmethod
                 def create(**kwargs):
+                    visto.update(kwargs)
                     return _Resp()
 
+    visto = {}
     monkeypatch.setattr(topics, "build_client", lambda: _Client())
+    monkeypatch.setattr(topics, "model_name", lambda: "openai/gpt-oss-120b")
     out = topics.generate_topics(1)
     assert out[0]["name"] == "Axolotl"
+    # sin razonamiento bajo gpt-oss gastaba toda la salida pensando y devolvía vacío
+    assert visto["reasoning_effort"] == "low" and visto["max_tokens"] >= 3000
