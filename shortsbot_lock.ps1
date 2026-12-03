@@ -26,8 +26,23 @@ try {
     $exe = $args[0]
     $resto = @()
     if ($args.Count -gt 1) { $resto = $args[1..($args.Count - 1)] }
-    & $exe @resto
-    exit $LASTEXITCODE
+    # SHORTSBOT_MAX_MIN (lo pone run_autobuild.bat): tope de duracion. El 2-dic el autobuild de las 09:00
+    # quedo colgado 23 h con el turno tomado y ese dia no se posteo nada; con el tope se corta y libera la fila.
+    $maxMin = [double]("0" + $env:SHORTSBOT_MAX_MIN)
+    if ($maxMin -le 0) {
+        & $exe @resto
+        exit $LASTEXITCODE
+    }
+    $argStr = ($resto | ForEach-Object { '"' + $_ + '"' }) -join ' '
+    $p = Start-Process -FilePath $exe -ArgumentList $argStr -NoNewWindow -PassThru
+    $null = $p.Handle
+    if (-not $p.WaitForExit([int]($maxMin * 60000))) {
+        Write-Output ("[{0:yyyy-MM-dd HH:mm}] [fila] paso el tope de {1} min, lo corto para liberar el turno" -f (Get-Date), $maxMin)
+        & taskkill /T /F /PID $p.Id | Out-Null
+        exit 3
+    }
+    $p.WaitForExit()
+    exit $p.ExitCode
 } finally {
     if ($tomado) { $mutex.ReleaseMutex() }
     $mutex.Dispose()
