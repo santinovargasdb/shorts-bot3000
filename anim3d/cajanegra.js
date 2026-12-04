@@ -9,20 +9,23 @@ import { tex, surface, picture, windowPic, lamp, hills } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('cajanegra');
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, c: cA, at, END, sfx, tag, BIG } = k;
+// Frases: 0 gancho, 1 "sobrevive a lo imposible" (se queda en el hangar), 2 "encontrarla... naranja" (campo), 3.. = cabina en adelante.
+// c[] = inicios de escena (la frase 1 no abre escena propia: sigue en el hangar).
+const c = cA.filter((_, i) => i !== 1);
 const KX = 40, CK = 80, PX = 120, LX = 160, SX = 200;
 const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide });
 const v3 = () => new THREE.Vector3();
 const ORANGE = 0xff7a1a;
 
 // ---------- tiempos ----------
-const noT = at('no'), naranjaT = at('naranja');
-const asiT = c[1], restosT = at('restos', c[1]), rapidoT = at('rapido', c[1]), aguaT = at('agua', c[1]);
+const noT = at('no'), naranjaT = at('naranja'), menosT = at('menos'), sobreT = at('sobrevivir'), imposT = at('imposible');
+const asiT = c[1], restosT = at('restos', c[1]), rapidoT = at('rapido', c[1]), aguaT = at('agua', c[1]), porEsoT = at('naranja', c[1]);
 const dosT = at('dos', c[2]), unoT = at('uno', c[2]), vocesT = at('voces', c[2]);
 const otroT = at('otro', c[3]), datosT = at('datos', c[3]), altT = at('altura', c[3]), velT = at('velocidad', c[3]), rumboT = at('rumbo', c[3]);
 const colaT = at('cola', c[4]), resisteT = at('resiste', c[4]);
 const adentroT = c[5], memT = at('memoria', c[5]), cilT = at('cilindro', c[5]), golpeT = at('golpe', c[5]), tresT = at('tres', c[5]);
-const fuegoT = c[6], milT = at('mil', c[6]), mediaT = at('media', c[6]), presionT = at('presion', c[6]), seisT = at('seis', c[6]);
+const fuegoT = c[6], fuegoV = at('fuego', c[6]), milT = at('mil', c[6]), mediaT = at('media', c[6]), presionT = at('presion', c[6]), seisT = at('seis', c[6]);
 const caeT = at('cae', c[7]), faroT = at('faro', c[7]), pulsoT = at('pulso', c[7]), treintaT = at('treinta', c[7]);
 const buzosT = at('buzos', c[8]), robotsT = at('robots', c[8]), encT = at('encontrarla', c[8]);
 const negraT = at('negra', c[9]), nombreT = at('nombre', c[9]);
@@ -377,7 +380,7 @@ const arrows = Array.from({ length: 6 }, () => { const m = outlined(new THREE.Me
 const tankBub = Array.from({ length: 10 }, (_, i) => ell(scene, 0xe2f7ff, 0.025 + (i % 3) * 0.01, 0.025 + (i % 3) * 0.01, 0.025 + (i % 3) * 0.01, 0, 0, 0, 0.008));
 const sci = makeToon({ shirt: 0xf4f6f9, hair: 0x9aa0a8, detail: ['collar', 'tie', 'buttons'], trim: 0xdfe3ea }); scene.add(sci.root);
 const clip = new THREE.Group(); scene.add(clip); block(clip, 0x9a6638, -0.1, 0.1, -0.13, 0.13, 0.01, -0.01, 0.01); k.plane(clip, 0xffffff, 0.16, 0.18, 0, -0.01, 0.012); block(clip, 0x9aa0a8, -0.04, 0.04, 0.11, 0.14, 0.02, -0.02, 0.006);
-k.walker({ toon: { shirt: 0xf4f6f9, hair: 0x2b2118, detail: ['collar'], trim: 0xdfe3ea }, cx: LX + 1, z: -1.25, speed: 0.75, off: 5, dir: -1, span: 12 });
+const labWalker = k.walker({ toon: { shirt: 0xf4f6f9, hair: 0x2b2118, detail: ['collar'], trim: 0xdfe3ea }, cx: LX + 1, z: -1.25, speed: 0.75, off: 5, dir: -1, span: 12 });
 
 // =====================================================================================
 // FONDO DEL MAR (x = 200)
@@ -444,26 +447,27 @@ function poseHangar(t) {
   if (!on) return;
   const end = false;
   // la caja: aparece con rebote al decir "naranja", y vuelve en el remate
-  const appear = end ? 1 : back(lin(t, naranjaT - 0.12, naranjaT + 0.25));
-  const land = end ? c[9] - 0.1 : naranjaT + 0.25;
-  boxH.pose({ t, x: BOXH.x, y: BOXH.y + (end ? 0 : 0.5 * (1 - lin(t, naranjaT - 0.12, naranjaT + 0.25))), z: BOXH.z, ry: 0.12 * Math.sin(t * 1.2), sc: appear, squash: settle(t, land, 0.22) * breathe(t, 1),
-    mood: end ? (t > nombreT - 0.1 ? 'happy' : 'neutral') : (t < land + 0.3 ? 'surprised' : 'happy'), look: V(0.2, 1.5, 6), kk: 0.4 });
+  // arranca YA en pantalla (cuadro 0): la caja naranja rebotando en el pedestal; rebota de nuevo al decir "naranja" y se tensa en "sobrevivir"
+  const land = naranjaT + 0.25;
+  const bounce0 = 0.25 * Math.max(0, 1 - lin(t, 0, 0.45)) ** 2 + hop(t, naranjaT - 0.05, 0.3) + hop(t, sobreT, 0.12);
+  boxH.pose({ t, x: BOXH.x, y: BOXH.y + bounce0, z: BOXH.z, ry: 0.35 * Math.sin(t * 2.2) * (t < naranjaT + 0.6 ? 1 : 0.4), sc: 1, squash: settle(t, land, 0.22) * settle(t, 0.5, 0.16) * settle(t, sobreT + 0.05, 0.1) * breathe(t, 1),
+    mood: t < naranjaT - 0.1 ? 'surprised' : t < sobreT - 0.1 ? 'happy' : t < imposT + 0.3 ? 'effort' : 'happy', look: V(0.2, 1.5, 6), kk: 0.4 });
   // el visitante pregunta (burbuja con caja negra) y se sorprende
   const hop1 = end ? hop(t, nombreT, 0.14) : hop(t, naranjaT + 0.1, 0.2);
   visitor.pose(alive({ x: -1.3, z: 0.25, face: 0.45, y: hop1, squash: settle(t, end ? nombreT + 0.4 : naranjaT + 0.5, 0.12) * breathe(t),
     look: t < naranjaT - 0.1 && !end ? V(-1.0, 2.4, 2.6) : V(0.15, 1.2, 2.6), blink: blinkAt(t, 0.3),
     handR: end ? V(-0.85, 1.75 + 0.06 * Math.sin(t * 8), 0.4) : t < naranjaT ? V(-1.15, 1.42, 0.5) : V(-0.82, 1.65, 0.45), wR: end ? win(t, nombreT - 0.2, END + 1, 0.2) : 1,
     handL: t < naranjaT && !end ? V(-1.62, 1.15, 0.4) : V(-1.7, 1.55, 0.4), wL: end ? 0 : win(t, naranjaT, asiT, 0.15),
-    ...(end ? moodAt(t, [[0, 'neutral'], [negraT, 'surprised'], [nombreT - 0.1, 'happy']]) : moodAt(t, [[0, 'neutral'], [noT - 0.1, 'surprised'], [naranjaT + 0.2, 'happy']])) }, t, 0.7));
+    ...(end ? moodAt(t, [[0, 'neutral'], [negraT, 'surprised'], [nombreT - 0.1, 'happy']]) : moodAt(t, [[0, 'surprised'], [naranjaT + 0.2, 'happy'], [sobreT - 0.1, 'worried'], [imposT + 0.3, 'happy']])) }, t, 0.7));
   // el mecánico presenta la caja
   const present = end ? win(t, c[9], END + 1, 0.2) : back(lin(t, naranjaT + 0.15, naranjaT + 0.45));
   mech.pose(alive({ x: 1.32, z: 0.2, face: -0.4, squash: breathe(t, 2), y: end ? hop(t, nombreT + 0.15, 0.1) : 0,
     look: t < naranjaT && !end ? V(-1.3, 1.5, 2.6) : V(1.0, 1.4, 6), blink: blinkAt(t, 1.4),
     handL: V(0.86, 1.18 + 0.03 * Math.sin(t * 6), 0.45), wL: present, handR: talk(t, 1.32, 0.2, 1), wR: 0.85,
-    ...moodAt(t, end ? [[0, 'happy']] : [[0, 'neutral'], [naranjaT, 'happy']]) }, t, 2.3));
+    ...moodAt(t, end ? [[0, 'happy']] : [[0, 'surprised'], [naranjaT, 'happy'], [sobreT, 'surprised'], [imposT + 0.3, 'happy']]) }, t, 2.3));
   visitor.head.getWorldPosition(T.hV); mech.head.getWorldPosition(T.hM);
   if (!end) {
-    const b = popIn(t, 0.05, naranjaT + 0.05);
+    const b = popIn(t, -0.3, naranjaT + 0.05);
     bubble.visible = b > 0.01; bubble.position.set(-0.85, 2.45 + 0.03 * Math.sin(t * 3), 0.3); bubble.scale.setScalar(Math.max(b, 0.001)); bubble.rotation.z = 0.03 * Math.sin(t * 2.3);
     bubDots.forEach((m, i) => { m.visible = b > 0.01; m.position.set(lerp(T.hV.x + 0.15, -0.95, (i + 1) / 3), lerp(T.hV.y + 0.4, 2.0, (i + 1) / 3), 0.35); m.scale.setScalar(Math.max(b, 0.001) * [0.07, 0.11][i]); });
   } else {
@@ -473,7 +477,8 @@ function poseHangar(t) {
     const ow = back(lin(t, negraT + 0.45, negraT + 0.75)); orangeWord.visible = ow > 0.01; orangeWord.scale.setScalar(Math.max(ow, 0.001)); orangeWord.position.set(0.32, -0.27, 0.04); orangeWord.rotation.z = -0.12;
   }
   k.glyphAt(xMark, T.tmp.set(-0.85, 2.48, 0.35), 0, 0, popIn(t, noT, naranjaT), 0.1 * Math.sin(t * 9));
-  k.glyphAt(qMark, T.hV, -0.3, 0.52, end ? 0 : popIn(t, 0.1, noT), 0.15 * Math.sin(t * 6));
+  k.glyphAt(qMark, T.hV, -0.3, 0.52, end ? 0 : popIn(t, -0.3, noT), 0.15 * Math.sin(t * 6));
+  k.glyphAt(bangB, T.hM, 0.05, 0.62, popIn(t, sobreT, asiT), 0.1 * Math.sin(t * 7));
   sparks.forEach((m, i) => {
     const kk = (end ? popIn(t, nombreT - 0.3, END + 2) : popIn(t, naranjaT + 0.05, asiT)) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6));
     k.glyphAt(m, T.tmp2.set(BOXH.x + 0.05, BOXH.y + 0.45, 0.2), [-0.75, 0.8, -0.6, 0.7, -0.15, 0.25][i], [0.35, 0.4, -0.15, -0.2, 0.62, 0.66][i], Math.max(kk, 0), t * 1.5 + i);
@@ -486,7 +491,7 @@ function poseField(t) {
   shine.forEach(m => { m.visible = on; }); wRings.forEach(m => { m.visible = on; });
   if (!on) return;
   boxL.pose({ t, x: BOXL.x, y: 0, z: BOXL.z, ry: 0.35, rz: 0.12, squash: breathe(t, 3), mood: t < rapidoT ? 'worried' : 'happy', look: V(BOXL.x - 1.5, 1.5, 3), kk: 0.9 });
-  flyover.position.set(lerp(KX + 0.5, KX + 7.5, lin(t, aguaT - 0.2, c[2] + 0.1)), 4.6 + 0.1 * Math.sin(t * 2), -5); flyover.rotation.z = 0.08;
+  flyover.position.set(lerp(KX + 0.5, KX + 6.0, lin(t, aguaT - 0.2, c[2] + 0.1)), 4.6 + 0.1 * Math.sin(t * 2), -5); flyover.rotation.z = 0.08;
   const w = t < rapidoT - 0.3 ? go(t, asiT + 0.1, rapidoT - 0.35, KX - 3.9, KX - 1.75) : { x: KX - 1.75, face: 0.9 };
   const found = t > rapidoT - 0.2;
   invA.pose(alive({ z: 0.3, ...w, y: hop(t, rapidoT - 0.1, 0.18), squash: settle(t, rapidoT + 0.3, 0.12) * breathe(t), blink: blinkAt(t, 0.2),
@@ -508,7 +513,7 @@ function poseField(t) {
   wRings.forEach((m, i) => { const u = ((t - asiT) * 0.7 + i / 3) % 1; m.position.set(BOXW.x, 0.31, BOXW.z); m.scale.setScalar(0.2 + 0.7 * u); m.material.opacity = 0.7 * (1 - u); });
   debris.forEach((g, i) => { g.position.y = 0; });
   k.glyphAt(bangA, T.hA, 0.42, 0.4, popIn(t, rapidoT - 0.15, aguaT - 0.3), 0.1 * Math.sin(t * 7));
-  k.glyphAt(bangB, T.hB, 0.05, 0.62, popIn(t, aguaT - 0.2, c[2]), 0.1 * Math.sin(t * 7));
+  k.glyphAt(bangB, T.hB, 0.5, 0.45, popIn(t, aguaT - 0.2, c[2]), 0.1 * Math.sin(t * 7));
 }
 
 /** Punto a la fracción u de una polilínea de Vector3. */
@@ -578,6 +583,7 @@ function poseLab(t) {
   [boxA, boxB, boxC, boxD].forEach(b => { b.root.visible = on; }); sci.root.visible = clip.visible = hammer.visible = on; chipGlow.visible = false;
   stars.forEach(m => { m.visible = false; }); sweat.forEach(m => { m.visible = false; });
   arrows.forEach(m => { m.visible = false; }); tankBub.forEach(m => { m.visible = on; });
+  labWalker.root.visible = t > golpeT - 0.4;   // el de fondo no se mete detrás de la caja mientras sale la memoria
   if (!on) return;
   // mesa: el cilindro sube y suelta la memoria
   const lift = back(lin(t, adentroT + 0.15, adentroT + 0.5)) * 0.32, chipOut = back(lin(t, memT - 0.1, memT + 0.35));
@@ -682,16 +688,17 @@ function poseSea(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [-0.15, 1.8, 9.4], look: [-0.15, 1.65, 0] },
-  { t: noT - 0.05, pos: [-0.95, 2.05, 4.4], look: [-0.95, 2.0, 0] },
-  { t: naranjaT - 0.1, pos: [0.1, 1.55, 6.8], look: [0.1, 1.4, 0] },
-  { t: naranjaT + 0.55, pos: [0.15, 1.2, 3.2], look: [0.15, 1.05, 0] },
+  { t: 0, pos: [-0.05, 1.7, 9.6], look: [-0.05, 1.6, 0] },
+  { t: noT - 0.25, pos: [-1.0, 1.95, 4.7], look: [-1.0, 2.0, 0] },
+  { t: naranjaT - 0.45, pos: [0.3, 1.3, 3.6], look: [0.3, 1.0, 0] },
+  { t: menosT - 0.05, pos: [0.4, 1.5, 6.6], look: [0.3, 1.4, 0] },
+  { t: sobreT - 0.2, pos: [0.6, 1.4, 5.6], look: [0.6, 1.25, 0] },
+  { t: imposT - 0.1, pos: [0.6, 1.25, 5.6], look: [0.6, 1.05, 0] },
   { t: asiT, pos: [KX - 0.55, 0.55, 2.4], look: [KX - 0.55, 0.3, 0], cut: true },
   { t: restosT - 0.3, pos: [KX - 1.6, 1.9, 8.2], look: [KX - 1.6, 0.9, 0] },
-  { t: rapidoT - 0.1, pos: [KX - 1.3, 1.3, 4.2], look: [KX - 1.3, 1.0, 0] },
-  { t: aguaT - 1.0, pos: [KX + 0.8, 1.9, 8.8], look: [KX + 0.8, 1.0, 0] },
-  { t: aguaT - 0.15, pos: [POND[0] + 0.35, 2.0, 5.0], look: [POND[0] + 0.35, 0.75, 0], glide: true },
-  { t: c[2] - 0.42, pos: [POND[0] + 0.35, 2.0, 5.0], look: [POND[0] + 0.35, 0.75, 0], glide: true },
+  { t: rapidoT - 0.1, pos: [KX - 1.1, 1.5, 5.6], look: [KX - 1.1, 1.15, 0] },
+  { t: aguaT - 0.15, pos: [POND[0] + 0.35, 2.3, 5.4], look: [POND[0] + 0.35, 1.1, 0] },
+  { t: c[2] - 0.42, pos: [POND[0] + 0.35, 2.3, 5.4], look: [POND[0] + 0.35, 1.1, 0], glide: true },
   { t: c[2] - 0.02, pos: [POND[0] + 1.2, 2.2, 4.5], look: [KX + 6.0, 5.2, -5], glide: true },
   { t: c[2], pos: [CK - 0.85, 2.3, 0.35], look: [CK - 0.85, 2.3, -1], cut: true },
   { t: dosT - 0.1, pos: [CK, 1.7, 6.6], look: [CK, 1.7, 0] },
@@ -705,15 +712,15 @@ k.shots([
   { t: c[4] - 0.25, pos: [CK + 0.85, 2.4, 2.6], look: [CK + 0.85, 2.3, -1], glide: true },
   { t: c[4] - 0.02, pos: [CK + 0.85, 2.3, 0.35], look: [CK + 0.85, 2.3, -1], glide: true },
   { t: c[4], pos: [PX, 1.1, 13.5], look: [PX, 1.1, 0], cut: true },
-  { t: colaT - 0.15, pos: [PX - 2.0, 0.75, 4.4], look: [PX - 2.0, 0.6, 0] },
+  { t: colaT - 0.15, pos: [PX - 2.35, 0.8, 5.2], look: [PX - 2.35, 0.6, 0] },
   { t: resisteT - 0.3, pos: [PX - 1.2, 1.0, 8.6], look: [PX - 1.2, 0.85, 0] },
   { t: c[5], pos: [S0, 1.85, 5.6], look: [S0, 1.8, 0], cut: true },
-  { t: memT - 0.1, pos: [S0 - 0.2, 1.3, 2.7], look: [S0 - 0.2, 1.25, 0] },
+  { t: memT - 0.1, pos: [S0 + 0.6, 1.4, 5.4], look: [S0 + 0.6, 1.3, 0] },
   { t: cilT + 0.3, pos: [S0 + 0.3, 1.6, 5.8], look: [S0 + 0.3, 1.35, 0] },
   { t: golpeT - 0.5, pos: [S1 + 0.3, 1.6, 6.0], look: [S1 + 0.3, 1.4, 0], glide: true },
   { t: HIT, pos: [S1 + 0.1, 1.15, 3.0], look: [S1 + 0.1, 1.0, 0] },
   { t: tresT + 0.6, pos: [S1 + 0.5, 1.5, 6.2], look: [S1 + 0.5, 1.35, 0] },
-  { t: fuegoT, pos: [S2 + 0.3, 1.3, 5.4], look: [S2 + 0.3, 1.15, 0], glide: true },
+  { t: fuegoT, pos: [S2 + 0.5, 1.3, 6.0], look: [S2 + 0.5, 1.15, 0], glide: true },
   { t: milT, pos: [S2, 1.0, 2.9], look: [S2, 0.85, 0] },
   { t: mediaT - 0.15, pos: [S2 + 0.4, 1.6, 5.6], look: [S2 + 0.4, 1.5, 0] },
   { t: presionT - 0.1, pos: [S3 + 0.3, 1.4, 5.8], look: [S3 + 0.3, 1.25, 0], glide: true },
@@ -724,20 +731,22 @@ k.shots([
   { t: LANDS + 0.05, pos: [SX + 0.3, 1.25, 5.4], look: [SX + 0.3, 0.75, 0], glide: true },
   { t: pulsoT - 0.1, pos: [SX + 0.55, 0.85, 2.6], look: [SX + 0.55, 0.65, 0] },
   { t: pulsoT + 1.1, pos: [SX + 0.3, 1.4, 6.8], look: [SX + 0.3, 1.1, 0] },
-  { t: treintaT - 0.8, pos: [SX + 1.1, 1.4, 3.6], look: [SX + 1.1, 1.3, 0] },
+  { t: treintaT - 0.8, pos: [SX + 0.8, 1.4, 7.2], look: [SX + 0.8, 1.3, 0] },
   { t: buzosT - 0.2, pos: [SX + 0.15, 1.5, 9.0], look: [SX + 0.15, 1.25, 0] },
   { t: robotsT + 0.25, pos: [SX - 1.35, 1.35, 4.0], look: [SX - 1.35, 1.2, 0] },
   { t: encT - 0.3, pos: [SX + 0.2, 1.2, 6.2], look: [SX + 0.2, 1.0, 0] },
-  { t: c[9], pos: [SX + 0.25, 1.6, 4.2], look: [SX + 0.25, 1.45, 0] },
-  { t: nombreT - 0.35, pos: [SX + 0.1, 1.5, 7.0], look: [SX + 0.1, 1.35, 0] },
+  { t: c[9], pos: [SX + 0.5, 1.4, 9.4], look: [SX + 0.5, 1.25, 0] },
+  { t: nombreT - 0.35, pos: [SX + 0.5, 1.45, 9.6], look: [SX + 0.5, 1.3, 0] },
 ]);
 
 // ---------- carteles ----------
-tag({ text: '¿Caja negra?', big: true, off: BIG, from: 0.15, to: naranjaT - 0.1 });
-tag({ text: '¡Es NARANJA!', big: true, off: BIG, from: naranjaT + 0.1, to: asiT });
-tag({ text: 'Restos', at: () => T.tmp2.set(KX - 2.6, 0.2, 0.2), off: [-120, -230], from: restosT, to: rapidoT + 0.2 });
-tag({ text: '¡Se ve de lejos!', big: true, off: BIG, from: rapidoT, to: aguaT - 0.5 });
-tag({ text: 'Bajo el agua', at: () => BOXW, off: [-150, -260], from: aguaT, to: c[2] });
+const tag0 = tag({ text: '¿Caja negra?', big: true, off: BIG, from: 0, to: naranjaT - 0.1 }); tag0.from = -0.4;   // ya visible en el cuadro 0
+tag({ text: '¡Es NARANJA!', big: true, off: BIG, from: naranjaT - 0.05, to: menosT + 0.5 });
+tag({ text: 'Sobrevive a TODO', big: true, off: BIG, from: sobreT - 0.2, to: asiT });
+tag({ text: 'Restos', at: () => T.tmp2.set(KX - 2.6, 0.2, 0.2), off: [-120, -230], from: restosT, to: rapidoT + 0.1 });
+tag({ text: '¡Se ve de lejos!', big: true, off: BIG, from: rapidoT, to: aguaT + 0.2 });
+tag({ text: 'Bajo el agua', at: () => BOXW, off: [90, -260], from: aguaT, to: c[2] - 0.3 });
+tag({ text: 'Por eso: NARANJA', big: true, off: BIG, from: porEsoT - 0.65, to: c[2] - 0.35 });
 tag({ text: '2 aparatos', big: true, off: BIG, from: dosT, to: unoT + 0.2 });
 tag({ text: 'Voces de cabina', at: () => box1.top(V(0, 0, 0)), off: [-120, -230], from: vocesT - 0.3, to: otroT + 0.2 });
 tag({ text: 'Datos de vuelo', at: () => box2.top(V(0, 0, 0)), off: [110, -240], from: datosT - 0.2, to: c[4] });
@@ -745,9 +754,9 @@ tag({ text: 'Altura', at: () => G_ALT, off: [-90, 230], from: altT, to: c[4] });
 tag({ text: 'Velocidad', at: () => G_VEL, off: [60, 330], from: velT, to: c[4] });
 tag({ text: 'Rumbo', at: () => G_RUM, off: [110, 230], from: rumboT, to: c[4] });
 tag({ text: '¡En la COLA!', big: true, off: BIG, from: colaT, to: resisteT - 0.2 });
-tag({ text: 'Las dos cajas', at: () => { cut.localToWorld(T.p0.set(0, -0.1, 0.1)); return T.p0; }, off: [-80, 300], from: colaT + 0.3, to: c[5] });
+tag({ text: 'Las dos cajas', at: () => { cut.localToWorld(T.p0.set(0, -0.1, 0.1)); return T.p0; }, off: [10, 300], from: colaT + 0.3, to: c[5] });
 tag({ text: 'Lo más resistente', big: true, off: BIG, from: resisteT - 0.1, to: c[5] });
-tag({ text: 'Memoria', at: () => T.chip, off: [-40, -260], from: memT + 0.15, to: golpeT - 0.4 });
+tag({ text: 'Memoria', at: () => T.chip, off: [60, -260], from: memT + 0.15, to: golpeT - 0.4 });
 tag({ text: 'Cilindro blindado', at: () => boxA.top(V(0, 0, 0)), off: [120, -330], from: cilT, to: golpeT - 0.4 });
 tag({ text: '3.400 G', big: true, off: BIG, from: tresT, to: fuegoT });
 tag({ text: '3.400 veces la gravedad', off: [540, 500], from: tresT + 0.4, to: fuegoT });
@@ -764,13 +773,14 @@ tag({ text: '¡Encontrada!', big: true, off: BIG, from: encT, to: c[9] });
 tag({ text: 'Solo el NOMBRE', big: true, off: BIG, from: nombreT - 0.4, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(naranjaT - 0.1, 'riser_to', 1); sfx(naranjaT - 0.1, 'boom', 0.5); sfx(naranjaT + 0.25, 'thud', 0.6);
+sfx(0.05, 'thud', 0.7); sfx(naranjaT - 0.02, 'riser_to', 0.8); sfx(naranjaT, 'boom', 0.5); sfx(naranjaT + 0.25, 'thud', 0.6);
+sfx(sobreT - 0.05, 'riser_to', 0.6); sfx(sobreT, 'thud', 0.5);
 sfx(rapidoT - 0.15, 'pop', 0.7); sfx(aguaT, 'splash', 0.5);
 sfx(dosT, 'pop', 0.7); sfx(dosT + 0.15, 'pop', 0.6);
 sfx(colaT, 'riser_to', 0.8);
 sfx(memT, 'tap', 0.7);
 sfx(HIT, 'riser_to', 1); sfx(HIT, 'thud', 1); sfx(HIT + 0.02, 'clang', 0.7);
-sfx(fuegoT, 'hiss', 0.6);
+sfx(fuegoV, 'riser_to', 1); sfx(fuegoV, 'boom', 0.55); sfx(fuegoV + 0.1, 'hiss', 0.6);   // impacto: el riser termina justo cuando arranca la voz
 sfx(seisT, 'boom', 0.45);
 sfx(c[7] + 0.15, 'splash', 0.7); sfx(LANDS, 'thud', 0.7);
 for (let i = 0; i < 6; i++) sfx(PULSE0 + i, 'tap', 0.45);

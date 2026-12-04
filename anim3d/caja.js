@@ -10,23 +10,28 @@ import { block } from '/lib/toon.js';
 import { tex, surface, picture, facade, painting, windowPic, lamp, hills } from '/lib/decor.js';
 
 const k = await setup('caja');
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, c: cn, at, END, sfx, tag, BIG } = k;
+// frases del guion (13): 0-2 arranque en el andén, 3 Richmond, 4 plan + ayudantes, 5 caja, 6 despacho... ; c[] conserva la numeración vieja de las escenas
+const c = [cn[0], cn[3], cn[4], at('con', cn[4]), cn[5], cn[6], cn[7], cn[8], cn[9], cn[10], cn[11], cn[12]];
 const { plane, stroke, poly, sign, glyph, glyphAt } = k;
 const DX = 0, RX = 40, SX = 80, TX = 120, PX = 170, GX = 210;
 
 // ---------- tiempos (palabras) ----------
-const correoT = at('correo'), libreT = at('libre');
+const correoT = at('correo'), impT = at('todo', cn[2]), libreT = at('esclavitud', cn[2]), sienteT = at('siente', cn[8]);
 const richT = at('richmond', c[1]), vendenT = at('venden', c[1]);
-const dentroT = at('dentro', c[2]);
+const dentroT = at('escapar', cn[4]);
 const jamesT = at('james', c[3]), samT = at('samuel', c[3]);
 const mideT = at('mide', c[4]), metroT = at('metro', c[4]), adentroT = at('adentro', c[4]), aguaT = at('agua', c[4]), galT = at('galletas', c[4]), aguT = at('agujero', c[4]);
-const cierranT = at('cierran', c[5]), clavosT = at('clavos', c[5]), filaT = at('filadelfia', c[5]), estadoT = at('estado', c[5]);
+const despT = at('despachan', c[5]), cierranT = despT - 0.85, clavosT = cierranT + 0.45, filaT = at('filadelfia', c[5]), estadoT = at('estado', c[5]);
 const esteT = at('este', c[6]), vueltaT = at('vuelta', c[6]), henT = at('henry', c[6]), cabezaT = at('cabeza', c[6]);
 const ojosT = at('ojos', c[7]), mueveT = at('mueve', c[7]);
 const trenT = at('tren', c[8]), barcoT = at('barco', c[8]), horasT = at('veintisiete', c[8]);
 const filT = at('filadelfia', c[9]), abrenT = at('abren', c[9]), saleT = at('sale', c[9]), saludaT = at('saluda', c[9]), comoT = at('como', c[9]), cabT = at('caballeros', c[9]);
 const nameT = at('henry', c[10]), box2T = at('box', at('brown', c[10]) + 0.2), caja2T = at('caja', c[10]);
 const recorreT = at('recorre', c[11]), ingT = at('inglaterra', c[11]), contraT = at('contra', c[11]), esclT = at('esclavitud', c[11]);
+const leaveT = vendenT + 0.7;                // la carreta se lleva a la familia
+const nailT0 = at('cierran', cn[1]) + 0.25, nailHits = [0, 1, 2, 3].map(i => nailT0 + 0.33 * i);   // clavos del arranque
+const hookJumps = [0.4, 1.6, 2.45, correoT, ...nailHits];
 const climbT = adentroT - 0.35;              // Henry se mete en la caja
 const flipT = vueltaT - 0.05, flipD = 0.5;    // el changador da vuelta la caja
 const riseT = saleT - 0.05;                   // Henry sale de la caja
@@ -406,7 +411,7 @@ const puffA = k.puffs(5), puffB = k.puffs(5), puffC = k.puffs(4), puffD = k.puff
 const head = { h: V(0, 0, 0), hb: V(0, 0, 0), w: V(0, 0, 0), j: V(0, 0, 0), s: V(0, 0, 0), p: V(0, 0, 0), a1: V(0, 0, 0), a2: V(0, 0, 0), hs: V(0, 0, 0) };
 
 // ---------- trayectorias ----------
-const wagonX = t => t < c[2] ? (t < 9.55 ? lerp(RX - 6.5, RX + 0.1, prog(t, 7.0, 8.45)) : RX + 0.1 + 7 * lin(t, 9.55, 11.6) ** 1.4)
+const wagonX = t => t < c[2] ? (t < leaveT ? lerp(RX - 6.5, RX + 0.1, prog(t, vendenT - 1.6, vendenT - 0.15)) : RX + 0.1 + 7 * lin(t, leaveT, leaveT + 2.05) ** 1.4)
   : lerp(TX - 8.6, TX - 5.0, lin(t, c[8] - 0.6, c[8] + 1.6));
 const trainXt = t => lerp(TX - 1.6, TX + 3.0, lin(t, c[8] - 0.2, c[9] + 0.1));
 const boatXt = t => lerp(TX + 7.4, TX + 10.6, lin(t, c[8] + 0.2, c[9] + 0.1));
@@ -416,12 +421,12 @@ const BOX_S = SX + 0.15, BOX_P = PX + 0.1;
 function poseHenry(t) {
   let p = null;
   if (t >= c[1] && t < c[2]) {                       // Richmond
-    if (t < 9.7) {
+    if (t < leaveT) {
       const shock = t > vendenT;
       p = { x: RX - 1.15, face: shock ? 0.75 : 0.35, squash: breathe(t) * settle(t, vendenT + 0.1, 0.12), y: hop(t, vendenT + 0.05, 0.12),
         look: shock ? tmp.set(head.w.x, head.w.y, 1.2) : V(RX - 0.6, 1.5, 6), handR: shock ? V(RX - 0.6, 1.35 + 0.05 * Math.sin(t * 8), 0.1) : V(RX - 0.62, 1.05, 0.15), wR: 1,
         ...moodAt(t, [[0, 'happy'], [vendenT + 0.05, 'surprised'], [vendenT + 0.6, 'worried']]) };
-    } else if (t < 10.35) p = { ...go(t, 9.7, 10.35, RX - 1.15, RX - 0.4, 0.62), mood: 'worried' };
+    } else if (t < leaveT + 0.65) p = { ...go(t, leaveT, leaveT + 0.65, RX - 1.15, RX - 0.4, 0.62), mood: 'worried' };
     else p = { x: RX - 0.4, face: 0.85, squash: settle(t, 10.35) * breathe(t), look: V(wagonX(t), 1.6, -1.7), handR: V(RX + 0.05, 1.5 + 0.04 * Math.sin(t * 6), -0.1), wR: 1, handL: V(RX - 0.5, 1.0, 0.25), wL: 1, mood: 'worried', tilt: 0.1 };
   } else if (t >= c[2] && t < climbT + 0.7) {        // taller
     const x0 = SX - 0.75;
@@ -484,7 +489,7 @@ function poseFamily(t) {
     const x0 = [RX - 0.25, RX + 0.3, RX + 0.7, RX + 1.1][i], slot = [-0.72, -0.36, -0.02, 0.3][i], sz = [-1.75, -1.45, -1.9, -1.45][i];
     const tc = vendenT + 0.15 + 0.2 * i, u = lin(t, tc, tc + 0.45), wx = wagonX(t);
     let p;
-    if (t < tc) p = { x: x0, z: 0.1, face: i ? 0.2 * Math.sin(i) : -0.5, squash: breathe(t, i), y: i && t < vendenT ? hop(t, 6.2 + i * 0.55, 0.12) + hop(t, 7.6 + i * 0.4, 0.1) : 0,
+    if (t < tc) p = { x: x0, z: 0.1, face: i ? 0.2 * Math.sin(i) : -0.5, squash: breathe(t, i), y: i && t < vendenT ? hop(t, c[1] + 0.45 + i * 0.55, 0.12) + hop(t, c[1] + 1.1 + i * 0.3, 0.1) : 0,
       look: i ? tmp2.copy(head.h) : V(RX - 0.6, 1.5, 6), ...moodAt(t, [[0, 'happy'], [vendenT, 'surprised']]) };
     else if (u < 1) p = { x: lerp(x0, wx + slot, u), z: lerp(0.1, sz, u), y: 0.6 * u + 0.5 * Math.sin(PI * u), face: PI - 0.3, crouch: 0.3 * Math.sin(PI * u), mood: 'worried' };
     else p = { x: wx + slot, z: sz, y: 0.6, face: -0.55, squash: breathe(t, i), look: tmp2.copy(head.h), mood: 'worried',
@@ -592,18 +597,22 @@ function poseStage(t) {
 
 // ---------- cámara ----------
 const shots = [
-  // andén (gancho)
-  { t: 0, pos: [0.2, 1.55, 7.8], look: [0.2, 1.3, 0] },
-  { t: 1.0, pos: [0.25, 1.35, 5.4], look: [0.25, 0.9, 0] },
-  { t: 2.0, pos: [0.2, 1.0, 3.6], look: [0.2, 0.55, 0] },
-  { t: correoT - 0.2, pos: [0.3, 0.8, 2.6], look: [0.3, 0.45, 0] },
-  { t: 4.55, pos: [0.02, 0.38, 1.75], look: [0.02, 0.28, 0] },
+  // andén (gancho): mismo lugar, zoom de un tirón
+  { t: 0, pos: [0.2, 1.05, 3.7], look: [0.2, 0.6, 0] },
+  { t: 1.4, pos: [-0.04, 0.42, 1.55], look: [-0.04, 0.17, 0] },
+  { t: 2.5, pos: [0.3, 1.35, 6.6], look: [0.3, 1.0, 0] },
+  { t: correoT - 0.15, pos: [0.4, 0.38, 1.25], look: [0.4, 0.16, 0] },
+  { t: 4.15, pos: [0.2, 1.45, 2.3], look: [0.2, 0.98, 0] },
+  { t: 5.45, pos: [0.2, 0.95, 3.7], look: [0.2, 0.5, 0] },
+  { t: 6.7, pos: [-0.04, 0.4, 1.3], look: [-0.04, 0.17, 0] },
+  { t: impT - 0.3, pos: [0.2, 0.95, 5.0], look: [0.2, 0.8, 0], glide: true },
+  { t: impT + 0.9, pos: [0.15, 1.15, 3.6], look: [0.2, 0.6, 0] },
   // Richmond
   { t: c[1], pos: [RX - 0.1, 1.55, 8.4], look: [RX - 0.1, 1.45, 0], cut: true },
-  { t: richT + 0.45, pos: [RX - 0.55, 1.5, 6.2], look: [RX - 0.55, 1.35, 0] },
-  { t: vendenT, pos: [RX + 0.1, 1.7, 9.2], look: [RX + 0.1, 1.6, -0.5] },
-  { t: 9.9, pos: [RX + 0.9, 1.75, 9.6], look: [RX + 0.9, 1.7, -1], glide: true },
-  { t: 10.4, pos: [RX - 0.35, 1.5, 4.4], look: [RX - 0.25, 1.4, 0] },
+  { t: richT + 0.45, pos: [RX - 0.7, 1.5, 6.6], look: [RX - 0.7, 1.35, 0] },
+  { t: vendenT, pos: [RX - 0.3, 1.7, 9.2], look: [RX - 0.3, 1.6, -0.5] },
+  { t: leaveT + 0.2, pos: [RX + 0.9, 1.75, 9.6], look: [RX + 0.9, 1.7, -1], glide: true },
+  { t: leaveT + 0.7, pos: [RX - 0.35, 1.5, 4.4], look: [RX - 0.25, 1.4, 0] },
   // taller
   { t: c[2], pos: [SX - 0.55, 1.45, 5.0], look: [SX - 0.55, 1.3, 0], cut: true },
   { t: dentroT - 0.1, pos: [SX - 0.25, 1.4, 6.2], look: [SX - 0.25, 1.05, 0] },
@@ -613,12 +622,13 @@ const shots = [
   { t: samT + 0.9, pos: [SX + 0.85, 1.5, 5.2], look: [SX + 0.85, 1.4, 0] },
   { t: mideT - 0.3, pos: [BOX_S, 1.55, 3.4], look: [BOX_S, 0.7, 0] },
   { t: metroT - 0.2, pos: [BOX_S, 1.2, 2.6], look: [BOX_S, 0.75, 0] },
-  { t: climbT - 0.1, pos: [SX - 0.15, 1.5, 6.2], look: [SX - 0.15, 1.0, 0] },
+  { t: climbT - 0.1, pos: [SX + 0.2, 1.5, 7.4], look: [SX + 0.2, 1.0, 0] },
   { t: adentroT + 0.4, pos: [BOX_S, 0.75, 2.5], look: [BOX_S, 0.42, 0] },
   { t: galT - 0.1, pos: [BOX_S + 0.08, 0.55, 2.0], look: [BOX_S + 0.08, 0.32, 0] },
   { t: aguT - 0.1, pos: [BOX_S + 0.02, 0.62, 2.0], look: [BOX_S + 0.02, 0.36, 0] },
+  { t: cierranT - 0.2, pos: [SX + 0.05, 1.25, 3.4], look: [SX + 0.05, 0.7, 0] },
   { t: c[5], pos: [SX + 0.1, 1.85, 6.2], look: [SX + 0.1, 0.95, 0] },
-  { t: filaT - 0.5, pos: [BOX_S + 0.05, 0.95, 2.5], look: [BOX_S + 0.05, 0.45, 0] },
+  { t: filaT - 0.5, pos: [BOX_S + 0.05, 0.85, 1.9], look: [BOX_S + 0.05, 0.5, 0] },
   { t: estadoT - 0.3, pos: [SX - 0.05, 1.55, 7.8], look: [SX - 0.05, 1.3, 0] },
   { t: estadoT + 0.6, pos: [SX + 0.6, 1.55, 5.4], look: [SX + 0.6, 1.4, 0] },
   // andén: lo dan vuelta
@@ -639,8 +649,8 @@ const shots = [
   { t: horasT, pos: [TX + 9.8, 1.35, 5.8], look: [TX + 9.8, 1.0, 0] },
   // Filadelfia
   { t: c[9], pos: [PX + 0.2, 1.6, 8.8], look: [PX + 0.2, 1.4, 0], cut: true },
-  { t: c[9] + 0.9, pos: [PX + 0.05, 1.2, 4.6], look: [PX + 0.05, 0.9, 0] },
-  { t: abrenT - 0.45, pos: [PX - 0.3, 1.4, 5.0], look: [PX - 0.3, 1.0, 0] },
+  { t: c[9] + 0.9, pos: [PX - 0.05, 1.25, 5.8], look: [PX - 0.05, 0.9, 0] },
+  { t: abrenT - 0.45, pos: [PX - 0.35, 1.4, 6.4], look: [PX - 0.35, 1.0, 0] },
   { t: saleT - 0.1, pos: [PX + 0.05, 1.5, 6.6], look: [PX + 0.05, 1.3, 0] },
   { t: comoT - 0.15, pos: [BOX_P, 1.6, 3.8], look: [BOX_P, 1.5, 0] },
   { t: cabT, pos: [PX + 0.4, 1.5, 6.0], look: [PX + 0.4, 1.35, 0] },
@@ -657,20 +667,22 @@ k.shots(shots, { move: 0.2 });
 k.follow(t => t < c[1] ? V(0.2, 0.4, 0) : head.h);
 
 // ---------- carteles ----------
-tag({ text: '1849', big: true, off: BIG, from: 0.15, to: 2.4 });
-tag({ text: '¡Por correo!', big: true, off: BIG, from: correoT - 0.15, to: 4.65 });
-tag({ text: 'Para ser libre', big: true, off: BIG, from: libreT - 0.3, to: c[1] });
+tag({ text: '1849', big: true, off: BIG, from: 0, to: 1.35 });
+tag({ text: '¡Por correo!', big: true, off: BIG, from: correoT - 0.15, to: 4.1 });
+tag({ text: 'Cerrada con clavos', big: true, off: BIG, from: 4.2, to: 5.45 });
+tag({ text: 'Nadie debe saberlo', big: true, off: BIG, from: 5.5, to: 7.3 });
+tag({ text: 'Para ser libre', big: true, off: BIG, from: impT - 0.05, to: c[1] });
 tag({ text: 'Richmond', big: true, off: BIG, from: c[1] + 0.15, to: vendenT - 0.1 });
 tag({ text: 'Henry Brown', at: () => head.h, off: [90, -330], from: c[1] + 0.6, to: vendenT + 0.3 });
-tag({ text: 'Su esposa y sus 3 hijos', at: () => head.w, off: [60, -290], from: vendenT + 0.8, to: 10.4 });
-tag({ text: '¡En una caja!', big: true, off: BIG, from: dentroT, to: c[3] });
+tag({ text: 'Su esposa y sus 3 hijos', at: () => head.w, off: [60, -290], from: vendenT + 0.8, to: c[2] - 0.1 });
+tag({ text: '¡A escapar!', big: true, off: BIG, from: dentroT, to: c[3] });
 tag({ text: 'James Smith, hombre libre', at: () => head.j, off: [180, -320], from: jamesT, to: samT });
 tag({ text: 'Samuel Smith, zapatero', at: () => head.s, off: [-170, -320], from: samT, to: c[4] });
 tag({ text: 'Menos de 1 metro', big: true, off: BIG, from: metroT - 0.4, to: adentroT });
-tag({ text: 'Agua', at: () => jug.position, off: [60, -330], from: aguaT, to: c[5] - 0.1 });
-tag({ text: 'Galletas', at: () => biscuits.position, off: [-220, 150], from: galT, to: c[5] - 0.1 });
-tag({ text: 'Agujero para respirar', at: () => mainBox.holePos(), off: [180, 330], from: aguT, to: c[5] - 0.1 });
-tag({ text: 'Clavos', at: () => mainBox.nails[0].getWorldPosition(tmp3), off: [200, -200], from: clavosT + 0.2, to: filaT - 0.4 });
+tag({ text: 'Agua', at: () => jug.position, off: [60, -330], from: aguaT, to: cierranT - 0.1 });
+tag({ text: 'Galletas', at: () => biscuits.position, off: [-220, 150], from: galT, to: cierranT - 0.1 });
+tag({ text: 'Agujero para respirar', at: () => mainBox.holePos(), off: [180, 330], from: aguT, to: cierranT - 0.1 });
+tag({ text: 'Clavos', at: () => mainBox.nails[0].getWorldPosition(tmp3), off: [200, -200], from: clavosT - 0.05, to: filaT + 0.3 });
 tag({ text: '→ Filadelfia', big: true, off: BIG, from: filaT - 0.1, to: estadoT });
 tag({ text: 'Estado libre', big: true, off: BIG, from: estadoT, to: c[6] });
 tag({ text: '“Este lado arriba”', big: true, off: BIG, from: esteT - 0.15, to: vueltaT });
@@ -693,13 +705,16 @@ tag({ text: '¡Libre!', big: true, off: BIG, from: esclT - 0.1, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
-sfx(2.25, 'thud', 0.35); sfx(3.25, 'thud', 0.35);
+for (const h of hookJumps.slice(0, 4)) sfx(h, 'thud', 0.4);
+for (const h of nailHits) sfx(h, 'clang', 0.5);
+sfx(impT, 'riser_to', 1); sfx(impT, 'boom', 0.6);
+sfx(sienteT, 'riser_to', 1); sfx(sienteT, 'boom', 0.55);
 sfx(dentroT + 0.3, 'thud', 0.7);
 sfx(climbT + 0.3, 'whoosh', 0.8); sfx(climbT + 0.65, 'thud', 0.6);
 sfx(cierranT + 0.35, 'thud', 0.8);
 for (const h of [clavosT - 0.1, clavosT + 0.25, clavosT + 0.6, clavosT + 0.95]) sfx(h, 'clang', 0.45);
 sfx(filaT - 0.55, 'tap', 0.7);
-sfx(flipT + flipD, 'riser_to', 1); sfx(flipT + flipD, 'thud', 0.9);
+sfx(flipT + flipD, 'thud', 0.9);
 sfx(horasT, 'boom', 0.45);
 sfx(c[9] + 0.55, 'tap', 0.6); sfx(c[9] + 0.9, 'tap', 0.6); sfx(c[9] + 1.25, 'tap', 0.6);
 sfx(abrenT + 0.1, 'clang', 0.5);
@@ -720,9 +735,10 @@ k.run(t => {
   B.nails.forEach(n => { n.visible = true; n.scale.set(1, 0.55, 1); });
   let front = 1;
   if (place === 'depot' && t < c[1]) {
-    const wig = Math.exp(-6 * Math.max(0, t - 2.2)) * Math.sin((t - 2.2) * 30) * (t > 2.2 ? 1 : 0) + Math.exp(-6 * Math.max(0, t - 3.2)) * Math.sin((t - 3.2) * 30) * (t > 3.2 ? 1 : 0);
+    const wig = 1.6 * hookJumps.reduce((a, h) => a + (t > h ? Math.exp(-6 * (t - h)) * Math.sin((t - h) * 30) : 0), 0);
     O.position.set(DX + 0.2, BH / 2 + 0.02 * Math.abs(wig), 0); O.rotation.z = 0.04 * wig;
-    B.eyes.visible = t > 4.4; const bl = blinkAt(t, 0.7); B.eyes.scale.set(1, Math.max(1 - bl, 0.1), 1);
+    B.eyes.visible = true;
+    B.nails.forEach((n, i) => { const kk = back(lin(t, nailHits[i], nailHits[i] + 0.15)); n.visible = kk > 0.01; n.scale.set(kk, 0.55 * kk, kk); }); const bl = blinkAt(t, 0.7); B.eyes.scale.set(1, Math.max(1 - bl, 0.1), 1);
     B.pupils.forEach((p, i) => { p.position.x = (i ? 0.016 : -0.016) + 0.004 * Math.sin(t * 2.3); });
   } else if (place === 'shop') {
     const s = back(lin(t, dentroT + 0.25, dentroT + 0.55));
@@ -756,7 +772,7 @@ k.run(t => {
   if (t >= c[1] && t < c[2]) poseHenry(t);            // segunda pasada: miradas ya ubicadas
   if (t >= c[3] && t < c[6]) poseSmiths(t);
 
-  depotWalkers.forEach(w => { w.root.visible = !(t > 35.6 && t < c[8]); });
+  depotWalkers.forEach(w => { w.root.visible = t >= c[1] && !(t > 35.6 && t < c[8]); });
   // --- reloj, tren parado, faroles ---
   handM.rotation.z = -t * 0.8; handH.rotation.z = -t * 0.07 - 1;
   depotTrain.puff(t, true); depotTrain.wheels.forEach(w => { w.rotation.z = 0; });
@@ -787,14 +803,14 @@ k.run(t => {
   box2.outer.rotation.y = 0.05 * Math.sin(t * 1.3);
 
   // --- partículas ---
-  glyphAt(qBox, tmp.set(DX + 0.2, BH + 0.25, 0.1), 0, 0, popIn(t, 2.35, 4.2), 0.12 * Math.sin(t * 6));
+  glyphAt(qBox, tmp.set(DX + 0.2, BH + 0.25, 0.1), 0, 0, popIn(t, 5.5, 7.3), 0.12 * Math.sin(t * 6));
   glyphAt(qMark, head.h, 0.05, 0.62, t >= c[2] && t < c[3] ? popIn(t, c[2] + 0.3, dentroT) : 0, 0.12 * Math.sin(t * 6));
   glyphAt(bang, head.h, 0.0, 0.66, t >= c[2] && t < c[3] ? popIn(t, dentroT, c[3]) : 0);
   glyphAt(qPorter, head.p, 0.05, 0.6, t >= c[6] && t < c[8] ? popIn(t, 36.3, c[8]) : 0, 0.12 * Math.sin(t * 6));
   bangSmall.forEach((m, i) => glyphAt(m, head.hb, (i ? 0.13 : -0.13), -0.14, t >= c[7] && t < mueveT ? popIn(t, at('estallan', c[7]) - 0.2, mueveT) * (0.8 + 0.2 * Math.sin(t * 20)) : 0, (i ? -0.3 : 0.3)));
   sparks.forEach((m, i) => {
     let kk = 0, pos = tmp;
-    if (t < c[1]) { kk = popIn(t, libreT - 0.2, c[1]); pos.copy(B.holePos()); }
+    if (t < c[1]) { kk = popIn(t, impT, c[1]); pos.copy(B.holePos()); }
     else if (t >= c[9] && t < c[11]) { kk = popIn(t, riseT + 0.3, c[10]) + (t > box2T - 0.1 ? popIn(t, box2T, c[11]) : 0); pos.copy(t > box2T - 0.1 ? O.position : head.h); }
     else if (t >= c[11]) { kk = popIn(t, esclT, END + 1); pos.copy(head.hs); }
     else if (t >= c[2] && t < c[3]) { kk = popIn(t, dentroT + 0.3, c[3]); pos.set(BOX_S, 0.5, 0.3); }
@@ -809,10 +825,10 @@ k.run(t => {
   // lágrimas en Richmond (mismas gotas, otro momento)
   if (t > vendenT + 0.8 && t < c[2]) sweat.forEach((m, i) => { const u = (t * 1.2 + i / 4) % 1, s = i % 2 ? 1 : -1; m.visible = true; m.position.set(head.h.x + s * 0.13, head.h.y - 0.02 - 0.3 * u, head.h.z + 0.27); m.scale.set(0.8 * (1 - u * 0.5), 1.1 * (1 - u * 0.5), 0.8); });
   air.forEach((m, i) => { const on = t > aguT && t < cierranT - 0.2, u = (t * 1.3 + i / 3) % 1; m.visible = on; if (!on) return; const hp = B.holePos(); m.position.set(hp.x - 0.05 * u, hp.y + 0.03 * Math.sin(u * 6), hp.z + 0.05 + 0.4 * u); m.scale.setScalar(1 + 2 * u); m.material.opacity = 0.9 * (1 - u); });
-  const running = t > 9.7 && t < 10.35;
+  const running = t > leaveT && t < leaveT + 0.65;
   speed.forEach((m, i) => { m.visible = running; if (!running) return; m.position.set(head.h.x - 0.5 - 0.14 * ((i * 3) % 5) + 0.2 * Math.sin(t * 40 + i), 0.45 + i * 0.26, 0.1); m.material.opacity = 0.5 + 0.4 * Math.sin(t * 50 + i * 2); });
   puffA(t, dentroT + 0.3, BOX_S, 0.2, -1); puffB(t, dentroT + 0.3, BOX_S + 0.3, 0.2, 1);
   puffC(t, flipT + flipD, DX - 0.2, 0.2, -1); puffD(t, flipT + flipD, DX + 0.6, 0.2, 1);
-  if (t >= c[1] && t < c[2]) { puffA(t, 9.6, wagonX(t) - 0.6, -1.7, -1); puffC(t, 9.7, RX - 1.15, 0, -1); }
+  if (t >= c[1] && t < c[2]) { puffA(t, leaveT - 0.1, wagonX(t) - 0.6, -1.7, -1); puffC(t, leaveT, RX - 1.15, 0, -1); }
   if (t >= c[9]) { puffB(t, riseT + 0.15, BOX_P - 0.3, 0.3, -1); puffD(t, c[10] + 0.75, PX - 0.85, 0.35, -1); }
 });

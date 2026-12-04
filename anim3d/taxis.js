@@ -12,23 +12,24 @@ import { gradientTex } from '/lib/kit.js';
 
 const k = await setup('taxis');
 const { scene, c, at, END, sfx, tag, BIG, camera } = k;
-const PX = 0, MX = 40, OX = 80, IX = 120, RX = 160, FX = 200, UX = 240;
+const PX = 0, MX = 40, OX = 80, IX = 120, RX = 160, FX = 200, UX = 240, KX = 280;   // KX: primer plano del taxímetro (inserto)
 const S = (o, s) => { o.visible = s > 0.01; o.scale.setScalar(Math.max(s, 0.001) * (o.userData.s0 || 1)); };
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 
 // ---------- tiempos (palabras) ----------
-const paT = at('paris', 0), solT = at('soldados', 0), enT = at('en', 3.3), taxiT = at('taxi', 3.3);
-const sepT = at('septiembre', c[1]), alemT = at('aleman', c[1]), avT = at('avanza', c[1]), cercaT = at('cerca', c[1]);
-const galT = at('gallieni', c[2]), gobT = at('gobernador', c[2]), necT = at('necesita', c[2]), frenteT = at('frente', c[2]), peroT = at('pero', c[2]), trenT = at('trenes', c[2]), alcT = at('alcanzan', c[2]);
-const reqT = at('requisa', c[3]), taxis3T = at('taxis', c[3]);
+const solT = at('soldados', 0), taxiT = at('taxi', 0), enT = at('en', 1.2), meterT0 = at('taximetro', 0), corr1T = at('corriendo', 0);
+const alemT = at('alemanes', c[1]), avT = at('estan', c[1]), cercaT = at('cerca', c[1]), capT = at('capital', c[1]), caerT = at('caer', c[1]);
+const trenT = at('trenes', c[2]), alcT = at('alcanzan', c[2]), galT = at('general', c[2]), ideaT = at('idea', c[2]), locaT = at('loca', c[2]);
+const peroT = trenT - 0.15, necT = trenT;
+const reqT = at('requisar', c[3]), taxis3T = at('taxis', c[3]);
 const nocheT = at('noche', c[4]), seisT = at('seiscientos', c[4]), renT = at('renault', c[4]), juntT = at('juntan', c[4]), invT = at('invalidos', c[4]);
 const cincoT = at('cinco', c[5]), cuatroT = at('cuatro', c[5]), unoT = at('uno', cuatroT), chofT = at('chofer', c[5]);
-const senT = at('senores', c[6]), jovT = at('jovenes', c[6]), guerT = at('guerra', c[6]);
+const rarT = at('raro', c[6]), senT = at('senores', c[6]), jovT = at('jovenes', c[6]), guerT = at('guerra', c[6]);
 const salenT = at('salen', c[7]), caravT = at('caravana', c[7]), rutaT = at('ruta', c[7]), luzT = at('luz', c[7]), adelT = at('adelante', c[7]);
-const mejorT = at('mejor', c[8]), metT = at('taximetros', c[8]), corrT = at('corriendo', c[8]), asi8T = at('asi', c[8]), estT = at('estado', c[8]), pagaT = at('paga', c[8]), setT = at('setenta', c[8]), franT = at('francos', c[8]);
+const loT = at('lo', c[8]), mejorT = at('mejor', c[8]), metT = at('taximetros', c[8]), corrT = at('corriendo', c[8]), asi8T = at('asi', c[8]), estT = at('estado', c[8]), pagaT = at('paga', c[8]), setT = at('setenta', c[8]), franT = at('francos', c[8]);
 const retT = at('retroceden', c[9]), batT = at('batalla', c[9]), marneT = at('marne', c[9]), ganaT = at('gana', c[9]), pero9T = at('pero', c[9]), ganaronT = at('ganaron', c[9]);
 const cuat10T = at('cuatro', c[10]), casiT = at('casi', c[10]), tren10T = at('tren', c[10]);
-const histT = at('historiadores', c[11]), simbT = at('simbolico', c[11]), decT = at('decisivo', c[11]), pero11T = at('pero', c[11]), leyT = at('leyenda', c[11]);
+const histT = at('historiadores', c[11]), simbT = at('simbolico', c[11]), decT = at('decisivo', c[11]), pero11T = at('pero', c[11]), leyT = at('leyenda', c[11]), vezT = at('vez', leyT), guer12T = at('guerra', leyT);
 const T_OFF2 = asi8T;                                  // vuelve al despacho: el Estado paga
 
 // ---------- cielo y luz por lugar ----------
@@ -590,6 +591,14 @@ k.walker({ toon: { shirt: 0x8a5a9a, hair: 0x2b2118, hat: { type: 'boater', color
 k.walker({ toon: { shirt: 0x3f8f5a, hair: 0xc8642a, detail: ['collar', 'tie'] }, cx: UX + 1, z: -2.9, speed: 0.4, off: 6, dir: -1, span: 10 });
 
 // =====================================================================================
+// INSERTO (x = 280): el taxímetro en primer plano, con los números corriendo
+// =====================================================================================
+surface(scene, tex.planks({ base: '#7a3f2a', line: '#4f2618' }, 8, 6), 10, 10, KX, 1.4, -0.12);
+block(scene, 0xd9a441, KX - 0.62, KX + 0.62, 0.62, 2.18, 0.09, -0.07, 0.025);
+const bigMeter = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.4), new THREE.MeshBasicMaterial({ map: hero.meter.t })); bigMeter.position.set(KX, 1.4, 0.1); scene.add(bigMeter);
+for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const sc = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), flat(0x8a8f99)), 0.008); sc.position.set(KX + sx * 0.54, 1.4 + sy * 0.7, 0.12); scene.add(sc); }
+
+// =====================================================================================
 // posar
 // =====================================================================================
 const FLAG_DROP = unoT + 0.55;                      // el último soldado sube y la banderita LIBRE baja
@@ -607,29 +616,35 @@ function crewOf(tx, list, t, base, extra = () => ({})) {
 }
 
 function poseParis(t) {
-  const arrive = 1.7, x0 = PX + 7.5, x1 = PX + 0.6, u = lin(t, 0, arrive), x = lerp(x0, x1, 1 - (1 - u) ** 2);
-  hero.place(x, 0, 0, PI, x0 - x, t < arrive ? 1 : 0.2, t, { loaded: true, free: 0 });
-  const p0 = driver(drv[0], hero, t, 0, { ...moodAt(t, [[0, 'happy'], [arrive, 'sly'], [enT, 'happy']]) });
+  // 0-4 s: el taxi llega a toda velocidad con los soldados, el taxímetro empieza a correr y sale rodando
+  const arrive = 1.5, x0 = PX + 4.6, x1 = PX + 0.7, u = lin(t, 0, arrive), leave = corr1T - 0.05, lu = lin(t, leave, c[1] + 0.2);
+  const x = lerp(x0, x1, 1 - (1 - u) ** 2) - 2.6 * lu * lu;
+  hero.place(x, 0, 0, PI, x0 - x, (u < 1 || t > leave) ? 1 : 0.25, t, { loaded: true, free: 0 });
+  drawMeter(hero.meter, 0.75 + 14 * Math.max(0, t - meterT0 + 0.35));
+  bigMeter.rotation.z = 0.012 * Math.sin(t * 30) * (t > meterT0 ? 1 : 0.3);
+  driver(drv[0], hero, t, 0, { ...moodAt(t, [[0, 'effort'], [arrive, 'sly'], [meterT0, 'surprised']]) });
   drv[0].head.getWorldPosition(heads.drv);
   crewOf(hero, [[sold[0], 2], [sold[1], 3], [sold[2], 4], [sold[3], 5], [sold[4], 1]], t, 2, (i, p) => {
-    const wave = win(t, enT - 0.1 + i * 0.08, END, 0.2), e = { y: p.y + hop(t, arrive, 0.06 + 0.02 * i) + hop(t, taxiT + i * 0.06, 0.1), ...moodAt(t, [[0, 'neutral'], [arrive, 'surprised'], [solT, 'happy']]) };
+    const wave = win(t, -0.3 + i * 0.08, c[1] + 0.3, 0.2), e = { y: p.y + hop(t, arrive, 0.06 + 0.02 * i) + hop(t, taxiT + i * 0.06, 0.1), ...moodAt(t, [[0, 'surprised'], [taxiT, 'happy'], [meterT0, 'surprised']]) };
     if (i % 2 === 0) { e.handL = V(p.x - 0.15, p.y + 1.55 + 0.1 * Math.sin(t * 11 + i), p.z + 0.35); e.wL = wave; }
     return e;
   });
   sold[0].head.getWorldPosition(heads.a);
   hero.root.localToWorld(tmp.set(-1.6, 0.3, -0.3));
-  if (t < arrive + 0.3) exhaust(t, Math.floor(t / 0.5) * 0.5, tmp.x, tmp.z, 1, 0.3);
+  if (t < arrive + 0.3 || t > leave) exhaust(t, Math.floor(t / 0.5) * 0.5, tmp.x, tmp.z, 1, 0.3);
   dust(t, arrive - 0.15, x - 1.2, 0.5, -1); dust2(t, arrive - 0.1, x + 1.5, 0.5, 1);
-  speedL.forEach((m, i) => { const on = t < arrive - 0.3; m.visible = on; if (!on) return; m.position.set(x + 2.0 + 0.3 * ((i * 3) % 5) + 0.3 * Math.sin(t * 40 + i), 0.5 + i * 0.32, 0.7); m.material.opacity = 0.5 + 0.4 * Math.sin(t * 50 + i * 2); });
+  speedL.forEach((m, i) => { const on = t < arrive || t > leave + 0.15; m.visible = on; if (!on) return; m.position.set(x + 2.0 + 0.3 * ((i * 3) % 5) + 0.3 * Math.sin(t * 40 + i), 0.5 + i * 0.32, 0.7); m.material.opacity = 0.5 + 0.4 * Math.sin(t * 50 + i * 2); });
   k.glyphAt(bang, heads.drv, 0, 0.62, popIn(t, arrive - 0.05, arrive + 0.9), 0.1 * Math.sin(t * 9));
+  const ml = tmp2.set(KX, 1.4, 0.1);
+  sparks.forEach((m, i) => k.glyphAt(m, ml, [-0.7, 0.7, -0.62, 0.64, 0][i], [0.55, 0.45, -0.5, -0.55, 0.85][i], t > meterT0 - 0.2 && t < corr1T + 0.2 ? (0.9 + 0.4 * Math.sin(t * 11 + i * 1.6)) * back(lin(t, meterT0 - 0.2 + i * 0.05, meterT0 + 0.1 + i * 0.05)) : 0, t + i));
 }
 
 const mapRing = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.42, 30), new THREE.MeshBasicMaterial({ color: 0xd63c3c, transparent: true, side: THREE.DoubleSide })); mapRing.rotation.x = -PI / 2; scene.add(mapRing);
 miniEiffel.userData.s0 = 0.17;
 function poseMapa(t) {
   const on = t >= c[1] && t < c[2];
-  const g = prog(t, alemT - 0.5, cercaT + 0.4), L = g * ARROW_LEN;
-  arrowG.visible = on && g > 0.01; shaftG.scale.x = Math.max(L, 0.001); headG.position.x = L; headG.scale.setScalar(back(lin(t, alemT - 0.5, alemT - 0.1)));
+  const g = prog(t, c[1] + 0.1, cercaT + 0.5), L = g * ARROW_LEN;
+  arrowG.visible = on && g > 0.01; shaftG.scale.x = Math.max(L, 0.001); headG.position.x = L; headG.scale.setScalar(back(lin(t, c[1] + 0.1, c[1] + 0.5)));
   const d = tmp.copy(P_PARIS).sub(P_ARROW).normalize(), side = V(-d.z, 0, d.x), face = Math.atan2(d.x, d.z);
   minis.forEach((m, i) => {
     m.g.visible = on; if (!on) return;
@@ -637,7 +652,7 @@ function poseMapa(t) {
     m.g.position.copy(P_ARROW).addScaledVector(d, f * (ARROW_LEN + 0.2) - 0.1).addScaledVector(side, lat).setY(0.03);
     m.t.pose(alive({ face, walk: g < 0.99 ? 1 : 0.2, phase: t * 1.9 + i * 0.3, look: V(m.g.position.x, 1.2, m.g.position.z + 4), mood: 'angry', blink: blinkAt(t, i) }, t, i));
   });
-  S(miniEiffel, on ? 1 + 0.12 * hop(t, cercaT, 1, 0.5) : 0); miniFlag.visible = on;
+  S(miniEiffel, on ? 1 + 0.12 * hop(t, cercaT, 1, 0.5) + 0.1 * hop(t, caerT, 1, 0.5) : 0); miniEiffel.rotation.z = 0.22 * prog(t, caerT, caerT + 0.5) * Math.sin((t - caerT) * 9) * (t > caerT ? 1 : 0); miniFlag.visible = on;
   const pu = (t * 1.2) % 1; mapRing.visible = on; mapRing.position.copy(P_PARIS).setY(0.03); mapRing.scale.setScalar(0.6 + 1.4 * pu * (t > avT ? 1.3 : 1)); mapRing.material.opacity = (1 - pu) * 0.9;
   if (on) k.glyphAt(bang, tmp2.copy(P_PARIS).setY(1.0), 0.25, 0.1, popIn(t, cercaT + 0.05, c[2]), 0.12 * Math.sin(t * 8));
 }
@@ -648,7 +663,7 @@ function poseDespacho(t) {
   if (!first && !second) return;
   phone.rotation.z = first && t > necT && t < necT + 0.6 ? 0.08 * Math.sin(t * 40) : 0;
   if (first) {
-    const pointMap = win(t, frenteT - 0.35, peroT, 0.2), pointPoster = win(t, trenT - 0.25, c[3] + 0.1, 0.2), toStamp = win(t, reqT - 0.45, reqT + 0.35, 0.15), cheer = win(t, taxis3T - 0.1, END, 0.2);
+    const pointMap = 0, pointPoster = win(t, trenT - 0.25, galT - 0.25, 0.2), toStamp = win(t, reqT - 0.45, reqT + 0.35, 0.15), cheer = win(t, taxis3T - 0.1, END, 0.2);
     const press = win(t, reqT - 0.02, reqT + 0.16, 0.06);
     stamp.visible = true;
     if (toStamp > 0.01) stamp.position.copy(STAMP_REST).lerp(STAMP_ON, prog(t, reqT - 0.45, reqT - 0.15)).setY(STAMP_ON.y + 0.14 * (1 - press) * prog(t, reqT - 0.45, reqT - 0.2));
@@ -656,7 +671,7 @@ function poseDespacho(t) {
     seal.visible = t > reqT;
     const p = { x: GX, z: GZ, face: 0.12, squash: settle(t, reqT + 0.05, 0.16) * breathe(t), y: hop(t, galT, 0.06) + hop(t, taxis3T + 0.1, 0.16),
       look: pointMap > 0.5 ? V(WMAP.x, WMAP.y, -2.1) : pointPoster > 0.5 ? V(OX - 1.55, 2.1, -2.1) : toStamp > 0.5 ? STAMP_ON : V(GX + 0.2, 1.5, 4),
-      ...moodAt(t, [[0, 'neutral'], [galT, 'sly'], [necT, 'neutral'], [peroT, 'worried'], [reqT - 0.3, 'angry'], [taxis3T, 'happy']]) };
+      ...moodAt(t, [[0, 'neutral'], [peroT, 'worried'], [galT, 'sly'], [reqT - 0.3, 'angry'], [taxis3T, 'happy']]) };
     p.handL = talk(t, GX, GZ, -1); p.wL = 0.6 * (1 - pointPoster) * (1 - cheer);
     p.handR = talk(t, GX, GZ, 1, 1.3); p.wR = 0.5;
     if (pointMap > 0.01) { p.handR = V(GX + 0.62, 1.55 + 0.03 * Math.sin(t * 6), GZ + 0.1); p.wR = pointMap; }
@@ -672,7 +687,7 @@ function poseDespacho(t) {
     P(sold[0], a, t, 7);
     if (t > out) dust(t, out, AX, AZ, -1);
     k.glyphAt(bang, heads.gal, 0, 0.62, popIn(t, reqT, taxis3T), 0.1 * Math.sin(t * 9));
-    k.glyphAt(xMark, tmp.set(OX - 1.55, 2.1, -1.9), 0, 0, popIn(t, alcT - 0.05, c[3] + 0.3), 0.08 * Math.sin(t * 5));
+    k.glyphAt(xMark, tmp.set(OX - 1.55, 2.1, -1.9), 0, 0, popIn(t, alcT - 0.05, galT), 0.08 * Math.sin(t * 5));
     k.glyphAt(qMark, heads.gal, 0.05, 0.62, popIn(t, peroT + 0.1, alcT - 0.05), 0.1 * Math.sin(t * 6));
     bill.visible = false; paid.visible = false;
   } else {
@@ -855,22 +870,21 @@ function poseMuseo(t) {
 
 // ---------- cámara ----------
 k.shots([
-  // PARÍS
-  { t: 0, pos: [PX + 0.8, 2.2, 10.5], look: [PX + 0.6, 4.0, -4] },
-  { t: paT - 0.1, pos: [PX - 0.3, 2.4, 7.5], look: [PX + 0.3, 5.2, -14] },
-  { t: solT - 0.05, pos: [PX + 1.4, 2.0, 6.4], look: [PX + 1.1, 1.3, 0.2] },
-  { t: enT - 0.05, pos: [PX + 1.1, 1.8, 4.7], look: [PX + 1.0, 1.45, 0.2] },
+  // PARÍS (el taxi llega, el taxímetro empieza a correr)
+  { t: 0, pos: [PX + 5.2, 1.7, 8.2], look: [PX + 4.9, 1.5, 0.2] },
+  { t: 1.0, glide: true, pos: [PX + 1.15, 1.85, 8.0], look: [PX + 1.15, 1.5, 0.2] },
+  { t: meterT0 - 0.45, cut: true, pos: [KX, 1.45, 5.2], look: [KX, 1.4, 0] },
+  { t: corr1T - 0.15, cut: true, pos: [PX + 0.7, 1.9, 7.4], look: [PX + 0.7, 1.4, 0.2] },
   // MAPA
   { t: c[1], pos: [MX + 0.2, 8.6, 1.2], look: [MX + 0.2, 0, -2.8], cut: true },
   { t: alemT - 0.1, pos: [MX + 0.5, 7.0, -1.0], look: [MX + 0.4, 0, -3.6] },
   { t: cercaT - 0.15, pos: [MX - 0.6, 3.8, 0.4], look: [MX - 0.7, 0, -2.5] },
+  { t: capT - 0.1, pos: [MX - 0.9, 2.0, 0.3], look: [MX - 0.72, 0.5, -2.4] },
   // DESPACHO
-  { t: c[2], pos: [OX, 1.9, 6.4], look: [OX, 1.5, -0.6], cut: true },
-  { t: galT - 0.05, pos: [GX + 0.1, 1.7, 3.3], look: [GX + 0.05, 1.55, -0.3] },
-  { t: necT, pos: [OX + 0.8, 1.9, 4.8], look: [OX + 0.85, 1.7, -1.0] },
-  { t: frenteT - 0.2, pos: [OX + 0.45, 1.95, 5.0], look: [OX + 0.5, 1.7, -0.8] },
-  { t: peroT - 0.05, pos: [OX - 0.9, 2.0, 4.4], look: [OX - 0.9, 1.8, -1.2] },
-  { t: reqT - 0.3, pos: [OX - 0.05, 1.7, 3.3], look: [OX - 0.08, 1.2, 0.1] },
+  { t: c[2], pos: [OX - 0.55, 2.0, 4.8], look: [OX - 0.55, 1.8, -1.2], cut: true },
+  { t: alcT + 0.55, pos: [GX + 0.1, 1.7, 3.3], look: [GX + 0.05, 1.55, -0.3] },
+  { t: ideaT - 0.1, pos: [GX + 0.1, 1.65, 2.5], look: [GX + 0.05, 1.6, -0.3] },
+  { t: reqT - 0.3, pos: [OX - 0.05, 1.8, 4.4], look: [OX - 0.08, 1.35, 0.1] },
   { t: taxis3T - 0.05, pos: [OX - 0.2, 1.85, 5.2], look: [OX - 0.1, 1.5, -0.6] },
   // INVÁLIDOS
   { t: c[4], pos: [IX + 0.6, 3.0, 11.5], look: [IX + 0.3, 3.0, -6] },
@@ -881,7 +895,9 @@ k.shots([
   { t: cuatroT - 0.1, pos: [IX + 1.5, 2.1, 5.8], look: [IX + 0.9, 1.5, 0.6] },
   { t: unoT - 0.05, pos: [IX + 0.9, 2.0, 5.4], look: [IX + 0.2, 1.5, 0.6] },
   { t: c[6], pos: [IX - 0.5, 1.9, 5.0], look: [IX - 0.1, 1.5, 0.7] },
+  { t: senT - 0.1, pos: [IX + 0.15, 1.75, 3.8], look: [IX - 0.05, 1.6, 0.7] },
   { t: jovT - 0.2, pos: [IX - 0.3, 2.1, 5.2], look: [IX + 0.1, 1.9, 0.7] },
+  { t: guerT - 0.1, pos: [IX - 0.4, 2.3, 5.8], look: [IX - 0.1, 1.9, 0.7] },
   // RUTA
   { t: c[7], pos: [RX - 5.0, 2.4, 6.6], look: [RX + 3.0, 1.0, -0.5], cut: true },
   { t: caravT, pos: [RX - 2.6, 1.5, 4.4], look: [RX + 0.6, 1.1, 0] },
@@ -900,8 +916,8 @@ k.shots([
   { t: marneT - 0.1, pos: [FX - 1.6, 1.6, 4.4], look: [FX - 1.75, 1.45, 0.4] },
   { t: pero9T - 0.1, pos: [FX + 2.6, 1.7, 5.2], look: [FX + 2.9, 1.2, 0.5] },
   { t: ganaronT - 0.05, pos: [FX + 2.75, 1.6, 3.5], look: [FX + 2.75, 1.45, 0.75] },
-  { t: c[10], pos: [FX + 0.6, 2.1, 9.0], look: [FX + 0.6, 1.4, -3] },
-  { t: cuat10T - 0.1, pos: [FX + 3.6, 1.9, 5.0], look: [FX + 3.8, 1.4, 0.5] },
+  { t: c[10], pos: [FX + 2.9, 2.0, 8.6], look: [FX + 2.9, 1.4, 0.4] },
+  { t: cuat10T - 0.1, pos: [FX + 3.4, 1.9, 6.8], look: [FX + 3.5, 1.4, 0.5] },
   { t: casiT - 0.1, pos: [FX - 0.2, 2.6, 7.6], look: [FX - 0.2, 1.7, -3.5] },
   { t: tren10T - 0.1, pos: [FX + 1.2, 2.0, 4.8], look: [FX + 0.6, 1.6, -3.5] },
   // MUSEO
@@ -910,21 +926,22 @@ k.shots([
   { t: decT - 0.05, pos: [UX - 1.2, 1.7, 3.4], look: [UX - 1.15, 1.5, 0.3] },
   { t: pero11T - 0.1, pos: [UX + 1.7, 2.3, 7.8], look: [UX + 1.7, 1.4, -0.5] },
   { t: leyT - 0.35, pos: [UX + 1.7, 1.9, 5.2], look: [UX + 1.7, 1.55, -0.3] },
+  { t: vezT - 0.1, pos: [UX + 1.7, 1.6, 3.9], look: [UX + 1.7, 1.3, -0.5] },
 ].map(s => s.t === c[9] || s.t === c[11] ? { ...s, cut: true } : s));
 
 // ---------- carteles ----------
 const above = v => () => tmp3.copy(v).setY(v.y + 0.4);
-tag({ text: '1914', big: true, off: BIG, from: 0.15, to: paT - 0.1 });
-tag({ text: 'París', at: () => tmp3.set(PX + 0.4, 9.5, -19), off: [-200, 120], from: paT, to: solT - 0.05 });
-tag({ text: 'Soldados', at: above(heads.a), off: [170, -300], from: solT, to: enT - 0.1 });
-tag({ text: '¡En taxi!', big: true, off: BIG, from: taxiT - 0.05, to: c[1] });
-tag({ text: 'Septiembre 1914', big: true, off: BIG, from: sepT, to: alemT - 0.1 });
-tag({ text: 'Ejército alemán', at: () => tmp3.copy(minis[0].g.position).setY(0.3), off: [180, -260], from: alemT, to: cercaT - 0.2 });
-tag({ text: '¡Cerca de París!', big: true, off: BIG, from: cercaT, to: c[2] });
-tag({ text: 'General Gallieni', at: above(heads.gal), off: [190, -320], from: galT, to: gobT + 0.3 });
-tag({ text: 'Gobernador de París', big: true, off: [540, 360], from: gobT, to: necT });
-tag({ text: 'Al frente', at: () => tmp3.set(WMAP.x - 0.1, WMAP.y + 0.3, -2.1), off: [-200, -300], from: frenteT - 0.1, to: peroT - 0.1 });
-tag({ text: 'Los trenes no alcanzan', big: true, off: [540, 330], from: alcT - 0.1, to: c[3] });
+tag({ text: '1914 · PARÍS', big: true, off: BIG, from: -0.5, to: taxiT + 0.15 });
+tag({ text: 'Miles de soldados', at: above(heads.a), off: [-40, -290], from: -0.5, to: taxiT - 0.1 });
+tag({ text: '¡Guerra… en taxi!', big: true, off: BIG, from: taxiT + 0.25, to: meterT0 - 0.1 });
+tag({ text: '¡Taxímetro corre!', big: true, off: BIG, from: meterT0, to: c[1] });
+tag({ text: 'Septiembre 1914', big: true, off: BIG, from: c[1] + 0.05, to: alemT - 0.1 });
+tag({ text: 'Ejército alemán', at: () => tmp3.copy(minis[0].g.position).setY(0.3), off: [180, -260], from: alemT, to: cercaT + 0.15 });
+tag({ text: '¡Cerca de París!', big: true, off: BIG, from: cercaT, to: capT - 0.05 });
+tag({ text: '¡París puede caer!', big: true, off: BIG, from: capT, to: c[2] });
+tag({ text: '¡Faltan trenes!', big: true, off: [540, 330], from: trenT, to: galT - 0.1 });
+tag({ text: 'General Gallieni', at: above(heads.gal), off: [190, -320], from: galT, to: ideaT - 0.1 });
+tag({ text: '¿Una idea loca?', big: true, off: BIG, from: ideaT, to: reqT - 0.2 });
 tag({ text: '¡Requisa!', big: true, off: BIG, from: reqT, to: taxis3T - 0.1 });
 tag({ text: 'Los taxis de París', big: true, off: BIG, from: taxis3T, to: c[4] });
 tag({ text: 'De noche', big: true, off: BIG, from: nocheT - 0.1, to: seisT - 0.1 });
@@ -932,9 +949,10 @@ tag({ text: '~600 taxis', big: true, off: BIG, from: seisT, to: renT - 0.1 });
 tag({ text: 'Renault AG', at: () => hero.root.localToWorld(tmp3.set(1.2, 1.0, 0)), off: [-200, -360], from: renT - 0.05, to: invT - 0.2 });
 tag({ text: 'Los Inválidos', at: () => tmp3.set(IX - 0.2, 9.2, -14), off: [220, 140], from: invT - 0.05, to: c[5] });
 tag({ text: '5 por taxi', big: true, off: BIG, from: cincoT, to: cuatroT - 0.1 });
-tag({ text: '4 atrás', at: () => seatPos(hero, 4, tmp3).setY(1.8), off: [180, -330], from: cuatroT, to: unoT - 0.1 });
-tag({ text: '1 adelante', at: () => seatPos(hero, 1, tmp3).setY(1.8), off: [-160, -330], from: unoT, to: c[6] });
-tag({ text: 'El chofer', at: above(heads.drv), off: [-200, -330], from: chofT - 0.1, to: c[6] + 0.1 });
+tag({ text: '4 atrás', at: () => seatPos(hero, 4, tmp3).setY(1.8), off: [-110, -500], from: cuatroT, to: unoT - 0.1 });
+tag({ text: '1 adelante', at: () => seatPos(hero, 1, tmp3).setY(1.8), off: [170, -480], from: unoT, to: c[6] });
+tag({ text: 'El chofer', at: above(heads.drv), off: [-260, -330], from: chofT - 0.1, to: c[6] + 0.1 });
+tag({ text: '¡Todavía más raro!', big: true, off: BIG, from: c[6] + 0.15, to: senT - 0.25 });
 tag({ text: 'De 55 a 65 años', big: true, off: [540, 330], from: senT - 0.1, to: jovT - 0.2 });
 tag({ text: 'Los jóvenes…', big: true, off: [540, 330], from: jovT, to: c[7] });
 tag({ text: '¡en la guerra!', big: true, off: [540, 430], from: guerT, to: c[7] });
@@ -945,34 +963,36 @@ tag({ text: 'El Estado paga', at: above(heads.clk), off: [-170, -320], from: est
 tag({ text: '~70.000 francos', big: true, off: BIG, from: setT, to: c[9] });
 tag({ text: '¡Retroceden!', at: above(heads.front), off: [170, -300], from: retT, to: marneT - 0.2 });
 tag({ text: 'Batalla del Marne', big: true, off: BIG, from: marneT - 0.1, to: pero9T - 0.1 });
-tag({ text: '¿Gracias a los taxis?', big: true, off: [540, 330], from: ganaronT - 0.1, to: c[10] });
+tag({ text: '¿Gracias a los taxis?', big: true, off: [540, 520], from: ganaronT - 0.1, to: c[10] });
 tag({ text: '~4.000 en taxi', big: true, off: BIG, from: cuat10T, to: casiT - 0.1 });
 tag({ text: 'Casi todos: en tren', big: true, off: BIG, from: casiT + 0.2, to: c[11] });
 tag({ text: 'Historiadores', at: above(heads.his), off: [200, -320], from: histT - 0.1, to: simbT - 0.1 });
 tag({ text: 'Más simbólico…', big: true, off: [540, 330], from: simbT, to: pero11T - 0.1 });
 tag({ text: '…que decisivo', big: true, off: [540, 430], from: decT, to: pero11T - 0.1 });
 tag({ text: 'Hoy, en el Museo del Ejército', at: () => tmp3.set(PED.x - 0.6, 2.2, PED.z), off: [-60, -330], from: pero11T + 0.1, to: leyT - 0.3 });
-tag({ text: '¡LEYENDA!', big: true, off: BIG, from: leyT - 0.1, to: END + 1 });
+tag({ text: '¡LEYENDA!', big: true, off: BIG, from: leyT - 0.1, to: vezT - 0.1 });
+tag({ text: '1914 · EN TAXI', big: true, off: BIG, from: vezT, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5); sfx(0.05, 'roll', 0.5);
-sfx(1.7, 'thud', 0.6);
-sfx(taxiT - 0.05, 'riser_to', 1); sfx(taxiT - 0.05, 'boom', 0.45);
-sfx(alemT - 0.4, 'roll', 0.4); sfx(cercaT, 'riser_to', 1); sfx(cercaT, 'boom', 0.4);
+sfx(1.5, 'thud', 0.6);
+sfx(taxiT - 0.05, 'boom', 0.45);
+sfx(meterT0, 'tap', 0.55); sfx(corr1T, 'tap', 0.55); sfx(corr1T + 0.35, 'roll', 0.45);
+sfx(alemT - 0.4, 'roll', 0.4); sfx(cercaT, 'boom', 0.4);
 sfx(alcT, 'pop', 0.6);
-sfx(reqT + 0.02, 'thud', 0.9); sfx(taxis3T, 'boom', 0.4);
+sfx(reqT, 'riser_to', 1); sfx(reqT, 'boom', 0.55); sfx(reqT + 0.02, 'thud', 0.9);
 sfx(c[4] + 0.1, 'roll', 0.5);
 BOARD.forEach(tb => sfx(tb, 'tap', 0.5));
 sfx(FLAG_DROP, 'clang', 0.4);
 sfx(senT + 0.15, 'puff', 0.5);
 sfx(c[7] + 0.05, 'roll', 0.6);
 sfx(metT, 'tap', 0.6); sfx(metT + 0.5, 'tap', 0.5); sfx(corrT, 'tap', 0.6); sfx(corrT + 0.4, 'tap', 0.5);
-sfx(pagaT, 'thud', 0.8); sfx(setT, 'riser_to', 1); sfx(setT, 'boom', 0.5);
+sfx(loT, 'riser_to', 1); sfx(loT, 'boom', 0.5); sfx(pagaT, 'thud', 0.8); sfx(setT, 'boom', 0.45);
 sfx(retT, 'puff', 0.4); sfx(marneT, 'boom', 0.4);
-sfx(ganaronT, 'riser_to', 0.8);
+sfx(ganaronT, 'boom', 0.35);
 sfx(c[10] + 0.1, 'roll', 0.7); sfx(casiT, 'clang', 0.4);
 sfx(simbT + 0.25, 'thud', 0.7);
-sfx(leyT - 0.1, 'riser_to', 1); sfx(leyT - 0.1, 'boom', 0.5);
+sfx(leyT - 0.1, 'boom', 0.5);
 
 // ---------- cuadro ----------
 k.follow(t => t < c[1] ? heads.a : t < c[2] ? P_PARIS : t < c[4] ? heads.gal : t < c[7] ? heads.a : t < T_OFF2 ? heads.drv : t < c[9] ? heads.clk : t < c[11] ? heads.drv : heads.his);

@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 22,
+  "titulo": "Por qué se arrugan los dedos en el agua",
+  "resumen": "por qué se arrugan los dedos en el agua: lo ordena el sistema nervioso, no el agua que entra",
+  "pregunta": "¿Cuánto tardan en arrugarse tus dedos?",
+  "fuente": "https://en.wikipedia.org/wiki/Wrinkle (sección sobre arrugas por agua) ; https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/ ; https://www.pbs.org/newshour/science/wrinkled-when-wet-accidental-or-adaptive ; https://www.popsci.com/science/why-do-fingers-wrinkle-in-water/ (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Por qué se arrugan los DEDOS en el agua… y no es por el agua",
+    "resumen": "Los dedos no se arrugan porque la piel absorba agua: lo ordena el sistema nervioso, que achica los vasos sanguíneos del dedo. Con un nervio dañado no pasa. Para qué sirve, si ayuda a agarrar mejor, sigue siendo una hipótesis."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera cifras (minutos, porcentajes de mejora de agarre) porque las fuentes no coinciden entre sí.",
+    "Lo del agarre es hipótesis: un experimento de 2013 vio mejora con objetos mojados, otro de 2014 no la encontró; el guion lo dice así.",
+    "Se simplifica: el agua entra por los conductos del sudor y altera el equilibrio de sales de la piel, y eso activa los nervios que achican los vasos."
+  ],
+  "tonos": ["tension", "intriga", "normal", "impacto", "tension", "intriga", "normal", "tension", "intriga", "remate"],
+  "frases": [
+    "Un chico se queda en la bañera. Y sus dedos se arrugan solos.",
+    "Pero no es el agua hinchando la piel. Y la prueba es una rareza.",
+    "Unos médicos miraron a pacientes con un nervio dañado. Y esos dedos no se arrugaban.",
+    "Las arrugas las ordena el sistema nervioso.",
+    "Los nervios achican los vasos sanguíneos del dedo, y la piel se pliega.",
+    "Pero ahí aparece lo más raro. ¿Para qué querría el cuerpo hacer eso?",
+    "Una hipótesis dice que son como las ranuras de un neumático, y ayudan a agarrar.",
+    "En un experimento, con dedos arrugados levantaban canicas mojadas más rápido.",
+    "Pero otro estudio no encontró ninguna mejora. Sigue siendo una hipótesis.",
+    "Y así, sin decidirlo, el chico sale del agua con dedos de pasas."
+  ]
+}

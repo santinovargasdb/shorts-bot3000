@@ -28,18 +28,23 @@ const skyTex = Object.fromEntries(Object.entries(SKIES).map(([key, s]) => [key, 
 // ---------------- tiempos ----------------
 const T = {
   colibri: at('colibri'), cien: at('cien'), solo: at('solo'), cielo: at('cielo'),
-  anos: at('anos', c[1]), aviones: at('aviones', c[1]), nazca1: at('nazca', c[1]), desde: at('desde', c[1]), aparecen: at('aparecen', c[1]), gigantes: at('gigantes', c[1]),
-  colibri2: at('colibri', c[2]), mono: at('mono', c[2]), espiral: at('espiral', c[2]), arana: at('arana', c[2]), cientos: at('cientos', c[2]), rectas: at('rectas', c[2]),
-  pueblo: at('pueblo', c[3]), hace: at('hace', c[3]),
-  estacas: at('estacas', c[4]), cuerdas: at('cuerdas', c[4]), sacan: at('sacan', c[4]), piedras: at('piedras', c[4]), oscuras: at('oscuras', c[4]), suelo: at('suelo', c[4]), claro: at('claro', c[4]),
-  llueve: at('llueve', c[5]), viento: at('viento', c[5]), siguen: at('siguen', c[5]),
-  maria: at('maria', c[6]), medir: at('medirlas', c[6]), barre: at('barre', c[6]), escoba: at('escoba', c[6]), cuida: at('cuida', c[6]), cincuenta: at('cincuenta', c[6]),
-  para: at('para', c[7]), nadie7: at('nadie', c[7]),
-  calendario: at('calendario', c[8]), rituales: at('rituales', c[8]), agua: at('agua', c[8]), caminos: at('caminos', c[8]),
-  extra: at('extraterrestres', c[9]), no9: at('no', c[9] + 0.5), grupo: at('grupo', c[9]), herramientas: at('herramientas', c[9]),
-  drones: at('drones', c[10]), artificial: at('artificial', c[10]), aparecen10: at('aparecen', c[10]), tres: at('trescientas', c[10]), nuevas: at('nuevas', c[10]),
-  cuantas: at('cuantas', c[11]), escondidas: at('escondidas', c[11]),
+  mono: at('mono', c[1]), arana: at('arana', c[1]), lineas: at('lineas', c[1]), rectas: at('rectas', c[1]),
+  quien: at('quien', c[2]), como3: at('como', c[2]), nadie3: at('nadie', c[2]), arriba3: at('arriba', c[2]),
+  anos: at('anos', c[3]), aviones: at('aviones', c[3]), nazca1: at('nazca', c[3]), desde: at('desde', c[3]), aparecen: at('aparecen', c[3]), gigantes: at('gigantes', c[3]),
+  pueblo: at('pueblo', c[4]), hace: at('hace', c[4]),
+  estacas: at('estacas', c[5]), cuerdas: at('cuerdas', c[5]), sacan: at('sacan', c[5]), piedras: at('piedras', c[5]), oscuras: at('oscuras', c[5]), suelo: at('suelo', c[5]), claro: at('claro', c[5]),
+  llueve: at('llueve', c[6]), viento: at('viento', c[6]), siguen: at('siguen', c[6]), raro: at('raro', c[6]),
+  maria: at('maria', c[7]), medir: at('mide', c[7]), barre: at('barre', c[7]), escoba: at('escoba', c[7]), cuida: at('cuida', c[7]), cincuenta: at('cincuenta', c[7]),
+  pero8: at('pero', c[8]), para: at('para', c[8]), nadie7: at('nadie', c[8]),
+  calendario: at('calendario', c[9]), rituales: at('rituales', c[9]), agua: at('agua', c[9]), caminos: at('caminos', c[9]),
+  extra: at('extraterrestres', c[10]), no9: at('no', c[10] + 0.5), grupo: at('grupo', c[10]), herramientas: at('herramientas', c[10]),
+  drones: at('drones', c[11]), artificial: at('artificial', c[11]), aparecen10: at('aparecen', c[11]), tres: at('trescientas', c[11]), nuevas: at('nuevas', c[11]),
+  voz11: at('en', c[11]), cuantas: at('cuantas', c[12]), escondidas: at('escondidas', c[12]),
 };
+// caminata de Reiche (entre "María Reiche" y "las barre")
+const RW0 = c[7] + 0.25, RW1 = T.barre - 0.15;
+// el avión vuela con su reloj propio: arranca al empezar la frase de los aviones
+const PSH = c[3] - 4.744;
 
 // ---------------- utilidades ----------------
 function canvasTex(w, h, paint) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
@@ -163,6 +168,7 @@ trap.rotation.x = -PI / 2; trap.position.set(AX - 25, 0.012, -14); trap.rotation
 const hidden = [[LLAMA, -8.5, 7.5], [ORCA, 8.5, -11], [HUMANO, -8.5, -10], [LLAMA, 8.5, 7], [HUMANO, 0.5, -13], [ORCA, -9.5, -1.5], [HUMANO, 9.5, -2], [LLAMA, 1, 9.5]]
   .map(([s, x, z], i) => { const f = makeGeo(s, 3.4, AX + x, z, { px: 256, lw: 12, op: 0 }); f.mesh.visible = false; return f; });
 const qHidden = Array.from({ length: 5 }, () => k.glyph('?', '#ffd23a', 2.2));
+const qF = Array.from({ length: 3 }, () => k.glyph('?', '#ffd23a', 2.4));
 // rocas y arbustos cerca de la llama (planos bajos)
 { const r = rng(5); for (let i = 0; i < 26; i++) { const s = 0.05 + r() * 0.12; const m = outlined(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), flat(r() < 0.5 ? 0x5a3322 : 0x6b3d27)), 0.01); m.position.set(AX + 1 + r() * 6, s * 0.6, 2.4 + r() * 4.5); m.rotation.set(r() * 3, r() * 3, 0); m.receiveShadow = true; scene.add(m); } }
 const shrubs = [];
@@ -218,7 +224,7 @@ const pilot = makeToon({ shirt: 0x7a4b2a, hair: 0x4a2c1a, detail: ['collar', 'bu
     e.add(outlined(new THREE.Mesh(new THREE.TorusGeometry(0.058, 0.022, 8, 18), flat(0xb08a3a)), 0.006));
     const gl = new THREE.Mesh(new THREE.CircleGeometry(0.05, 16), basic(0x9fd6ff)); gl.position.z = 0.005; e.add(gl); } }
 const PK = [[4.6, -13], [6.0, -8.2], [7.2, -6.0], [9.6, -4.9], [10.4, -3.8], [12.5, 2], [16, 14]];
-function planeX(t) { if (t <= PK[0][0]) return PK[0][1]; for (let i = 1; i < PK.length; i++) if (t <= PK[i][0]) return lerp(PK[i - 1][1], PK[i][1], (t - PK[i - 1][0]) / (PK[i][0] - PK[i - 1][0])); return 14 + (t - 16) * 3; }
+function planeX(t) { t -= PSH; if (t <= PK[0][0]) return PK[0][1]; for (let i = 1; i < PK.length; i++) if (t <= PK[i][0]) return lerp(PK[i - 1][1], PK[i][1], (t - PK[i - 1][0]) / (PK[i][0] - PK[i - 1][0])); return 14 + (t - 16) * 3; }
 const PY = 5, PZ = -4.5;
 const pilotHead = t => V(planeX(t) - 0.27, PY + 0.384, PZ);
 // nubes a la altura del avión que pasan rápido (dan sensación de vuelo)
@@ -355,7 +361,7 @@ surface(scene, pampa(5, 18, 18, { base: '#b87a4e' }), 56, 60, DX, 0.001, -6, tru
 horizon(DX, -26, [[-14, 12, 0x9a6a7a], [4, 15, 0xa87a80], [19, 12, 0x9a6a7a]]);
 for (const [x, y, z, s] of [[-4, 7, -14, 1.3], [5, 8.2, -15, 1.0], [10, 6.5, -13, 0.8]]) k.cloud(DX + x, y, z, s);
 const DPOP = [T.aparecen10 - 0.1, T.aparecen10 + 0.45, T.aparecen10 + 1.0];
-const droneX = t => t < T.artificial - 0.15 ? lerp(DX - 2.6, DX - 0.75, prog(t, c[10] + 0.3, T.drones + 0.2)) : lerp(DX - 0.75, DX + 3.4, lin(t, T.artificial - 0.15, c[11]));
+const droneX = t => t < T.artificial - 0.15 ? lerp(DX - 2.6, DX - 0.75, prog(t, c[11] + 0.3, T.drones + 0.2)) : lerp(DX - 0.75, DX + 3.4, lin(t, T.artificial - 0.15, c[12]));
 const newFigs = [[LLAMA, droneX(DPOP[0]), -0.5], [ORCA, droneX(DPOP[1]), -2.6], [HUMANO, droneX(DPOP[2]), -0.9]].map(([s, x, z]) => { const f = makeGeo(s, 1.6, x, z, { px: 256, lw: 12, op: 0.32 }); f.draw(1); return f; });
 const boxTex = canvasTex(256, 256, (g, W) => { g.strokeStyle = '#ffd23a'; g.lineWidth = 12; g.strokeRect(8, 8, W - 16, W - 16); g.fillStyle = '#ffd23a'; g.fillRect(8, 8, 92, 46); g.fillStyle = '#1e1428'; g.font = '800 38px Montserrat'; g.fillText('IA ✓', 16, 46); });
 const boxes = newFigs.map(f => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), new THREE.MeshBasicMaterial({ map: boxTex, transparent: true, depthWrite: false })); m.rotation.x = -PI / 2; m.position.set(f.x, 0.05, f.z); scene.add(m); return m; });
@@ -408,7 +414,7 @@ const camLook = (x, z = 0) => V(x + 0.2, 1.45, 9);
 const hits = (t, list, d = 0.3) => { for (const h of list) if (t > h - d && t < h) return Math.sin(PI / 2 * (t - h + d) / d); return 0; };
 
 function poseLlama(t) {
-  const on = t < c[1] + 0.2; llama.g.visible = on; if (!on) return;
+  const on = t < 0.95 || (t > T.solo - 0.3 && t < c[1] - 0.65); llama.g.visible = on; if (!on) return;
   const sur = T.colibri - 0.1;
   llama.g.rotation.y = -0.95 + 0.05 * Math.sin(t * 1.1);
   llama.g.position.y = hop(t, sur, 0.18, 0.45);
@@ -424,30 +430,30 @@ function poseLlama(t) {
 }
 
 function posePilot(t) {
-  const on = t >= 4.5 && t < 17; PL.visible = on; trail.forEach(m => { m.visible = false; }); if (!on) return;
+  const on = t >= c[3] - 0.2 && t < c[4]; PL.visible = on; trail.forEach(m => { m.visible = false; }); if (!on) return;
   const px = planeX(t);
   PL.position.set(px, PY + 0.12 * Math.sin(t * 1.7), PZ); PL.rotation.set(0.1 * Math.sin(t * 1.25), 0, 0.04 * Math.sin(t * 1.9) - (t > 12 ? 0.1 : 0));
   PL.updateMatrixWorld(true);
   prop.userData.blades.rotation.x = t * 41;
   trail.forEach((m, i) => { const u = ((t * 1.6 + i / trail.length) % 1); m.visible = true; PL.localToWorld(m.position.set(-1.9 - 2.2 * u, 0.1 + 0.15 * u, 0.05 * Math.sin(i))); m.scale.setScalar(0.5 + 1.6 * u); m.material.opacity = 0.7 * (1 - u); });
   const look = t < T.anos ? V(px + 3, PY, PZ + 2) : t < T.nazca1 - 0.1 ? camLook(px - 0.2) : t < T.gigantes - 0.15 ? V(px + 1.2, 0, PZ + 4.5) : t < T.gigantes + 0.5 ? V(px + 0.4, PY + 0.4, PZ + 9) : V(px + 1.5, 0, PZ + 4);
-  const point = t > T.gigantes - 0.1 && t < c[2] + 1.0;
+  const point = t > T.gigantes - 0.1 && t < c[4];
   if (point) PL.localToWorld(hv.set(0.15, 0.55, 0.55));
   pilot.pose(alive({ x: -0.45, y: -0.37, crouch: 1.6, z: 0, face: PI / 2, squash: breathe(t), look, blink: blinkAt(t, 0.2),
-    handL: point ? hv : null, wL: point ? win(t, T.gigantes - 0.1, c[2] + 1.0, 0.2) : 0, handR: null, wR: 0,
+    handL: point ? hv : null, wL: point ? win(t, T.gigantes - 0.1, c[4], 0.2) : 0, handR: null, wR: 0,
     y: -0.37 + hop(t, T.gigantes - 0.1, 0.12),
-    ...moodAt(t, [[0, 'happy'], [T.nazca1 - 0.2, 'neutral'], [T.aparecen - 0.1, 'surprised'], [c[2] + 0.4, 'happy']]) }, t, 1));
+    ...moodAt(t, [[0, 'happy'], [T.nazca1 - 0.2, 'neutral'], [T.aparecen - 0.1, 'surprised'], [T.gigantes + 0.4, 'happy']]) }, t, 1));
   pilot.head.getWorldPosition(head.p);
 }
 
 // ----- obra -----
-const CLR = T.claro - 0.35, upLook = (x, t) => t > T.claro - 0.6 && t < c[6] ? V(x, 6, 6.5) : camLook(x);
+const CLR = T.claro - 0.35, upLook = (x, t) => t > T.claro - 0.6 && t < c[7] ? V(x, 6, 6.5) : camLook(x);
 const zc = t => lerp(BEAK0, BEAK1, prog(t, T.sacan, CLR));
 const PICK = 0.8;
 function poseWorkers(t) {
-  const on = t >= c[3] - 0.2 && t < c[6]; [w1, w2, w3].forEach(w => { w.root.visible = on; }); model.visible = hammer.visible = on; flyStones.forEach(s => { s.visible = false; }); cordL.visible = cordR.visible = on;
+  const on = t >= c[4] - 0.2 && t < c[7]; [w1, w2, w3].forEach(w => { w.root.visible = on; }); model.visible = hammer.visible = on; flyStones.forEach(s => { s.visible = false; }); cordL.visible = cordR.visible = on;
   if (!on) return;
-  const leave = c[5] + 0.3;
+  const leave = c[6] + 0.3;
   // W1: clava la estaca del fondo, después trae la cuerda hasta la estaca de adelante
   { let p;
     const h1 = T.estacas - 0.02, h2 = T.estacas + 0.36, walk0 = T.cuerdas, walk1 = T.cuerdas + 1.3, x = NX - 0.6, zW = BEAK0 - 0.38;
@@ -470,7 +476,7 @@ function poseWorkers(t) {
   // W2: saca las piedras oscuras y las tira al montón
   { let p; const x = NX + 0.72;
     if (t < T.sacan - 0.2) p = { x, z: BEAK0 + 0.35, face: 0.25, look: t < T.estacas - 0.4 ? camLook(x) : head.w1, squash: breathe(t, 3), handL: talk(t, x, BEAK0 + 0.35, -1, 1), wL: t < T.estacas ? 0.7 : 0,
-      ...moodAt(t, [[0, 'happy'], [c[4], 'neutral']]) };
+      ...moodAt(t, [[0, 'happy'], [c[5], 'neutral']]) };
     else if (t < leave) {
       const u = ((t - T.sacan) / PICK) % 1, bend = 0.5 - 0.5 * Math.cos(2 * PI * Math.min(u / 0.7, 1)), z = Math.min(zc(t) + 0.3, BEAK1 + 0.3), working = t < CLR;
       p = { x, z, face: -0.15, crouch: working ? 0.8 * bend : 0, lean: working ? 0.12 * bend : 0, squash: breathe(t, 3),
@@ -501,16 +507,16 @@ function poseWorkers(t) {
 }
 
 // ----- María Reiche -----
-const reX = t => t < 28.9 ? RX + 2.05 : t < T.barre - 0.15 ? lerp(RX + 2.05, RX - 0.45, prog(t, 28.9, 30.5)) : lerp(RX - 0.45, RX + 0.35, prog(t, T.barre, c[7]));
+const reX = t => t < RW0 ? RX + 2.05 : t < T.barre - 0.15 ? lerp(RX + 2.05, RX - 0.45, prog(t, RW0, RW1)) : lerp(RX - 0.45, RX + 0.35, prog(t, T.barre, c[8]));
 function poseReiche(t) {
-  const on = t >= c[6] - 0.2 && t < c[8]; reiche.root.visible = reel.visible = tape.visible = stakeR.visible = on; broom.visible = broomStick.visible = false; if (!on) return;
-  const x = reX(t), z = 0.18, sweeping = t > T.barre - 0.15 && t < c[7] + 0.3, measuring = t < T.barre - 0.15;
+  const on = t >= c[7] - 0.2 && t < c[9]; reiche.root.visible = reel.visible = tape.visible = stakeR.visible = on; broom.visible = broomStick.visible = false; if (!on) return;
+  const x = reX(t), z = 0.18, sweeping = t > T.barre - 0.15 && t < c[8] + 0.3, measuring = t < T.barre - 0.15;
   let p;
   if (measuring) {
-    const walking = t > 28.9 && t < 30.5;
-    p = { x, z, face: lerp(0.35, -0.55, win(t, 28.85, 30.55, 0.25)), walk: win(t, 28.9, 30.6, 0.12), phase: -(x - RX) / 0.6, stride: 0.3, look: walking ? V(x - 0.7, 1.1, 4) : camLook(x),
+    const walking = t > RW0 && t < RW1;
+    p = { x, z, face: lerp(0.35, -0.55, win(t, RW0 - 0.05, RW1 + 0.05, 0.25)), walk: win(t, RW0, RW1 + 0.1, 0.12), phase: -(x - RX) / 0.6, stride: 0.3, look: walking ? V(x - 0.7, 1.1, 4) : camLook(x),
       handR: V(x + 0.3, 0.95, z + 0.35), wR: 1, handL: walking ? V(x + 0.38, 1.0, z + 0.3) : talk(t, x, z, -1, 2), wL: walking ? 0.6 : 0.8, squash: breathe(t, 2),
-      ...moodAt(t, [[0, 'happy'], [T.medir - 0.3, 'neutral'], [30.5, 'happy']]) };
+      ...moodAt(t, [[0, 'happy'], [T.medir - 0.3, 'neutral'], [RW1, 'happy']]) };
   } else if (sweeping) {
     const sw = Math.sin((t - T.barre) * 6.5), bx = x + 0.15 + 0.28 * sw;
     p = { x, z, face: 0.25 + 0.1 * sw, lean: 0.12, squash: breathe(t, 2), look: t < T.cuida - 0.2 ? V(bx, 0.75, 3) : camLook(x),
@@ -519,46 +525,46 @@ function poseReiche(t) {
     broomStick.visible = broom.visible = true;
     tmp.set(x + 0.08 + 0.08 * sw, 0.98, z + 0.32); tmp2.set(bx, 0.16, 0.62);
     between(broomStick, tmp, tmp2); broom.position.copy(tmp2).setY(0.13); broom.rotation.z = -0.5 * sw; broom.rotation.x = 0.3;
-    if (t < c[7]) { const n = Math.floor((t - T.barre) / 0.48), t0 = T.barre + n * 0.48; (n % 2 ? dustA : dustB)(t, t0, bx, 0.62, sw > 0 ? 1 : -1, 0.05); }
+    if (t < c[8]) { const n = Math.floor((t - T.barre) / 0.48), t0 = T.barre + n * 0.48; (n % 2 ? dustA : dustB)(t, t0, bx, 0.62, sw > 0 ? 1 : -1, 0.05); }
   } else {
     p = { x, z, face: 0.3, squash: breathe(t, 2), look: t < T.nadie7 - 0.3 ? V(RX + 3.4, 0, -5.2) : camLook(x), tilt: 0.15,
-      handR: V(x + 0.22, 1.72, z + 0.1), wR: win(t, c[7] + 0.3, END, 0.3), handL: V(x - 0.3, 0.9, z + 0.3), wL: 0.6,
-      ...moodAt(t, [[0, 'happy'], [c[7] + 0.2, 'worried'], [T.nadie7, 'surprised'], [T.nadie7 + 0.5, 'worried']]) };
+      handR: V(x + 0.22, 1.72, z + 0.1), wR: win(t, c[8] + 0.3, END, 0.3), handL: V(x - 0.3, 0.9, z + 0.3), wL: 0.6,
+      ...moodAt(t, [[0, 'happy'], [c[8] + 0.2, 'worried'], [T.nadie7, 'surprised'], [T.nadie7 + 0.5, 'worried']]) };
     broomStick.visible = broom.visible = true; tmp.set(x - 0.3, 0.95, z + 0.32); tmp2.set(x - 0.42, 0.16, z + 0.5); between(broomStick, tmp, tmp2); broom.position.copy(tmp2).setY(0.13); broom.rotation.set(0.2, 0, 0.15);
   }
   reiche.pose(alive({ blink: blinkAt(t, 0.9), ...p }, t, 3)); reiche.head.getWorldPosition(head.r);
   reicheHair.color.copy(HAIR0).lerp(HAIR1, prog(t, T.cuida - 0.1, T.cincuenta + 0.6));
   // cinta métrica: de la estaca a la mano (o tirada en el piso cuando barre)
   stakeTop(stakeR, tmp); tmp.y = 0.05;
-  if (measuring) { reiche.hand(1, reel.position); reel.rotation.set(0, 0.3, t * (t > 28.9 && t < 30.5 ? 8 : 0)); between(tape, tmp, reel.position, XAX); tape.material.map.repeat.set(Math.max(tape.scale.x, 0.1) * 2, 1); }
+  if (measuring) { reiche.hand(1, reel.position); reel.rotation.set(0, 0.3, t * (t > RW0 && t < RW1 ? 8 : 0)); between(tape, tmp, reel.position, XAX); tape.material.map.repeat.set(Math.max(tape.scale.x, 0.1) * 2, 1); }
   else { reel.position.set(RX - 0.35, 0.08, 0.66); reel.rotation.set(PI / 2, 0, 0); between(tape, tmp, reel.position, XAX); tape.material.map.repeat.set(tape.scale.x * 2, 1); }
 }
 
 // ----- noche -----
-const procZ = t => lerp(-7.5, -1.55, prog(t, T.caminos - 0.35, c[9] + 0.5));
+const procZ = t => lerp(-7.5, -1.55, prog(t, T.caminos - 0.35, c[10] + 0.5));
 function poseNight(t) {
-  const on = t >= c[8] - 0.2 && t < c[10]; [astro, priest, pa, pb].forEach(w => { w.root.visible = on; }); pot.visible = on; ufo.visible = false; hammerT.visible = false; cordT.visible = false; stakesT.forEach(s => { s.visible = false; });
+  const on = t >= c[9] - 0.2 && t < c[11]; [astro, priest, pa, pb].forEach(w => { w.root.visible = on; }); pot.visible = on; ufo.visible = false; hammerT.visible = false; cordT.visible = false; stakesT.forEach(s => { s.visible = false; });
   if (!on) return;
   // astrónomo: señala la línea que va al sol
   { const x = TX - 1.25, z = 0.6, pointing = t > T.calendario - 0.3 && t < T.rituales;
     astro.pose(alive({ x, z, face: 0.35, squash: breathe(t, 1), y: hop(t, T.calendario - 0.25, 0.12),
-      look: t > c[9] && t < T.grupo ? V(TX - 0.6, 3.6, -0.2) : t > T.grupo ? V(TX - 0.3, 0.6, 0.2) : camLook(x),
-      handR: pointing ? V(x + 0.45, 1.5, z - 0.3) : t > c[9] && t < T.grupo ? V(x + 0.3, 1.5, z + 0.2) : talk(t, x, z, 1, 1), wR: pointing ? 1 : 0.7, handL: t > T.extra && t < T.no9 ? V(x - 0.25, 1.48, z + 0.25) : null, wL: t > T.extra && t < T.no9 ? 1 : 0,
-      blink: blinkAt(t, 0.4), ...moodAt(t, [[0, 'happy'], [T.rituales, 'neutral'], [c[9], 'surprised'], [T.grupo, 'happy']]) }, t, 2));
+      look: t > c[10] && t < T.grupo ? V(TX - 0.6, 3.6, -0.2) : t > T.grupo ? V(TX - 0.3, 0.6, 0.2) : camLook(x),
+      handR: pointing ? V(x + 0.45, 1.5, z - 0.3) : t > c[10] && t < T.grupo ? V(x + 0.3, 1.5, z + 0.2) : talk(t, x, z, 1, 1), wR: pointing ? 1 : 0.7, handL: t > T.extra && t < T.no9 ? V(x - 0.25, 1.48, z + 0.25) : null, wL: t > T.extra && t < T.no9 ? 1 : 0,
+      blink: blinkAt(t, 0.4), ...moodAt(t, [[0, 'happy'], [T.rituales, 'neutral'], [c[10], 'surprised'], [T.grupo, 'happy']]) }, t, 2));
     astro.head.getWorldPosition(head.a); }
   // sacerdote: levanta la vasija para pedir agua
   { const x = TX + 1.35, z = 0.5, raise = prog(t, T.rituales - 0.15, T.rituales + 0.3) * (1 - prog(t, T.caminos + 0.4, T.caminos + 0.8));
-    priest.pose(alive({ x, z, face: -0.35, squash: breathe(t, 4), look: raise > 0.5 ? V(x - 0.3, 2.6, z + 2.5) : t > c[9] && t < T.grupo ? V(TX + 0.6, 3.6, -0.3) : camLook(x - 0.4),
+    priest.pose(alive({ x, z, face: -0.35, squash: breathe(t, 4), look: raise > 0.5 ? V(x - 0.3, 2.6, z + 2.5) : t > c[10] && t < T.grupo ? V(TX + 0.6, 3.6, -0.3) : camLook(x - 0.4),
       handL: V(x + lerp(-0.16, 0.3, raise), lerp(0.8, 1.85, raise), z + 0.3), handR: V(x + lerp(0.16, 0.58, raise), lerp(0.8, 1.75, raise), z + 0.3), wL: 1, wR: 1,
-      blink: blinkAt(t, 1.4), ...moodAt(t, [[0, 'neutral'], [T.rituales, 'happy'], [c[9], 'surprised'], [T.no9 + 0.2, 'happy']]) }, t, 5));
+      blink: blinkAt(t, 1.4), ...moodAt(t, [[0, 'neutral'], [T.rituales, 'happy'], [c[10], 'surprised'], [T.no9 + 0.2, 'happy']]) }, t, 5));
     priest.head.getWorldPosition(head.pr); priest.hand(0, tmp); priest.hand(1, tmp2); pot.position.copy(tmp).lerp(tmp2, 0.5).add(tmp3.set(0, 0.12, 0.05)); pot.rotation.z = 0.08 * Math.sin(t * 3); }
   // procesión por la línea; después clavan estacas y tiran la cuerda
   const staking = t > T.grupo - 0.2;
   [[pa, TX - 0.62, 0], [pb, TX + 0.62, 1]].forEach(([w, x, i]) => {
     let p;
-    if (!staking) { const z = procZ(t) - i * 0.05, moving = t > T.caminos - 0.35 && t < c[9] + 0.55;
-      p = { x, z, face: 0, walk: moving ? win(t, T.caminos - 0.35, c[9] + 0.6, 0.12) : 0, phase: (z + 7.5) / 0.9, look: t > c[9] ? V(x, 3.6, -0.9) : V(x, 1.4, 9), squash: breathe(t, 6 + i),
-        handL: V(x - 0.12, 1.0, z + 0.3), handR: V(x + 0.12, 1.0, z + 0.3), wL: 0.8, wR: 0.8, ...moodAt(t, [[0, 'neutral'], [c[9] + 0.1, 'surprised'], [T.no9 + 0.2, 'neutral']]) };
+    if (!staking) { const z = procZ(t) - i * 0.05, moving = t > T.caminos - 0.35 && t < c[10] + 0.55;
+      p = { x, z, face: 0, walk: moving ? win(t, T.caminos - 0.35, c[10] + 0.6, 0.12) : 0, phase: (z + 7.5) / 0.9, look: t > c[10] ? V(x, 3.6, -0.9) : V(x, 1.4, 9), squash: breathe(t, 6 + i),
+        handL: V(x - 0.12, 1.0, z + 0.3), handR: V(x + 0.12, 1.0, z + 0.3), wL: 0.8, wR: 0.8, ...moodAt(t, [[0, 'neutral'], [c[10] + 0.1, 'surprised'], [T.no9 + 0.2, 'neutral']]) };
     } else {
       const sx = i ? TX + 0.9 : TX - 0.9, r = i ? 0 : hits(t, [T.grupo + 0.3, T.grupo + 0.7, T.herramientas + 0.3]);
       p = { x, z: -1.55, face: i ? -0.45 : 0.45, crouch: 0.6, lean: 0.15, squash: breathe(t, 6 + i), look: i ? V(TX - 0.3, 0.55, 0.2) : V(sx + 0.2, 0.55, 0.1),
@@ -579,7 +585,7 @@ function poseNight(t) {
 
 // ----- 2024 -----
 function pose2024(t) {
-  const on = t >= c[10] - 0.2 && t < c[11]; scientist.root.visible = drone.visible = remote.visible = on; if (!on) return;
+  const on = t >= c[11] - 0.2 && t < c[12]; scientist.root.visible = drone.visible = remote.visible = on; if (!on) return;
   const x = DX - 0.95, z = 0.6, dx = droneX(t);
   drone.position.set(dx, 2.25 + 0.08 * Math.sin(t * 2.3), lerp(1.4, -1.35, prog(t, T.artificial - 0.2, T.aparecen10 - 0.3))); drone.rotation.set(0.06 * Math.sin(t * 1.7), 0, -0.12 + 0.04 * Math.sin(t * 2.1));
   rotors.forEach((r, i) => { r.rotation.y = t * (30 + i * 3); });
@@ -599,7 +605,7 @@ function pose2024(t) {
 // =====================================================================================
 // CUADRO
 // =====================================================================================
-const SEC = t => t < c[3] ? 'A' : t < c[6] ? 'N' : t < c[8] ? 'R' : t < c[10] ? 'T' : t < c[11] ? 'D' : 'A';
+const SEC = t => t < c[4] ? 'A' : t < c[7] ? 'N' : t < c[9] ? 'R' : t < c[11] ? 'T' : t < c[12] ? 'D' : 'A';
 const LIGHT = { A: [0xffd2a0, 1.5, 1.5], N: [0xffc890, 1.6, 1.45], R: [0xffb080, 1.5, 1.4], T: [0x8a96ff, 0.75, 1.05], D: [0xfff0d6, 1.8, 1.6] };
 let counterTag = null;
 function frame(t) {
@@ -609,40 +615,41 @@ function frame(t) {
     f.fo.scale.set(1, fl, 1); f.fi.scale.set(1, 0.9 + 0.2 * Math.sin(t * 23 + f.k), 1); f.g.rotation.z = 0.06 * Math.sin(t * 7 + f.k); f.gl.material.opacity = 0.45 + 0.15 * fl; if (f.pl) f.pl.intensity = f.base * fl; });
   stars.forEach(s => s.scale.setScalar((0.7 + 0.3 * Math.sin(t * 3 + s.userData.tw)) * (0.4 + 0.6 * prog(t, T.calendario + 0.5, T.calendario + 1.5))));
   // ---- aire: figuras que se dibujan ----
-  colibri.draw(prog(t, 0.15, 4.3));
-  mono.draw(prog(t, T.mono - 0.35, T.espiral + 0.2)); arana.draw(prog(t, T.arana - 0.3, T.arana + 0.4));
-  const glowC = 1 + 0.45 * win(t, T.aparecen - 0.1, T.colibri2 + 0.7, 0.2) * (0.6 + 0.4 * Math.sin(t * 9)); colibri.mat.color.setScalar(glowC);
-  lines.forEach((l, i) => l.set(t < c[11] ? prog(t, T.cientos - 0.1 + i * 0.18, T.rectas + 0.6 + i * 0.18) : 1));
-  trap.visible = t > T.rectas || t > c[11]; trap.scale.setScalar(Math.max(back(lin(t, T.rectas + 0.2, T.rectas + 0.6)), 0.001));
+  colibri.draw(prog(t, -4.5, 3.7));
+  mono.draw(prog(t, T.mono - 0.4, T.mono + 0.6)); arana.draw(prog(t, T.arana - 0.3, T.arana + 0.5));
+  const glowC = 1 + 0.45 * win(t, T.aparecen - 0.1, c[4], 0.2) * (0.6 + 0.4 * Math.sin(t * 9)); colibri.mat.color.setScalar(glowC);
+  lines.forEach((l, i) => l.set(t < c[12] ? prog(t, T.lineas - 0.1 + i * 0.14, T.rectas + 0.55 + i * 0.14) : 1));
+  trap.visible = t > T.rectas || t > c[12]; trap.scale.setScalar(Math.max(back(lin(t, T.rectas + 0.2, T.rectas + 0.6)), 0.001));
   // chispa en la punta del trazo
-  const drawing = t < 4.3 ? colibri : t > T.mono - 0.35 && t < T.espiral + 0.2 ? mono : t > T.arana - 0.3 && t < T.arana + 0.4 ? arana : null;
-  if (drawing && t > 0.15) { drawing.tipW(tmp); k.glyphAt(drawing === colibri && t < 2.6 ? sparkle : sparkle2, tmp, 0, 0.25, 0.8 + 0.3 * Math.sin(t * 20), t * 5); (drawing === colibri && t < 2.6 ? sparkle2 : sparkle).visible = false; }
+  const drawing = t < 3.7 ? colibri : t > T.mono - 0.4 && t < T.mono + 0.6 ? mono : t > T.arana - 0.3 && t < T.arana + 0.5 ? arana : null;
+  if (drawing && t > 0.02) { drawing.tipW(tmp); k.glyphAt(drawing === colibri && t < 2.6 ? sparkle : sparkle2, tmp, 0, 0.25, 0.8 + 0.3 * Math.sin(t * 20), t * 5); (drawing === colibri && t < 2.6 ? sparkle2 : sparkle).visible = false; }
   else { sparkle.visible = sparkle2.visible = false; }
-  wisps.forEach((w, i) => { const u = ((t * 2.2 + i * 6) % 26); w.position.x = AX + 12 - u; w.position.y = w.userData.y; w.visible = t > 4.5 && t < c[3]; });
+  wisps.forEach((w, i) => { const u = ((t * 2.2 + i * 6) % 26); w.position.x = AX + 12 - u; w.position.y = w.userData.y; w.visible = t > c[3] - 0.2 && t < c[4]; });
   shrubs.forEach((s, i) => { s.rotation.z = 0.04 * Math.sin(t * 1.6 + i); });
   // figuras escondidas del final
-  hidden.forEach((f, i) => { f.mesh.visible = t > c[11]; const u = prog(t, c[11] + 0.2 + i * 0.18, c[11] + 1.3 + i * 0.18); f.mat.opacity = 0.85 * Math.min(1, u * 3); f.draw(u); });
-  qHidden.forEach((q, i) => { const f = hidden[i]; k.glyphAt(q, tmp.set(f.x, 1.2 + 0.2 * Math.sin(t * 3 + i), f.z), 0, 0, t > c[11] ? popIn(t, T.cuantas - 0.2 + i * 0.12, END + 3) : 0, 0.2 * Math.sin(t * 2 + i)); });
+  hidden.forEach((f, i) => { f.mesh.visible = t > c[12]; const u = prog(t, c[12] + 0.2 + i * 0.18, c[12] + 1.3 + i * 0.18); f.mat.opacity = 0.85 * Math.min(1, u * 3); f.draw(u); });
+  qHidden.forEach((q, i) => { const f = hidden[i]; k.glyphAt(q, tmp.set(f.x, 1.2 + 0.2 * Math.sin(t * 3 + i), f.z), 0, 0, t > c[12] ? popIn(t, T.cuantas - 0.2 + i * 0.12, END + 3) : 0, 0.2 * Math.sin(t * 2 + i)); });
+  qF.forEach((q, i) => k.glyphAt(q, tmp.set(AX + [0, -14, 12.5][i], 0.6, [-3.2, -5, -4][i]), 0, 0.4 * Math.sin(t * 3 + i), t >= T.como3 && t < c[3] ? popIn(t, T.como3 + 0.05 + i * 0.2, c[3]) : 0, 0.15 * Math.sin(t * 2 + i)));
   // ---- obra: el sol sube rápido (pasa el tiempo) ----
-  sunN.position.y = lerp(0.9, 1.6, prog(t, c[3], c[5])) + 6 * prog(t, c[5], c[6]); sunN.position.x = NX + 4 - 3 * prog(t, c[5], c[6]);
-  cloudN.position.x = NX - 9 + 18 * prog(t, c[5] - 0.2, c[6]) + 0.2 * t;
+  sunN.position.y = lerp(0.9, 1.6, prog(t, c[4], c[6])) + 6 * prog(t, c[6], c[7]); sunN.position.x = NX + 4 - 3 * prog(t, c[6], c[7]);
+  cloudN.position.x = NX - 9 + 18 * prog(t, c[6] - 0.2, c[7]) + 0.2 * t;
   // ---- Reiche: el sol baja ----
-  sunR.position.y = lerp(2.4, 0.6, prog(t, c[6], c[8]));
+  sunR.position.y = lerp(2.4, 0.6, prog(t, c[7], c[9]));
   // ---- noche: el sol se pone justo al final de la línea; nube y lluvia ----
   sunT.position.y = lerp(2.8, -1.0, prog(t, T.calendario - 0.3, T.calendario + 1.6));
   const rc = t > T.agua - 0.15 && t < T.caminos ? popIn(t, T.agua - 0.15, T.caminos) : 0; rainCloud.visible = rc > 0.01; rainCloud.scale.setScalar(Math.max(rc, 0.001) * 0.9); rainCloud.position.x = TX + 1.65 + 0.1 * Math.sin(t * 2);
   drops.forEach((d, i) => { const u = (t * 1.6 + i / drops.length) % 1; d.visible = rc > 0.5 && t > T.agua - 0.2; d.position.set(TX + 1.65 + ((i * 37) % 14 - 7) * 0.08, 2.7 - 0.8 * u, -0.3 + ((i * 17) % 5 - 2) * 0.08); });
   // ---- signos ----
-  k.glyphAt(bang, head.p, 0.3, 0.12, t >= T.aparecen - 0.2 && t < c[2] ? popIn(t, T.aparecen - 0.1, c[2]) : 0, 0.1 * Math.sin(t * 8));
-  const qAt = t < c[1] ? tmp2.copy(head.l).add(tmp3.set(-0.15, 0.1, 0)) : t < c[8] ? head.r : head.a;
-  const qOn = (t < c[1] ? popIn(t, T.colibri, T.solo) : 0) + (t >= c[7] && t < c[8] ? popIn(t, T.para - 0.1, c[8]) : 0);
-  const ql = t < c[1], qr = t > T.nadie7 - 0.15 && t < c[8];
+  k.glyphAt(bang, head.p, 0.3, 0.12, t >= T.aparecen - 0.2 && t < c[4] ? popIn(t, T.aparecen - 0.1, c[4]) : 0, 0.1 * Math.sin(t * 8));
+  const qAt = t < c[1] ? tmp2.copy(head.l).add(tmp3.set(-0.15, 0.1, 0)) : t < c[9] ? head.r : head.a;
+  const qOn = (t < c[1] ? popIn(t, T.solo, c[1]) : 0) + (t >= c[8] && t < c[9] ? popIn(t, T.para - 0.1, c[9]) : 0);
+  const ql = t < c[1], qr = t > T.nadie7 - 0.15 && t < c[9];
   qMarks.forEach((m, i) => k.glyphAt(m, qAt, ql ? [-0.38, 0.4, 0][i] : [-0.42, 0, 0.42][i] * (qr ? 0.72 : 1), (ql ? [0.02, 0.12, 0][i] : (qr ? 0.4 : 0.5) + [0, 0.08, 0][i]) + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0) * (ql ? (i < 2 ? 0.5 : 0) : qr ? 0.6 : 1), 0.15 * Math.sin(t * 4 + i)));
   k.glyphAt(xMark, ufo.position, 0, 0, t > T.no9 - 0.1 && t < T.no9 + 0.9 ? popIn(t, T.no9 - 0.1, T.no9 + 0.9) : 0, -0.1);
   sparks.forEach((m, i) => { let on = 0, base = tmp;
-    if (t > T.claro - 0.2 && t < c[5]) { on = popIn(t, T.claro - 0.1, c[5]); base.set(NX + [-0.2, 0.2, 0, -0.15, 0.15, 0][i], 0.25, lerp(BEAK0, BEAK1, i / 5)); }
-    else if (t > T.tres - 0.1 && t < c[11]) { on = 0.6 * popIn(t, T.tres - 0.1, c[11]); base.copy(head.s).add(tmp3.set([-0.45, 0.45, -0.38, 0.4, 0, 0.1][i], [0.4, 0.42, -0.1, -0.15, 0.62, 0.7][i], 0)); }
-    else if (t > T.cuida && t < c[7]) { on = 0.45 * popIn(t, T.cincuenta - 0.2, c[7]); base.copy(head.r).add(tmp3.set([-0.25, 0.25, -0.18, 0.2, -0.27, 0.27][i], [-0.3, -0.28, -0.44, -0.42, -0.36, -0.34][i], 0)); }
+    if (t > T.claro - 0.2 && t < c[6]) { on = popIn(t, T.claro - 0.1, c[6]); base.set(NX + [-0.2, 0.2, 0, -0.15, 0.15, 0][i], 0.25, lerp(BEAK0, BEAK1, i / 5)); }
+    else if (t > T.tres - 0.1 && t < c[12]) { on = 0.6 * popIn(t, T.tres - 0.1, c[12]); base.copy(head.s).add(tmp3.set([-0.45, 0.45, -0.38, 0.4, 0, 0.1][i], [0.4, 0.42, -0.1, -0.15, 0.62, 0.7][i], 0)); }
+    else if (t > T.cuida && t < c[8]) { on = 0.45 * popIn(t, T.cincuenta - 0.2, c[8]); base.copy(head.r).add(tmp3.set([-0.25, 0.25, -0.18, 0.2, -0.27, 0.27][i], [-0.3, -0.28, -0.44, -0.42, -0.36, -0.34][i], 0)); }
     k.glyphAt(m, base, 0, 0, on * (0.4 + 0.25 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
   puffN(t, stakeTime(t), NX - 0.3, BEAK0 - 0.1, 1); puffT(t, T.grupo + 0.3, TX - 0.9, -0.95, 1); puffL(t, T.colibri - 0.1 + 0.45, llama.g.position.x, llama.g.position.z, -1);
   if (counterTag) { const n = Math.round(303 * prog(t, T.tres - 0.1, T.nuevas)); counterTag.el.textContent = `${n} figuras nuevas`; }
@@ -656,106 +663,116 @@ const pX = t => planeX(t), ph = t => pilotHead(t);
 const mid = (a, b) => planeX((a + b) / 2);
 const rx = t => reX(t);
 k.shots([
-  // la llama ve pasar el trazo; después la cámara sube y se ve el colibrí entero
-  { t: 0, pos: [AX + 4.1, 1.0, 9.6], look: [AX + 1.4, 1.35, 3.0] },
-  { t: T.colibri - 0.15, pos: [AX + 3.4, 1.6, 7.0], look: [AX + 2.5, 1.65, 4.2] },
-  { t: T.solo - 0.15, pos: [AX + 3.4, 2.2, 10.2], look: [AX + 1.0, 0.8, 2.0] },
-  { t: c[1] - 0.15, pos: [AX + 0.6, 21, 14.5], look: [AX, 0, -1.6], glide: true },
+  // cuadro 0: el colibrí gigante dibujándose visto desde el aire; zooms de un tirón; la llama lo mira; sube
+  { t: 0, pos: [AX + 0.5, 18, 12.5], look: [AX, 0, -1.6] },
+  { t: 0.9, pos: [AX - 3.2, 6.5, 3.2], look: [AX - 3.0, 0, -3.0] },
+  { t: 1.75, pos: [AX + 2, 6, 0], look: [AX, 0, -4] },
+  { t: T.solo - 0.15, pos: [AX + 3.6, 2.2, 10.2], look: [AX + 1.9, 0.9, 2.0] },
+  { t: c[1] - 0.7, pos: [AX + 0.6, 21, 14.5], look: [AX, 0, -1.6] },
+  // no está solo: mono, araña, líneas
+  { t: c[1] + 0.55, pos: [AX + 4, 15, 10], look: [AX + 1, 0, -2] },
+  { t: T.mono - 0.4, pos: [AX - 15.2, 18, 6.5], look: [AX - 15.2, 0, -6.3] },
+  { t: T.arana - 0.3, pos: [AX + 12.5, 18, 8.5], look: [AX + 12.5, 0, -4.2] },
+  { t: T.lineas - 0.1, pos: [AX + 2, 36, 22], look: [AX, 0, -7] },
+  { t: T.rectas + 0.2, pos: [AX + 9, 3.2, 7], look: [AX - 8, 0, -14] },
+  // ¿quién?, ¿cómo?
+  { t: c[2], pos: [AX + 7, 9, 8], look: [AX + 1, 0, -3] },
+  { t: T.como3 - 0.1, pos: [AX + 1, 26, 17], look: [AX, 0, -3] },
+  { t: c[3] - 0.15, pos: [AX, 34, 24], look: [AX, 0, -2], glide: true },
   // el avioncito
-  { t: c[1] + 0.25, pos: [AX - 5.5, 7.6, 3.5], look: [AX - 9, 5, -4.5] },
+  { t: c[3] + 0.05, pos: [AX - 7.5, 7.6, 3.5], look: [AX - 11.5, 5, -4.5] },
   { t: T.aviones - 0.1, pos: [pX(T.aviones - 0.1) + 1.4, 5.6, PZ + 3.4], look: [pX(T.aviones - 0.1) - 0.2, PY, PZ] },
   { t: T.nazca1 - 0.15, pos: [pX(T.nazca1 - 0.15) + 1.4, 5.6, PZ + 3.4], look: [pX(T.nazca1 - 0.15) - 0.2, PY, PZ], glide: true },
   { t: T.nazca1 - 0.1, pos: [pX(T.nazca1 - 0.1) + 0.5, PY + 0.75, PZ + 1.9], look: [pX(T.nazca1 - 0.1) - 0.27, PY + 0.4, PZ] },
   { t: T.desde - 0.15, pos: [pX(T.desde - 0.15) + 0.5, PY + 0.75, PZ + 1.9], look: [pX(T.desde - 0.15) - 0.27, PY + 0.4, PZ], glide: true },
   { t: T.desde - 0.1, pos: [AX - 2.2, 16, 10], look: [AX - 1.6, 0.5, -2.5] },
   { t: T.gigantes - 0.15, pos: [pX(T.gigantes - 0.15) + 0.5, PY + 0.7, PZ + 1.8], look: [pX(T.gigantes - 0.15) - 0.2, PY + 0.35, PZ] },
-  { t: c[2] - 0.05, pos: [pX(c[2] - 0.05) + 0.5, PY + 0.7, PZ + 1.8], look: [pX(c[2] - 0.05) - 0.2, PY + 0.35, PZ], glide: true },
-  // colibrí, mono, araña, líneas
-  { t: c[2], pos: [AX + 0.5, 20, 13.5], look: [AX, 0, -1.6] },
-  { t: T.mono - 0.4, pos: [AX - 15.2, 18, 6.5], look: [AX - 15.2, 0, -6.3] },
-  { t: T.arana - 0.35, pos: [AX - 13.9, 28, 14.5], look: [AX - 13.9, 0, -5.4], glide: true },
-  { t: T.arana - 0.3, pos: [AX + 12.5, 18, 8.5], look: [AX + 12.5, 0, -4.2] },
-  { t: T.cientos - 0.1, pos: [AX + 2, 36, 22], look: [AX, 0, -7] },
-  { t: T.rectas + 0.35, pos: [AX + 9, 3.2, 7], look: [AX - 8, 0, -14] },
+  { t: T.gigantes + 0.25, pos: [pX(T.gigantes + 0.25) + 0.5, PY + 0.7, PZ + 1.8], look: [pX(T.gigantes + 0.25) - 0.2, PY + 0.35, PZ], glide: true },
+  { t: T.gigantes + 0.5, pos: [pX(T.gigantes + 0.5) + 0.5, PY + 0.7, PZ + 1.8], look: [pX(T.gigantes + 0.5) - 0.2, PY + 0.35, PZ], glide: true },
+  { t: c[4] - 0.05, pos: [pX(c[4] - 0.05) + 0.5, PY + 0.7, PZ + 1.8], look: [pX(c[4] - 0.05) - 0.2, PY + 0.35, PZ], glide: true },
   // la obra, hace 2.000 años
-  { t: c[3], pos: [NX - 0.4, 2.5, 8.2], look: [NX - 0.4, 0.9, -1.6], cut: true },
+  { t: c[4], pos: [NX - 0.4, 2.5, 8.2], look: [NX - 0.4, 0.9, -1.6], cut: true },
   { t: T.pueblo - 0.1, pos: [NX - 0.55, 1.5, 1.7], look: [NX - 1.55, 1.3, -1.0] },
   { t: T.hace - 0.1, pos: [NX - 0.45, 3.6, 7.4], look: [NX - 0.45, 0.4, -1.8] },
-  { t: c[4], pos: [NX + 0.72, 1.45, 0.2], look: [NX + 0.72, 1.3, BEAK0 + 0.35] },
+  { t: c[5], pos: [NX + 0.72, 1.45, 0.2], look: [NX + 0.72, 1.3, BEAK0 + 0.35] },
   { t: T.estacas - 0.15, pos: [NX - 0.4, 1.4, -0.3], look: [NX - 0.42, 0.75, -3.4] },
   { t: T.cuerdas - 0.1, pos: [NX - 0.55, 2.6, 7.6], look: [NX - 0.5, 0.85, -1.6] },
   { t: T.sacan - 0.15, pos: [NX + 0.75, 1.35, 2.2], look: [NX + 0.85, 0.65, -2.6] },
   { t: T.oscuras - 0.1, pos: [NX + 0.8, 1.5, 3.6], look: [NX + 0.9, 0.6, -1.2], glide: true },
   { t: T.claro - 0.55, pos: [NX - 0.3, 8.5, 6.5], look: [NX - 0.3, 0, -1.3] },
-  { t: c[5], pos: [NX + 0.2, 7.5, 6.5], look: [NX, 0, 0.3] },
+  { t: c[6], pos: [NX + 0.2, 7.5, 6.5], look: [NX, 0, 0.3] },
   { t: T.siguen - 0.15, pos: [NX, 26, 16.5], look: [NX, 0, 1.4], glide: true },
+  { t: T.raro - 0.25, pos: [NX + 0.5, 13, 12], look: [NX, 0, -0.5], glide: true },
   // María Reiche
-  { t: c[6], pos: [RX + 2.05, 1.44, 2.2], look: [RX + 2.05, 1.4, 0.18], cut: true },
-  { t: T.maria + 0.35, pos: [rx(T.maria + 0.35) + 0.3, 1.55, 4.4], look: [rx(T.maria + 0.35) + 0.3, 1.0, -0.2] },
-  ...[28.9, 29.3, T.medir - 0.1, 30.05, 30.5].map(tt => ({ t: tt, pos: [rx(tt) + 0.3, 1.55, 4.4], look: [rx(tt) + 0.3, 1.0, -0.2], glide: true })),
+  { t: c[7], pos: [RX + 2.05, 1.44, 2.2], look: [RX + 2.05, 1.4, 0.18], cut: true },
+  ...[RW0, (RW0 + RW1) / 2, RW1].map(tt => ({ t: tt, pos: [rx(tt) + 0.3, 1.55, 4.4], look: [rx(tt) + 0.3, 1.0, -0.2], glide: true })),
   { t: T.barre - 0.1, pos: [RX - 0.2, 1.3, 4.1], look: [RX - 0.15, 0.85, 0.3] },
-  { t: T.cuida - 0.15, pos: [rx(T.cuida + 0.6), 1.46, 2.15], look: [rx(T.cuida + 0.6), 1.42, 0.18] },
-  { t: c[7], pos: [RX + 2.0, 11, 8.0], look: [RX + 2.2, 0, -3.0] },
+  { t: T.cuida - 0.15, pos: [rx(T.cuida + 0.6), 1.46, 2.7], look: [rx(T.cuida + 0.6), 1.42, 0.18] },
+  { t: c[8], pos: [RX + 1.0, 11, 8.0], look: [RX + 1.2, 0, -3.0] },
   { t: T.nadie7 - 0.1, pos: [RX + 0.35, 1.7, 2.6], look: [RX + 0.35, 1.65, 0.18] },
   // noche de teorías
-  { t: c[8], pos: [TX - 1.25, 1.45, 3.4], look: [TX - 1.2, 1.3, 0.6], cut: true },
+  { t: c[9], pos: [TX - 1.25, 1.45, 3.4], look: [TX - 1.2, 1.3, 0.6], cut: true },
   { t: T.calendario - 0.1, pos: [TX - 0.75, 1.5, 6.0], look: [TX - 0.55, 1.2, -12] },
   { t: T.rituales - 0.2, pos: [TX + 1.2, 1.9, 3.9], look: [TX + 1.35, 1.8, 0.5] },
   { t: T.agua - 0.15, pos: [TX + 1.45, 2.4, 6.6], look: [TX + 1.45, 2.5, 0] },
   { t: T.caminos - 0.15, pos: [TX - 0.1, 1.7, 4.4], look: [TX - 0.1, 0.9, -3.5] },
-  { t: c[9], pos: [TX, 2.1, 5.6], look: [TX, 2.6, -2.2] },
+  { t: c[10], pos: [TX, 2.1, 5.6], look: [TX, 2.6, -2.2] },
   { t: T.no9 - 0.05, pos: [TX - 0.05, 2.8, 10.5], look: [TX - 0.05, 2.4, -2.4] },
   { t: T.grupo + 0.05, pos: [TX, 1.25, 4.6], look: [TX, 0.8, -1.4] },
   { t: T.herramientas + 0.1, pos: [TX - 0.62, 1.1, 1.9], look: [TX - 0.62, 1.05, -1.55] },
   // 2024
-  { t: c[10], pos: [DX - 0.95, 1.45, 3.4], look: [DX - 0.9, 1.3, 0.6], cut: true },
+  { t: c[11], pos: [DX - 0.95, 1.45, 3.4], look: [DX - 0.9, 1.3, 0.6], cut: true },
   { t: T.drones - 0.15, pos: [DX - 0.8, 1.7, 4.6], look: [DX - 0.88, 2.0, 0.6] },
   { t: T.artificial - 0.1, pos: [DX - 1.95, 1.5, 1.3], look: [DX - 2.05, 0.95, -0.12] },
   { t: T.aparecen10 - 0.25, pos: [DX + 1.1, 6.2, 3.8], look: [DX + 1.0, 0, -1.4] },
   { t: T.nuevas - 0.3, pos: [DX - 0.55, 2.4, 6.6], look: [DX - 0.35, 0.8, -1.0] },
   // final: todo el desierto, con figuras escondidas
-  { t: c[11], pos: [AX, 46, 31], look: [AX, 0, -2], cut: true },
+  { t: c[12], pos: [AX, 46, 31], look: [AX, 0, -2], cut: true },
   { t: T.escondidas - 0.1, pos: [AX, 39, 26], look: [AX, 0, -2] },
 ]);
-k.follow(t => t < c[1] ? llama.g.position : t < c[2] ? head.p : t < c[3] ? colibri.mesh.position : t < c[6] ? head.w2 : t < c[8] ? head.r : t < c[10] ? head.a : t < c[11] ? head.s : colibri.mesh.position);
+k.follow(t => t < c[1] ? llama.g.position : t < c[3] ? colibri.mesh.position : t < c[4] ? head.p : t < c[7] ? head.w2 : t < c[9] ? head.r : t < c[11] ? head.a : t < c[12] ? head.s : colibri.mesh.position);
 
 // =====================================================================================
 // CARTELES
 // =====================================================================================
 const atv = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Nazca, Perú', big: true, off: BIG, from: 0.15, to: T.cien - 0.15 });
+tag({ text: 'Nazca, Perú', big: true, off: BIG, from: -0.4, to: T.cien - 0.15 });
 tag({ text: 'Casi 100 metros', big: true, off: BIG, from: T.cien - 0.05, to: T.solo - 0.1 });
 tag({ text: 'Desde el cielo', big: true, off: BIG, from: T.cielo - 0.1, to: c[1] });
-tag({ text: 'Años 30', big: true, off: BIG, from: c[1] + 0.1, to: T.aviones + 0.9 });
+tag({ text: 'Años 30', big: true, off: BIG, from: c[3] + 0.1, to: T.aviones + 0.9 });
 tag({ text: 'Piloto', at: atv(head.p, 0.16), off: [170, -150], from: T.nazca1, to: T.desde - 0.15 });
-tag({ text: '¡Dibujos gigantes!', big: true, off: BIG, from: T.gigantes - 0.1, to: c[2] });
-tag({ text: 'Colibrí', at: () => colibri.pt(50, 40, tmp2), off: [120, -260], from: c[2] + 0.1, to: T.mono - 0.15 });
-tag({ text: 'Mono', at: () => mono.pt(38, 12, tmp2), off: [150, -220], from: T.mono + 0.1, to: T.arana - 0.15 });
-tag({ text: 'Araña', at: () => arana.pt(50, 50, tmp2), off: [-120, -300], from: T.arana + 0.1, to: T.cientos - 0.15 });
-tag({ text: 'Líneas de km', big: true, off: BIG, from: T.cientos, to: c[3] });
+tag({ text: '¡Dibujos gigantes!', big: true, off: BIG, from: T.gigantes - 0.1, to: c[4] });
+tag({ text: 'Colibrí', at: () => colibri.pt(50, 40, tmp2), off: [120, -260], from: c[1] + 0.1, to: T.mono - 0.15 });
+tag({ text: 'Mono', at: () => mono.pt(38, 12, tmp2), off: [150, -220], from: T.mono, to: T.arana - 0.1 });
+tag({ text: 'Araña', at: () => arana.pt(50, 50, tmp2), off: [-120, -300], from: T.arana + 0.05, to: T.lineas - 0.02 });
+tag({ text: 'Líneas de km', big: true, off: BIG, from: T.lineas, to: c[2] });
+tag({ text: '¿Quién?', big: true, off: BIG, from: c[2] + 0.05, to: T.como3 - 0.1 });
+tag({ text: '¿Cómo?', big: true, off: BIG, from: T.como3 - 0.05, to: T.nadie3 - 0.05 });
+tag({ text: 'Nadie podía verlos', big: true, off: BIG, from: T.nadie3, to: c[3] });
 tag({ text: 'Pueblo nazca', at: atv(head.w3, 0.42), off: [150, -170], from: T.pueblo, to: T.hace - 0.15 });
-tag({ text: 'Hace ~2.000 años', big: true, off: BIG, from: T.hace - 0.05, to: c[4] });
+tag({ text: 'Hace ~2.000 años', big: true, off: BIG, from: T.hace - 0.05, to: c[5] });
 tag({ text: 'Estaca', at: () => stakeTop(stakesN[0], tmp2), off: [170, -240], from: T.estacas, to: T.cuerdas - 0.15 });
 tag({ text: 'Cuerda', at: () => tmp2.set(NX - 0.3, 0.3, -1.2), off: [190, -300], from: T.cuerdas + 0.5, to: T.sacan - 0.15 });
 tag({ text: 'Piedras oscuras', at: () => tmp2.copy(PILE).setY(0.3), off: [-160, -330], from: T.piedras, to: T.claro - 0.6 });
-tag({ text: 'Suelo claro', big: true, off: BIG, from: T.claro - 0.45, to: c[5] });
+tag({ text: 'Suelo claro', big: true, off: BIG, from: T.claro - 0.45, to: c[6] });
 tag({ text: 'Casi no llueve', big: true, off: BIG, from: T.llueve - 0.2, to: T.siguen - 0.15 });
-tag({ text: 'Siguen ahí', big: true, off: BIG, from: T.siguen - 0.1, to: c[6] });
+tag({ text: 'Siguen ahí', big: true, off: BIG, from: T.siguen - 0.1, to: T.raro - 0.15 });
+tag({ text: '¡Lo más raro falta!', big: true, off: BIG, from: T.raro - 0.1, to: c[7] });
 tag({ text: 'María Reiche', at: atv(head.r, 0.5), off: [-170, -110], from: T.maria - 0.1, to: T.medir - 0.2 });
 tag({ text: 'Cinta métrica', at: () => tmp2.set(rx(T.medir + 0.4) + 1.2, 0.1, 0.62), off: [80, -380], from: T.medir, to: T.barre - 0.2 });
-tag({ text: 'Escoba', at: () => broom.position, off: [200, -300], from: T.escoba, to: T.cuida - 0.2 });
-tag({ text: '+50 años', big: true, off: BIG, from: T.cincuenta - 0.15, to: c[7] });
+tag({ text: 'Escoba', at: () => broom.position, off: [200, -300], from: T.escoba, to: T.cuida - 0.02 });
+tag({ text: '+50 años', big: true, off: BIG, from: T.cincuenta - 0.15, to: c[8] });
 tag({ text: '¿Para qué?', big: true, off: BIG, from: T.para - 0.1, to: T.nadie7 - 0.15 });
-tag({ text: 'Nadie lo sabe', big: true, off: BIG, from: T.nadie7, to: c[8] });
+tag({ text: 'Nadie lo sabe', big: true, off: BIG, from: T.nadie7, to: c[9] });
 tag({ text: '¿Calendario?', big: true, off: BIG, from: T.calendario - 0.1, to: T.rituales - 0.25 });
 tag({ text: '¿Pedir agua?', big: true, off: BIG, from: T.rituales, to: T.caminos - 0.2 });
-tag({ text: '¿Caminos?', big: true, off: BIG, from: T.caminos - 0.1, to: c[9] });
+tag({ text: '¿Caminos?', big: true, off: BIG, from: T.caminos - 0.1, to: c[10] });
 tag({ text: '¿Extraterrestres?', big: true, off: BIG, from: T.extra - 0.05, to: T.no9 - 0.1 });
 tag({ text: 'Mito', big: true, off: BIG, from: T.no9 - 0.05, to: T.herramientas - 0.15 });
-tag({ text: 'Estacas y cuerdas', big: true, off: BIG, from: T.herramientas - 0.1, to: c[10] });
-tag({ text: '2024', big: true, off: BIG, from: c[10] + 0.1, to: T.drones - 0.15 });
+tag({ text: 'Estacas y cuerdas', big: true, off: BIG, from: T.herramientas - 0.1, to: c[11] });
+tag({ text: '2024', big: true, off: BIG, from: c[11] + 0.1, to: T.drones - 0.15 });
 tag({ text: 'Drones + IA', big: true, off: BIG, from: T.drones, to: T.aparecen10 - 0.3 });
-counterTag = tag({ text: '0 figuras nuevas', big: true, off: BIG, from: T.tres - 0.15, to: c[11] });
+counterTag = tag({ text: '0 figuras nuevas', big: true, off: BIG, from: T.tres - 0.15, to: c[12] });
 tag({ text: '¿Cuántas más?', big: true, off: BIG, from: T.cuantas - 0.15, to: END + 1 });
 
 // =====================================================================================
@@ -765,13 +782,15 @@ sfx(0, 'boom', 0.5);
 sfx(T.cielo - 0.1, 'riser_to', 0.9); sfx(T.cielo - 0.1, 'boom', 0.45);
 sfx(T.colibri - 0.1, 'pop', 0.5);
 sfx(T.gigantes - 0.15, 'riser_to', 0.9); sfx(T.gigantes - 0.15, 'boom', 0.45);
-sfx(T.mono, 'tap', 0.5); sfx(T.arana, 'tap', 0.5); sfx(T.rectas, 'whoosh', 0.6);
+sfx(T.mono, 'tap', 0.5); sfx(T.arana, 'tap', 0.5); sfx(T.lineas, 'whoosh', 0.6);
 sfx(T.estacas - 0.02, 'thud', 0.7); sfx(T.estacas + 0.36, 'thud', 0.7);
 for (let i = 0; i < 3; i++) sfx(T.sacan + PICK * (i + 0.7) + 0.38, 'tap', 0.45);
 sfx(T.claro - 0.1, 'riser_to', 0.8); sfx(T.claro - 0.1, 'boom', 0.35);
 sfx(T.siguen - 0.15, 'riser_to', 0.9); sfx(T.siguen - 0.15, 'boom', 0.45);
 sfx(T.medir, 'roll', 0.4); sfx(T.barre + 0.1, 'puff', 0.5);
-sfx(T.para - 0.1, 'riser_to', 0.9); sfx(T.para - 0.1, 'boom', 0.4);
+sfx(T.pero8 - 0.02, 'riser_to', 0.9); sfx(T.pero8 - 0.02, 'boom', 0.4);
+sfx(T.voz11 - 0.02, 'riser_to', 0.9); sfx(T.voz11 - 0.02, 'boom', 0.45);
+sfx(T.raro - 0.05, 'boom', 0.5);
 sfx(T.agua, 'splash', 0.4);
 sfx(T.no9 - 0.1, 'boom', 0.55); sfx(T.no9 + 0.3, 'whoosh', 0.9);
 sfx(T.grupo + 0.3, 'thud', 0.6); sfx(T.grupo + 0.7, 'thud', 0.6);

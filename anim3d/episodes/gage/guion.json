@@ -1,0 +1,49 @@
+{
+  "canal": "historia",
+  "orden": 26,
+  "titulo": "El hombre que sobrevivió a una barra de hierro en la cabeza",
+  "resumen": "cómo el capataz Phineas Gage sobrevivió en mil ochocientos cuarenta y ocho a una barra de hierro que le atravesó la cabeza, y qué tan cierto es que cambió de personalidad",
+  "pregunta": "¿Vos hubieras creído que sobrevivía?",
+  "publicar": {
+    "titulo": "Una BARRA de hierro le atravesó la cabeza… y se levantó hablando",
+    "resumen": "En 1848, el capataz Phineas Gage sobrevivió a una barra de hierro de 6 kg que le atravesó el cráneo. El médico escribió que su personalidad cambió, pero los historiadores dicen que se exageró: después trabajó manejando diligencias en Chile."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Phineas_Gage ; https://es.wikipedia.org/wiki/Phineas_Gage ; https://news.harvard.edu/gazette/story/2015/10/lessons-of-the-brain-the-phineas-gage-story ; https://www.npr.org/sections/health-shots/2017/05/21/528966102/why-brain-scientists-are-still-obsessed-with-the-curious-case-of-phineas-gage (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Discutido: cuánto cambió su personalidad. El relato del médico Harlow llegó unos veinte años tarde y hay pocos testigos; el guion lo dice así.",
+    "Discutido: la causa exacta de la explosión (una chispa, posiblemente por falta de arena); el guion dice solo 'una chispa'.",
+    "Afuera quedaron: qué lóbulos se dañaron (según estudio) y los detalles médicos de la herida. La barra se dibuja caricaturesca, sin sangre."
+  ],
+  "frases": [
+    "Una explosión le atraviesa la cabeza con una barra de hierro. Y el hombre se levanta.",
+    "Pero eso no es lo más raro. A los pocos minutos ya habla, y camina casi sin ayuda.",
+    "Era un capataz de ferrocarril. Una chispa hizo estallar la pólvora, y la barra de seis kilos le salió por arriba del cráneo.",
+    "Un médico le limpió la herida. Pero llegó una infección, y el capataz cayó en delirio.",
+    "Aun así sobrevivió. Y a los dos meses, el médico lo dio de alta.",
+    "Pero ahí aparece lo más raro. Años después, el médico escribió que ya era impaciente, terco y grosero.",
+    "Sus amigos decían que ya no era el mismo. Y así nació uno de los casos más famosos de la neurociencia.",
+    "Pero los historiadores dudan: ese relato llegó tarde, y casi no hay testigos.",
+    "Según ellos, después manejó diligencias en Chile, un trabajo ordenado que quizás lo ayudó a recuperarse.",
+    "Murió doce años después. Y como no hubo autopsia, nadie vio su cerebro.",
+    "Una barra le atravesó la cabeza. Y todavía discuten cuánto lo cambió."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "remate"
+  ]
+}

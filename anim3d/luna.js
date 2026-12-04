@@ -9,18 +9,20 @@ import { tex, surface, picture, lamp } from '/lib/decor.js';
 const k = await setup('luna', { sky: [[0, '#0b1030'], [1, '#2a1d5a']] });
 const { scene, c, at, END, sfx, tag, BIG } = k;
 const TX = 0, SX = 40, PXX = 80;
+const INS = [[10.4, 11.7], [25.4, 26.7]];   // el chico reacciona en primer plano
+const inIns = t => INS.some(([a, b]) => t >= a && t < b);
 const v3 = () => new THREE.Vector3();
 const T = { a: v3(), b: v3(), c: v3(), d: v3() };
 
 // ---------- tiempos ----------
-const venT = at('misma', 0), siempreT = at('siempre');
-const giraT = at('gira', c[1]), veinteT = at('veintisiete', c[2]), vueltaT = at('vuelta', c[2]);
-const sillaT = at('silla', c[3]), mirarT = at('mirarla', c[3]);
-const rapidoT = at('rapido', c[4]);
-const gravT = at('gravedad', c[5]), frenT = at('frenando', c[5]), sincT = at('sincron', c[5]), acopT = at('acoplamiento', c[5]);
-const solT = at('sol', c[6]), ocultaT = at('oculta', c[6]), oscuraT = at('oscura', c[6]);
-const milT = at('mil', c[7]), sondaT = at('sonda', c[7]), fotosT = at('fotos', c[7]);
-const ritmoT = at('ritmo', c[8]), giraFT = at('gira', c[8]);
+const quietaT = at('quieta', c[1]), giraT = at('gira', c[1]);
+const veinteT = at('veintisiete', c[3]), vueltaT = at('vuelta', c[3]), porqueT = at('porque', c[3]);
+const sillaT = at('silla', c[4]), mirarT = at('mirarla', c[4]);
+const rapidoT = at('rapido', c[5]);
+const gravT = at('gravedad', c[6]), frenT = at('freno', c[6]), sincT = at('sincron', c[6]), acopT = at('acoplamiento', c[6]);
+const solT = at('sol', c[7]), ocultaT = at('oculta', c[7]), oscuraT = at('oscura', c[7]);
+const milT = at('mil', c[8]), sondaT = at('sonda', c[8]), fotosT = at('fotos', c[8]);
+const ritmoT = at('ritmo', c[9]), giraFT = at('gira', c[9]);
 const SPIN0 = rapidoT - 0.6, SPIN1 = sincT + 0.5;       // el giro rápido se va frenando
 
 // ---------- piezas ----------
@@ -96,19 +98,21 @@ const kid = makeToon({ shirt: 0xe0605a, hair: 0x3a2a1a, detail: ['collar', 'butt
 // estrella fugaz
 const shoot = strip(scene, 0xffffff, 1, -7); const shoot2 = strip(scene, 0xffe9a0, 1, -7.01);
 const qMark = k.glyph('?', '#ffe14a', 0.65);
+const moonArrow = arrowArc(1.5);
 
 function poseTerrace(t) {
-  const on = t < c[1] + 0.1;
-  kid.root.visible = scope.visible = moonT.visible = moonGlow.visible = on; if (!on) return;
+  const on = t < c[2] + 0.1 || inIns(t);
+  kid.root.visible = scope.visible = moonT.visible = moonGlow.visible = on; if (!on) { moonArrow.visible = false; return; }
   winLights.forEach(m => { m.material.opacity = 1; m.visible = ((t * 0.3 + m.userData.ph) % 4) < 3.6 + 0.4 * m.userData.on; });
-  moonT.position.y = 4.1 + 0.06 * Math.sin(t * 1.4); moonT.rotation.z = 0.05 * Math.sin(t * 1.1); moonT.scale.setScalar(1 + 0.02 * Math.sin(t * 2.2));
+  moonT.position.y = 4.1 + 0.06 * Math.sin(t * 1.4); moonT.rotation.z = 0.08 * Math.sin(t * 2.0); moonT.scale.setScalar(1 + 0.02 * Math.sin(t * 2.2));
   moonGlow.scale.setScalar(1.9 * (1 + 0.05 * Math.sin(t * 1.7))); moonGlow.position.y = moonT.position.y;
   const look = V(TX + 1.0, 4.1, -3.5);
-  kid.pose(alive({ x: TX - 0.75, z: 0.45, face: 0.55, squash: breathe(t, 1) * settle(t, 1.2, 0.1), y: hop(t, 1.15, 0.12), blink: blinkAt(t, 0.3),
+  kid.pose(alive({ x: TX - 0.75, z: 0.45, face: 0.3, squash: breathe(t, 1) * settle(t, 2.6, 0.1), y: hop(t, 2.6, 0.14) + hop(t, INS[0][0] + 0.1, 0.14) + hop(t, INS[1][0] + 0.1, 0.14), blink: blinkAt(t, 0.3),
     look, handR: SB.clone().add(V(0.2, 0.15, 0.1)), wR: 1, handL: talk(t, TX - 0.75, 0.45, -1), wL: 0.8,
-    ...moodAt(t, [[0, 'neutral'], [1.2, 'surprised'], [2.4, 'neutral']]) }, t, 0.8));
+    ...moodAt(t, [[0, 'surprised'], [3.4, 'worried'], [quietaT + 0.3, 'surprised'], [INS[0][0], 'worried'], [INS[0][1], 'neutral'], [INS[1][0], 'happy']]) }, t, 0.8));
   kid.head.getWorldPosition(T.a);
-  k.glyphAt(qMark, T.a, -0.05, 0.62, popIn(t, 1.3, c[1] - 0.1), 0.12 * Math.sin(t * 6));
+  k.glyphAt(qMark, T.a, -0.05, 0.62, Math.max(popIn(t, 1.5, 2.55), popIn(t, INS[0][0] + 0.1, INS[0][1])), 0.12 * Math.sin(t * 6));
+  { const sa = popIn(t, quietaT, c[2] - 0.2); moonArrow.visible = sa > 0.01; moonArrow.position.set(moonT.position.x, moonT.position.y, -3.85); moonArrow.scale.setScalar(Math.max(sa, 0.001)); moonArrow.rotation.z = -t * 3.2; }
   const u = ((t * 0.5) % 5) / 1; const su = lin(u, 0, 1); // estrella fugaz cada ~2 s
   const q = ((t + 0.4) % 2.4) / 0.5, vis = q < 1;
   [shoot, shoot2].forEach((m, i) => { m.visible = vis; if (vis) { m.position.set(TX - 5 + 6 * (q) + (i ? -0.05 : 0), 8 - 3.2 * q, -7); m.rotation.z = -0.5; m.scale.set(1.2 * Math.sin(PI * q) + 0.01, i ? 0.03 : 0.06, 1); } });
@@ -194,18 +198,18 @@ picture(photo, 2.0, 2.0, 0, 0, 0, (g, W) => {
 photo.visible = false;
 
 const wMoon = 1.124, th = t => {
-  if (t < c[4]) return -0.2 + wMoon * (t - c[2]);
-  if (t < c[6]) return PI + wMoon * (t - c[6]);
-  if (t < c[8]) return PI + 0.12 * (t - c[6]);
-  return PI + 0.12 * (c[8] - c[6]) + wMoon * (t - c[8]);
+  if (t < c[5]) return -0.2 + wMoon * (t - c[2]);
+  if (t < c[7]) return PI + wMoon * (t - c[7]);
+  if (t < c[9]) return PI + 0.12 * (t - c[7]);
+  return PI + 0.12 * (c[9] - c[7]) + wMoon * (t - c[9]);
 };
 const moonPos = (t, out = v3()) => { const a = th(t); return out.set(E.x + R * Math.cos(a), E.y + R * Math.sin(a), 0.2); };
 const spinExtra = t => { const u = prog(t, SPIN0, SPIN1); return t < SPIN0 ? 0 : 2 * PI * 5 * (1 - u) ** 2; };
 
 function poseSpace(t) {
   saturn.position.set(SX - 1.5 + 0.25 * Math.sin(t * 0.3), -0.9 + 0.12 * Math.sin(t * 0.5), -6); saturn.rotation.z = 0.15 * Math.sin(t * 0.25);
-  { const q = ((t * 0.28) % 1); comet.position.set(SX + 4 - 8 * q, 7.8 - 2.6 * q, -5); comet.rotation.z = 0.3; comet.visible = t >= c[1] && (t < c[3] || t >= c[4]); }
-  const on = t >= c[1] - 0.1 && t < c[3] + 0.1 || t >= c[4] - 0.1;
+  { const q = ((t * 0.28) % 1); comet.position.set(SX + 4 - 8 * q, 7.8 - 2.6 * q, -5); comet.rotation.z = 0.3; comet.visible = t >= c[2] && (t < c[4] || t >= c[5]); }
+  const on = t >= c[2] - 0.1 && t < c[4] + 0.1 || t >= c[5] - 0.1;
   [earthG, moonG, earthSh, moonSh, sight].forEach(m => { m.visible = on; }); bands.forEach(b => { b.o.visible = b.f.visible = b.s.visible = false; });
   spinA.visible = false; sunG.visible = false; rays.forEach(g => { g.visible = false; }); probe.visible = false; flash.visible = false; photo.visible = false;
   if (!on) return;
@@ -214,14 +218,14 @@ function poseSpace(t) {
   const a = th(t), M = moonPos(t, T.a);
   moonG.position.copy(M); moonRot.rotation.z = a + PI / 2 + spinExtra(t); moonG.scale.setScalar(1 + 0.02 * Math.sin(t * 3.1));
   // sombra solo cuando entra el Sol
-  const sunK = popIn(t, solT - 0.3, c[8] - 0.1), SP = V(SX - 2.9, 6.7, 0), shade = Math.min(sunK, 1);
+  const sunK = popIn(t, solT - 0.3, c[9] - 0.1), SP = V(SX - 2.9, 6.7, 0), shade = Math.min(sunK, 1);
   earthSh.visible = moonSh.visible = shade > 0.02; earthSh.material.opacity = moonSh.material.opacity = shade; moonSh.position.set(M.x, M.y, 0.3); moonSh.rotation.z = Math.atan2(M.y - SP.y, M.x - SP.x); earthSh.rotation.z = Math.atan2(E.y - SP.y, E.x - SP.x);
   // línea de mirada hacia la Tierra
-  const sv = win(t, c[2] - 0.2, c[3], 0.25) * 0.8 + win(t, c[8], END + 1, 0.3) * 0.8;
+  const sv = win(t, c[2] + 0.4, c[4], 0.25) * 0.8 + win(t, c[9], END + 1, 0.3) * 0.8;
   sight.visible = sv > 0.02; sight.material.opacity = sv * (0.6 + 0.3 * Math.sin(t * 6));
   { const d = V(E.x - M.x, E.y - M.y, 0).normalize(); stripSet(sight, T.b.copy(M).addScaledVector(d, MR + 0.04), T.c.copy(E).addScaledVector(d, -0.62), 0.045); sight.position.z = 0.15; }
   // flecha de giro
-  const sa = Math.max(popIn(t, giraT - 0.1, c[2] + 0.4), popIn(t, SPIN0 + 0.3, SPIN1 + 0.4), popIn(t, c[8] + 0.2, END + 2));
+  const sa = Math.max(popIn(t, c[2] + 0.2, c[3] + 0.4), popIn(t, SPIN0 + 0.3, SPIN1 + 0.4), popIn(t, c[9] + 0.2, END + 2));
   if (sa > 0.01) { spinA.visible = true; spinA.position.set(M.x, M.y, 0.4); spinA.scale.setScalar(sa); spinA.rotation.z = moonRot.rotation.z + t * (t >= SPIN0 && t < SPIN1 ? 0 : 0) + 0.5; }
   // bandas elásticas de la gravedad
   const bv = win(t, gravT - 0.1, SPIN1 + 1.2, 0.2);
@@ -236,9 +240,9 @@ function poseSpace(t) {
   if (sunK > 0.01) { sunG.visible = true; sunG.scale.setScalar(sunK); sunG.rotation.z = t * 0.2; }
   rays.forEach((g, i) => { const u = ((t * 0.7 + i / 6) % 1), ang = Math.atan2(M.y - SP.y, M.x - SP.x); g.visible = sunK > 0.3; if (!g.visible) return; const dx = Math.cos(ang), dy = Math.sin(ang), off = (i % 3 - 1) * 0.28; g.position.set(lerp(SP.x + dx * 1.4, M.x - dx * 0.6, u) - dy * off, lerp(SP.y + dy * 1.4, M.y - dy * 0.6, u) + dx * off, -0.3); g.scale.setScalar(sunK * 1.2); g.rotation.z = ang; });
   // sonda y foto
-  const pk = popIn(t, c[7] + 0.1, c[8] - 0.1, 0.4);
+  const pk = popIn(t, c[8] + 0.1, c[9] - 0.1, 0.4);
   if (pk > 0.01) {
-    probe.visible = true; const u = back(lin(t, c[7] + 0.1, sondaT + 0.5)); const tgt = V(M.x - 0.8, M.y + 1.05, 0.4), st = V(M.x - 1.9, M.y + 2.9, 0.4);
+    probe.visible = true; const u = back(lin(t, c[8] + 0.1, sondaT + 0.5)); const tgt = V(M.x - 0.8, M.y + 1.05, 0.4), st = V(M.x - 1.9, M.y + 2.9, 0.4);
     probe.position.lerpVectors(st, tgt, u); probe.position.y += 0.05 * Math.sin(t * 3); probe.rotation.z = 0.2 * Math.sin(t * 1.6) - 0.3 * (1 - u); probe.scale.setScalar(0.9 * pk);
     const fl = win(t, fotosT - 0.05, fotosT + 0.4, 0.04); flash.visible = fl > 0.02 && t < fotosT + 0.5; flash.position.set(probe.position.x - 0.06, probe.position.y - 0.02, 0.6); flash.scale.setScalar(0.1 + 0.9 * lin(t, fotosT, fotosT + 0.35)); flash.material.opacity = 0.9 * (1 - lin(t, fotosT, fotosT + 0.4)) * (t >= fotosT ? 1 : 0);
     const ph = back(lin(t, fotosT + 0.15, fotosT + 0.55)); photo.visible = ph > 0.01; photo.position.set(SX + 0.85, 5.3 + 0.05 * Math.sin(t * 2), 0.8); photo.scale.setScalar(Math.max(ph, 0.001) * 0.95); photo.rotation.z = -0.07 + 0.02 * Math.sin(t * 1.5);
@@ -268,77 +272,92 @@ const bangs = k.glyph('!', '#ffe14a', 0.6);
 k.walker({ toon: { shirt: 0xf2c230, hair: 0x2b2118, detail: ['belt'] }, cx: PXX + 0.5, z: -3.4, speed: 0.55, off: 3, dir: -1, span: 12 });
 
 function posePark(t) {
-  const on = t >= c[3] - 0.1 && t < c[4] + 0.1; chair.visible = walker0.root.visible = on; if (!on) return;
-  const u = lin(t, c[3] - 0.1, c[4] - 0.2), a = -0.8 + u * 2 * PI * 1.0;
+  const on = t >= c[4] - 0.1 && t < c[5] + 0.1; chair.visible = walker0.root.visible = on; if (!on) return;
+  const u = lin(t, c[4] - 0.1, c[5] - 0.2), a = -0.8 + u * 2 * PI * 1.0;
   const x = PXX + WR * Math.sin(a), z = WR * Math.cos(a), dist = WR * (a + 0.8);
   const face = Math.atan2(PXX - x, 0 - z);
   chair.rotation.y = 0.04 * Math.sin(t * 3); chair.position.y = 0.01 * Math.sin(t * 5);
   walker0.pose(alive({ x, z, face, walk: 1, phase: dist / 0.9, stride: 0.45, squash: breathe(t, 1), blink: blinkAt(t, 0.5), look: V(PXX, 1.0, 0.2),
     handL: V(x + 0.3, 1.0, z), wL: 0, handR: talk(t, x, z, 1), wR: 0.6, ...moodAt(t, [[0, 'neutral'], [sillaT, 'happy']]) }, t, 1.4));
   walker0.head.getWorldPosition(T.d);
-  k.glyphAt(bangs, T.d, 0.0, 0.62, popIn(t, mirarT, c[4] - 0.3), 0.1 * Math.sin(t * 7));
+  k.glyphAt(bangs, T.d, 0.0, 0.62, popIn(t, mirarT, c[5] - 0.3), 0.1 * Math.sin(t * 7));
 }
 
 // ---------- cámara ----------
 const sp = (t, z, dx = 0, dy = 0, extra = {}) => ({ t, pos: [SX + dx, E.y + dy, z], look: [SX + dx, E.y + dy, 0], ...extra });
+const sa = (t, dx, dy, z) => ({ t, pos: [SX + dx, E.y + dy, z], look: [SX, E.y + 0.2, 0] });   // espacio desde un costado / de abajo
+// cámara que sigue a la Luna en su órbita: tomas encadenadas con glide cada 0,2 s
+const chase = (mode, t0, t1, first = {}) => { const out = []; for (let i = 0; t0 + i * 0.2 < t1 - 1e-6; i++) { const t = +(t0 + i * 0.2).toFixed(3); const m = moonPos(t, v3()); const [pos, look] = mode(m); out.push({ t, pos, look, ...(i ? { glide: true } : first) }); } return out; };
+const mid = m => [E.x + (m.x - E.x) * 0.5, E.y + (m.y - E.y) * 0.5];
+const mA = m => [[m.x, m.y, 4.6], [m.x, m.y, 0]];                       // Luna de cerca
+const mB = m => { const [x, y] = mid(m); return [[x, y, 6.2], [x, y, 0]]; };   // Tierra grande con la Luna al lado
+const mC = m => [[m.x + 0.3, m.y - 1.7, 4.8], [m.x, m.y + 0.3, 0]];     // contrapicado a la Luna
+const mD = m => { const [x, y] = mid(m); return [[x, y, 7.6], [x, y, 0]]; };   // Tierra y Luna juntas
+const kidShot = t => ({ t, pos: [TX - 0.55, 1.6, 3.6], look: [TX - 0.6, 1.45, 0.4], cut: true });
 k.shots([
-  { t: 0, pos: [TX - 0.1, 2.5, 9.6], look: [TX - 0.1, 2.5, 0] },
-  { t: 1.15, pos: [TX + 0.7, 3.4, 4.6], look: [TX + 0.7, 3.6, -4] },
-  { t: 2.35, pos: [TX - 0.2, 1.7, 5.2], look: [TX - 0.2, 1.7, 0] },
-  sp(c[1], 10.2, 0, 0.2, { cut: true }),
-  sp(giraT + 0.9, 8.8, 0, 0.2),
-  sp(c[2], 10.4),
-  sp(veinteT - 0.4, 8.8),
-  sp(veinteT + 0.9, 10.6),
-  { t: c[3] - 0.01, pos: [SX, E.y, 10.6], look: [SX, E.y, 0] },
-  { t: c[3], pos: [PXX, 4.4, 9.6], look: [PXX, 0.6, 0], cut: true },
-  { t: sillaT - 0.2, pos: [PXX, 3.6, 7.4], look: [PXX, 0.7, 0] },
+  // arranque: Luna con cara a todo cuadro -> general -> primer plano del chico -> contrapicado -> Luna con flecha
+  { t: 0, pos: [TX + 1.0, 4.0, 3.4], look: [TX + 1.0, 4.1, -4] },
+  { t: 1.3, pos: [TX - 0.1, 2.5, 9.6], look: [TX - 0.1, 2.5, 0] },
+  { t: 2.6, pos: [TX - 0.55, 1.6, 3.6], look: [TX - 0.6, 1.45, 0.4] },
+  { t: 3.9, pos: [TX + 2.0, 1.4, 7.0], look: [TX + 0.7, 4.2, -3] },
+  { t: 4.95, pos: [TX + 1.0, 4.0, 6.0], look: [TX + 1.0, 4.1, -4] },
+  // pregunta y explicación en el espacio (la cámara sigue a la Luna)
+  ...chase(mA, c[2], c[2] + 1.1, { cut: true }), ...chase(mD, c[2] + 1.1, c[3]),
+  ...chase(mB, c[3], 9.3), ...chase(mA, 9.3, INS[0][0]),
+  kidShot(INS[0][0]),
+  ...chase(mC, INS[0][1], 12.9, { cut: true }), ...chase(mD, 12.9, c[4]),
+  // parque de la silla
+  { t: c[4], pos: [PXX, 4.4, 9.6], look: [PXX, 0.6, 0], cut: true },
+  { t: sillaT - 0.2, pos: [PXX, 3.6, 10.0], look: [PXX, 0.7, 0] },
   { t: mirarT - 0.4, pos: [PXX, 4.9, 9.2], look: [PXX, 0.6, 0] },
-  { t: c[4] - 1.5, pos: [PXX + 0.2, 3.8, 7.6], look: [PXX + 0.2, 0.7, 0] },
-  sp(c[4], 10.2, 0, 0.2, { cut: true }),
-  sp(rapidoT - 0.5, 8.8),
-  sp(c[5] - 0.3, 10.4),
-  sp(gravT + 0.2, 8.8),
-  sp(frenT + 0.6, 10.4),
-  sp(acopT - 0.3, 9.2, 0, 0.3),
-  { t: c[6], pos: [SX - 0.6, 3.9, 11.4], look: [SX - 0.6, 3.9, 0] },
-  { t: solT - 0.4, pos: [SX - 0.5, 3.9, 9.6], look: [SX - 0.5, 3.9, 0] },
-  { t: oscuraT - 0.2, pos: [SX - 0.6, 4.0, 11.6], look: [SX - 0.6, 4.0, 0] },
-  { t: c[7], pos: [SX - 0.5, 4.3, 12.4], look: [SX - 0.5, 4.3, 0] },
-  { t: sondaT - 0.3, pos: [SX - 0.8, 3.9, 9.8], look: [SX - 0.8, 3.9, 0] },
+  { t: c[5] - 1.5, pos: [PXX + 0.2, 3.8, 10.2], look: [PXX + 0.2, 0.7, 0] },
+  // antes giraba más rápido / frenado
+  ...chase(mA, c[5], 20.2, { cut: true }), ...chase(mD, 20.2, 21.6), ...chase(mC, 21.6, 23.0), ...chase(mB, 23.0, 24.4),
+  ...chase(mA, 24.4, INS[1][0]),
+  kidShot(INS[1][0]),
+  ...chase(mD, INS[1][1], 27.6, { cut: true }), ...chase(mC, 27.6, c[7]),
+  // cara oculta, sol, Luna 3
+  ...chase(mB, c[7], 29.5), ...chase(mA, 29.5, 30.8),
+  { t: 30.8, pos: [SX - 0.6, 4.0, 11.6], look: [SX - 0.6, 4.0, 0] },
+  { t: c[8], pos: [SX - 0.5, 4.3, 12.4], look: [SX - 0.5, 4.3, 0] },
+  { t: 32.6, pos: [SX + 1.5, 3.2, 10.8], look: [SX - 0.5, 4.0, 0] },
+  { t: sondaT - 0.3, pos: [SX - 0.8, 3.9, 11.6], look: [SX - 0.8, 3.9, 0] },
+  { t: 34.6, pos: [SX - 0.4, 4.7, 12.0], look: [SX - 0.4, 4.4, 0] },
   { t: fotosT - 0.3, pos: [SX - 0.1, 4.4, 12.4], look: [SX - 0.1, 4.5, 0] },
-  sp(c[8], 10.4, 0, 0.3),
-  sp(giraFT + 1.2, 8.8, 0, 0.3),
-  sp(ritmoT - 0.3, 10.4, 0, 0.3),
+  // cierre
+  ...chase(mA, c[9], 38.0), ...chase(mD, 38.0, 39.4), ...chase(mC, 39.4, 40.5), ...chase(mB, 40.5, END + 0.5),
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'La misma cara', big: true, off: [540, 290], from: 0.25, to: c[1] - 0.1 });
-tag({ text: '¡Sí gira!', big: true, off: BIG, from: giraT, to: c[2] });
-tag({ text: 'Cara visible', at: () => moonG.position, off: [-30, -190], from: c[2] + 0.5, to: veinteT - 0.3 });
-tag({ text: '27 días', big: true, off: BIG, from: veinteT, to: c[3] - 0.15 });
-tag({ text: 'Una vuelta = una vuelta', off: [540, 500], from: vueltaT + 1.0, to: c[3] - 0.2 });
+{ const t0 = tag({ text: '¡Nunca la ves!', big: true, off: [540, 300], from: 0, to: quietaT - 0.15 }); t0.from = -0.5; }   // ya visible desde el cuadro 0
+tag({ text: '¡No está quieta!', big: true, off: BIG, from: quietaT - 0.1, to: giraT - 0.05 });
+tag({ text: '¡Sí gira!', big: true, off: BIG, from: giraT, to: c[2] - 0.05 });
+tag({ text: '¿Y la otra cara?', big: true, off: BIG, from: c[2] + 0.5, to: c[3] - 0.1 });
+tag({ text: 'Cara visible', at: () => moonG.position, off: [-30, -190], from: c[3] + 0.9, to: veinteT - 0.3 });
+tag({ text: '27 días', big: true, off: BIG, from: veinteT, to: c[4] - 0.15 });
+tag({ text: 'Una vuelta = una vuelta', off: [540, 500], from: vueltaT + 1.0, to: c[4] - 0.2 });
 tag({ text: 'Silla', at: () => V(PXX - 0.3, 1.0, 0.3), off: [-190, 20], from: sillaT, to: sillaT + 1.6 });
-tag({ text: 'Siempre de frente', big: true, off: BIG, from: mirarT - 0.2, to: c[4] - 0.2 });
-tag({ text: 'Giraba más rápido', big: true, off: BIG, from: rapidoT - 0.6, to: c[5] - 0.2 });
+tag({ text: 'Siempre de frente', big: true, off: BIG, from: mirarT - 0.2, to: c[5] - 0.2 });
+tag({ text: 'Giraba más rápido', big: true, off: BIG, from: rapidoT - 0.6, to: c[6] - 0.2 });
 tag({ text: 'La Tierra la frena', big: true, off: BIG, from: gravT - 0.2, to: acopT - 0.1 });
 tag({ text: 'Gravedad', at: () => T.b.set(E.x + (moonG.position.x - E.x) * 0.55, E.y + (moonG.position.y - E.y) * 0.55, 0.3), off: [150, -150], from: gravT + 0.2, to: acopT - 0.1 });
-tag({ text: 'Acoplamiento de marea', big: false, off: [540, 400], from: acopT - 0.1, to: c[6] - 0.1 });
-tag({ text: 'Cara oculta', at: () => T.b.set(moonG.position.x - 0.1, moonG.position.y + 0.0, 0.4), off: [-210, 170], from: ocultaT - 0.1, to: c[7] - 0.15 });
-tag({ text: '¡Recibe sol!', big: true, off: BIG, from: solT - 0.1, to: c[7] - 0.15 });
+tag({ text: 'Acoplamiento de marea', big: false, off: [540, 400], from: acopT - 0.1, to: c[7] - 0.1 });
+tag({ text: 'Cara oculta', at: () => T.b.set(moonG.position.x - 0.1, moonG.position.y + 0.0, 0.4), off: [-20, 240], from: ocultaT - 0.1, to: c[8] - 0.15 });
+tag({ text: '¡Recibe sol!', big: true, off: BIG, from: solT - 0.1, to: c[8] - 0.15 });
 tag({ text: '1959', big: true, off: BIG, from: milT - 0.15, to: sondaT - 0.1 });
-tag({ text: 'Luna 3', at: () => probe.position, off: [30, -140], from: sondaT, to: c[8] - 0.2 });
-tag({ text: 'Primeras fotos', big: true, off: BIG, from: fotosT, to: c[8] });
-tag({ text: 'Gira, al mismo ritmo', big: true, off: BIG, from: ritmoT - 0.7, to: END + 1 });
+tag({ text: 'Luna 3', at: () => probe.position, off: [30, -140], from: sondaT, to: c[9] - 0.2 });
+tag({ text: 'Primeras fotos', big: true, off: BIG, from: fotosT, to: c[9] });
+tag({ text: 'Gira, al mismo ritmo', big: true, off: BIG, from: ritmoT - 0.7, to: at('otra', c[9]) - 0.15 });
+tag({ text: '¡Nunca la ves!', big: true, off: BIG, from: at('otra', c[9]) - 0.1, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(1.1, 'riser_to', 0.6); sfx(1.2, 'boom', 0.3);
-sfx(giraT, 'pop', 0.6); sfx(veinteT - 0.1, 'riser_to', 0.8); sfx(veinteT, 'boom', 0.45);
+sfx(quietaT, 'pop', 0.5); sfx(giraT, 'pop', 0.6);
+sfx(porqueT - 0.01, 'riser_to', 0.8); sfx(porqueT, 'boom', 0.5); sfx(veinteT, 'tap', 0.4);
 sfx(sillaT, 'pop', 0.5); sfx(mirarT, 'tap', 0.5);
 sfx(rapidoT, 'riser_to', 0.6); sfx(gravT, 'thud', 0.7); sfx(gravT + 0.1, 'clang', 0.3); sfx(acopT, 'boom', 0.45);
 sfx(solT, 'riser_to', 0.7); sfx(solT + 0.05, 'boom', 0.4);
 sfx(sondaT, 'pop', 0.6); sfx(fotosT, 'tap', 0.8); sfx(fotosT + 0.1, 'pop', 0.7);
 sfx(ritmoT, 'boom', 0.4);
 
-k.follow(t => t < c[1] ? V(TX + 0.5, 3.2, 0) : t < c[3] ? E : t < c[4] ? CC : E);
+k.follow(t => t < c[2] ? V(TX + 0.5, 3.2, 0) : t < c[4] ? E : t < c[5] ? CC : E);
 k.run(t => { pulseStars(t); poseTerrace(t); poseSpace(t); posePark(t); });

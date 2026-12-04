@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 17,
+  "titulo": "Los tres fareros de las islas Flannan",
+  "resumen": "los tres fareros que desaparecieron de una isla de Escocia en mil novecientos y de los que nunca apareció ni un cuerpo",
+  "pregunta": "¿Qué creés que les pasó?",
+  "fuente": "https://en.wikipedia.org/wiki/Flannan_Isles_Lighthouse ; https://nrscotland.gov.uk/learning-and-events/for-the-safety-of-all-scotlands-lighthouses/the-flannan-islands-lighthouse-a-disappearance/ ; https://nrscotland.gov.uk/learning-and-events/research-guides/lighthouses/the-mystery-of-the-flannan-islands-lighthouse ; https://www.rmg.co.uk/stories/blog/what-caused-disappearance-flannan-isle-lighthouse-keepers (leídas el 2-dic-2026)",
+  "rate": "+17%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "3 fareros DESAPARECIERON de una isla… y nunca encontraron ni un cuerpo",
+    "resumen": "En diciembre de 1900, el barco de relevo llegó a las islas Flannan, en Escocia, y no había ni rastro de los 3 fareros. Una ola gigante es la explicación oficial, pero nunca se supo con certeza qué pasó."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera por dudosos o inventados: los rezos y la tormenta del diario, la mesa servida, la silla caída y el reloj parado (vienen de un poema de 1912 y de relatos posteriores).",
+    "En el dibujo de la ola, que dos fareros lleven impermeable y uno no es ilustrativo.",
+    "La explicación de la ola es la conclusión oficial (inspector Muirhead), pero nunca se probó: no hay cuerpos ni testigos."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "normal",
+    "impacto",
+    "remate"
+  ],
+  "frases": [
+    "Tres fareros desaparecen de una isla perdida en el mar. Y nunca los encuentran.",
+    "¿Adónde iban a ir? La costa más cercana quedaba a treinta kilómetros.",
+    "Hasta que un vapor pasa de noche y ve el faro apagado.",
+    "Pero el mal tiempo demora el barco de relevo once días.",
+    "El veintiséis, el Hesperus por fin llega. No hay bandera, ni provisiones, ni nadie que los reciba.",
+    "Joseph Moore baja a la isla. Y ahí empieza lo más raro: puertas cerradas, camas deshechas, lámpara limpia y lista.",
+    "Faltan dos impermeables. El tercero sigue adentro.",
+    "Afuera, el mar dobló barandas y movió una roca de más de una tonelada.",
+    "El diario termina el trece de diciembre. Lo de las tormentas, los rezos y la mesa servida es leyenda.",
+    "El inspector Muirhead concluye que una ola enorme los barrió cuando aseguraban el equipo.",
+    "Pero nunca aparece un cuerpo. Lo de peleas, espías o un barco fantasma es pura especulación.",
+    "Más de cien años después, nadie sabe adónde fueron."
+  ]
+}

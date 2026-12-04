@@ -17,19 +17,18 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
 // ---------- tiempos (palabras) ----------
-const soldT = at('soldados', 0), piedT = at('piedra', 0), llaveT = at('llave', 0);
-const egT = at('egipto', c[1]), refT = at('reforzando', c[1]), fuerT = at('fuerte', c[1]), rosT = at('rosetta', c[1]);
-const apT = at('aparece', c[2]), losaT = at('losa', c[2]), ochoT = at('ochocientos', c[2]);
-const tresT = at('tres', c[3]), arrT = at('arriba', c[3]), medT = at('medio', c[3]), abT = at('abajo', c[3]);
+const soldT = 0.27, piedT = 2.3, llaveT = 3.0;        // (decorado del gancho viejo: ya no se usa)
+const apT = at('aparece', 0), losaT = at('losa', 0), nadieT = at('nadie', c[1]), signosT = at('signos', c[1]);
+const tresT = at('tres', c[2]), arrT = at('arriba', c[3]), medT = at('medio', c[3]), abT = at('abajo', c[3]);
 const milT = at('mil', c[4]), peroT = at('pero', c[4]), entT = at('entiende', c[4]);
-const llave2T = at('llave', c[5]), todoT = at('todo', c[5]);
+const llave2T = at('llave', c[5]), todoT = at('todo', c[5]), vs5 = at('asi', c[5]);
 const britT = at('britanicos', c[6]), derrT = at('derrotan', c[6]), francT = at('franceses', c[6]), llevT = at('llevan', c[6]), lonT = at('londres', c[6]);
 const veinT = at('veinte', c[7]), copT = at('copias', c[7]), logT = at('logran', c[7]);
-const champT = at('champollion', c[8]), signT = at('signos', c[8]), ideasT = at('ideas', c[8]), sonT = at('sonidos', c[8]);
+const champT = at('champollion', c[8]), signT = at('signos', c[8]), ideasT = at('ideas', c[8]), sonT = at('sonidos', c[8]), vs8 = at('hasta', c[8]);
 const leeT = at('lee', c[9]), faraT = at('faraon', c[9]), ramT = at('ramses', c[9]);
 const correT = at('corre', c[10]), hermT = at('hermano', c[10]), gritaT = at('grita', c[10]), tengoT = at('tengo', c[10]) - 0.1, desmT = at('desmaya', c[10]);
-const museoT = at('museo', c[11]), piezaT = at('pieza', c[11]), visT = at('visitada', c[11]);
-const BURST = apT - 0.2, PULL0 = ochoT - 0.35, PULL1 = ochoT + 0.75, POP = piedT - 0.25;
+const piezaT = at('pieza', c[11]), visT = at('visitada', c[11]), museoT = at('museo', c[11]);
+const BURST = -0.4, PULL0 = c[1] + 0.12, PULL1 = c[1] + 1.2, POP = piedT - 0.25;
 
 // ---------- utilidades de dibujo ----------
 function cvTex(w, h, draw) {
@@ -297,7 +296,7 @@ for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) {
   const w = NICHE.w * 2 / 4, h = NICHE.h / 5, x = -NICHE.w + w * (i + 0.5) + (j % 2 ? 0.02 : -0.02), y = h * (j + 0.5);
   const b = block(scene, [0xe2c891, 0xd9b97e, 0xe8d09c][(i + j) % 3], -w / 2 + 0.006, w / 2 - 0.006, -h / 2 + 0.006, h / 2 - 0.006, -0.06, 0.06, 0.012);
   const r = rnd(i * 7 + j * 13 + 1);
-  b.userData = { p0: V(x, y, -1.98), v: V(x * 3.2 + (r() - 0.5) * 1.2, 1.4 + r() * 1.6, 1.6 + r() * 1.4), spin: V((r() - 0.5) * 9, (r() - 0.5) * 9, (r() - 0.5) * 9) };
+  b.userData = { p0: V(x, y, -1.98), v: V(x * 3.2 + (r() - 0.5) * 1.2, 1.4 + r() * 1.6, 0.45 + r() * 0.7), spin: V((r() - 0.5) * 9, (r() - 0.5) * 9, (r() - 0.5) * 9) };
   bricks.push(b);
 }
 // cesta de ladrillos de los que acarrean al fondo
@@ -471,10 +470,10 @@ function withPick(tn, pk, p, t, kk, sw, low = false) {
   pk.visible = true; tn.hand(1, pk.position); pk.rotation.set(low ? 0.15 : a, p.face, 0);
 }
 function stoneGlow(st, v) { st.userData.glow.material.opacity = v; }
-const FORT_ON = t => t >= c[1] && t < c[6];
+const FORT_ON = t => t >= 0 && t < c[6];
 
 function poseHook(t) {
-  const on = t < c[1];
+  const on = false;
   stoneH.visible = on; rays.visible = on; keyH.visible = false; holeH.visible = on;
   if (!on) return;
   const up = back(lin(t, POP, POP + 0.5));
@@ -528,16 +527,15 @@ function poseFort(t) {
   const strike = t < BURST + 0.05;
   for (const [tn, pk, side, kk, hd] of [[sA, picks[0], -1, 0, head.a], [sB, picks[1], 1, 2, head.b]]) {
     let p, sw = 0, low = true;
-    if (t < c[2] - 0.0 || strike) {
+    if (strike) {
       // golpean la pared a los costados del nicho
       const x = side * 0.88;
       sw = swingAt(t, 0.85, kk * 0.2); low = false;
-      p = { x, z: -1.72, face: -side * (PI / 2 - 0.4), squash: breathe(t, kk), look: t < refT ? V(x - side * 0.6, 1.0, -1.9) : V(x, 1.4, 2.6),
-        ...moodAt(t, [[0, 'effort'], [c[1] + 0.5, 'neutral'], [refT + 0.3, 'happy'], [c[2], 'effort']]) };
-      if (t > c[1] && t < c[1] + 0.9) { Object.assign(p, go(t, c[1], c[1] + 0.85, x + side * 0.7, x, 0.42)); p.z = -1.72; low = true; }
+      p = { x, z: -1.72, face: -side * (PI / 2 - 0.4), squash: breathe(t, kk), look: V(x, 1.4, 2.6), ...moodAt(t, [[0, 'effort']]) };
     } else if (t < PULL0 - 0.2) {
-      const x = side * 0.88;
-      p = { x, z: -1.72, face: -side * 0.8, y: hop(t, BURST + 0.05, 0.2), squash: settle(t, BURST + 0.45, 0.15) * breathe(t, kk), look: t < losaT ? V(0, 0.8, -2.1) : V(x, 1.4, 2.6), ...moodAt(t, [[0, 'surprised'], [losaT + 0.2, 'happy']]) };
+      const x = side * 0.72;
+      p = { x, z: -1.72, face: -side * 0.8, handL: V(x - 0.28, 1.95, -1.7), handR: V(x + 0.28, 1.95, -1.7), wL: 1, wR: 1, y: hop(t, 0.25 + side * 0.1, 0.2), squash: settle(t, 0.1, 0.15) * breathe(t, kk), look: V(x, 1.4, 2.6), ...moodAt(t, [[0, 'surprised'], [losaT + 0.4, 'happy']]) };
+      P(tn, p, t, kk); pk.visible = false; tn.head.getWorldPosition(hd); continue;
     } else if (t < PULL1 + 0.2) {
       const x = side * 0.7;
       p = { x, z: sz + 0.05, face: -side * (PI / 2 - 0.2), lean: -0.15, look: V(x, 1.4, 2.6), squash: breathe(t, kk), mood: 'effort',
@@ -545,7 +543,7 @@ function poseFort(t) {
       if (t > PULL0 + 0.1) { p.walk = 0.6; p.phase = (sz + 2.22) / 0.6; }
       P(tn, p, t, kk); pk.visible = false; tn.head.getWorldPosition(hd); continue;
     } else if (t < c[4]) {
-      const x0 = side * 0.7, x1 = side * 1.25, ex = lerp(x0, x1, ease(lin(t, PULL1 + 0.2, PULL1 + 0.9)));
+      const x0 = side * 0.7, x1 = side * 1.0, ex = lerp(x0, x1, ease(lin(t, PULL1 + 0.2, PULL1 + 0.9)));
       p = { x: ex, z: -0.35, face: -side * 0.45, squash: settle(t, PULL1 + 0.2, 0.12) * breathe(t, kk), look: t < c[3] + 0.5 ? V(ex, 1.4, 2.6) : V(0, 0.8, -0.5), ...moodAt(t, [[0, 'effort'], [PULL1 + 0.3, 'happy'], [c[3] + 0.4, 'surprised']]) };
       if (t > PULL1 + 0.2 && t < PULL1 + 0.9) { p.walk = 1; p.phase = Math.abs(ex - x0) / 0.92; p.face = side * PI / 2; }
     } else {
@@ -582,9 +580,9 @@ function poseFort(t) {
     mag.visible = true; savant.hand(1, mag.position); mag.rotation.set(0, -0.3, 0.6);
   } else { hide(savant); mag.visible = false; }
   // ---- marcos de las franjas, ? ✗ ✓, la llave ----
-  k.glyphAt(qA, head.a, 0, 0.55, t >= c[4] ? popIn(t, c[4] + 0.2, entT) : t < c[4] && t > c[3] ? popIn(t, c[3] + 0.3, arrT) : 0, 0.15 * Math.sin(t * 5));
+  k.glyphAt(qA, head.a, 0, 0.55, t >= c[4] ? popIn(t, c[4] + 0.2, entT) : t >= c[1] && t < c[2] ? popIn(t, nadieT, c[2]) : 0, 0.15 * Math.sin(t * 5));
   k.glyphAt(qB, head.sav, 0, 0.55, popIn(t, c[4] + 1.2, entT), -0.15 * Math.sin(t * 5));
-  k.glyphAt(qC, head.b, 0, 0.55, t > c[3] && t < c[4] ? popIn(t, c[3] + 0.45, arrT) : 0, 0.15 * Math.sin(t * 6));
+  k.glyphAt(qC, head.b, 0, 0.55, t >= c[1] && t < c[2] ? popIn(t, nadieT + 0.15, c[2]) : 0, 0.15 * Math.sin(t * 6));
   k.glyphAt(nope, tmp.set(0.33, BAND.hiero[0] + 0.12, sz + 0.2), 0, 0, popIn(t, c[4] + 0.5, c[5] + 0.05), 0.1 * Math.sin(t * 6));
   k.glyphAt(okMark, tmp.set(0.33, 0.28, sz + 0.2), 0, 0, popIn(t, peroT + 0.4, c[5] + 0.1), 0);
 }
@@ -604,7 +602,6 @@ function poseFrames(t) {
   if (on && t > c[5]) stoneGlow(stoneF, t > llave2T + 0.4 ? 0.18 + 0.1 * Math.sin(t * 9) : 0);
   if (on && t > c[5]) shineAt(stoneF, t, llave2T + 0.45);
   sparks.forEach((m, i) => {
-    if (t < c[1]) return;
     const fs = on && t > llave2T + 0.4 ? (0.6 + 0.4 * Math.sin(t * 9 + i * 1.4)) * back(lin(t, llave2T + 0.4, llave2T + 0.7)) : on && t > BURST && t < losaT + 0.8 ? popIn(t, BURST + 0.1 + i * 0.05, losaT + 0.8) : 0;
     const a = t * 1.4 + i * 1.25; k.glyphAt(m, tmp.set(0, 0.7, sz + 0.2), 0.55 * Math.cos(a), 0.5 * Math.sin(a) + 0.15, fs, a);
   });
@@ -761,18 +758,15 @@ function poseMuseo(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [HX, 2.0, 7.6], look: [HX, 1.2, -1] },
-  { t: soldT - 0.1, pos: [HX - 0.5, 1.4, 4.4], look: [HX - 0.5, 1.15, 0.2] },
-  { t: POP - 0.05, pos: [HX, 1.25, 4.6], look: [HX, 0.75, 0.0] },
-  { t: llaveT - 0.25, pos: [HX + 0.05, 1.05, 2.5], look: [HX + 0.05, 0.85, 0.3] },
-  { t: c[1], pos: [0.5, 2.7, 10.5], look: [0.5, 1.6, -2], cut: true },
-  { t: refT, pos: [-0.3, 1.6, 5.4], look: [-0.3, 1.2, -1.6], glide: true },
-  { t: rosT - 0.15, pos: [3.1, 2.6, 6.4], look: [3.4, 2.4, -2.2] },
-  { t: c[2], pos: [-0.1, 1.35, 4.2], look: [0, 1.0, -1.8] },
-  { t: BURST - 0.05, pos: [0, 1.2, 3.2], look: [0, 0.8, -1.8] },
-  { t: losaT + 0.1, pos: [0.0, 1.0, 1.5], look: [0, 0.75, -2.1] },
-  { t: PULL0 - 0.05, pos: [0.3, 1.45, 4.6], look: [0.1, 0.85, -0.8] },
-  { t: c[3], pos: [0, 0.95, 1.65], look: [0, 0.75, -0.6] },
+  { t: 0, pos: [0, 1.5, 5.2], look: [0, 1.1, -1.9] },
+  { t: 0.85, pos: [-0.5, 1.5, 1.6], look: [-0.65, 1.45, -1.7] },
+  { t: apT - 0.07, pos: [0, 1.15, 3.2], look: [0, 0.95, -2.1] },
+  { t: losaT + 0.05, pos: [0.3, 0.25, 1.4], look: [0, 1.15, -2.0] },
+  { t: c[1], pos: [0.2, 1.5, 5.4], look: [0.1, 0.9, -0.8] },
+  { t: signosT - 0.15, pos: [0, 1.1, 2.6], look: [0, 0.85, -0.6] },
+  { t: nadieT + 0.1, pos: [0.2, 1.3, 3.9], look: [0, 1.1, -0.5] },
+  { t: c[2] - 0.05, pos: [0.8, 1.3, 2.2], look: [0.1, 0.95, -0.6] },
+  { t: tresT - 0.1, pos: [0, 0.95, 1.65], look: [0, 0.75, -0.6] },
   { t: arrT - 0.1, pos: [0, 1.0, 1.2], look: [0, 0.95, -0.6] },
   { t: medT - 0.05, pos: [0, 0.72, 1.2], look: [0, 0.64, -0.6], glide: true },
   { t: abT - 0.05, pos: [0, 0.4, 1.25], look: [0, 0.3, -0.6], glide: true },
@@ -800,21 +794,16 @@ k.shots([
   { t: tengoT - 0.2, pos: [SX + 5.6, 1.55, 3.6], look: [SX + 5.65, 1.45, -0.3] },
   { t: desmT + 0.05, pos: [SX + 5.3, 1.35, 6.4], look: [SX + 5.4, 0.8, -0.3] },
   { t: c[11], pos: [MX, 2.4, 8.4], look: [MX, 1.6, -2], cut: true },
-  { t: museoT + 0.35, pos: [MX + 0.2, 1.55, 4.6], look: [MX, 1.15, -0.9] },
   { t: piezaT - 0.2, pos: [MX, 1.35, 1.9], look: [MX, 1.2, -1.2] },
+  { t: museoT - 0.2, pos: [MX + 0.2, 1.55, 4.6], look: [MX, 1.15, -0.9] },
 ]);
 function RUN1_T() { return correT + 0.95; }
 
 // ---------- carteles ----------
-tag({ text: '1799', big: true, off: BIG, from: 0.15, to: soldT + 0.6 });
-tag({ text: 'Soldados de Napoleón', at: above(head.a), off: [160, -330], from: soldT, to: POP - 0.1 });
-tag({ text: '¡Una piedra!', big: true, off: BIG, from: piedT, to: llaveT - 0.2 });
-tag({ text: 'La llave', big: true, off: BIG, from: llaveT, to: c[1] });
-tag({ text: 'Egipto', big: true, off: BIG, from: egT, to: rosT - 0.15 });
-tag({ text: 'Fuerte Julien', at: () => tmp3.set(3.75, 3.4, -2.7), off: [-170, -180], from: fuerT, to: c[2] });
-tag({ text: 'Rosetta', big: true, off: BIG, from: rosT, to: c[2] });
-tag({ text: 'Teniente Bouchard', at: above(head.a), off: [170, -300], from: c[2] + 0.15, to: BURST - 0.1 });
-tag({ text: '760 kg', big: true, off: BIG, from: ochoT, to: c[3] });
+tag({ text: '1799', big: true, off: BIG, from: -0.4, to: 1.55 });
+tag({ text: 'Rosetta, Egipto', big: true, off: BIG, from: 1.6, to: c[1] - 0.05 });
+tag({ text: 'Soldados de Napoleón', at: above(head.a), off: [160, -330], from: 0.25, to: 1.55 });
+tag({ text: '¿Qué dicen?', big: true, off: BIG, from: signosT, to: c[2] - 0.05 });
 tag({ text: '3 escrituras', big: true, off: BIG, from: tresT, to: arrT - 0.1 });
 tag({ text: 'Jeroglíficos', at: () => tmp3.set(0, BAND.hiero[1] + 0.02, stoneF.position.z), off: [0, -200], from: arrT, to: medT - 0.05 });
 tag({ text: 'Demótico', at: () => tmp3.set(0, BAND.demo[1] - 0.04, stoneF.position.z), off: [0, -330], from: medT, to: abT - 0.05 });
@@ -837,30 +826,27 @@ tag({ text: 'Según se cuenta…', big: false, off: [540, 300], from: c[10] + 0.
 tag({ text: 'Su hermano', at: above(head.bro), off: [100, -300], from: hermT, to: tengoT - 0.1 });
 tag({ text: '¡LO TENGO!', big: true, off: BIG, from: tengoT, to: desmT });
 tag({ text: '¡Se desmaya!', big: true, off: BIG, from: desmT + 0.15, to: c[11] });
-tag({ text: 'Museo Británico', big: true, off: BIG, from: museoT, to: piezaT - 0.15 });
-tag({ text: 'Desde 1802', at: () => tmp3.set(MX + 0.0, 2.0, CASE.z), off: [200, -120], from: museoT + 0.4, to: piezaT - 0.15 });
-tag({ text: 'La más visitada', big: true, off: BIG, from: piezaT, to: END + 1 });
+tag({ text: 'La más visitada', big: true, off: BIG, from: piezaT, to: museoT - 0.1 });
+tag({ text: 'Museo Británico', big: true, off: BIG, from: museoT, to: END + 1 });
+tag({ text: 'Desde 1802', at: () => tmp3.set(MX + 0.0, 2.0, CASE.z), off: [200, -120], from: museoT + 0.4, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(0, 'boom', 0.5);
-sfx(POP, 'thud', 0.8); sfx(POP + 0.05, 'puff', 0.6);
-sfx(llaveT, 'riser_to', 1); sfx(llaveT, 'boom', 0.45); sfx(llaveT + 0.5, 'tap', 0.6);
-sfx(c[2] + 0.55, 'thud', 0.5);
-sfx(BURST, 'riser_to', 1); sfx(BURST, 'boom', 0.7); sfx(BURST + 0.6, 'thud', 0.5);
+sfx(0, 'boom', 0.5); sfx(0.05, 'puff', 0.6);
+sfx(losaT, 'thud', 0.5);
 sfx(PULL1, 'thud', 0.8);
 sfx(arrT, 'tap', 0.5); sfx(medT, 'tap', 0.5); sfx(abT, 'tap', 0.5);
-sfx(llave2T, 'riser_to', 1); sfx(llave2T, 'boom', 0.5); sfx(llave2T + 0.45, 'clang', 0.4);
+sfx(vs5, 'riser_to', 1); sfx(vs5, 'boom', 0.5); sfx(llave2T + 0.45, 'clang', 0.4);
 sfx(llevT, 'splash', 0.6);
-sfx(signT, 'tap', 0.5); sfx(sonT, 'riser_to', 1); sfx(sonT, 'boom', 0.4);
-sfx(ramT, 'riser_to', 1); sfx(ramT, 'boom', 0.5);
+sfx(signT, 'tap', 0.5); sfx(vs8, 'riser_to', 1); sfx(sonT, 'boom', 0.4);
+sfx(ramT, 'boom', 0.5);
 sfx(desmT + 0.45, 'thud', 0.8);
-sfx(piezaT, 'riser_to', 1); sfx(piezaT, 'boom', 0.45);
+sfx(piezaT, 'boom', 0.45);
 
 // ---------- cuadro ----------
-k.follow(t => t < c[1] ? tmp2.set(HX, 0.8, 0.2) : t < c[6] ? stoneF.position : t < c[7] ? head.ra : t < c[11] ? head.ch : stoneM.position);
+k.follow(t => t < c[6] ? stoneF.position : t < c[7] ? head.ra : t < c[11] ? head.ch : stoneM.position);
 k.run(t => {
   poseHook(t); poseFort(t); poseFrames(t); poseCoast(t); poseStudy(t); poseMuseo(t);
-  if (t >= c[1] && t < c[6]) poseFort(t);                  // segunda pasada: ya se conocen las cabezas
+  if (t < c[6]) poseFort(t);                  // segunda pasada: ya se conocen las cabezas
   if (t >= c[7] && t < c[11]) poseStudy(t);
   for (const f of flags) f(t);
   seas.forEach((m, i) => { m.offset.set(t * 0.012 * (i + 1), t * 0.02); });

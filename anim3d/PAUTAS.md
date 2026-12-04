@@ -56,11 +56,52 @@ caricatura con contorno grueso, fondos con textura, sombras largas, cámara siem
 - **Estructura**: primera frase = gancho fuerte que resume lo increíble (ej. "En 1925, un estafador vendió la Torre
   Eiffel. Y no era suya."). Después pasos cortos encadenados con "pero… así que…", cada frase una acción que se
   pueda dibujar. Cierre con remate y la `pregunta`.
+- **Los primeros 10 segundos (MEDIDO, 2-dic-2026)**: la curva de retención de YouTube del primer animado
+  ("ventanas") muestra que el gancho funciona (la gente lo vuelve a ver) pero se pierde casi un tercio entre el seg 4 y
+  el 13, justo cuando el guion frena a dar contexto ("El Comet es el primer avión…", "la cabina se presuriza…"). Reglas:
+  - La frase 2 SUBE la apuesta, no explica: agrega algo más raro, más grave o una pregunta abierta ("Y nadie sabía por
+    qué." / "Pero eso no es lo más raro." / "Y el culpable estaba en un detalle que nadie miraba."). Explicar viene
+    después del segundo 10.
+  - Antes del segundo 10: NADA de listas de nombres propios, fechas de contexto, cargos ni química/técnica. Un nombre
+    solo si es EL protagonista y va con una acción.
+  - El primer cuadro (0 s) ya muestra la imagen más fuerte del episodio, en movimiento, con el cartel grande: el avión
+    partiéndose, el faro apagado, la ola. Nada de plano tranquilo de presentación.
+  - Al menos 4 cambios de imagen en los primeros 10 s.
+  - Re-gancho a mitad del video: en el 40-50% una frase que reabra la intriga ("Pero ahí aparece lo más raro.").
+- **Lo que hacen los referentes de millones de vistas (comparado el 2-dic-2026: WeirdLittleFacts "82 agujeros",
+  11,6 M, y HastaQueFunciona "búnker", 36,8 M, contra nuestro "ventanas")**:
+  - **La explicación va AL FINAL.** "Hizo 82 agujeros en una tabla mientras un ejército se acercaba": para qué servían
+    recién se revela en el segundo 63. Todo el medio son acciones cada vez más raras ("Pero la cosa se puso todavía más
+    rara…"). Nosotros damos la respuesta o la explicación técnica al principio y ya no queda motivo para quedarse.
+    La frase 1 plantea el MISTERIO (algo raro que alguien hace o que pasa) y el porqué se paga al final.
+  - **Cadena "pero… así que…"**: cada 3-5 s un problema nuevo y una respuesta nueva (búnker: llueve → hormigón → sin aire
+    → tubo → entra agua → cuello de cisne…). Cada "pero" reabre la intriga.
+  - **En la voz NO van fechas ni nombres propios** (los dos referentes no dicen ninguno en todo el video: "él", "su
+    comandante", "un soldado"). La fecha y el lugar van en el cartel grande; en la voz, solo si son el gancho mismo.
+  - **Una reacción con diálogo o humor** al menos una vez: el comandante que se burla ("¿Vamos a luchar o a rallar
+    queso?"), el manotazo al que toca lo que no debe. Personajes que reaccionan, no solo un narrador que informa.
+  - **El cuadro 0 es acción con peligro**, no gente sonriendo: el referente arranca con el protagonista taladrando
+    mientras le caen flechas al lado y el ejército avanza.
+  - **El final conecta con el principio** (loop): la última imagen o frase remata la de arranque, así el que vuelve a
+    empezar lo entiende como continuación.
+  - Lo que ya hacemos bien y hay que mantener: cambio de plano cada ~2 s (el referente va cada 3,1 s), carteles,
+    subtítulos palabra por palabra, efectos de sonido y título con UNA palabra en MAYÚSCULAS y "…".
 - **Tercera persona**, frases cortas, verbos en presente, tono de contar algo increíble a un amigo.
 - **Números en palabras** en `frases` (la voz los lee mejor): "mil novecientos once", "veintisiete horas". En carteles
   y en `publicar` van en dígitos.
 - **Largo**: historia y misterios 45-58 s (unas 150-180 palabras). En 60 Segundos (`faceless`) 30-42 s (unas 95-130
   palabras), UN solo dato curioso explicado paso a paso, al estilo ZackDFilms.
+- **Sube y baja de la voz (`tonos`, desde el 2-dic-2026)**: vidIQ marcó que la voz suena igual en "se partieron en el
+  aire" que en todo lo demás. El guion lleva `"tonos": [...]`, alineado con `frases` (lo que falta es "normal"):
+  `tension` (se acelera: el gancho, los "pero…", la amenaza), `intriga` (más lenta y grave: "Nadie entendía qué
+  pasaba"), `impacto` (silencio de ~0,45 s antes y más fuerza: LA revelación, una o dos por episodio), `remate` (cierre
+  pausado) y `normal`. Que no haya dos frases seguidas con el mismo tono especial. El silencio del `impacto` está DENTRO
+  de la frase (su `start` lo incluye): poné ahí el `riser_to` que termina justo cuando arranca la voz.
+- **Serie en 2ª persona (SOLO faceless, prueba aprobada el 2-dic-2026)**: la regla de tercera persona tiene UNA
+  excepción. Episodios marcados `"serie": "si-te-pasa"` cuentan un problema real en segunda persona, en cadena de
+  "pero… así que…" ("Si te quedás encerrado en un ascensor… Pero… Así que…"), con datos verificados, a 60-70 s. Es un
+  formato propio: no copies títulos, series ni situaciones de otros canales (nada de "Cómo un X se convierte en Y" ni de
+  "Entran ladrones en casa y te escondes…").
 - Comprobá el largo con `python -m anim3d.narrar <ep>` (dice segundos y palabras/s; apuntá a 3,1-3,5 palabras/s).
 
 ## Escena (`anim3d/<ep>.html` + `anim3d/<ep>.js`)

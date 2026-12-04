@@ -6,7 +6,9 @@
   "pregunta": "¿Sabías para qué eran las rayas?",
   "fuente": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0210831 (Caro et al. 2019, PLOS ONE) ; https://en.wikipedia.org/wiki/Zebra ; https://www.ucdavis.edu/news/how-zebra-stripes-disrupt-flies-flight-patterns (leídas el 27-nov-2026). Granja de caballos en Dundry, North Somerset, Inglaterra; mantas negras, blancas y a rayas; tábanos; moscas ~1,2 s sobre cebras contra ~10 s sobre caballos",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Las rayas de la cebra NO son camuflaje… son antimoscas",
@@ -19,16 +21,29 @@
     "Las 'moscas' son tábanos; en el estudio a los caballos se les dejó la cabeza sin manta."
   ],
   "frases": [
-    "Las rayas de la cebra no sirven para esconderse. Sirven para espantar moscas.",
-    "Durante años, se creyó que eran camuflaje, o que mareaban a los leones.",
-    "Pero la cebra pasta en campo abierto, y los leones la cazan igual.",
-    "Así que, en dos mil diecinueve, el biólogo Tim Caro prueba otra idea en una granja inglesa.",
+    "Las rayas de la cebra no sirven para esconderse. Entonces, ¿para qué sirven?",
+    "Y la respuesta no es el león: es un bicho que pica.",
+    "Se creyó que era camuflaje. Pero la cebra pasta a campo abierto y los leones la cazan.",
+    "Así que, en dos mil diecinueve, un biólogo lo prueba en una granja.",
     "A unos caballos les pone mantas: negras, blancas y a rayas.",
-    "Los tábanos, unas moscas que pican, se acercan igual a todos.",
-    "Pero frente a las rayas no frenan a tiempo: pasan de largo, o chocan y rebotan.",
-    "Sobre las mantas a rayas, casi ninguno logra aterrizar.",
-    "Y en las cebras de verdad, duran un segundo, contra diez en un caballo.",
-    "Hay otras ideas, como el calor, pero esta es la que tiene más pruebas.",
-    "Las rayas son un antimoscas."
+    "Los tábanos, moscas que pican, se acercan a todos. Pero ahí viene lo raro.",
+    "Frente a las rayas no frenan: pasan de largo, o chocan y rebotan.",
+    "Sobre las mantas a rayas, casi ninguno aterriza.",
+    "En cebras de verdad, duran un segundo; en un caballo, diez.",
+    "Hay otras ideas, pero esta tiene más pruebas.",
+    "Las rayas no esconden: son un antimoscas."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "remate"
   ]
 }

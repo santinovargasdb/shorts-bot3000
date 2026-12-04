@@ -1,0 +1,37 @@
+{
+  "canal": "misterios",
+  "orden": 24,
+  "titulo": "El manuscrito Voynich, el libro que nadie puede leer",
+  "resumen": "el manuscrito Voynich, un libro del siglo quince escrito en un idioma o código que nadie logró descifrar",
+  "pregunta": "¿Qué creés que dice?",
+  "fuente": "https://en.wikipedia.org/wiki/Voynich_manuscript ; https://es.wikipedia.org/wiki/Manuscrito_Voynich ; https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript ; resultados de búsqueda de Britannica, Smithsonian y Universidad de Arizona sobre el fechado (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Existe un libro que NADIE puede leer… y lleva siglos sin descifrarse",
+    "resumen": "El manuscrito Voynich es un libro del siglo XV escrito en una escritura desconocida, con plantas que nadie reconoce. Ni los criptógrafos de la Segunda Guerra pudieron descifrarlo y hoy lo guarda la biblioteca Beinecke de Yale."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fechado por carbono 14 (Universidad de Arizona, 2009): el pergamino es de 1404-1438. Compra de Wilfrid Voynich en 1912 y biblioteca Beinecke (Yale) salen de Wikipedia y de Beinecke; las fechas van solo en carteles.",
+    "Idioma perdido, código y engaño van como teorías: ninguna está verificada. Dejé afuera por dudosos: quién fue el autor (Roger Bacon quedó descartado por el fechado), la venta a Rodolfo II (sin confirmar) y cualquier 'traducción' reciente.",
+    "Ritmo medido: movimiento 10,4, un cambio de imagen cada 1,5 s, 0 % quieto y 7 cortes fuertes en 52 s.",
+    "Defectos menores: a los 5-6 s una figura flotante cruza la franja de subtítulos; algún personaje de fondo roza el borde en planos de criptógrafos (8-12 s).",
+    "Lo de que las palabras siguen proporciones como las de idiomas reales (ley de Zipf) está en Wikipedia; el gráfico de barras del cuadro es una ilustración, no datos reales."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "intriga", "tension", "impacto", "intriga", "tension", "normal", "remate"],
+  "frases": [
+    "Hay un libro escrito a mano que nadie en el mundo puede leer.",
+    "Está lleno de plantas que nadie reconoce, y de estrellas y figuras raras.",
+    "Los mejores descifradores de códigos lo intentaron, hasta los de la guerra. Y todos fracasaron.",
+    "Así que midieron su edad con carbono catorce. Y el pergamino es de principios del siglo quince.",
+    "Eso descarta al autor que decía la leyenda, un fraile famoso de siglos antes.",
+    "Pero ahí aparece lo más raro. El texto no es puro garabato.",
+    "Sus palabras se repiten con las mismas proporciones que en los idiomas reales. Es decir, parece decir algo.",
+    "Entonces, ¿qué es? Unos dicen que es un idioma perdido. Otros, un código muy bien hecho.",
+    "Y hay quien cree que es un engaño. Pero nadie pudo probar ninguna de las tres.",
+    "Hace más de un siglo, un librero lo compró. Hoy lo guarda una biblioteca de Estados Unidos.",
+    "Y ahí sigue: un libro abierto que nadie en el mundo puede leer."
+  ]
+}

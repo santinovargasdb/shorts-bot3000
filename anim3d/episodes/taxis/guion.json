@@ -6,7 +6,9 @@
   "pregunta": "¿Vos te hubieras subido a ese taxi?",
   "fuente": "https://fr.wikipedia.org/wiki/Taxis_de_la_Marne ; https://en.wikipedia.org/wiki/Renault_Taxi_de_la_Marne ; https://www.musee-armee.fr/en/collections/museum-treasures/marne-taxi.html ; https://spokesman.com/further-review/the-legendary-paris-taxis-of-world-war-one (leídas el 27-nov-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "París mandó soldados a la GUERRA… en taxi (y con el taxímetro corriendo)",
@@ -18,18 +20,32 @@
     "Total pagado: 70.012 o 70.102 francos según la fuente; digo 'unos setenta mil'.",
     "Según Wikipedia iban con luces traseras y cada uno seguía al de adelante: por eso la caravana muestra luces rojas atrás y faroles chicos."
   ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "impacto",
+    "normal",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "remate"
+  ],
   "frases": [
-    "En mil novecientos catorce, París mandó soldados a la guerra. En taxi.",
-    "Es septiembre, y el ejército alemán avanza y ya está cerca de París.",
-    "El general Gallieni, gobernador de la ciudad, necesita llevar soldados al frente. Pero los trenes no alcanzan.",
-    "Así que requisa los taxis de París.",
+    "Miles de soldados van a la guerra en taxi. Y con el taxímetro corriendo.",
+    "No es un chiste: los alemanes están cerca, y la capital puede caer.",
+    "Los trenes no alcanzan. Así que el general de la ciudad tiene una idea loca.",
+    "Requisar los taxis de París.",
     "De noche, unos seiscientos taxis Renault se juntan frente a Los Inválidos.",
     "En cada uno suben cinco soldados: cuatro atrás y uno al lado del chofer.",
-    "Muchos choferes son señores grandes, porque los jóvenes ya están en la guerra.",
+    "Y hay algo más raro: muchos choferes son señores grandes, porque los jóvenes ya están en la guerra.",
     "Y salen en caravana por la ruta, siguiendo la luz del taxi de adelante.",
-    "Lo mejor: los taxímetros siguen corriendo todo el viaje. Así que al final el Estado paga la cuenta: unos setenta mil francos.",
+    "Lo mejor: los taxímetros siguen corriendo todo el viaje. Así que el Estado paga la cuenta: unos setenta mil francos.",
     "Los alemanes retroceden y la batalla del Marne se gana. Pero, ¿la ganaron los taxis?",
     "Llevaron unos cuatro mil soldados, y casi todo el ejército llegó en tren.",
-    "Los historiadores dicen que fue más simbólico que decisivo. Pero los taxis del Marne se volvieron leyenda."
+    "Los historiadores dicen que fue más simbólico que decisivo. Pero se volvió leyenda: la vez que París fue a la guerra en taxi."
   ]
 }

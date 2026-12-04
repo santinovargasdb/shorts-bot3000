@@ -14,17 +14,19 @@ const S = (o, s) => { o.visible = s > 0.01; o.scale.setScalar(Math.max(s, 0.001)
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 
 // ---------- tiempos (palabras) ----------
-const estT = at('estados', 0), granT = at('gran', 0), casiT = at('casi', 0), porT = at('por', 4) - 0.1;
-const reclT = at('reclaman', c[1]), islaT = at('isla', c[1]), vivT = at('viven', c[1]);
-const lymT = at('lyman', c[2]), cerdoT = at('cerdo', c[2]), papT = at('papas', c[2]), dispT = at('dispara', c[2]);
+// gancho: 0..bayT = granja (el disparo); bayT..c[1] = playa; f2 = mapa y después granja (flashback del cerdo)
+const HB = at('dispara', 0) + 0.08, bayT = at('eso', 0) - 0.4, estT = at('dos', 0), granT = at('casi', 0), casiT = at('guerra', 0) - 0.3;
+const solT = c[1] - 0.45, canT = at('ca', c[1]), barT = at('barcos', c[1]), frenT = at('frente', c[1]), porT = at('por', c[1]) - 0.1;
+const islaT = at('isla', c[2]), deciaT = at('decian', c[2]), M1 = at('cuando', c[2]) - 0.05, reclT = deciaT - 0.2, vivT = islaT;
+const lymT = M1, cerdoT = at('cerdo', c[2]), papT = at('papas', c[2]), dispT = at('granjero', c[2]) + 0.1;
 const irlT = at('irland', c[3]), compT = at('compa', c[3]);
 const diezT = at('diez', c[4]), duenoT = at('due', c[4]), cienT = at('cien', c[4]), britT = at('brit', c[4]), amenT = at('amenazan', c[4]);
-const ejT = at('ejercito', c[5]), sesT = at('sesenta', c[5]);
+const ejT = c[5] + 0.15, sesT = at('sesenta', c[5]), reciT = at('recien', c[5]);
 const mandaT = at('manda', c[6]), agoT = at('agosto', c[6]), cuatT = at('cuatrocientos', c[6]), cincoT = at('cinco', c[6]), hombT = at('dos', at('cinco', c[6]));
 const ordenT = at('orden', c[7]), noT = at('no', c[7]), insT = at('insult', c[7]), asiT = at('asi', c[7]);
-const almT = at('almirante', c[8]), niegaT = at('niega', c[8]), cerdo2T = at('cerdo', c[8]);
+const almT = at('almirante', c[8]), niegaT = at('niega', c[8]), cerdo2T = at('cerdo', c[8]), hastaT = at('hasta', c[8]);
 const compaT = at('comparten', c[9]), campT = at('campamento', c[9]), doceT = at('doce', c[9]);
-const decT = at('decide', c[10]), kaiT = at('kaiser', c[10]), milT = at('mil', c[10]), quedaT = at('queda', c[10]);
+const decT = at('decide', c[10]), kaiT = at('kaiser', c[10]), alemT = at('aleman', c[10]), milT = at('isla', c[10]), quedaT = at('queda', c[10]);
 const bajaT = at('baja', c[11]), cerdo3T = at('cerdo', c[11]);
 const BANG = dispT + 0.08;
 
@@ -345,8 +347,8 @@ function mini(opts, x, z, span, off, from, s = 0.3) {
 }
 const SOLDIER_US = { shirt: 0x2f4a8a, hair: 0x2b2118, hat: { type: 'kepi', color: 0x1b2440 }, detail: ['buttons', 'belt'] };
 const SOLDIER_UK = { shirt: 0xc8302a, hair: 0x6b4a2a, hat: { type: 'kepi', color: 0x1e1428 }, detail: ['buttons', 'belt'], trim: 0xffffff };
-mini({ shirt: 0x6a8f3a, hair: 0x8a5a2a, hat: { type: 'boater', color: 0xe8c56a, band: 0x7a4b2a } }, MX + 0.85, 1.2, 1.6, 0, c[1]);
-mini({ shirt: 0x3f8f5a, hair: 0xc8642a, hat: { type: 'bowler', color: 0x4a3222 } }, MX - 0.7, -1.2, 1.4, 1.3, c[1]);
+mini({ shirt: 0x6a8f3a, hair: 0x8a5a2a, hat: { type: 'boater', color: 0xe8c56a, band: 0x7a4b2a } }, MX + 0.85, 1.2, 1.6, 0, c[2]);
+mini({ shirt: 0x3f8f5a, hair: 0xc8642a, hat: { type: 'bowler', color: 0x4a3222 } }, MX - 0.7, -1.2, 1.4, 1.3, c[2]);
 mini(SOLDIER_UK, MX - 0.7, -1.55, 1.8, 0.5, c[9]); mini(SOLDIER_UK, MX - 0.95, -1.4, 1.2, 2.1, c[9]);
 mini(SOLDIER_US, MX + 0.75, 1.45, 1.8, 0.9, c[9]); mini(SOLDIER_US, MX + 1.0, 1.65, 1.2, 2.7, c[9]);
 
@@ -430,7 +432,7 @@ const TV = V(0, 0, 0), above = v => () => TV.copy(v).setY(v.y + 0.4), toCam = v 
 const P = (tn, p, t, kk) => { tn.root.visible = true; tn.pose(alive({ blink: blinkAt(t, kk), ...p }, t, kk)); };
 const hide = (...ts) => ts.forEach(x => { x.root.visible = false; });
 const rifleUp = (r, tn, x, z, t, side = 1) => { tn.hand(side, tmp); r.visible = true; r.aim(tmp, tmp2.set(tmp.x + 0.08 * side, tmp.y + 1, tmp.z + 0.12)); };
-const inBahia = t => (t < c[1]) || (t >= c[5] && t < c[10]);
+const inBahia = t => (t >= bayT && t < c[2]) || (t >= c[5] && t < c[10]);
 const BOAT_Y = t => 0.035 * Math.sin(t * 2.2);
 const PICK_END = [-0.75, -1.45, -2.15, -2.85];
 const ROW2 = [-3.55, -4.25, -4.95, -5.65, -6.35, -7.05];
@@ -440,16 +442,16 @@ function poseBahia(t) {
   // botes que se mecen
   boat.position.y = BOAT_Y(t); boat.rotation.z = 0.04 * Math.sin(t * 1.7); boat2.position.y = BOAT_Y(t + 1); boat2.rotation.z = 0.05 * Math.sin(t * 1.5 + 1);
   foam.position.z = -0.64 + 0.05 * Math.sin(t * 1.3); foam.material.opacity = 1;
-  patrol.root.visible = t < c[1];
+  patrol.root.visible = t >= bayT && t < c[2];
   // barcos: en el gancho están; después llegan desde la derecha en la frase 7
-  const shipsOn = t < c[1] || t >= mandaT - 0.1;
+  const shipsOn = t < c[2] || t >= mandaT - 0.1;
   ships.forEach((s, i) => {
     s.visible = on && shipsOn;
-    const arrive = t < c[1] ? 1 : lin(t, mandaT + i * 0.28, mandaT + 1.4 + i * 0.28) ** 0.6;
+    const arrive = t < c[2] ? 1 : lin(t, mandaT + i * 0.28, mandaT + 1.4 + i * 0.28) ** 0.6;
     const leave = t < c[9] ? 0 : prog(t, compaT + 0.2 + i * 0.25, compaT + 2.6 + i * 0.25) ** 1.6;      // se retiran los refuerzos
     s.position.x = s.userData.x0 - 14 * (1 - arrive) - 16 * leave; s.position.y = -0.06 + 0.03 * Math.sin(t * 1.6 + i); s.rotation.z = 0.025 * Math.sin(t * 1.3 + i * 2);
   });
-  cannons.forEach((cn, i) => { const s = on && t >= cuatT ? back(lin(t, cuatT + 0.5 + i * 0.15, cuatT + 0.8 + i * 0.15)) * (1 - prog(t, compaT + 0.1 * i, compaT + 0.3 + 0.1 * i)) : 0; S(cn, s); });
+  cannons.forEach((cn, i) => { const s = !on ? 0 : t < c[2] ? back(lin(t, canT - 0.1 + i * 0.15, canT + 0.2 + i * 0.15)) : t >= cuatT ? back(lin(t, cuatT + 0.5 + i * 0.15, cuatT + 0.8 + i * 0.15)) * (1 - prog(t, compaT + 0.1 * i, compaT + 0.3 + 0.1 * i)) : 0; S(cn, s); });
   // frase 10: un campamento para cada uno y los días que pasan
   const camp = on && t >= c[9];
   tentsUK.forEach((h, i) => S(h, camp ? back(lin(t, campT - 0.3 + i * 0.15, campT + i * 0.15)) : 0));
@@ -462,13 +464,19 @@ function poseBahia(t) {
     const r = rifles.blues[i];
     if (!on) { b.root.visible = false; r.visible = false; return; }
     let p;
-    if (t < c[1]) {
-      if (i !== 0) { b.root.visible = false; r.visible = false; return; }
-      p = { x: -0.75, z: 0.35, face: 0.55, look: t < granT ? V(0, 1.4, 4) : toCam(head.mar), squash: breathe(t), y: hop(t, estT, 0.12), ...moodAt(t, [[0, 'angry'], [porT + 0.2, 'surprised']]) };
-      p.handL = V(-0.4, 1.0 + 0.12 * Math.abs(Math.sin(t * 7)), 0.65); p.wL = win(t, casiT, porT, 0.2);
+    if (t < c[2]) {
+      if (i === 0) {
+        p = { x: -0.75, z: 0.35, face: 0.55, look: t < granT ? V(0, 1.4, 4) : toCam(head.mar), squash: breathe(t), y: hop(t, estT, 0.12), ...moodAt(t, [[0, 'angry'], [porT + 0.2, 'surprised']]) };
+        p.handL = V(-0.4, 1.0 + 0.12 * Math.abs(Math.sin(t * 7)), 0.65); p.wL = win(t, casiT, porT, 0.2);
+      } else {                                   // la columna ya está formada: aparece con "soldados"
+        const j = i - 4, s2 = back(lin(t, solT + i * 0.07, solT + 0.3 + i * 0.07));
+        if (s2 < 0.01) { b.root.visible = false; r.visible = false; return; }
+        const ex = i < 4 ? PICK_END[i] : ROW2[j], ez = i < 4 ? [0.35, 0.15, -0.05, -0.25][i] : (j % 2 ? -0.05 : 0.25);
+        p = { x: ex, z: ez, face: 0.4, squash: s2 * settle(t, solT + 0.3 + i * 0.07) * breathe(t, i), y: hop(t, solT + i * 0.07, 0.18), look: V(ex + 0.5, 1.4, 4), mood: t >= barT ? 'angry' : 'neutral' };
+      }
     } else if (i < 4) {
-      const t0 = c[5] + 0.05 + i * 0.18, t1 = c[5] + 2.0 + i * 0.18, ex = PICK_END[i], ez = [0.35, 0.15, -0.05, -0.25][i];
-      if (t < t1 + 0.1) p = { ...go(t, t0, t1, ex - 5.5, ex, 0.5), z: ez };
+      const t0 = c[5] + i * 0.1, t1 = c[5] + 1.2 + i * 0.1, ex = PICK_END[i], ez = [0.35, 0.15, -0.05, -0.25][i];
+      if (t < t1 + 0.1) p = { ...go(t, t0, t1, ex - 3.5, ex, 0.5), z: ez };
       else {
         const salute = i === 0 ? win(t, sesT - 0.1, c[6] + 0.3, 0.2) : 0;
         p = { x: ex, z: ez, face: lerp(PI / 2, 0.35, prog(t, t1 + 0.05, t1 + 0.4)), squash: settle(t, t1) * breathe(t, i), look: V(ex + 0.6, 1.4, 4),
@@ -491,17 +499,17 @@ function poseBahia(t) {
       p = { x: ex, z: j % 2 ? -0.05 : 0.25, face: 0.25, squash: s * settle(t, cuatT + 0.3 + j * 0.12) * breathe(t, i), y: hop(t, cuatT + j * 0.12, 0.2), look: t >= c[8] ? V(3.0, 2.1, -3.2) : V(ex + 0.5, 1.4, 4),
         mood: t >= c[7] ? 'angry' : 'neutral' };
     }
-    if (!(i === 0 && t < c[1])) { p.handR = V(p.x + 0.24, 0.86, (p.z || 0) + 0.18); p.wR = p.walk ? 0.8 : 1; }
+    if (!(i === 0 && t < c[2])) { p.handR = V(p.x + 0.24, 0.86, (p.z || 0) + 0.18); p.wR = p.walk ? 0.8 : 1; }
     else { p.handR = V(p.x + 0.24, 0.86, (p.z || 0) + 0.18); p.wR = 1; }
     P(b, p, t, i * 1.3);
     rifleUp(r, b, p.x, p.z, t, 1);
     if (i === 0) b.head.getWorldPosition(head.pick);
   });
   // británico parado en el bote, y otro que rema
-  if (on && (t < c[1] || t >= c[6])) {
+  if (on && (t < c[2] || t >= c[6])) {
     const by = BOAT_Y(t) + 0.12, mx = 0.85;
     const p = { x: mx, y: by, z: -1.2, face: -0.5, look: toCam(head.pick), squash: breathe(t, 3), ...moodAt(t, [[0, 'angry'], [porT + 0.2, 'surprised'], [c[6], 'angry']]) };
-    if (t < c[1]) { p.handL = V(mx - 0.3, by + 1.05 + 0.12 * Math.abs(Math.sin(t * 7 + 1)), -0.9); p.wL = win(t, casiT, porT, 0.2); }
+    if (t < c[2]) { p.handL = V(mx - 0.3, by + 1.05 + 0.12 * Math.abs(Math.sin(t * 7 + 1)), -0.9); p.wL = win(t, casiT, porT, 0.2); }
     if (t >= c[7] && t < c[8]) { p.handL = V(mx - 0.34, by + 1.15 + 0.18 * Math.abs(Math.sin(t * 8.5)), -0.9); p.wL = win(t, asiT - 0.1, c[8] + 0.3, 0.15); p.y = by + hop(t, insT, 0.12); }
     if (t >= c[8]) { p.look = V(3.0, 2.1, -3.2); p.face = 0.4; }
     if (t >= c[9]) { p.look = V(mx, 1.6, 4); p.face = -0.2; Object.assign(p, moodAt(t, [[0, 'surprised'], [campT - 0.3, 'happy']])); p.handL = V(mx - 0.1, by + 1.75, -1.0); p.wL = win(t, campT - 0.2, doceT, 0.2); }
@@ -536,10 +544,10 @@ function poseBahia(t) {
 }
 
 function poseGranja(t) {
-  const on = t >= c[2] && t < c[5] + 1.6;           // sigue armada mientras la cámara viaja a la playa
+  const on = t >= M1 && t < c[5] + 1.6;           // sigue armada mientras la cámara viaja a la playa
   for (const [i, m] of chimney.entries()) { const u = (t * 0.5 + i / 4) % 1; m.visible = on; m.position.set(FX - 1.82 + 0.4 * u, 2.95 + 1.3 * u, -2.5); m.scale.setScalar(0.6 + 1.5 * u); m.material.opacity = 0.85 * (1 - u); }
   if (!on) {
-    hide(cutlar, griffin, officer); pig.root.visible = t < c[1]; rifles.cutlar.visible = false; bill10.visible = bill100.visible = false;
+    hide(cutlar, griffin, officer); pig.root.visible = false; rifles.cutlar.visible = false; bill10.visible = bill100.visible = false;
     [...stars, bang, ...coins, ...speed, ...sweat, flash].forEach(m => { m.visible = false; }); if (t >= c[1]) sparks.forEach(m => { m.visible = false; });
     return;
   }
@@ -556,9 +564,9 @@ function poseGranja(t) {
     // ---- Cutlar ----
     {
       let p; const aim = win(t, dispT - 0.35, BANG + 0.9, 0.2), rec = prog(t, BANG, BANG + 0.12) * (1 - prog(t, BANG + 0.12, BANG + 0.5));
-      if (t < c[2] + 1.3) p = { ...go(t, c[2] + 0.05, c[2] + 1.25, CX - 3.0, CX, 0.5), mood: 'neutral' };
+      if (t < M1 + 0.8) p = { ...go(t, M1, M1 + 0.75, CX - 3.0, CX, 0.5), mood: 'neutral' };
       else {
-        p = { x: CX, z: 0.3, face: lerp(PI / 2, 0.55, prog(t, c[2] + 1.3, c[2] + 1.6)), squash: settle(t, c[2] + 1.25) * breathe(t), lean: -0.12 * rec,
+        p = { x: CX, z: 0.3, face: lerp(PI / 2, 0.55, prog(t, M1 + 0.8, M1 + 1.1)), squash: settle(t, M1 + 0.75) * breathe(t), lean: -0.12 * rec,
           look: t < lymT + 0.6 ? V(CX, 1.4, 4) : t < c[3] ? head.pig : t < britT ? toCam(head.gri) : toCam(head.off),
           ...moodAt(t, [[0, 'neutral'], [lymT, 'happy'], [cerdoT, 'surprised'], [papT, 'angry'], [BANG + 0.3, 'sly'], [c[3] + 0.6, 'surprised'], [diezT - 0.3, 'happy'], [cienT, 'surprised'], [amenT, 'worried']]) };
         if (aim > 0.01) { p.handR = V(CX + 0.12, 1.05, 0.5); p.handL = V(CX + 0.42, 0.98, 0.62); p.wR = aim; p.wL = aim; }
@@ -632,22 +640,22 @@ function poseGranja(t) {
 }
 
 function poseMapa(t) {
-  const on = t >= c[1] && t < c[2];
-  S(mapUK, on ? (t < c[2] ? back(lin(t, reclT - 0.1, reclT + 0.2)) : 1) : 0);
-  S(mapUS, on ? (t < c[2] ? back(lin(t, reclT + 0.3, reclT + 0.6)) : 1) : 0);
-  houses.forEach((h, i) => S(h, on ? (t < c[2] ? back(lin(t, vivT - 0.1 + i * 0.12, vivT + 0.2 + i * 0.12)) : 1) : 0));
+  const on = t >= c[2] && t < M1;
+  S(mapUK, on ? back(lin(t, reclT - 0.1, reclT + 0.2)) : 0);
+  S(mapUS, on ? back(lin(t, reclT + 0.3, reclT + 0.6)) : 0);
+  houses.forEach((h, i) => S(h, on ? back(lin(t, vivT - 0.1 + i * 0.12, vivT + 0.2 + i * 0.12)) : 0));
   campUK.forEach((h, i) => S(h, on && t >= c[9] ? back(lin(t, compaT + i * 0.15, compaT + 0.3 + i * 0.15)) : 0));
   campUS.forEach((h, i) => S(h, on && t >= c[9] ? back(lin(t, compaT + 0.4 + i * 0.15, compaT + 0.7 + i * 0.15)) : 0));
   miniShip.visible = on; miniShip.position.z = -2.6 + ((t * 0.35) % 5.2); miniShip.rotation.y = -PI / 2; miniShip.position.y = 0;
   for (const m of minis) {
-    const vis = on && t >= m.from && (m.from < c[9] ? true : t >= c[9]) && (m.from === c[1] ? true : t >= compaT + 0.5);
+    const vis = on && t >= m.from && (m.from < c[9] ? true : t >= c[9]) && (m.from === c[2] ? true : t >= compaT + 0.5);
     m.g.visible = vis; if (!vis) continue;
     const w = 0.9, x = m.span / 2 * Math.sin(t * w + m.off), dir = Math.cos(t * w + m.off) > 0 ? 1 : -1;
     m.t.pose(alive({ x, face: dir > 0 ? PI / 2 : -PI / 2, walk: 1, phase: t * 1.6 + m.off, look: V(m.g.position.x + dir, 1, 3), blink: blinkAt(t, m.off), mood: 'happy' }, t, m.off));
   }
   const sOn = on && t >= c[9]; sun.visible = sOn;
   if (sOn) { const a = ((t - c[9]) * 2.4) % PI; sun.position.set(MX + 2.0 * Math.cos(PI - a) * -1, 1.0 + 1.6 * Math.sin(a), -2.4); sun.rotation.set(-1.0, 0, t * 2); }
-  k.glyphAt(qMark, tmp.set(MX + 0.0, 0.3, 0.2), 0, 0.9, on && t < c[2] ? popIn(t, islaT, c[2]) : 0, 0.15 * Math.sin(t * 5));
+  k.glyphAt(qMark, tmp.set(MX + 0.0, 0.3, 0.2), 0, 0.9, on ? popIn(t, islaT, M1) : 0, 0.15 * Math.sin(t * 5));
 }
 
 function posePalacio(t) {
@@ -693,33 +701,67 @@ function posePalacio(t) {
   k.glyphAt(okMark, tmp.set(MAPX + 0.2, MAPY + 0.45, -2.1), 0, 0, popIn(t, quedaT + 0.3, c[11] + 0.2), 0);
 }
 
+// ---------- gancho en la granja: el disparo (0..bayT) ----------
+function poseHook(t) {
+  const CX = FX - 0.5, PX = FX + 0.3;
+  const rec = prog(t, HB, HB + 0.12) * (1 - prog(t, HB + 0.12, HB + 0.5));
+  pig.root.visible = true;
+  const shot = prog(t, HB + 0.05, HB + 0.4);
+  if (t < HB) pig.pose({ x: PX, z: 0.42, face: -0.25 + 0.1 * Math.sin(t * 1.3), eat: 1, eye: 'round', lookX: 0.3, squash: breathe(t * 2), t, nod: 0.06 * Math.sin(t * 4) });
+  else pig.pose({ x: PX, y: hop(t, HB, 0.45, 0.45), z: 0.42, face: -0.45, dead: shot, eye: 'x', squash: settle(t, HB + 0.45, 0.2), t });
+  pig.head.getWorldPosition(head.pig);
+  potatoes.forEach((p2, i) => { const u = ((t * 0.9 + i * 0.37) % 1); p2.position.y = 0.05 + (t < HB && i < 2 ? 0.2 * Math.max(0, Math.sin(u * PI)) : 0); p2.rotation.z = t * 2 + i; });
+  const p = { x: CX, z: 0.3, face: 0.55, squash: breathe(t), lean: -0.12 * rec, look: V(PX, 0.7, 0.4),
+    ...moodAt(t, [[0, 'angry'], [HB + 0.3, 'sly']]) };
+  p.handR = V(CX + 0.12, 1.05, 0.5); p.handL = V(CX + 0.42, 0.98, 0.62); p.wR = p.wL = 1; p.y = hop(t, HB + 0.1, 0.1);
+  P(cutlar, p, t, 0); cutlar.head.getWorldPosition(head.cut);
+  const r = rifles.cutlar; r.visible = true;
+  cutlar.hand(1, tmp); cutlar.hand(0, tmp3); r.aim(tmp, tmp3);
+  r.userData.tip.getWorldPosition(tmp2);
+  gunSmoke(t, HB, tmp2.x, tmp2.z, 1, tmp2.y - 0.1);
+  const fk = 1 - prog(t, HB, HB + 0.15); flash.visible = t >= HB && fk > 0.01; flash.position.copy(tmp2); flash.scale.setScalar(1 + 2 * (1 - fk)); flash.material.opacity = fk;
+  fallDust(t, HB + 0.42, PX - 0.2, 0.42, -1); runDust2(t, HB + 0.42, PX + 0.2, 0.42, 1);
+  stars.forEach((m, i) => { const a2 = t * 5 + i * 2.1; k.glyphAt(m, head.pig, 0.25 * Math.cos(a2), 0.05 + 0.06 * Math.sin(a2), t > HB + 0.4 ? 1 : 0, a2); });
+}
+
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [0.1, 2.0, 10.2], look: [0.1, 1.35, -1] },
-  { t: estT - 0.1, pos: [-0.7, 1.5, 4.6], look: [-0.7, 1.35, 0.3] },
-  { t: granT - 0.1, pos: [0.85, 1.75, 3.0], look: [0.85, 1.45, -1.2] },
-  { t: casiT, pos: [0.4, 1.9, 8.0], look: [0.4, 1.4, -1.5] },
-  { t: porT, pos: [0.1, 0.95, 3.6], look: [0.1, 0.6, 0.9] },
-  { t: c[1], pos: [MX, 8.4, 4.2], look: [MX, 0, -0.4], cut: true },
-  { t: reclT, pos: [MX, 7.3, 3.4], look: [MX, 0, -0.5] },
-  { t: vivT - 0.1, pos: [MX + 0.2, 5.6, 3.0], look: [MX + 0.2, 0, -0.2] },
-  { t: vivT + 0.7, pos: [MX + 0.6, 4.4, 2.9], look: [MX + 0.7, 0, 0.7], glide: true },
-  { t: c[2], pos: [FX - 0.5, 1.8, 8.6], look: [FX - 0.5, 1.1, -0.5], cut: true },
-  { t: lymT - 0.1, pos: [FX - 0.95, 1.45, 4.6], look: [FX - 0.95, 1.3, 0.3] },
+  // gancho: el disparo en la granja
+  { t: 0, pos: [FX - 0.1, 1.3, 5.6], look: [FX - 0.1, 0.9, 0.4] },
+  { t: 0.42, pos: [FX - 0.25, 1.4, 3.3], look: [FX - 0.25, 1.15, 0.3] },
+  { t: HB - 0.02, pos: [FX - 0.1, 1.0, 4.0], look: [FX - 0.1, 0.7, 0.4] },
+  { t: HB + 0.55, pos: [FX - 0.1, 1.45, 4.6], look: [FX - 0.1, 1.15, 0.3] },
+  // gancho: la playa
+  { t: bayT, pos: [-0.2, 1.8, 6.4], look: [-0.2, 1.4, 0], cut: true },
+  { t: estT + 0.4, pos: [0.1, 2.1, 9.8], look: [0.1, 1.5, -3] },
+  { t: granT + 0.3, pos: [0.85, 1.6, 4.0], look: [0.85, 1.4, -1.2] },
+  // f2: soldados, cañones, barcos, frente a frente
+  { t: c[1], pos: [-3.9, 2.0, 9.0], look: [-3.9, 1.2, 0], cut: true },
+  { t: canT - 0.25, pos: [-2.6, 1.2, 7.0], look: [-2.6, 0.85, 0.8] },
+  { t: barT - 0.1, pos: [1.4, 3.3, 13.5], look: [1.4, 1.4, -6] },
+  { t: frenT - 0.1, pos: [0.1, 1.9, 8.6], look: [0.1, 1.3, 0] },
+  { t: porT - 0.2, pos: [0.1, 1.3, 4.8], look: [0.1, 1.2, 0.9] },
+  // mapa
+  { t: c[2], pos: [MX, 8.4, 4.2], look: [MX, 0, -0.4], cut: true },
+  { t: islaT - 0.1, pos: [MX, 6.2, 3.3], look: [MX, 0, -0.3] },
+  { t: deciaT - 0.25, pos: [MX + 0.4, 4.6, 2.9], look: [MX + 0.5, 0, 0.5], glide: true },
+  // granja (el cerdo se come las papas)
+  { t: M1, pos: [FX - 0.4, 1.5, 7.0], look: [FX - 0.4, 1.0, 0.3], cut: true },
   { t: cerdoT - 0.05, pos: [FX + 0.15, 0.95, 3.3], look: [FX + 0.1, 0.5, 0.4] },
   { t: papT - 0.1, pos: [FX + 0.05, 0.85, 2.9], look: [FX + 0.05, 0.5, 0.4] },
-  { t: dispT - 0.35, pos: [FX - 0.4, 1.5, 5.6], look: [FX - 0.4, 0.95, 0.3] },
+  { t: dispT - 0.35, pos: [FX - 0.35, 1.4, 6.6], look: [FX - 0.35, 0.95, 0.3] },
   { t: c[3] + 0.3, pos: [FX + 0.4, 1.45, 6.0], look: [FX + 0.4, 1.0, 0.2] },
   { t: irlT, pos: [FX + 0.85, 1.5, 4.0], look: [FX + 0.85, 1.35, 0.3] },
   { t: compT - 0.15, pos: [FX + 1.9, 1.5, 3.6], look: [FX + 2.1, 1.25, -1.2] },
-  { t: c[4], pos: [FX - 0.75, 1.4, 4.4], look: [FX - 0.75, 1.25, 0.3] },
+  { t: c[4], pos: [FX - 1.0, 1.4, 4.4], look: [FX - 1.0, 1.25, 0.3] },
   { t: duenoT - 0.1, pos: [FX + 0.8, 1.55, 4.2], look: [FX + 0.8, 1.45, 0.3] },
   { t: britT - 0.3, pos: [FX + 0.4, 1.6, 7.6], look: [FX + 0.4, 1.15, 0] },
   { t: amenT + 0.1, pos: [FX - 0.85, 1.65, 3.9], look: [FX - 0.85, 1.68, 0.3] },
   { t: c[5], pos: [FX - 0.85, 1.65, 3.9], look: [FX - 0.85, 1.68, 0.3] },
-  { t: ejT + 0.3, pos: [FX - 4.5, 1.9, 7.5], look: [FX - 5.5, 1.2, -1], glide: true },
-  { t: sesT - 0.6, pos: [-2.2, 1.8, 8.8], look: [-2.2, 1.2, 0], glide: true },
-  { t: sesT - 0.1, pos: [-1.3, 1.5, 5.2], look: [-1.3, 1.3, 0.2] },
+  { t: c[5], pos: [-2.6, 1.8, 8.8], look: [-2.6, 1.2, 0], cut: true },
+  { t: sesT - 0.1, pos: [-2.0, 1.6, 6.6], look: [-2.0, 1.25, 0.1] },
+  { t: sesT + 0.8, pos: [-1.3, 1.5, 5.2], look: [-1.3, 1.3, 0.2] },
+  { t: reciT - 0.3, pos: [-1.1, 1.6, 5.0], look: [-1.1, 1.5, 0.3] },
   { t: c[6], pos: [-0.8, 1.7, 7.0], look: [-0.8, 1.3, 0] },
   { t: agoT, pos: [1.4, 3.3, 13.5], look: [1.4, 1.4, -6], glide: true },
   { t: cuatT - 0.1, pos: [-3.3, 2.1, 8.0], look: [-3.3, 1.1, 0] },
@@ -746,14 +788,15 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: '1859', big: true, off: BIG, from: 0.15, to: porT - 0.05 });
-tag({ text: 'EE.UU.', at: above(head.pick), off: [-150, -300], from: estT, to: porT });
-tag({ text: 'Gran Bretaña', at: above(head.mar), off: [120, -320], from: granT, to: porT });
-tag({ text: '¡Por un cerdo!', big: true, off: BIG, from: porT + 0.05, to: c[1] });
-tag({ text: 'Isla San Juan', at: () => tmp3.set(MX + 0.1, 0.05, 0.1), off: [220, 420], from: islaT - 0.1, to: c[2] });
-tag({ text: '¿De quién es?', big: true, off: BIG, from: reclT + 0.2, to: vivT });
-tag({ text: 'Granjeros de ambos', big: true, off: BIG, from: vivT + 0.1, to: c[2] });
-tag({ text: 'Lyman Cutlar', at: above(head.cut), off: [180, -320], from: lymT, to: cerdoT });
+tag({ text: '1859', big: true, off: BIG, from: 0.0, to: HB - 0.05 });
+tag({ text: '¡BANG!', big: true, off: BIG, from: HB, to: bayT });
+tag({ text: 'EE.UU.', at: above(head.pick), off: [-150, -300], from: bayT + 0.25, to: c[1] - 0.1 });
+tag({ text: 'Gran Bretaña', at: above(head.mar), off: [120, -320], from: granT, to: c[1] - 0.1 });
+tag({ text: '¿Guerra?', big: true, off: BIG, from: c[1] + 0.05, to: barT });
+tag({ text: '¡Por un cerdo!', big: true, off: BIG, from: porT + 0.05, to: c[2] });
+tag({ text: 'Isla San Juan', at: () => tmp3.set(MX + 0.1, 0.05, 0.1), off: [220, 420], from: islaT - 0.1, to: M1 });
+tag({ text: '¿De quién es?', big: true, off: BIG, from: deciaT, to: M1 });
+tag({ text: 'Lyman Cutlar', at: above(head.cut), off: [180, -320], from: lymT + 0.5, to: cerdoT + 0.4 });
 tag({ text: '¡Sus papas!', big: true, off: BIG, from: papT, to: dispT - 0.1 });
 tag({ text: '¡BANG!', big: true, off: BIG, from: BANG, to: c[3] });
 tag({ text: 'Charles Griffin, irlandés', at: above(head.gri), off: [-140, -330], from: irlT - 0.1, to: compT - 0.2 });
@@ -763,7 +806,8 @@ tag({ text: '$100', big: true, off: BIG, from: cienT, to: britT - 0.1 });
 tag({ text: 'Autoridades británicas', at: above(head.off), off: [-120, -330], from: britT + 0.5, to: c[5] });
 tag({ text: '¡Arresto!', big: true, off: BIG, from: amenT, to: c[5] });
 tag({ text: 'Capitán George Pickett', at: above(head.pick), off: [-260, -230], from: ejT, to: sesT });
-tag({ text: '66 soldados', big: true, off: BIG, from: sesT, to: c[6] });
+tag({ text: '¡Esto recién empieza!', big: true, off: BIG, from: reciT, to: c[6] });
+tag({ text: '66 soldados', big: true, off: BIG, from: sesT, to: reciT - 0.1 });
 tag({ text: 'Barcos de guerra', at: () => tmp3.set(ships[0].position.x, 2.6, ships[0].position.z), off: [-260, -260], from: mandaT + 1.0, to: agoT + 0.6 });
 tag({ text: '461 soldados', big: true, off: BIG, from: cuatT, to: cincoT - 0.1 });
 tag({ text: '14 cañones', at: () => cannons[0].position, off: [200, -320], from: cuatT + 0.8, to: cincoT - 0.1 });
@@ -778,16 +822,19 @@ tag({ text: '¡NO!', big: true, off: [540, 430], from: cerdo2T, to: c[9] });
 tag({ text: 'Campamento inglés', at: () => tmp3.set(BX + 2.0, 0.8, -0.3), off: [-80, -300], from: campT - 0.2, to: campT + 0.35 });
 tag({ text: 'Campamento americano', at: () => tmp3.set(BX - 3.7, 0.8, -0.35), off: [120, -330], from: campT + 0.45, to: doceT - 0.3 });
 tag({ text: '12 años', big: true, off: BIG, from: doceT, to: c[10] });
-tag({ text: 'Káiser Guillermo I', at: above(head.kai), off: [-60, -330], from: kaiT - 0.1, to: milT });
-tag({ text: '1872', big: true, off: BIG, from: milT, to: quedaT - 0.1 });
+tag({ text: 'Káiser Guillermo I', at: above(head.kai), off: [-60, -330], from: c[10] + 0.2, to: alemT });
+tag({ text: '1872', big: true, off: BIG, from: alemT, to: quedaT - 0.05 });
 tag({ text: 'Para EE.UU.', big: true, off: BIG, from: quedaT, to: c[11] });
 tag({ text: 'Única baja:', big: true, off: [540, 330], from: bajaT - 0.1, to: END + 1 });
 tag({ text: '1 cerdo', big: true, off: [540, 430], from: cerdo3T - 0.05, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(0, 'boom', 0.5);
+sfx(HB, 'boom', 0.8); sfx(HB + 0.42, 'thud', 0.8);
+sfx(canT, 'thud', 0.5);
 sfx(porT + 0.05, 'riser_to', 1); sfx(porT + 0.05, 'boom', 0.45);
 sfx(BANG, 'boom', 0.8); sfx(BANG + 0.42, 'thud', 0.8);
+sfx(reciT, 'riser_to', 0.8); sfx(reciT, 'boom', 0.4);
+sfx(hastaT, 'riser_to', 1); sfx(hastaT, 'boom', 0.55);
 sfx(c[3] + 0.9, 'thud', 0.4);
 sfx(diezT, 'tap', 0.6); sfx(cienT, 'tap', 0.7);
 sfx(amenT, 'pop', 0.7);
@@ -800,17 +847,18 @@ sfx(quedaT, 'riser_to', 1); sfx(quedaT, 'boom', 0.45);
 sfx(c[11] + 0.1, 'puff', 0.6);
 
 // ---------- cuadro ----------
-k.follow(t => (t >= c[2] && t < c[5]) || t >= c[11] ? head.pig : t >= c[10] ? head.kai : head.pick);
+k.follow(t => (t >= M1 && t < c[5]) || t >= c[11] ? head.pig : t >= c[10] ? head.kai : head.pick);
 k.run(t => {
   poseBahia(t); poseGranja(t); poseMapa(t); posePalacio(t);
   if (inBahia(t)) poseBahia(t);                     // segunda pasada: ya se conocen las cabezas para mirarse
-  if (t >= c[2] && t < c[5]) poseGranja(t);
-  // en el gancho el cerdo está en la playa, entre los dos
-  if (t < c[1]) {
-    pig.root.visible = true;
-    pig.pose({ x: 0.08, y: hop(t, porT + 0.1, 0.22) + hop(t, granT, 0.08), z: 1.0, face: 0.25 * Math.sin(t * 2.2), eye: t > porT ? 'happy' : 'round', lookX: 0.35 * Math.sin(t * 2.8), squash: settle(t, porT + 0.32, 0.18) * breathe(t * 2), t });
+  if (t >= M1 && t < c[5]) poseGranja(t);
+  // gancho: el disparo en la granja (0..bayT) y después el cerdo entre los dos bandos en la playa
+  if (t < bayT) poseHook(t);
+  else if (t < c[2]) {
+    const vis = t >= porT - 0.35; pig.root.visible = vis;
+    pig.pose({ x: 0.08, y: hop(t, porT + 0.1, 0.22) + hop(t, porT - 0.3, 0.08), z: 1.0, face: 0.25 * Math.sin(t * 2.2), eye: t > porT ? 'happy' : 'round', lookX: 0.35 * Math.sin(t * 2.8), squash: settle(t, porT + 0.32, 0.18) * breathe(t * 2), t });
     pig.head.getWorldPosition(head.pig);
-    sparks.forEach((m, i) => { const s = popIn(t, porT + 0.1, c[1]) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, head.pig, [-0.45, 0.45, -0.35, 0.4][i], [0.3, 0.35, -0.2, -0.15][i], s, t * 1.5 + i); });
+    sparks.forEach((m, i) => { const s = vis ? popIn(t, porT + 0.1, c[2]) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, head.pig, [-0.45, 0.45, -0.35, 0.4][i], [0.3, 0.35, -0.2, -0.15][i], s, t * 1.5 + i); });
   }
   for (const f of flags) f(t);
   seas.forEach((m, i) => { m.offset.set(t * 0.012 * (i + 1), t * 0.02); });

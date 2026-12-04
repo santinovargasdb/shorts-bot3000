@@ -1,0 +1,36 @@
+{
+  "canal": "faceless",
+  "orden": 31,
+  "titulo": "Las huellas digitales del koala",
+  "resumen": "las huellas digitales del koala casi no se distinguen de las humanas ni al microscopio; aparecieron por separado, probablemente para agarrar hojas de eucalipto",
+  "pregunta": "¿Cuál es el animal más raro con el que te confundirían las huellas?",
+  "fuente": "https://www.ripleys.com/stories/koala-fingerprints ; https://www.earth.com/news/koalas-have-fingerprints-nearly-identical-to-humans-an-evolutionary-puzzle-not-yet-solved ; https://en.wikipedia.org/wiki/Fingerprint (sección In other species) ; https://en.wikipedia.org/wiki/Koala ; resultados de búsqueda de PBS NOVA, Snopes y la biblioteca de la Universidad de Adelaida (esas páginas no cargaron completas) (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Las huellas de un KOALA casi no se distinguen de las humanas… ni al microscopio",
+    "resumen": "Un investigador de la Universidad de Adelaida comparó las huellas digitales del koala con las humanas y casi no encontró diferencias. Aparecieron por separado (evolución convergente), probablemente para agarrar ramas y hojas de eucalipto."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes leídas: Ripley's, Earth.com y Wikipedia (Fingerprint y Koala). PBS NOVA, Snopes y la biblioteca de Adelaida solo como resultado de búsqueda; Live Science y Snopes no cargaron.",
+    "Año: la prensa lo ubica en 1996 (nota en The Independent) y el artículo científico es de 1997 (Natural Science). Lo dejé afuera de la voz y de los carteles.",
+    "Lo de que podrían confundir a la policía lo cuento como rumor: Henneberg dijo que era 'extremadamente improbable' y los verificadores no hallaron casos. Dejé afuera cuándo se separaron las líneas (las fuentes dicen 70, más de 100 o 125-150 millones de años) y el 'único no primate con huellas'."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "impacto", "normal", "tension", "intriga", "normal", "remate"],
+  "frases": [
+    "Esta huella parece humana. Pero es de un koala.",
+    "Y ni con un microscopio se nota la diferencia.",
+    "Lazos y remolinos casi idénticos a los de una mano nuestra.",
+    "Un investigador de la Universidad de Adelaida las comparó, y no logró distinguirlas.",
+    "Pero los koalas no son parientes cercanos de los humanos.",
+    "Y lo más raro: ni sus primos, los canguros y los wombats, tienen huellas.",
+    "Así que las huellas aparecieron dos veces, por separado.",
+    "Se cree que sirven para agarrar mejor las ramas finas del eucalipto.",
+    "El koala trepa, estira el brazo y arranca un puñado de hojas.",
+    "Y dicen que esas huellas podrían confundir a la policía en una escena del crimen.",
+    "Pero nadie registró un caso: es solo un rumor.",
+    "Así que esa huella parecía humana. Pero era de un koala."
+  ]
+}

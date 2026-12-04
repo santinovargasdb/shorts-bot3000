@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 28,
+  "titulo": "El mecanismo de Anticitera",
+  "resumen": "el aparato de engranajes de hace más de dos mil años que unos buzos sacaron de un naufragio griego",
+  "pregunta": "¿Quién lo construyó?",
+  "fuente": "https://en.wikipedia.org/wiki/Antikythera_mechanism ; https://es.wikipedia.org/wiki/M%C3%A1quina_de_Anticitera ; https://www.scientificamerican.com/article/unique-marvel-of-ancient/ ; https://ui.adsabs.harvard.edu/abs/2006Natur.444..587F/abstract (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Unos buzos sacaron del mar una piedra con ENGRANAJES… de hace más de 2.000 años",
+    "resumen": "En 1901 se recuperó de un naufragio griego un bloque de bronce corroído. Con rayos X se vio que era un aparato con al menos 30 engranajes para calcular el Sol, la Luna y los eclipses. Nada tan complejo reaparece hasta los relojes medievales, y aún no se sabe quién lo hizo."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera por dudosos: la fecha exacta de fabricación (entre 205 y 87 a. C. según la fuente), el total de engranajes (al menos 30 conservados; estimaciones de unos 35), si mostraba los planetas y el origen (Corinto, Rodas, Pérgamo...).",
+    "Hallazgo: el naufragio lo hallaron buzos de esponjas en 1900 y el bloque se recuperó en 1901 (el engranaje se notó en 1902). 'Más de mil años después' = relojes astronómicos del siglo XIV. 'Si existieron otros' se dice como duda, no como dato.",
+    "Los juegos que marcaba: la fuente en español habla de seis certámenes griegos (cuatro panhelénicos y dos menores).",
+    "Ritmo medido (2º render): movimiento 14,2, un cambio cada 0,8 s, 0 % quieto, 11 cortes fuertes en 54,7 s (9 son cambios de decorado, sobre el tope de 8; se ve bien).",
+    "Defectos menores: en el estante del taller (~45,7 s) los signos '?' de las cajas van apareciendo de a uno; en los primeros planos de dial el personaje queda grande pero a un costado."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Un buzo saca del fondo del mar una piedra verde. Y adentro hay engranajes.",
+    "Pero eso no es lo más raro. Esa piedra tiene más de dos mil años.",
+    "Unos buzos de esponjas la encuentran entre los restos de un barco griego. Parece un simple bloque de bronce corroído.",
+    "Durante décadas nadie sabe qué es. Hasta que alguien lo mira con rayos X.",
+    "Y lo que aparece adentro es increíble. Al menos treinta engranajes diminutos, encajados unos con otros.",
+    "Pero ahí viene lo más raro.",
+    "Con esos engranajes, el aparato calcula dónde están el Sol y la Luna. Predice eclipses. Y hasta marca cuándo toca cada uno de los grandes juegos griegos.",
+    "Nada tan complejo vuelve a aparecer hasta los relojes de la Edad Media. Más de mil años después.",
+    "Y nadie sabe quién lo hizo. Ni cómo terminó en ese barco. Ni si existieron otros.",
+    "Hasta hoy se discute cómo funcionaba por completo.",
+    "Un buzo sacó una piedra verde del mar. Y todavía no sabemos todo lo que escondía."
+  ]
+}

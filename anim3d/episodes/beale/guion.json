@@ -1,0 +1,48 @@
+{
+  "canal": "misterios",
+  "orden": 34,
+  "titulo": "Los cifrados de Beale",
+  "resumen": "los cifrados de Beale: un folleto de mil ochocientos ochenta y cinco cuenta que un hombre enterró un tesoro y dejó tres mensajes en números, y solo uno se descifró",
+  "pregunta": "¿Creés que el tesoro existe?",
+  "fuente": "https://en.wikipedia.org/wiki/Beale_ciphers ; https://skeptoid.com/episodes/301 ; https://www.mentalfloss.com/history/mystery/beale-ciphers-buried-treasure ; resultados de búsqueda de Wikisource (The Beale Papers) y NSA (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un FOLLETO de 1885 cuenta que enterraron un tesoro… y dejaron tres mensajes en números",
+    "resumen": "Según el folleto The Beale Papers (Virginia, 1885), un hombre llamado Beale enterró oro y plata y dejó tres cifrados. Solo el segundo se descifró, usando la Declaración de Independencia como clave. Muchos investigadores creen que todo es un engaño."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Todo sale del folleto 'The Beale Papers' (1885) tal como lo cuentan Wikipedia, Skeptoid y Mental Floss: se cuenta 'según el folleto', nunca se afirma que el tesoro exista. Los números de las hojas son ilustrativos, no los reales.",
+    "Dejé afuera por dudosos: quién descifró el segundo cifrado (el folleto dice 'un amigo'), las cifras exactas del tesoro, los 'anacronismos' del texto (las fuentes no coinciden) y la tesis de que el autor fue el propio editor (Nickell).",
+    "El cofre del estudio es una ilustración de lo que 'describe' el segundo mensaje. Hay estudios (Mateer, 2013) que dicen que con la Declaración original no sale el texto del folleto; no se menciona.",
+    "Ritmo medido: movimiento 10,8, cambio cada 1,4 s, 0 % quieto y 3 cortes fuertes en 50 s. Defecto menor: los cartels de la biblioteca (33-40 s) quedan sobre estantes con libros."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "remate"
+  ],
+  "frases": [
+    "Desde hace más de un siglo, la gente cava pozos en un bosque por culpa de una hoja llena de números.",
+    "Dicen que esos números esconden un tesoro de oro y plata. Pero nadie lo encontró jamás.",
+    "Según un folleto, un hombre lo enterró y dejó tres mensajes en números, que nadie sabía leer.",
+    "Hasta que alguien probó con la Declaración de Independencia: cada número era una palabra, y se tomaba su primera letra.",
+    "Y el segundo mensaje se pudo leer. Describía el tesoro: oro, plata y joyas.",
+    "Pero ahí aparece lo más raro. El primero, el que decía dónde estaba, nunca se pudo leer. Ni el tercero.",
+    "Y los investigadores no encuentran rastro claro de ese hombre.",
+    "Dicen que el estilo de sus cartas se parece demasiado al del propio folleto.",
+    "Así que muchos creen que todo es un engaño. Pero otros siguen cavando, por si acaso.",
+    "Y así sigue todo: una hoja llena de números, y un pozo más en el bosque."
+  ]
+}

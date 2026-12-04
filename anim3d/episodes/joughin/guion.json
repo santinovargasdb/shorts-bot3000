@@ -1,0 +1,53 @@
+{
+  "canal": "historia",
+  "orden": 23,
+  "titulo": "Charles Joughin, el panadero del Titanic",
+  "resumen": "cómo el jefe de panaderos del titanic dijo haber aguantado dos horas en el agua helada después de tomarse un trago",
+  "pregunta": "¿Vos creés que el trago lo salvó?",
+  "publicar": {
+    "titulo": "Se tomó un TRAGO mientras el Titanic se hundía… y sobrevivió en el agua helada",
+    "resumen": "Charles Joughin, jefe de panaderos del Titanic, ayudó con los botes, tiró unas 50 sillas al mar y dijo haber pasado más de 2 horas en el agua helada. Atribuía su suerte al trago que tomó, pero hoy muchos historiadores lo dudan."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Charles_Joughin ; https://www.titanicinquiry.org/BOTInq/BOTInq06Joughin01.php ; https://www.titanicinquiry.org/BOTInq/BOTInq06Joughin02.php ; https://www.titanicinquiry.org/BOTInq/BOTInq06Joughin03.php ; https://aspectsofhistory.com/charles-joughin-drunk-on-the-titanic/ (leídas el 3-dic-2026; los datos salen de su declaración en la investigación británica de 1912)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Discutido: cuánto estuvo en el agua (él dijo más de dos horas; los historiadores lo dudan) y si el alcohol lo ayudó (el alcohol no protege del frío).",
+    "Dejé afuera: las 'dos botellas' (un solo relato), las 'cuatro horas' (un blog) y que fue 'el último en dejar el barco' (solo su dicho).",
+    "Que ni se mojó la cabeza al hundirse la popa es su declaración, no un hecho confirmado."
+  ],
+  "frases": [
+    "Un hombre dice que pasó dos horas en agua helada. Y salió vivo.",
+    "Pero lo más raro es lo que hizo antes de caer al agua.",
+    "Era el jefe de panaderos. Cuando chocó con el iceberg, mandó a sus hombres con pan para los botes.",
+    "Pero no había botes para todos. Así que ayudó a subir mujeres y niños.",
+    "Y con el barco hundiéndose, se fue a su camarote a tomar un trago.",
+    "Después tiró sillas de cubierta por la borda. Unas cincuenta, como balsas.",
+    "Pero lo increíble vino después: al hundirse la popa, se agarró de una baranda. Según él, ni se mojó la cabeza.",
+    "El agua estaba a unos dos grados bajo cero. Nadó hasta un bote dado vuelta, y no había lugar.",
+    "Se quedó agarrado del costado hasta que otro bote lo subió.",
+    "Y para él, la explicación era una sola: el trago.",
+    "Pero los historiadores dudan: tanto tiempo así es casi imposible, y el alcohol no protege del frío.",
+    "Nunca se supo cuánto fue. Lo cierto es que subió de rodillas al barco de rescate, con los pies hinchados.",
+    "Un trago, un mar helado, y un hombre que lo contó."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "remate"
+  ]
+}

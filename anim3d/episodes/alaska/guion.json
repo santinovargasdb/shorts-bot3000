@@ -10,22 +10,39 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Alaska_Purchase ; https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska ; https://www.rochester.edu/newscenter/sewards-folly-308482/ ; https://en.wikipedia.org/wiki/Klondike_Gold_Rush ; https://en.wikipedia.org/wiki/Nome_Gold_Rush ; https://en.wikipedia.org/wiki/Prudhoe_Bay_Oil_Field (leídas el 27-nov-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-2",
   "notas": [
     "Burlas: los apodos están documentados, pero según historiadores la mayoría de los diarios apoyó la compra; por eso digo 'sus críticos' y no 'todos'.",
     "El Klondike queda en Canadá (Yukón): digo 'justo al lado' y que los buscadores cruzan Alaska (Skagway y Dyea). El oro de Nome es de 1898-99.",
-    "'Jardín de osos polares' es de un editorial (Wikipedia EN); el cheque es de 1868 (National Archives), lo muestro como cheque gigante."
+    "'Jardín de osos polares' es de un editorial (Wikipedia EN); el cheque es de 1868 (National Archives), lo muestro como cheque gigante.",
+    "Arranque reescrito: la compra y la burla van primero, la fecha, los nombres y el porqué de Rusia después del seg 10. 'Pagaron unos dos centavos por acre' sale del dato del precio; 'los críticos no imaginaban' resume que el oro y el petróleo aparecieron después de las burlas."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "impacto",
+    "remate"
   ],
   "frases": [
-    "En mil ochocientos sesenta y siete, Estados Unidos le compra Alaska a Rusia. Y sus críticos se ríen de la compra.",
-    "Rusia quiere venderla: está lejísimos, es difícil de defender y teme que los británicos de Canadá se la quiten.",
-    "Además, perdió la guerra de Crimea y necesita plata.",
+    "Compraron un territorio enorme y helado. Y muchos se morían de risa.",
+    "Pagaron unos dos centavos por acre. Pero bajo esa nieve había algo que los críticos no imaginaban.",
+    "Todo empezó cuando Rusia, lejos y sin plata, la puso a la venta.",
     "Así que el embajador ruso Eduard de Stoeckl negocia con el secretario de Estado William Seward.",
     "Trabajan toda la noche, y firman a las cuatro de la mañana.",
-    "El precio: siete millones doscientos mil dólares. Unos dos centavos por acre.",
-    "Pero los críticos se burlan. La llaman la locura de Seward. Y la heladera de Seward.",
+    "Pero lo increíble era el precio: siete millones doscientos mil dólares.",
+    "Y los críticos se burlan. La llaman la locura de Seward. Y la heladera de Seward.",
     "Un diario hasta dice que compraron un jardín de osos polares.",
     "Hasta que en mil ochocientos noventa y seis aparece oro en el Klondike, justo al lado. Y miles de buscadores cruzan Alaska.",
     "Poco después hay oro en Nome. Hasta en la arena de la playa.",

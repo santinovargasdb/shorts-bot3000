@@ -6,7 +6,9 @@
   "pregunta": "¿Vos también te creíste lo de los siete años?",
   "fuente": "https://www.scientificamerican.com/article/fact-or-fiction-chewing-gum-takes-seven-years-to-digest/ ; https://health.clevelandclinic.org/what-happens-when-you-swallow-gum/ ; https://dukehealth.org/blog/myth-or-fact-it-takes-seven-years-digest-chewing-gum (leídas el 27-nov-2026). Mayo Clinic dice lo mismo (página bloqueada al bot, solo vista en el buscador).",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Un chicle tragado NO se queda 7 años… ni 7 días",
@@ -19,14 +21,26 @@
     "Viaje por el cuerpo en corte, estilo dibujo: estómago como pileta, intestino como cinta transportadora.",
     "Defectos chicos: carteles 'Azúcar'/'Sabor' (~9-10 s) quedan cerca del borde; 'Granos de choclo' (~22,5 s) pisa un poco al grano."
   ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "intriga",
+    "remate"
+  ],
   "frases": [
-    "Dicen que si alguien se traga un chicle, le queda pegado en la panza siete años. Pero es mentira.",
+    "Un chico se traga un chicle. Y le dicen que lo va a tener pegado en la panza siete años.",
+    "Pero es mentira. Y lo que pasa ahí adentro es mucho más raro.",
     "El chicle baja al estómago, una pileta de ácido y jugos.",
     "El azúcar y el sabor se disuelven. Pero la goma, no: el cuerpo no puede digerirla.",
-    "Igual, no se queda pegada. El estómago se aprieta y la empuja hacia los intestinos.",
+    "Pero lo más raro: no se queda pegada. El estómago se aprieta y la empuja hacia los intestinos.",
     "Ahí avanza como en una cinta, junto a todo lo que no se digiere, como los granos de choclo.",
     "Y en unas cuarenta horas, sale entera, por el mismo camino que todo lo demás.",
-    "El riesgo es tragarse muchísimos seguidos: hubo casos raros de chicos a los que se les formó una bola que hubo que sacar.",
+    "El riesgo es tragar muchísimos seguidos: hubo casos raros de chicos con una bola que hubo que sacar.",
     "¿Siete años? Ni siete días."
   ]
 }

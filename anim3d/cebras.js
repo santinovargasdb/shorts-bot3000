@@ -15,16 +15,17 @@ const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide
 const v3 = () => new THREE.Vector3();
 
 // ---------- tiempos ----------
-const escT = at('escond'), espT = at('espantar'), moscT = at('moscas');
-const camuT = at('camuflaje', c[1]), mareT = at('mareaban', c[1]), leonT = at('leones', c[1]);
+const escT = at('esconderse'), entT = at('entonces'), sirT = at('sirven', entT), leonT = at('leon', c[1]), bichoT = at('bicho', c[1]), picaT = at('pica', bichoT);
+const espT = bichoT, mareT = 1e9;   // (el león ya no se marea; espT = el bicho)
+const camuT = at('camuflaje', c[2]);
 const pastaT = at('pasta', c[2]), abiT = at('abierto', c[2]), leon2T = at('leones', c[2]), cazT = at('cazan', c[2]);
 const dosT = at('dos', c[3]), bioT = at('biologo', c[3]), granT = at('granja', c[3]);
 const cabT = at('caballos', c[4]), mantT = at('mantas', c[4]), negT = at('negras', c[4]), blaT = at('blancas', c[4]), rayT = at('rayas', c[4]);
-const tabT = at('tabanos', c[5]), picT = at('pican', c[5]), acerT = at('acercan', c[5]), todT = at('todos', c[5]);
+const tabT = at('tabanos', c[5]), picT = at('pican', c[5]), acerT = at('acercan', c[5]), todT = at('todos', c[5]), ranoT = at('raro', c[5]);
 const ray2T = at('rayas', c[6]), frenT = at('frenan', c[6]), largoT = at('largo', c[6]), chocT = at('chocan', c[6]), rebT = at('rebotan', c[6]);
-const sobreT = c[7], ningT = at('ninguno', c[7]), aterT = at('aterrizar', c[7]);
+const sobreT = c[7], ningT = at('ninguno', c[7]), aterT = at('aterriza', c[7]), impT = at('en', c[8]);
 const cebT = at('cebras', c[8]), segT = at('segundo', c[8]), diezT = at('diez', c[8]), cabaT = at('caballo', c[8]);
-const ideasT = at('ideas', c[9]), calorT = at('calor', c[9]), pruT = at('pruebas', c[9]);
+const ideasT = at('ideas', c[9]), calorT = at('ideas', c[9]) + 0.35, pruT = at('pruebas', c[9]);
 const antiT = at('antimoscas', c[10]);
 
 // ---------- piezas ----------
@@ -463,11 +464,11 @@ function poseSavanna(t) {
     zp = { x: SV2, z: 0, face: PI + 0.5, mood: t < calorT ? 'neutral' : t < pruT ? 'worried' : 'happy', swish: 0.3 };
     zeb.pose({ t, ...zp, blink: blinkAt(t, 0.3), squash: settle(t, pruT + 0.1, 0.12) * breathe(t), kk: 0.2, nod: -0.1 * hop(t, antiT, 1, 0.5), lookAt: t > pruT ? V(SV2 + 2, 1.4, 4) : null });
     const th = popIn(t, calorT - 0.2, pruT + 0.1);
-    thermo.visible = th > 0.01; thermo.scale.setScalar(Math.max(th, 0.001) * 0.7); thermo.position.set(SV2 - 1.55, 1.25 + 0.03 * Math.sin(t * 3), -0.1); thermo.rotation.z = 0.08 * Math.sin(t * 4);
+    thermo.visible = th > 0.01; thermo.scale.setScalar(Math.max(th, 0.001) * 0.7); thermo.position.set(SV2 - 1.3, 1.25 + 0.03 * Math.sin(t * 3), -0.1); thermo.rotation.z = 0.08 * Math.sin(t * 4);
     merc.scale.y = 0.15 + 0.8 * prog(t, calorT - 0.1, calorT + 0.6) + 0.02 * Math.sin(t * 20);
     zeb.headPos(T.hz);
     sweat.forEach((m, i) => { const u = (t * 1.5 + i / 3) % 1; m.visible = hot > 0.3; m.position.set(T.hz.x + (i - 1) * 0.15, T.hz.y + 0.2 - 0.4 * u * u, T.hz.z + 0.25); });
-    heatW.forEach((m, i) => { const u = (t * 0.8 + i / 4) % 1; m.visible = hot > 0.3; m.position.set(SV2 - 0.3 + (i - 1.5) * 0.4, 2.1 + 0.5 * u, 0.2); m.material.opacity = 1; m.scale.setScalar(0.8 + 0.4 * Math.sin(t * 5 + i)); });
+    heatW.forEach((m, i) => { const u = (t * 0.8 + i / 4) % 1; m.visible = hot > 0.3; m.position.set(SV2 - 0.3 + (i - 1.5) * 0.4, 1.5 + 0.4 * u, 0.2); m.material.opacity = 1; m.scale.setScalar(0.8 + 0.4 * Math.sin(t * 5 + i)); });
     bars.forEach((b, i) => {
       const g0 = popIn(t, ideasT - 0.1 + i * 0.12, END + 2); b.g.visible = g0 > 0.01; b.g.scale.setScalar(Math.max(g0, 0.001));
       const hh = i === 2 ? lerp(0.35, b.h, back(lin(t, pruT - 0.25, pruT + 0.35))) : b.h * (1 + 0.03 * Math.sin(t * 3 + i));
@@ -479,9 +480,9 @@ function poseSavanna(t) {
   } else if (t < c[2]) {
     // F0-F1: la cebra parada; ríe cuando las moscas rebotan
     zp = { x: 0, z: 0, face: ZFACE };
-    const md = moodAt(t, [[0, 'neutral'], [escT, 'worried'], [espT + 0.2, 'happy'], [c[1], 'neutral'], [leonT + 0.2, 'surprised'], [leonT + 0.7, 'happy']]);
+    const md = moodAt(t, [[0, 'happy'], [escT + 0.6, 'neutral'], [entT, 'worried'], [leonT + 0.2, 'surprised'], [bichoT, 'worried'], [picaT + 0.2, 'neutral']]);
     zeb.pose({ t, ...zp, blink: blinkAt(t, 0.3), squash: settle(t, espT + 0.1, 0.1) * breathe(t), kk: 0.2, swish: 0.4, mood: md.mix > 0.5 ? md.mood2 : md.mood,
-      lookAt: t > leonT - 0.2 ? lion.headPos(T.hl) : null, earK: win(t, espT, c[1], 0.2) * Math.sin(t * 10) });
+      lookAt: t > leonT - 0.2 ? lion.headPos(T.hl) : null, earK: win(t, bichoT, c[2], 0.2) * Math.sin(t * 10) });
   } else {
     // F2: pasta en campo abierto, el león la corre y ella escapa
     const runT0 = leon2T - 0.15;
@@ -495,20 +496,20 @@ function poseSavanna(t) {
   if (lion.root.visible) {
     if (t < c[2]) {
       const inn = back(lin(t, leonT - 0.5, leonT));
-      lion.pose({ t, x: lerp(-3.8, -1.95, inn), z: 0.8, face: -0.75, dizzy: t > mareT + 0.15 ? 1 : 0, blink: blinkAt(t, 1.1), squash: breathe(t, 2) * settle(t, leonT, 0.1), run: win(t, leonT - 0.5, leonT + 0.05, 0.1), phase: t * 2 });
+      lion.pose({ t, x: lerp(-3.6, -1.7, inn), z: 0.8, face: -0.75, dizzy: t > mareT + 0.15 ? 1 : 0, blink: blinkAt(t, 1.1), squash: breathe(t, 2) * settle(t, leonT, 0.1), run: win(t, leonT - 0.5, leonT + 0.05, 0.1), phase: t * 2 });
       lion.headPos(T.hl);
       dizzyStars.forEach((m, i) => { const a = t * 5 + i * 2.1; k.glyphAt(m, T.hl, Math.cos(a) * 0.32, 0.38 + Math.sin(a) * 0.06, t > mareT + 0.15 ? 1 : 0, t * 2); });
     } else {
       const runT0 = leon2T - 0.15, ru = lin(t, runT0 + 0.15, c[3] + 0.2);
-      const lx = t < runT0 ? -2.0 : lerp(-2.0, 5.0, ru * ru * 0.5 + ru * 0.5);
+      const lx = t < runT0 ? -1.7 : lerp(-1.7, 5.0, ru * ru * 0.5 + ru * 0.5);
       lion.pose({ t, x: lx, z: 0.6, face: t < runT0 ? -0.5 : -0.12, run: t > runT0 ? 1 : 0, phase: lx / 1.3, blink: blinkAt(t, 1.1), squash: breathe(t, 2) });
       lion.headPos(T.hl); dizzyStars.forEach(m => { m.visible = false; });
-      puffLion(t, runT0 + 0.15, -2.0, 0.6, -1);
+      puffLion(t, runT0 + 0.15, -1.7, 0.6, -1);
     }
   } else dizzyStars.forEach(m => { m.visible = false; });
   zeb.headPos(T.hz);
-  k.glyphAt(xMark, T.a.set(T.hz.x - 0.3, T.hz.y - 0.2, T.hz.z + 0.25), 0, 0, late ? 0 : popIn(t, escT + 0.1, espT - 0.05), 0.12 * Math.sin(t * 8));
-  k.glyphAt(qZ, T.hz, 0.25, 0.45, late ? 0 : popIn(t, camuT, mareT), 0.15 * Math.sin(t * 6));
+  k.glyphAt(xMark, T.a.set(T.hz.x - 0.3, T.hz.y - 0.2, T.hz.z + 0.25), 0, 0, late ? 0 : popIn(t, escT + 0.1, entT - 0.1), 0.12 * Math.sin(t * 8));
+  k.glyphAt(qZ, T.hz, -0.6, 0.1, late ? 0 : popIn(t, camuT, abiT - 0.1), 0.15 * Math.sin(t * 6));
   k.glyphAt(bangZ, T.hz, 0.1, 0.5, late ? 0 : popIn(t, leon2T, c[3] + 0.3), 0.12 * Math.sin(t * 7));
 }
 
@@ -535,7 +536,7 @@ function poseFarm(t) {
   const atZ = t >= c[8] - 0.3, pointing = !atZ && t > mantT - 0.2;
   const handPt = atZ ? V(p.x - 0.05, 1.35 + 0.03 * Math.sin(t * 6), 1.25) : pointing ? V(p.x + 0.45, 1.42 + 0.04 * Math.sin(t * 5), 0.95) : talk(t, p.x, 0.9, 1);
   sci.pose(alive({ z: 0.9, ...p, y: hop(t, dosT, 0.12) + hop(t, rebT, 0.12) + (atZ ? hop(t, segT + 0.1, 0.12) + hop(t, diezT + 0.1, 0.12) : 0), squash: (p.walk ? 1 : settle(t, bioT, 0.1)) * breathe(t, 4), blink: blinkAt(t, 0.8),
-    look: p.walk ? p.look : atZ ? (t < diezT - 0.2 ? V(ZX + 0.6, 1.4, 1.0) : V(PHX + 0.5, 1.4, 1.0)) : t < mantT ? V(p.x + 0.3, 1.4, 3.6) : V(p.x + 1.6, 1.3, 2),
+    look: p.walk ? p.look : atZ ? (t < cabaT - 0.1 ? V(ZX + 0.6, 1.4, 1.0) : V(PHX + 0.5, 1.4, 1.0)) : t < mantT ? V(p.x + 0.3, 1.4, 3.6) : V(p.x + 1.6, 1.3, 2),
     handR: handPt, wR: 1, handL: V(p.x - 0.28, 1.1, 1.22), wL: 1,
     ...moodAt(t, [[0, 'happy'], [bioT, 'happy'], [c[5], 'neutral'], [frenT, 'surprised'], [rebT + 0.3, 'happy'], [c[8], 'neutral'], [segT, 'surprised'], [diezT + 0.3, 'happy']]) }, t, 3.3));
   sci.hand(0, clip.position); clip.position.z += 0.05; clip.rotation.set(-0.3, 0.3, 0.2);
@@ -555,7 +556,7 @@ function poseFarm(t) {
     const zLand = segT - 0.75, zOff = segT + 0.35;
     const zs = clamp01((t - zLand) / (zOff - zLand));
     cntZ.userData.draw((t < zLand ? 0 : zs).toFixed(1).replace('.', ',') + ' s');
-    const hLand = c[8] + 0.2, hs = clamp01((t - hLand) / (diezT + 0.2 - hLand)) * 10;
+    const hLand = segT + 0.4, hs = clamp01((t - hLand) / (diezT + 0.2 - hLand)) * 10;
     cntH.userData.draw((t < hLand ? '0' : String(Math.floor(hs))) + (t < hLand ? ',0' : '') + ' s');
   }
 }
@@ -577,7 +578,7 @@ function poseFlies(t) {
       const cx = zc.x, cy = zc.y + 0.35, cz = zc.z - (late ? 0.75 : 0.35);
       const home = orbit(cx, cy, cz, (late ? 0.85 : 1.0) + 0.25 * (i % 3), 1.6 + 0.2 * i, i * 1.05);
       const tp = zeb.surf([0.2, -0.1, -0.3, 0.35, 0.05, -0.2][i], [1.32, 1.3, 1.28, 1.25, 1.33, 1.22][i], 0.27 * (i % 2 ? 1 : -0.4), v3());
-      const start = late ? c[9] + 0.1 + i * 0.25 : t < c[1] ? espT - 0.5 + i * 0.18 : 1e9;
+      const start = late ? c[9] + 0.1 + i * 0.25 : t < c[2] ? -0.8 + i * 0.18 : 1e9;
       const running = !late && t > c[2];
       const r = driveFly(F, t, (tt, out) => running ? home(tt, out) : flyAt(tt, start, 1.25 + 0.1 * (i % 3), home, tp, 'bounce', out));
       if (r.hit) star(F.root.position, r.hit);
@@ -626,53 +627,50 @@ function poseFlies(t) {
 // ---------- cámara ----------
 const ZH = [0.66, 1.55, 0.4];                  // cabeza de la cebra (face -0.5) aproximada
 k.shots([
-  { t: 0, pos: [0.25, 1.45, 5.6], look: [0.25, 1.2, 0] },
-  { t: escT - 0.05, pos: [0.55, 1.6, 2.7], look: [0.55, 1.5, 0.2] },
-  { t: espT - 0.1, pos: [0.2, 1.5, 4.8], look: [0.2, 1.25, 0] },
-  { t: c[1], pos: [0.2, 0.85, 6.2], look: [0.2, 1.0, 0] },
-  { t: leonT - 0.45, pos: [-1.15, 1.3, 6.8], look: [-1.15, 1.0, 0] },
-  { t: leonT + 0.3, pos: [-1.55, 1.2, 3.3], look: [-1.55, 1.0, 0.6] },
-  { t: c[2], pos: [0.8, 3.2, 11.5], look: [0.4, 0.9, 0] },
-  { t: abiT - 0.05, pos: [0.4, 1.3, 4.6], look: [0.4, 0.9, 0] },
-  { t: leon2T - 0.2, pos: [-0.3, 1.7, 10.5], look: [-0.3, 0.9, 0] },
+  { t: 0, pos: [0.15, 1.4, 6.5], look: [0.15, 1.2, 0] },
+  { t: escT - 0.15, pos: [0.2, 2.7, 5.4], look: [0.2, 1.2, 0] },
+  { t: entT - 0.05, pos: [0.2, 0.9, 6.4], look: [0.2, 1.0, 0] },
+  { t: sirT - 0.1, pos: [0.2, 1.4, 5.6], look: [0.2, 1.25, 0] },
+  { t: leonT - 0.55, pos: [-0.75, 1.4, 10.0], look: [-0.75, 1.0, 0] },
+  { t: bichoT - 0.35, pos: [0.3, 1.9, 5.4], look: [0.3, 1.4, 0.3] },
+  { t: c[2], pos: [0.2, 1.3, 6.2], look: [0.2, 1.1, 0] },
+  { t: camuT + 0.3, pos: [0.3, 2.0, 8.0], look: [0.25, 1.1, 0] },
+  { t: pastaT - 0.15, pos: [-0.1, 3.2, 12.0], look: [-0.1, 0.9, 0] },
+  { t: leon2T - 0.2, pos: [-0.5, 1.7, 11.5], look: [-0.5, 0.9, 0] },
   { t: c[3] - 0.05, pos: [3.0, 1.7, 10.5], look: [3.0, 0.9, 0], glide: true },
   { t: c[3], pos: [FX - 4.6, 1.5, 4.8], look: [FX - 4.6, 1.3, 0], cut: true },
   { t: dosT + 0.2, pos: [FX - 4.3, 1.5, 4.0], look: [FX - 4.3, 1.3, 0], glide: true },
   { t: bioT - 0.15, pos: [FX - 3.65, 1.65, 3.0], look: [FX - 3.65, 1.55, 0.9] },
   { t: granT - 0.1, pos: [FX - 1.0, 2.8, 12.5], look: [FX - 1.4, 1.4, 0] },
-  { t: c[4], pos: [FX - 2.6, 1.6, 5.5], look: [FX - 2.6, 1.25, 0] },
+  { t: c[4], pos: [FX - 0.7, 1.8, 12.0], look: [FX - 0.7, 1.2, 0] },
   { t: negT - 0.15, pos: [FX - 2.0, 1.5, 4.2], look: [FX - 2.0, 1.2, 0] },
-  { t: blaT - 0.2, pos: [FX + 0.2, 1.5, 4.2], look: [FX + 0.2, 1.2, 0], glide: true },
-  { t: rayT - 0.2, pos: [FX + 2.4, 1.5, 4.2], look: [FX + 2.4, 1.2, 0], glide: true },
-  { t: c[5] - 0.1, pos: [FX + 1.2, 2.5, 3.6], look: [FX + 1.15, 2.4, 1.6] },
-  { t: acerT - 0.1, pos: [FX + 0.1, 2.6, 13.0], look: [FX + 0.1, 1.3, 0] },
-  { t: c[6], pos: [FX + 2.4, 1.6, 4.4], look: [FX + 2.4, 1.35, 0] },
-  { t: largoT - 0.25, pos: [FX + 2.6, 1.5, 3.3], look: [FX + 2.5, 1.35, 0] },
-  { t: chocT - 0.1, pos: [FX + 2.35, 1.5, 2.5], look: [FX + 2.35, 1.4, 0.2] },
+  { t: blaT - 0.2, pos: [FX + 0.2, 1.5, 5.2], look: [FX + 0.2, 1.2, 0], glide: true },
+  { t: rayT - 0.2, pos: [FX + 2.5, 1.5, 5.4], look: [FX + 2.5, 1.2, 0], glide: true },
+  { t: c[5] - 0.1, pos: [FX + 1.1, 2.5, 3.6], look: [FX + 1.05, 2.4, 1.6] },
+  { t: acerT - 0.1, pos: [FX, 2.6, 17.0], look: [FX, 1.3, 0] },
+  { t: ranoT - 0.3, pos: [FX + 2.6, 1.6, 5.0], look: [FX + 2.6, 1.35, 0] },
+  { t: frenT - 0.2, pos: [FX + 2.9, 1.5, 3.9], look: [FX + 2.9, 1.35, 0] },
+  { t: largoT - 0.25, pos: [FX + 2.9, 1.5, 3.9], look: [FX + 2.9, 1.35, 0] },
+  { t: chocT - 0.1, pos: [FX + 2.9, 1.5, 3.6], look: [FX + 2.9, 1.4, 0.2] },
   { t: c[7], pos: [FX - 1.0, 1.7, 7.4], look: [FX - 1.0, 1.2, 0] },
   { t: ningT - 0.5, pos: [FX - 1.0, 1.7, 6.6], look: [FX - 1.0, 1.2, 0], glide: true },
-  { t: ningT - 0.05, pos: [FX + 2.3, 1.6, 5.0], look: [FX + 2.3, 1.25, 0], glide: true },
-  { t: aterT, pos: [FX + 2.4, 1.5, 3.8], look: [FX + 2.4, 1.3, 0] },
-  { t: c[8], pos: [FX + 8.2, 2.0, 10.0], look: [FX + 8.2, 1.5, 0] },
+  { t: ningT - 0.05, pos: [FX + 2.8, 1.6, 5.2], look: [FX + 2.8, 1.25, 0], glide: true },
+  { t: c[8], pos: [FX + 8.0, 2.0, 15.0], look: [FX + 8.0, 1.5, 0] },
   { t: segT - 0.8, pos: [ZX + 0.3, 1.8, 4.6], look: [ZX + 0.3, 1.6, 0] },
-  { t: contraT(), pos: [ZX + 0.3, 1.8, 4.2], look: [ZX + 0.3, 1.6, 0], glide: true },
-  { t: diezT + 0.15, pos: [PHX + 0.2, 1.8, 4.6], look: [PHX + 0.2, 1.6, 0], glide: true },
-  { t: cabaT + 0.25, pos: [FX + 8.2, 2.0, 10.0], look: [FX + 8.2, 1.6, 0] },
+  { t: cabaT - 0.15, pos: [PHX + 0.2, 1.8, 4.6], look: [PHX + 0.2, 1.6, 0], glide: true },
   { t: c[9], pos: [SV2 - 0.1, 1.6, 5.2], look: [SV2 - 0.1, 1.35, 0], cut: true },
-  { t: calorT - 0.25, pos: [SV2 - 0.95, 1.7, 4.0], look: [SV2 - 0.95, 1.5, 0.2] },
-  { t: pruT - 0.3, pos: [SV2 + 0.65, 1.6, 8.6], look: [SV2 + 0.65, 1.15, 0] },
-  { t: c[10] - 0.05, pos: [SV2 - 0.2, 1.6, 4.4], look: [SV2 - 0.2, 1.35, 0] },
-  { t: antiT + 0.1, pos: [SV2 - 0.3, 1.55, 5.4], look: [SV2 - 0.3, 1.3, 0] },
+  { t: calorT - 0.25, pos: [SV2 - 0.6, 1.7, 6.4], look: [SV2 - 0.6, 1.4, 0.2] },
+  { t: pruT - 0.3, pos: [SV2 + 0.55, 1.6, 10.3], look: [SV2 + 0.55, 1.15, 0] },
+  { t: c[10] - 0.05, pos: [SV2 + 0.55, 1.6, 10.3], look: [SV2 + 0.55, 1.2, 0] },
+  { t: antiT + 0.1, pos: [SV2 - 0.7, 1.55, 6.6], look: [SV2 - 0.7, 1.3, 0] },
 ]);
-function contraT() { return at('contra', c[8]) - 0.1; }
 
 // ---------- carteles ----------
-tag({ text: 'Rayas', at: () => zeb.surf(0, 1.25, 0.3, T.b), off: [-170, -200], from: 0.25, to: escT - 0.1 });
-tag({ text: '¿Para esconderse?', big: true, off: BIG, from: escT - 0.1, to: espT - 0.1 });
-tag({ text: '¡Espantan MOSCAS!', big: true, off: BIG, from: espT, to: c[1] });
-tag({ text: '¿Camuflaje?', big: true, off: BIG, from: camuT - 0.1, to: mareT - 0.05 });
-tag({ text: '¿Marean al león?', big: true, off: BIG, from: mareT, to: c[2] });
-tag({ text: 'León', at: () => { lion.headPos(TL); TL.y += 0.5; return TL; }, off: [-40, -120], from: leonT, to: c[2] });
+tag({ text: '¡NO es camuflaje!', big: true, off: BIG, from: -0.4, to: entT - 0.15 });
+tag({ text: '¿Para qué sirven?', big: true, off: BIG, from: entT, to: c[1] });
+tag({ text: 'No es el león', big: true, off: BIG, from: leonT - 0.25, to: bichoT - 0.15 });
+tag({ text: '¡Un bicho que pica!', big: true, off: BIG, from: bichoT - 0.05, to: c[2] });
+tag({ text: '¿Camuflaje?', big: true, off: BIG, from: camuT - 0.1, to: pastaT - 0.15 });
 tag({ text: 'Campo abierto', big: true, off: BIG, from: abiT - 0.15, to: leon2T - 0.1 });
 tag({ text: 'La cazan igual', big: true, off: BIG, from: cazT - 0.1, to: c[3] });
 tag({ text: '2019', big: true, off: BIG, from: dosT, to: bioT - 0.1 });
@@ -683,30 +681,30 @@ tag({ text: 'Manta blanca', at: () => horses[1].surf(0, 1.4, 0, V(0, 0, 0)), off
 tag({ text: 'Manta a rayas', at: () => horses[2].surf(0, 1.4, 0, V(0, 0, 0)), off: [-20, -280], from: rayT, to: c[5] - 0.1 });
 tag({ text: 'Tábano', at: () => flyPool[16].root.position, off: [0, -200], from: tabT, to: acerT - 0.15 });
 tag({ text: '¡Pica!', big: true, off: BIG, from: picT - 0.1, to: acerT - 0.15 });
-tag({ text: 'Se acercan a TODOS', big: true, off: BIG, from: acerT, to: c[6] });
+tag({ text: 'Se acercan a TODOS', big: true, off: BIG, from: acerT, to: ranoT - 0.45 });
+tag({ text: '¡Ahí viene lo RARO!', big: true, off: BIG, from: ranoT - 0.4, to: c[6] });
 tag({ text: '¡No frenan!', big: true, off: BIG, from: frenT - 0.1, to: largoT - 0.1 });
 tag({ text: 'De largo', big: true, off: BIG, from: largoT, to: chocT - 0.1 });
 tag({ text: '¡Chocan y rebotan!', big: true, off: BIG, from: chocT, to: c[7] });
 tag({ text: 'Lisas: llenas de moscas', off: [540, 520], from: c[7] + 0.1, to: ningT - 0.2 });
 tag({ text: 'Casi NINGUNO aterriza', big: true, off: BIG, from: ningT, to: c[8] });
 tag({ text: 'Cebra real', at: () => zeb2.headPos(V(0, 0, 0)), off: [-60, 260], from: cebT, to: segT - 0.3 });
-tag({ text: 'Cebra: 1 segundo', big: true, off: BIG, from: segT - 0.1, to: diezT - 0.2 });
-tag({ text: 'Caballo: 10 segundos', big: true, off: BIG, from: diezT - 0.1, to: c[9] });
-tag({ text: '¿Calor?', big: true, off: BIG, from: calorT - 0.15, to: pruT - 0.2 });
+tag({ text: 'Cebra: 1 segundo', big: true, off: BIG, from: segT - 0.1, to: cabaT - 0.2 });
+tag({ text: 'Caballo: 10 segundos', big: true, off: BIG, from: cabaT - 0.1, to: c[9] });
+tag({ text: '¿Otras ideas?', big: true, off: BIG, from: calorT - 0.15, to: pruT - 0.2 });
 tag({ text: '¡Más pruebas!', big: true, off: BIG, from: pruT - 0.1, to: c[10] });
 tag({ text: '¡ANTIMOSCAS!', big: true, off: BIG, from: antiT - 0.1, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(escT, 'tap', 0.6);
-sfx(espT - 0.1, 'riser_to', 0.9); sfx(espT, 'boom', 0.45);
-for (let i = 0; i < 4; i++) sfx(espT + 0.25 + i * 0.3, 'pop', 0.35);
-sfx(mareT + 0.15, 'roll', 0.4);
+sfx(bichoT, 'boom', 0.4);
+sfx(ranoT, 'boom', 0.35);
 sfx(leon2T - 0.1, 'puff', 0.6);
 sfx(dosT, 'boom', 0.45);
 sfx(rayT, 'pop', 0.6); sfx(negT, 'pop', 0.5); sfx(blaT, 'pop', 0.5);
-sfx(frenT, 'riser_to', 0.8);
 sfx(chocT + 0.1, 'thud', 0.5); sfx(rebT, 'tap', 0.6);
 sfx(ningT, 'boom', 0.4);
+sfx(impT, 'riser_to', 0.9); sfx(impT, 'boom', 0.55);
 sfx(segT + 0.35, 'tap', 0.6); sfx(diezT, 'tap', 0.6);
 sfx(pruT, 'riser_to', 0.8); sfx(pruT + 0.1, 'pop', 0.6);
 sfx(antiT, 'boom', 0.5);

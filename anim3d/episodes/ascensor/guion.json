@@ -1,0 +1,57 @@
+{
+ "canal": "faceless",
+ "orden": 20,
+ "serie": "si-te-pasa",
+ "titulo": "Si te quedás encerrado en un ascensor",
+ "resumen": "qué pasa de verdad si te quedás encerrado en un ascensor: los cables, el freno de emergencia, el aire y lo que conviene hacer",
+ "pregunta": "¿Alguna vez te quedaste encerrado en un ascensor?",
+ "fuente": "https://en.wikipedia.org/wiki/Elevator ; https://www.kone.com/global/en/newsroom/stories/top-6-elevator-myths-debunked.html (KONE) ; https://www.otis.com/en/us/w/5-steps-to-take-if-your-elevator-stops (Otis) (leídas el 2-dic-2026)",
+ "rate": "+14%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "publicar": {
+  "titulo": "Si te quedás encerrado en un ASCENSOR… lo primero que vas a querer hacer es lo peor",
+  "resumen": "Los ascensores cuelgan de varios cables de acero y tienen un freno de emergencia, la cabina no se queda sin aire y lo único que conviene hacer es pedir ayuda y esperar a los rescatistas."
+ },
+ "lote": "lote-3",
+ "notas": [
+  "Primero de la serie si-te-pasa (2ª persona). Datos de Wikipedia, KONE y Otis.",
+  "Dejé afuera: que el freno funcione sin electricidad y las cifras de accidentes por falta de dato claro en las fuentes leídas.",
+  "Simplificado: el freno lo activa un regulador de velocidad que aprieta zapatas contra los rieles; el guion dice que la cabina se clava ahí.",
+  "Render 2-dic: 65,4 s, movimiento 15,4, quieto 0, cambio cada 0,6 s. Quedan: cartel grande sobre el display de la cabina en algunas tomas (~31 s, ~38 s); piernas algo flexionadas cuando el personaje está de 3/4."
+ ],
+ "frases": [
+  "Si te quedás encerrado en un ascensor, el peligro no es el que creés.",
+  "Y lo primero que vas a querer hacer es justo lo peor.",
+  "Se frena de golpe, la luz parpadea, y pensás que se cortó el cable.",
+  "Pero un ascensor no cuelga de uno, sino de entre dos y seis cables de acero, y más en edificios altos.",
+  "Y cada uno solo aguanta la cabina entera, con su carga y un cuarto más.",
+  "Pero, ¿y si se cortaran todos? Así que hay un freno de emergencia.",
+  "Si la cabina baja demasiado rápido, se aprietan unas zapatas contra los rieles, y se clava ahí.",
+  "Pero ahora aparece el miedo siguiente: ¿y si se acaba el aire?",
+  "Así que mirá: la cabina no es hermética, tiene aberturas de ventilación, y el aire no se termina.",
+  "Entonces pensás: ¡ya sé, salgo por la trampilla del techo, como en las películas!",
+  "Pero esa trampilla es solo para los rescatistas. Y las puertas entre pisos ni se abren, porque la cabina no manda la señal.",
+  "Forzarlas es otro error. Así que hacés lo único que sirve: apretás el botón de alarma, y esperás.",
+  "Del otro lado, solo un técnico o los bomberos deberían sacarte.",
+  "Si se frena de golpe y la luz parpadea, respirá, pedí ayuda, y no te muevas."
+ ],
+ "tonos": [
+  "tension",
+  "intriga",
+  "normal",
+  "normal",
+  "normal",
+  "tension",
+  "impacto",
+  "intriga",
+  "normal",
+  "tension",
+  "normal",
+  "impacto",
+  "normal",
+  "remate"
+ ]
+}

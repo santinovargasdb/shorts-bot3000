@@ -19,12 +19,14 @@ const Yv = V(0, 1, 0);
 
 // ---------- tiempos (palabras) ----------
 const florT = at('flor', 0), casa0 = at('casa', 0);
-const otoT = at('otomano', c[1]), holT = at('holanda', c[1]), lujoT = at('lujo', c[1]);
-const rayT = at('rayados', c[2]), llamT = at('llamas', c[2]), hoyT = at('hoy', c[2]), virT = at('virus', c[2]);
-const nad1T = at('nadie', c[3]), salT = at('salgan', c[3]);
+const rayT = at('rayados', c[1]), llamT = at('llamas', c[1]);
+const nad1T = at('nadie', c[2]), salT = at('salen', c[2]);
+const otoT = at('otomano', c[3]), holT = at('holanda', c[3]), lujoT = at('lujo', c[3]), hoyT = at('hoy', c[3]), virT = at('virus', c[3]);
 const vendT = at('venden', c[4]), bajoT = at('bajo', c[4]), papT = at('papel', c[4]);
 const tabT = at('tabernas', c[5]), contT = at('contratos', c[5]), manoT = at('mano', c[5]);
+const pasT = at('pero', c[6]), razT = at('raro', c[6]), c6 = at('un', c[6]) - 0.1;   // c6 = momento en que sube el Semper Augustus
 const sempT = at('semper', c[6]), diezT = at('diez', c[6]);
+const losT = at('los', c[9]);
 const compT = at('compra', c[7]), casaT = at('casa', c[7]), canT = at('canal', c[7]);
 const febT = at('febrero', c[8]), subT = at('subasta', c[8]), harT = at('haarlem', c[8]), nadT = at('nadie', c[8]), comprT = at('comprar', c[8]);
 const despT = at('desploman', c[9]), cpdT = at('compradores', c[9]), pagT = at('pagan', c[9]);
@@ -191,6 +193,7 @@ const paperSign = (w = 0.3, h = 0.22) => {
 // CANAL (x = 0): muelle de adoquines, canal, casas de frontón escalonado, molinos, la balanza
 // =====================================================================================
 surface(scene, tex.cobble({ base: '#d8cfb6', line: '#a89c80' }, 12, 3), 30, 6, CX, 0.002, 1.4, true);
+surface(scene, tex.cobble({ base: '#d8cfb6', line: '#a89c80' }, 12, 4), 30, 8, CX, 0.002, 8.4, true);   // piso extra para el plano general del arranque
 block(scene, 0x9a8f80, CX - 15, CX + 15, -0.35, 0.03, -1.6, -1.78, 0.016);
 surface(scene, waterTex(14, 2), 30, 3.6, CX, -0.16, -3.4, true);
 block(scene, 0x9a8f80, CX - 15, CX + 15, -0.35, 0.03, -5.2, -5.36, 0.016);
@@ -230,9 +233,9 @@ const pans = [-1, 1].map(() => {
   for (let i = 0; i < 3; i++) { const a = i * 2 * PI / 3 + PI / 2; rod(p, V(0, 1.2, 0), V(0.28 * Math.cos(a), 0.02, 0.28 * Math.sin(a)), 0.007, INK); }
   return p;
 });
-{ const mh = makeHouse(pans[0], 0, 0.12, 0.3, 0.3, { wall: '#8a3f30', steps: 3, seed: 3, d: 0.24 }); mh.position.y = 0.025; }
+{ const mh = makeHouse(pans[0], 0, 0.12, 0.3, 0.3, { wall: '#8a3f30', steps: 3, seed: 3, d: 0.24 }); mh.position.y = 0.025; mh.scale.setScalar(1.5); }
 const panPot = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.055, 0.12, 14), flat(0xc0603a)), 0.01); panPot.position.y = 0.085; pans[1].add(panPot);
-const panTulip = makeTulip({ flame: true, h: 0.3 }); panTulip.position.y = 0.14; panTulip.userData.s0 = 1.15; pans[1].add(panTulip);
+const panTulip = makeTulip({ flame: true, h: 0.3 }); panTulip.position.y = 0.14; panTulip.userData.s0 = 1.6; pans[1].add(panTulip);
 const panGlow = glow(0.55);
 
 // =====================================================================================
@@ -509,29 +512,31 @@ const arc = (out, a, b, u, h) => out.lerpVectors(a, b, u).setY(lerp(a.y, b.y, u)
 
 function poseCanal(t) {
   // balanza: la casa pesa más, llega la flor y quedan parejas
-  let a = 0.28;
-  if (t >= florT + 0.2) a = 0.28 * (1 - back(lin(t, florT + 0.25, casa0)));
+  // desde el cuadro 0 el tulipán ya está en el plato y la balanza se mueve: la casa pesa más, la flor la iguala
+  let a = 0.28 + 0.05 * Math.sin(t * 11);
+  if (t >= florT + 0.2) a = 0.28 * (1 - back(lin(t, florT + 0.25, casa0))) + 0.05 * Math.sin(t * 11) * (1 - lin(t, florT + 0.2, florT + 0.7));
   if (t >= casa0) a += 0.05 * Math.exp(-4 * (t - casa0)) * Math.sin(16 * (t - casa0));
   if (t >= c[1]) a = 0;
   beam.rotation.z = a;
   pans.forEach((p, i) => { const s = i ? 1 : -1; p.position.set(s * 0.82 * Math.cos(a), 1.75 + s * 0.82 * Math.sin(a) - 1.2, 0); });
-  const ts = t < c[1] ? back(lin(t, florT - 0.15, florT + 0.15)) : 1;
+  const ts = 1 + 0.22 * Math.exp(-6 * Math.max(0, t - florT)) * (t >= florT ? 1 : 0) + 0.05 * Math.sin(t * 9);
   S(panTulip, ts); panTulip.rotation.z = 0.06 * Math.sin(t * 2.5);
   panTulip.userData.cup.getWorldPosition(hd.pt);
   panGlow.visible = ts > 0.3; panGlow.position.copy(hd.pt).add(tmp.set(0, 0.06, -0.08)); panGlow.scale.setScalar(panGlow.userData.k * ts * (1 + 0.08 * Math.sin(t * 6)));
   barge.position.set(CX - 8 + ((t * 0.32) % 16), -0.14 + 0.02 * Math.sin(t * 1.8), -3.5); barge.rotation.z = 0.015 * Math.sin(t * 1.4);
   if (inA(t)) {
     const up = win(t, casa0, c[1] + 1, 0.15);
-    P(M, { x: CX - 1.5, z: 0.6, face: 0.45, squash: breathe(t), y: hop(t, casa0 + 0.05, 0.16),
-      look: t < florT - 0.1 ? cam(CX - 1.5) : t < casa0 - 0.1 ? hd.pt : cam(CX - 1.2),
-      ...moodAt(t, [[0, 'neutral'], [florT, 'surprised'], [casa0 - 0.1, 'happy']]),
-      handR: up > 0.01 ? V(CX - 1.3, 1.62, 0.85) : V(CX - 1.08, 1.0, 0.72), wR: Math.max(win(t, 0.5, florT - 0.1, 0.2), up),
-      handL: up > 0.01 ? V(CX - 1.72, 1.62, 0.85) : talk(t, CX - 1.5, 0.6, -1), wL: up > 0.01 ? up : 0.6 }, t, 0);
-    P(H, { x: CX + 1.5, z: 0.6, face: -0.45, squash: breathe(t, 2), y: hop(t, casa0 + 0.12, 0.16),
-      look: t < florT - 0.2 ? cam(CX + 1.5) : t < casa0 - 0.1 ? hd.pt : cam(CX + 1.2),
-      ...moodAt(t, [[0, 'neutral'], [florT + 0.1, 'surprised'], [casa0, 'surprised']]),
-      handL: up > 0.01 ? V(CX + 1.28, 1.62, 0.85) : V(CX + 1.08, 1.05, 0.72), wL: Math.max(win(t, florT + 0.15, casa0, 0.2), up),
-      handR: up > 0.01 ? V(CX + 1.72, 1.62, 0.85) : talk(t, CX + 1.5, 0.6, 1), wR: up > 0.01 ? up : 0.5 }, t, 2);
+    const mx = CX - 1.5, hx = CX + 1.5;
+    P(M, { x: mx, z: 0.95, face: 0.45, squash: breathe(t), y: hop(t, casa0 + 0.05, 0.16),
+      look: t < florT - 0.1 ? cam(mx) : t < casa0 - 0.1 ? hd.pt : cam(mx + 0.3),
+      ...moodAt(t, [[0, 'surprised'], [florT, 'surprised'], [casa0 - 0.1, 'happy']]),
+      handR: up > 0.01 ? V(mx + 0.2, 1.62, 1.1) : V(mx + 0.2, 1.0, 0.85), wR: Math.max(win(t, 0.3, casa0 - 0.2, 0.2), up),
+      handL: up > 0.01 ? V(mx - 0.22, 1.62, 1.1) : talk(t, mx, 0.95, -1), wL: up > 0.01 ? up : 0.6 }, t, 0);
+    P(H, { x: hx, z: 0.95, face: -0.45, squash: breathe(t, 2), y: hop(t, casa0 + 0.12, 0.16),
+      look: t < florT - 0.2 ? cam(hx) : t < casa0 - 0.1 ? hd.pt : cam(hx - 0.3),
+      ...moodAt(t, [[0, 'surprised'], [florT + 0.1, 'surprised'], [casa0, 'surprised']]),
+      handL: up > 0.01 ? V(hx - 0.2, 1.62, 1.1) : V(hx - 0.2, 1.05, 0.85), wL: Math.max(win(t, florT + 0.15, casa0, 0.2), up),
+      handR: up > 0.01 ? V(hx + 0.22, 1.62, 1.1) : talk(t, hx, 0.95, 1), wR: up > 0.01 ? up : 0.5 }, t, 2);
     M.head.getWorldPosition(hd.M); H.head.getWorldPosition(hd.H);
     sparkle(hd.pt, popIn(t, florT + 0.1, c[1]), t, 0.28);
   }
@@ -562,17 +567,19 @@ function poseCanal(t) {
 function poseCampo(t) {
   const on = inB(t) || inG(t);
   fieldPaper.visible = false;
-  for (const f of fieldTulips) { const d = holT - 0.25 + (f.x + 5) / 10 * 0.7 + f.r * 0.07; S(f.g, t >= c[12] ? 1 : t < c[1] ? 0 : back(lin(t, d, d + 0.3))); f.g.rotation.z = 0.08 * Math.sin(t * 2 + f.x * 1.7 + f.r); }
-  strips.forEach(m => { m.visible = t >= holT + 0.3; });
-  // tulipán estrella: aparece con el "lujo"; en el final se infla y se desinfla
-  let hs = t < lujoT - 0.1 ? 0 : back(lin(t, lujoT - 0.1, lujoT + 0.2));
+  crate.visible = inG(t) || (t >= c[3] - 0.05 && t < c[5]);
+  if (inG(t)) crate.position.set(FX - 1.45, 0, 0.95);
+  for (const f of fieldTulips) { const d = c[1] + 0.05 + (f.x + 5) / 10 * 0.7 + f.r * 0.07; S(f.g, t >= c[12] ? 1 : t < c[1] ? 0 : back(lin(t, d, d + 0.3))); f.g.rotation.z = 0.08 * Math.sin(t * 2 + f.x * 1.7 + f.r); }
+  strips.forEach(m => { m.visible = t >= c[1] + 0.6; });
+  // tulipán estrella: aparece con los pétalos rayados (frase 1); en el final se infla y se desinfla
+  let hs = t < c[1] - 0.05 ? 0 : back(lin(t, c[1] - 0.05, c[1] + 0.3));
   if (inG(t)) { const g1 = back(lin(t, locT, locT + 1.4)), def = prog(t, exaT - 0.05, exaT + 0.15); hs = (1 + 1.9 * g1 * (1 - def) + 0.06 * Math.sin(t * 7) * g1 * (1 - def)) * settle(t, exaT + 0.15, 0.18); }
   S(hero, hs); hero.rotation.z = 0.05 * Math.sin(t * 2);
   hero.userData.cup.getWorldPosition(hd.ht);
   heroGlow.visible = hs > 0.2 && on; heroGlow.position.copy(hd.ht).add(tmp.set(0, 0.1 * hs, -0.12)); heroGlow.scale.setScalar(heroGlow.userData.k * Math.max(hs, 0.01) * (1 + 0.08 * Math.sin(t * 5)));
   // virus
   const vs = inB(t) ? back(lin(t, virT - 0.15, virT + 0.15)) * (1 - prog(t, c[4] - 0.2, c[4])) : 0;
-  S(virus, vs); virus.position.set(FX + 0.62, 1.42 + 0.04 * Math.sin(t * 4), -0.08); virus.rotation.y = -0.35 + 0.25 * Math.sin(t * 2); virus.userData.spikes.rotation.z = t * 1.4; virus.getWorldPosition(hd.vir);
+  S(virus, vs); virus.position.set(FX + 0.5, 1.32 + 0.04 * Math.sin(t * 4), -0.08); virus.rotation.y = -0.35 + 0.25 * Math.sin(t * 2); virus.userData.spikes.rotation.z = t * 1.4; virus.getWorldPosition(hd.vir);
   plain.forEach((p, i) => S(p, inB(t) ? back(lin(t, salT - 0.35 + i * 0.12, salT - 0.05 + i * 0.12)) : 0));
   if (!inB(t)) {
     if (!inG(t)) return;
@@ -592,34 +599,34 @@ function poseCampo(t) {
     k.glyphAt(bang, hd.M, 0, 0.62, popIn(t, locT + 0.4, exaT), 0.1 * Math.sin(t * 9));
     return;
   }
-  // ---- frase 1: el comerciante otomano trae el cajón ----
-  const arr = c[1] + 1.3;
-  if (t < c[2] + 1.9) {
+  // ---- frase 3: el comerciante otomano trae el cajón ----
+  const arr = c[3] + 1.3, exS = lujoT + 0.5, exE = exS + 1.5;
+  if (t >= c[3] - 0.05 && t < exE) {
     let p;
-    if (t < arr + 0.1) p = { ...go(t, c[1], arr, FX - 4.3, FX - 1.95, 0.46), z: 0.5 };
-    else if (t < c[2] + 0.3) p = { x: FX - 1.95, z: 0.5, face: lerp(PI / 2, 0.35, prog(t, arr, arr + 0.3)), squash: settle(t, arr) * breathe(t, 3), look: t < holT ? cam(FX - 1.95) : hd.G, ...moodAt(t, [[0, 'happy'], [holT, 'sly'], [lujoT, 'happy']]) };
-    else p = { ...go(t, c[2] + 0.3, c[2] + 1.9, FX - 1.95, FX - 4.6, 0.46), z: 0.5, mood: 'happy' };
+    if (t < arr + 0.1) p = { ...go(t, c[3], arr, FX - 4.3, FX - 1.95, 0.46), z: 0.5 };
+    else if (t < exS) p = { x: FX - 1.95, z: 0.5, face: lerp(PI / 2, 0.35, prog(t, arr, arr + 0.3)), squash: settle(t, arr) * breathe(t, 3), look: t < holT ? cam(FX - 1.95) : hd.G, ...moodAt(t, [[0, 'happy'], [holT, 'sly'], [lujoT, 'happy']]) };
+    else p = { ...go(t, exS, exE, FX - 1.95, FX - 4.6, 0.46), z: 0.5, mood: 'happy' };
     const down = prog(t, arr + 0.15, arr + 0.5), carry = 1 - prog(t, arr + 0.5, arr + 0.7);
     if (t < arr + 0.1) crate.position.set(p.x + 0.33, 0.7, 0.5);
     else crate.position.set(lerp(FX - 1.62, FX - 1.45, down), lerp(0.7, 0, down * down), lerp(0.5, 0.95, down));
     crate.rotation.y = 0;
     if (carry > 0.01) { p.handL = V(crate.position.x - 0.05, crate.position.y + 0.2, crate.position.z - 0.15); p.handR = V(crate.position.x - 0.05, crate.position.y + 0.2, crate.position.z + 0.15); p.wL = p.wR = carry; }
-    else if (t < c[2] + 0.3) { p.handR = talk(t, FX - 1.95, 0.5, 1); p.wR = 0.7; p.handL = V(FX - 1.6, 0.85, 0.95); p.wL = win(t, otoT - 0.1, holT + 0.6, 0.2); }
+    else if (t < exS) { p.handR = talk(t, FX - 1.95, 0.5, 1); p.wR = 0.7; p.handL = V(FX - 1.6, 0.85, 0.95); p.wL = win(t, otoT - 0.1, holT + 0.6, 0.2); }
     P(TR, p, t, 3); TR.head.getWorldPosition(hd.T);
     if (t > arr + 0.45 && t < arr + 1.2) dust(t, arr + 0.5, FX - 1.45, 0.95, 1, 0.05);
-  } else crate.position.set(FX - 1.45, 0, 0.95);
+  } else if (t >= c[3]) crate.position.set(FX - 1.45, 0, 0.95);
   // ---- el jardinero ----
   {
     const gx0 = FX - 0.9, walkS = c[4], walkE = c[4] + 0.95, BL = FX + 1.85;
     let p;
     if (t < walkS) {
-      const plant = win(t, c[3] + 0.1, salT - 0.1, 0.2);
-      p = { x: gx0, z: 0.5, face: t < c[2] ? -0.45 : 0.25, squash: breathe(t, 1), crouch: 0.9 * plant, y: hop(t, holT + 0.2, 0.12),
-        look: t < c[2] ? hd.T : t < c[3] ? hd.ht : t < salT ? V(FX - 0.45, 0.2, 1.0) : cam(gx0),
-        ...moodAt(t, [[0, 'neutral'], [otoT + 0.3, 'happy'], [c[2], 'surprised'], [hoyT, 'neutral'], [virT + 0.1, 'surprised'], [c[3], 'worried']]) };
+      const plant = win(t, c[2] + 0.1, salT - 0.1, 0.2);
+      p = { x: gx0, z: 0.5, face: t < c[2] ? 0.25 : t < c[3] ? 0.25 : -0.3, squash: breathe(t, 1), crouch: 0.9 * plant, y: hop(t, c[1] + 0.15, 0.12) + hop(t, lujoT + 0.1, 0.1),
+        look: t < c[2] ? hd.ht : t < salT ? V(FX - 0.45, 0.2, 1.0) : t < c[3] ? cam(gx0) : t < hoyT ? hd.T : hd.vir,
+        ...moodAt(t, [[0, 'neutral'], [rayT, 'surprised'], [nad1T, 'worried'], [otoT + 0.3, 'happy'], [hoyT, 'neutral'], [virT + 0.1, 'surprised']]) };
       if (plant > 0.05) { p.handR = V(gx0 + 0.36, 0.28 + 0.05 * Math.sin(t * 10), 0.95); p.wR = plant; }
-      else if (t >= salT + 0.05) { const shr = win(t, salT + 0.05, c[4], 0.15); p.handL = V(gx0 - 0.4, 1.25, 0.7); p.handR = V(gx0 + 0.4, 1.25, 0.7); p.wL = p.wR = shr; }
-      else if (t < c[2]) { p.handL = talk(t, gx0, 0.5, -1); p.wL = 0.5 * win(t, otoT, c[2], 0.2); }
+      else if (t >= salT + 0.05 && t < c[3]) { const shr = win(t, salT + 0.05, c[3], 0.15); p.handL = V(gx0 - 0.4, 1.25, 0.7); p.handR = V(gx0 + 0.4, 1.25, 0.7); p.wL = p.wR = shr; }
+      else { p.handL = talk(t, gx0, 0.5, -1); p.wL = 0.5; }
     } else if (t < walkE + 0.1) p = { ...go(t, walkS, walkE, gx0, BL, 0.5), z: 0.5 };
     else {
       const give = win(t, papT - 0.4, papT + 0.15, 0.15);
@@ -634,13 +641,13 @@ function poseCampo(t) {
   }
   // ---- el rico comprador (el mismo comerciante de toda la historia) ----
   {
-    const mx0 = FX + 1.3, mx1 = FX + 3.45;
+    const mx0 = FX + 1.15, mx1 = FX + 3.45;
     let p;
     if (t < c[4]) {
-      const admire = win(t, lujoT, c[2] + 0.3, 0.2), shrug = win(t, salT + 0.15, c[4], 0.15);
-      p = { x: mx0, z: 0.5, face: -0.35, squash: breathe(t, 4), y: hop(t, lujoT, 0.16) + hop(t, rayT, 0.1),
-        look: t < lujoT - 0.2 ? cam(mx0) : t < hoyT ? hd.ht : t < c[3] ? hd.vir : cam(mx0),
-        ...moodAt(t, [[0, 'neutral'], [lujoT, 'happy'], [c[2], 'surprised'], [llamT, 'happy'], [hoyT, 'neutral'], [virT, 'surprised'], [c[3], 'neutral'], [salT, 'worried']]) };
+      const admire = win(t, c[1] + 0.35, c[2], 0.2), shrug = win(t, salT + 0.05, c[3], 0.15);
+      p = { x: mx0, z: 0.5, face: -0.35, squash: breathe(t, 4), y: hop(t, c[1] + 0.2, 0.16) + hop(t, rayT, 0.1) + hop(t, lujoT, 0.1),
+        look: t < c[1] + 0.2 ? cam(mx0) : t < c[2] ? hd.ht : t < c[3] ? cam(mx0) : t < hoyT ? hd.T : hd.vir,
+        ...moodAt(t, [[0, 'neutral'], [c[1] + 0.1, 'happy'], [llamT, 'surprised'], [nad1T, 'worried'], [lujoT, 'happy'], [hoyT, 'neutral'], [virT, 'surprised'], [c[4] - 0.2, 'neutral']]) };
       if (admire > 0.01) { p.handL = V(mx0 - 0.45, 1.3, 0.35); p.wL = admire; }
       if (shrug > 0.01) { p.handL = V(mx0 - 0.4, 1.25, 0.7); p.handR = V(mx0 + 0.4, 1.25, 0.7); p.wL = p.wR = shrug; }
     } else if (t < c[4] + 0.95) p = { ...go(t, c[4] + 0.05, c[4] + 0.9, mx0, mx1, 0.46), z: 0.5 };
@@ -663,9 +670,9 @@ function poseCampo(t) {
     for (let i = 0; i < 3; i++) { const cu = lin(t, papT + 0.35 + i * 0.14, papT + 0.8 + i * 0.14), m = coins[i]; m.visible = cu > 0 && cu < 1; if (!m.visible) continue; arc(m.position, V(hd.M.x - 0.25, 1.15, 0.75), V(tmp.x, tmp.y + 0.05, tmp.z + 0.05), cu, 0.3); m.rotation.set(PI / 2, t * 8 + i, 0); }
   } else fieldPaper.visible = false;
   // signos
-  sparkle(hd.ht, t < c[3] ? popIn(t, lujoT, c[3]) : 0, t, 0.3);
-  k.glyphAt(qMark, hd.G, 0.05, 0.6, popIn(t, nad1T, c[4]), 0.12 * Math.sin(t * 5));
-  k.glyphAt(nope, tmp3.set(FX - 0.42, 0.5, 1.0), 0, 0.15, popIn(t, salT + 0.2, c[4]), 0.1 * Math.sin(t * 6));
+  sparkle(hd.ht, t < c[3] ? popIn(t, c[1] + 0.1, rayT - 0.25) + popIn(t, c[2] + 0.1, c[3]) : 0, t, 0.3);
+  k.glyphAt(qMark, hd.G, 0.05, 0.5, popIn(t, nad1T, c[3]), 0.12 * Math.sin(t * 5));
+  k.glyphAt(nope, tmp3.set(FX - 0.42, 0.5, 1.0), 0, 0.15, popIn(t, salT + 0.1, c[3]), 0.1 * Math.sin(t * 6));
   k.glyphAt(bang, hd.M, 0, 0.62, popIn(t, virT + 0.05, c[3]), 0.1 * Math.sin(t * 9));
 }
 
@@ -680,20 +687,20 @@ function poseTaberna(t) {
   const PASS = 0.5, p0 = c[5] + 0.45, outW = [0, 0, 0, 0, 0], inW = [0, 0, 0, 0, 0];
   tavPapers.forEach((pp, j) => {
     const ph = (t - p0) / PASS + j * 1.7, cyc = ((ph % 5) + 5) % 5, seg = Math.floor(cyc), u = cyc - seg;
-    if (t < p0 || t > c[6] + 0.1 || seg > 3) { pp.visible = false; return; }
+    if (t < p0 || t > c6 + 0.1 || seg > 3) { pp.visible = false; return; }
     pp.visible = true; arc(pp.position, HPo[seg], HPi[seg + 1], u, 0.3); pp.rotation.set(0, 0.3 * Math.sin(u * 3), 0.5 * Math.sin(u * PI * 2)); pp.scale.setScalar(1);
     outW[seg] = Math.max(outW[seg], 1 - u); inW[seg + 1] = Math.max(inW[seg + 1], u);
   });
-  const raise = back(lin(t, c[6] - 0.1, c[6] + 0.3));
+  const raise = back(lin(t, c6 - 0.1, c6 + 0.3));
   star.getWorldPosition(hd.star); hd.star.y += 0.12;
   tav.forEach((o, i) => {
     const isM = o.tn === M, kk = i * 1.7;
     const p = { x: o.x, z: o.z, face: o.face, squash: breathe(t, kk) * settle(t, diezT + 0.1 + i * 0.05, 0.1), y: hop(t, diezT + 0.05 + i * 0.07, 0.14),
-      look: t < c[6] ? (inW[i] > 0.3 ? HPi[i] : outW[i] > 0.3 ? HPi[Math.min(i + 1, 4)] : cam(o.x)) : (isM ? (t < diezT ? hd.star : cam(o.x)) : hd.star),
-      ...moodAt(t, [[0, i % 2 ? 'happy' : 'sly'], [contT, i % 2 ? 'sly' : 'happy'], [c[6], isM ? 'sly' : 'surprised'], [sempT, isM ? 'happy' : 'surprised'], [diezT + 0.1, 'happy']]) };
-    p.handR = HPo[i]; p.wR = t < c[6] ? 0.25 + 0.75 * outW[i] : 0; p.handL = HPi[i]; p.wL = t < c[6] ? 0.25 + 0.75 * inW[i] : 0;
-    if (t < c[6] && outW[i] < 0.1 && inW[i] < 0.1) { p.handL = talk(t, o.x, o.z, -1, kk); p.wL = 0.5; }
-    if (t >= c[6]) {
+      look: t < c6 ? (inW[i] > 0.3 ? HPi[i] : outW[i] > 0.3 ? HPi[Math.min(i + 1, 4)] : cam(o.x)) : (isM ? (t < diezT ? hd.star : cam(o.x)) : hd.star),
+      ...moodAt(t, [[0, i % 2 ? 'happy' : 'sly'], [contT, i % 2 ? 'sly' : 'happy'], [c6, isM ? 'sly' : 'surprised'], [sempT, isM ? 'happy' : 'surprised'], [diezT + 0.1, 'happy']]) };
+    p.handR = HPo[i]; p.wR = t < c6 ? 0.25 + 0.75 * outW[i] : 0; p.handL = HPi[i]; p.wL = t < c6 ? 0.25 + 0.75 * inW[i] : 0;
+    if (t < c6 && outW[i] < 0.1 && inW[i] < 0.1) { p.handL = talk(t, o.x, o.z, -1, kk); p.wL = 0.5; }
+    if (t >= c6) {
       if (isM) { p.handR = V(TX + 0.14, 1.92, -0.72); p.wR = raise; p.handL = talk(t, o.x, o.z, -1); p.wL = 0.5; }
       else { const up = win(t, diezT, c[7] + 1, 0.15); p.handL = V(o.x - 0.25, 1.55, o.z + 0.3); p.handR = V(o.x + 0.25, 1.55, o.z + 0.3); p.wL = p.wR = up; }
     }
@@ -703,9 +710,9 @@ function poseTaberna(t) {
   // humo de pipa
   pipes.forEach((pp, j) => { pp.tip.getWorldPosition(tmp); pp.smoke.forEach((m, i) => { const u = (t * 0.6 + i / 4 + j * 0.3) % 1; m.visible = true; m.position.set(tmp.x + 0.1 * u + 0.03 * Math.sin(t * 3 + i), tmp.y + 0.55 * u, tmp.z); m.scale.setScalar(0.4 + 1.4 * u); m.material.opacity = 0.8 * (1 - u); }); });
   // el Semper Augustus en alto
-  const sv = t >= c[6] - 0.1;
+  const sv = t >= c6 - 0.1;
   star.visible = sv; starGlow.visible = sv; key.visible = false;
-  if (sv) { M.hand(1, tmp); star.position.copy(tmp).add(tmp3.set(0, 0.03, 0.03)); S(star, back(lin(t, c[6] - 0.1, c[6] + 0.2))); star.rotation.y = t * 1.5;
+  if (sv) { M.hand(1, tmp); star.position.copy(tmp).add(tmp3.set(0, 0.03, 0.03)); S(star, back(lin(t, c6 - 0.1, c6 + 0.2))); star.rotation.y = t * 1.5;
     starGlow.position.copy(hd.star); starGlow.scale.setScalar(starGlow.userData.k * (1 + 0.1 * Math.sin(t * 6)) * (1 + 0.5 * popIn(t, sempT, diezT + 0.3))); }
   sparkle(hd.star, sv ? popIn(t, sempT - 0.1, c[7]) : 0, t, 0.32);
   // lluvia de monedas
@@ -809,18 +816,21 @@ function poseArchivo(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [CX, 2.2, 9.8], look: [CX, 1.6, -2.5] },
-  { t: florT - 0.25, pos: [CX + 0.82, 1.15, 2.7], look: [CX + 0.82, 0.9, 0.45] },
-  { t: casa0 - 0.2, pos: [CX, 1.5, 5.0], look: [CX, 1.15, 0.45] },
-  { t: c[1], pos: [FX - 2.6, 1.9, 8.0], look: [FX - 2.4, 1.1, -0.8], cut: true },
+  // 0-10 s: cada ~1-2 s una imagen nueva. f0 (canal): balanza con la flor y la casa; f1: el tulipán rayado; f2: nadie sabe; f3: el otomano
+  { t: 0, pos: [CX + 0.05, 0.9, 6.6], look: [CX, 1.55, 0.45] },
+  { t: florT + 0.55, pos: [CX + 0.35, 1.3, 3.6], look: [CX + 0.8, 1.25, 0.45] },
+  { t: casa0 - 0.25, pos: [CX, 1.1, 10.8], look: [CX, 1.5, 0.45] },
+  { t: c[1], pos: [FX + 0.2, 1.6, 9.2], look: [FX + 0.2, 1.2, -0.1], cut: true },
+  { t: c[1] + 1.0, pos: [FX + 0.2, 1.55, 3.0], look: [FX + 0.2, 1.4, -0.2] },
+  { t: rayT - 0.15, pos: [FX + 0.2, 1.5, 1.45], look: [FX + 0.2, 1.5, -0.2] },
+  { t: c[2], pos: [FX - 0.8, 1.35, 4.7], look: [FX - 0.75, 1.2, 0.55] },
+  { t: salT - 0.2, pos: [FX - 0.45, 1.55, 5.4], look: [FX - 0.4, 1.0, 0.5] },
+  { t: c[3], pos: [FX - 2.6, 1.9, 8.0], look: [FX - 2.4, 1.1, -0.8] },
   { t: otoT - 0.25, pos: [FX - 1.95, 1.55, 3.5], look: [FX - 1.95, 1.4, 0.5] },
   { t: holT - 0.1, pos: [FX - 0.3, 2.8, 9.8], look: [FX - 0.3, 0.7, -2.5] },
-  { t: lujoT - 0.15, pos: [FX + 0.75, 1.5, 3.6], look: [FX + 0.75, 1.35, 0.0] },
-  { t: c[2], pos: [FX + 0.2, 1.55, 2.8], look: [FX + 0.2, 1.4, -0.2] },
-  { t: rayT - 0.1, pos: [FX + 0.2, 1.5, 1.45], look: [FX + 0.2, 1.5, -0.2] },
-  { t: hoyT - 0.15, pos: [FX + 0.45, 1.5, 2.2], look: [FX + 0.42, 1.42, -0.15] },
-  { t: c[3], pos: [FX - 0.9, 1.45, 3.4], look: [FX - 0.9, 1.1, 0.6] },
-  { t: salT - 0.25, pos: [FX - 0.2, 1.6, 5.4], look: [FX - 0.1, 1.0, 0.5] },
+  { t: lujoT - 0.15, pos: [FX + 0.7, 1.5, 4.6], look: [FX + 0.7, 1.35, 0.0] },
+  { t: hoyT - 0.15, pos: [FX + 0.15, 1.5, 2.6], look: [FX + 0.12, 1.42, -0.15] },
+  { t: virT - 0.3, pos: [FX + 0.2, 1.5, 2.9], look: [FX + 0.2, 1.4, -0.2] },
   { t: c[4] + 0.05, pos: [FX + 0.9, 1.8, 6.6], look: [FX + 0.9, 1.0, 0.2] },
   { t: c[4] + 1.15, pos: [FX + 2.65, 1.6, 5.2], look: [FX + 2.65, 0.95, 0.3], glide: true },
   { t: bajoT - 0.15, pos: [FX + 2.65, 0.55, 2.0], look: [FX + 2.65, 0.3, 0.55] },
@@ -829,7 +839,8 @@ k.shots([
   { t: tabT - 0.1, pos: [TX - 1.2, 1.6, 3.9], look: [TX - 1.1, 1.35, -0.4] },
   { t: contT - 0.1, pos: [TX + 0.9, 1.65, 4.1], look: [TX + 0.8, 1.3, -0.4] },
   { t: manoT - 0.1, pos: [TX, 1.75, 5.4], look: [TX, 1.3, -0.5] },
-  { t: c[6] + 0.1, pos: [TX, 1.8, 3.6], look: [TX, 1.75, -0.8] },
+  { t: c[6], pos: [TX, 1.8, 3.6], look: [TX, 1.75, -0.8] },
+  { t: razT - 0.1, pos: [TX, 2.2, 6.4], look: [TX, 1.35, -0.5] },
   { t: sempT - 0.1, pos: [TX + 0.15, 2.0, 1.6], look: [TX + 0.15, 2.0, -0.75] },
   { t: diezT - 0.15, pos: [TX, 2.1, 6.6], look: [TX, 1.35, -0.5] },
   { t: c[7], pos: [SOLD, 2.2, 8.4], look: [SOLD, 1.8, -0.8], cut: true },
@@ -852,24 +863,24 @@ k.shots([
   { t: quiT - 0.3, pos: [AX - 0.2, 1.85, 6.2], look: [AX - 0.2, 1.4, -0.4] },
   { t: c[12], pos: [FX - 0.5, 1.8, 6.6], look: [FX - 0.5, 1.4, -0.3], cut: true },
   { t: locT + 0.5, pos: [FX - 0.3, 2.4, 9.6], look: [FX - 0.3, 2.0, -0.3] },
-  { t: exaT - 0.1, pos: [FX - 0.2, 1.55, 4.8], look: [FX - 0.2, 1.35, 0.0] },
+  { t: exaT - 0.1, pos: [FX - 0.35, 1.55, 5.6], look: [FX - 0.35, 1.35, 0.0] },
 ]);
 
 // ---------- carteles ----------
 const above = v => () => tmp3.copy(v).setY(v.y + 0.4);
-tag({ text: 'Holanda, 1637', big: true, off: BIG, from: 0.15, to: florT - 0.1 });
+tag({ text: 'Holanda, 1637', big: true, off: [540, 250], from: -1, to: casa0 - 0.1 });
 tag({ text: '1 flor', at: () => hd.pt, off: [150, -300], from: florT + 0.15, to: c[1] });
 tag({ text: '1 casa', at: () => tmp2.set(CX - 0.82, 1.0, 0.45), off: [-120, -320], from: florT + 0.55, to: c[1] });
-tag({ text: '¡Lo mismo!', big: true, off: BIG, from: casa0, to: c[1] });
+tag({ text: '¡Lo mismo!', big: true, off: BIG, from: casa0, to: c[1] + 0.55 });
 tag({ text: 'Comerciante otomano', at: above(hd.T), off: [160, -300], from: otoT - 0.2, to: holT });
-tag({ text: 'Un lujo', big: true, off: BIG, from: lujoT, to: c[2] });
-tag({ text: 'Pétalos rayados', big: true, off: BIG, from: rayT, to: hoyT - 0.1 });
-tag({ text: 'Un virus', at: () => hd.vir, off: [-160, -250], from: virT, to: c[3] });
-tag({ text: '¿Cómo se logra?', big: true, off: BIG, from: nad1T + 0.1, to: c[4] });
+tag({ text: 'Un lujo', big: true, off: BIG, from: lujoT, to: hoyT - 0.1 });
+tag({ text: 'Pétalos rayados', big: true, off: BIG, from: rayT - 0.5, to: c[2] - 0.05 });
+tag({ text: 'Un virus', at: () => hd.vir, off: [-160, -250], from: virT, to: c[4] });
+tag({ text: '¿Por qué?', big: true, off: [540, 230], from: nad1T + 0.1, to: c[3] - 0.1 });
 tag({ text: 'Bajo tierra', big: true, off: BIG, from: bajoT, to: papT - 0.2 });
 tag({ text: 'Contrato', at: () => fieldPaper.position, off: [-160, -260], from: papT - 0.1, to: c[5] });
 tag({ text: 'Tabernas', big: true, off: BIG, from: tabT, to: contT - 0.1 });
-tag({ text: 'De mano en mano', big: true, off: BIG, from: manoT - 0.3, to: c[6] });
+tag({ text: 'De mano en mano', big: true, off: BIG, from: manoT - 0.3, to: c6 });
 tag({ text: 'Semper Augustus', at: () => hd.star, off: [-200, -260], from: sempT, to: diezT });
 tag({ text: '10.000 florines', big: true, off: BIG, from: diezT, to: c[7] });
 tag({ text: 'Una casa', big: true, off: [540, 330], from: casaT - 0.1, to: c[8] });
@@ -893,10 +904,11 @@ tag({ text: 'exageración', big: true, off: [540, 430], from: exaT + 0.15, to: E
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
 sfx(casa0, 'riser_to', 1); sfx(casa0, 'boom', 0.45); sfx(casa0 + 0.05, 'clang', 0.4);
-sfx(c[1] + 1.8, 'thud', 0.5);
+sfx(c[3] + 1.8, 'thud', 0.5);
 sfx(virT, 'pop', 0.6);
 sfx(papT, 'tap', 0.6); sfx(papT + 0.4, 'clang', 0.35);
-sfx(sempT, 'riser_to', 1); sfx(sempT, 'boom', 0.5);
+sfx(pasT, 'riser_to', 1); sfx(diezT, 'boom', 0.5);          // impacto: el riser termina justo cuando arranca la voz
+sfx(losT, 'riser_to', 1);                                    // impacto: "Los precios se desploman"
 sfx(diezT + 0.5, 'clang', 0.6);
 sfx(compT + 0.4, 'tap', 0.6);
 sfx(subT, 'thud', 0.8); sfx(harT + 0.05, 'thud', 0.6);
@@ -908,7 +920,7 @@ sfx(quiT, 'riser_to', 1); sfx(quiT, 'boom', 0.45);
 sfx(exaT, 'puff', 0.8);
 
 // ---------- cuadro ----------
-k.follow(t => inA(t) ? hd.pt : inB(t) ? (t < c[2] ? hd.T : t < c[4] ? hd.ht : hd.G) : inC(t) ? hd.M : inD(t) ? hd.star : inE(t) ? (t < c[9] ? hd.U : hd.m1) : inF(t) ? (t < c[11] ? tmp3.set(AX - 1.1, 1.3, 0) : hd.Q) : hd.ht);
+k.follow(t => inA(t) ? hd.pt : inB(t) ? (t < c[3] ? hd.ht : t < virT - 0.3 ? hd.T : t < c[4] ? hd.ht : hd.G) : inC(t) ? hd.M : inD(t) ? hd.star : inE(t) ? (t < c[9] ? hd.U : hd.m1) : inF(t) ? (t < c[11] ? tmp3.set(AX - 1.1, 1.3, 0) : hd.Q) : hd.ht);
 k.run(t => {
   CAST.forEach(tn => { tn.root.visible = false; });
   coins.forEach(m => { m.visible = false; });

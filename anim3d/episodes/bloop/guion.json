@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 33,
+  "titulo": "El Bloop",
+  "resumen": "el sonido submarino más fuerte que los sensores de la NOAA captaron en mil novecientos noventa y siete, y el monstruo que todos imaginaron",
+  "pregunta": "¿Vos qué hubieras pensado?",
+  "fuente": "https://en.wikipedia.org/wiki/Bloop ; https://es.wikipedia.org/wiki/Bloop ; https://oceanservice.noaa.gov/facts/bloop.html ; https://pmel.noaa.gov/acoustics/sounds/bloop.html (leídas el 4-dic-2026)",
+  "rate": "+25%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un técnico oyó un SONIDO de monstruo en el fondo del mar… y no era un monstruo",
+    "resumen": "En 1997, los sensores submarinos de la NOAA captaron el Bloop, un sonido gravísimo y fortísimo que se oyó a más de 5.000 km. Se habló de un animal gigante y hasta de Lovecraft, pero la NOAA concluyó en 2005 que fue un sismo de hielo: un iceberg rompiéndose en la Antártida."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "El técnico y el monstruo son dramatización: nadie escuchó el Bloop con auriculares en vivo ni se vio ningún animal.",
+    "Dato discutido: de dónde vino exactamente. Wikipedia dice cerca de 50°S 100°W; la NOAA apunta a la zona entre el estrecho de Bransfield y el mar de Ross.",
+    "La relación con la ciudad ficticia R'lyeh de Lovecraft sale de Wikipedia en español (la versión en inglés no la menciona).",
+    "Ritmo: 15 cortes fuertes en 53,7 s (hay 5 decorados y se vuelve a varios); movimiento 18,6, cambio cada 0,6 s.",
+    "Duración del Bloop discutida: Wikipedia en inglés dice que sube durante ~1 minuto; la de español dice ~7 minutos (se usó el minuto)."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Un técnico escucha el fondo del océano y, de golpe, algo enorme le hace temblar los auriculares.",
+    "Y no es el único que lo oye: sensores separados por miles de kilómetros lo captan también.",
+    "¿Una ballena? No. Es mucho más fuerte que cualquier animal conocido.",
+    "Un sonido gravísimo, que sube durante casi un minuto. Los científicos lo bautizan Bloop.",
+    "Y nadie sabe qué lo hizo. Así que la gente imagina lo peor: un calamar gigante, una ballena colosal, un monstruo.",
+    "Pero lo más raro es el lugar: salió cerca de donde Lovecraft escondió a su criatura dormida, en un cuento de terror.",
+    "Los científicos siguieron escuchando el océano. Y encontraron sonidos parecidos, grabados cerca de la Antártida.",
+    "Era hielo. Un iceberg gigante, partiéndose.",
+    "Un sismo de hielo, tan potente que el sonido viajó miles de kilómetros bajo el agua.",
+    "Desde dos mil cinco, la NOAA lo explica así, aunque nunca se pudo comprobar del todo.",
+    "El monstruo nunca existió. Pero el técnico, por las dudas, sigue escuchando el océano."
+  ]
+}

@@ -19,10 +19,11 @@
     "Medición: 12 cortes fuertes en 53 s (más que el tope de 8/min; son 7 cambios de lugar + zooms rápidos). Movimiento 24,5 y 0 % quieto, así que no se re-renderizó.",
     "Defectos chicos: en el tijeretazo (~35 s) y en el cierre de la oficina (~47 s) una rata queda delante del pecho del personaje; el señor de canotier del fondo pasa detrás del funcionario en el cierre."
   ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "tension", "impacto", "normal", "intriga", "remate"],
   "frases": [
-    "En mil novecientos dos, Hanói le declaró la guerra a las ratas. Y las ratas ganaron.",
-    "Los franceses gobiernan Vietnam y construyen cloacas nuevas debajo de su barrio elegante.",
-    "Pero las cloacas se llenan de ratas, que salen por los inodoros de las casas francesas.",
+    "Un gobierno pagó por cada rata cazada. Y terminó con más ratas que antes.",
+    "Pero todo empezó con algo peor: ratas saliendo por los inodoros.",
+    "Eran cloacas nuevas, y se llenaron de ratas que subían hasta las casas.",
     "Y en la región anda la peste bubónica. Así que el gobierno contrata cazadores de ratas.",
     "En junio cazan más de veinte mil en un solo día. Pero las ratas no se terminan.",
     "Así que el gobierno ofrece un premio: un centavo por cada rata. Y como prueba, alcanza con entregar la cola.",

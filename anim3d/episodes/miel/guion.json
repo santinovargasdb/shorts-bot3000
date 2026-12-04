@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 29,
+  "titulo": "La miel que no se echa a perder",
+  "resumen": "por qué la miel casi no se pudre: poca agua, acidez y una enzima de las abejas que fabrica agua oxigenada",
+  "pregunta": "¿Tenés miel vieja en la alacena?",
+  "fuente": "https://en.wikipedia.org/wiki/Honey ; https://www.futura-sciences.com/en/?p=901326 ; https://www.discovermagazine.com/honeys-eternal-shelf-life-explained-42762 (leídas el 3-dic-2026)",
+  "rate": "+24%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "La MIEL no se pudre… y las abejas tienen un truco",
+    "resumen": "La miel casi no se echa a perder: tiene poca agua (alrededor del 17-18 %), es ácida (pH cerca de 4) y las abejas le agregan una enzima, la glucosa oxidasa, que genera un poquito de agua oxigenada. Si absorbe humedad sí puede fermentar, y si cristaliza no está vencida. La historia de la miel comestible en tumbas egipcias nunca se comprobó."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "La miel \"todavía comestible\" en tumbas egipcias NO está respaldada: Wikipedia dice que no se halló miel comestible en tumbas egipcias, y Futura-Sciences dice que nadie encontró pruebas. Por eso el guion lo cuenta como \"dicen\" y aclara que nunca se comprobó.",
+    "Lo más antiguo confirmado es miel de unos 5.500 años en Georgia (solo un residuo en las paredes de las vasijas); no se menciona en la voz.",
+    "El agua oxigenada se forma sobre todo cuando la miel se diluye; el guion lo simplifica como \"un poquito\"."
+  ],
+  "tonos": ["tension", "intriga", "normal", "normal", "normal", "tension", "impacto", "intriga", "normal", "remate"],
+  "frases": [
+    "Dicen que abrieron una vasija de miel en una tumba egipcia. Y todavía se podía comer.",
+    "Nunca se comprobó. Pero lo raro es que podría ser verdad.",
+    "Porque adentro de la miel casi ningún microbio puede vivir.",
+    "Primero, tiene poquísima agua. Y un microbio sin agua se seca.",
+    "Segundo, es ácida. Casi nada aguanta eso.",
+    "Pero ahí no termina: las abejas le suman un truco.",
+    "Una enzima que fabrica un poquito de agua oxigenada.",
+    "Eso sí: si absorbe humedad, puede fermentar.",
+    "Y si se pone dura y con cristales, no está vencida. Es solo el azúcar que se separa.",
+    "Por eso una vasija bien cerrada podría abrirse siglos después. Y seguir siendo miel."
+  ]
+}

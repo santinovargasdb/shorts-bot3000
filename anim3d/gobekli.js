@@ -20,10 +20,11 @@ const CZ = -1.2;                                   // centro del círculo excava
 const T = {
   templo: at('templo'), once: at('once'), nadie: at('nadie'),
   gener: at('generaciones', c[1]), aran: at('aran', c[1]), abajo: at('abajo', c[1]),
-  ochenta: at('ochenta', c[2]), encuentra: at('encuentra', c[2]), talladas: at('talladas', c[2]), pero: at('pero', c[2]), simples: at('simples', c[2]),
+  encuentra: at('encuentra', c[2]), talladas: at('talladas', c[2]), pero: at('pero', c[2]), simples: at('simples', c[2]),
   noventa: at('noventa', c[3]), arqueo: at('arqueologo', c[3]), schmidt: at('schmidt', c[3]), cuenta: at('cuenta', c[3]), enorme: at('enorme', c[3]),
   circulos: at('circulos', c[4]), pilares: at('pilares', c[4]), forma: at('forma', c[4]),
   zorros: at('zorros', c[5]), jabalies: at('jabalies', c[5]), serp: at('serpientes', c[5]), buitres: at('buitres', c[5]),
+  imp6: at('y', c[6]), imp8: at('lo', c[8]),
   fecha: at('fecha', c[6]), seis: at('seis', c[6]), stone: at('stonehenge', c[6]), siete: at('siete', c[6]), piram: at('piramides', c[6]),
   escritura: at('escritura', c[7]), rueda: at('rueda', c[7]), agri: at('agricultura', c[7]),
   cazadores: at('cazadores', c[8]), herr: at('herramientas', c[8]), ruedas: at('ruedas', c[8]),
@@ -185,6 +186,12 @@ const furrow = (() => { const g = new THREE.PlaneGeometry(1, 0.55); g.translate(
 // piedras sueltas
 { const r = rng(8); for (let i = 0; i < 16; i++) { const s = 0.05 + r() * 0.07, x = AX - 5 + r() * 10, z = -2.6 + r() * 3.6; if (Math.abs(z - 0.15) < 0.4) continue;
   const m = outlined(new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), flat(r() < 0.5 ? 0xb8a888 : 0x9a8a70)), 0.008); m.position.set(x, s * 0.6, z); m.rotation.set(r() * 3, r() * 3, 0); scene.add(m); } }
+// primer plano del campo: matas secas y piedras (llenan la parte baja de los planos generales)
+{ const r = rng(77);
+  for (let i = 0; i < 34; i++) { const x = AX - 9 + r() * 14.5, z = 1.7 + r() * 2.0, h = 0.16 + r() * 0.2;
+    const tf = outlined(new THREE.Mesh(new THREE.ConeGeometry(0.06 + r() * 0.05, h, 5), flat(r() < 0.5 ? 0x7a7038 : 0x9a8a48)), 0.008); tf.position.set(x, h / 2, z); tf.rotation.z = (r() - 0.5) * 0.5; scene.add(tf); }
+  for (let i = 0; i < 14; i++) { const sz = 0.07 + r() * 0.1, x = AX - 9 + r() * 14.5, z = 1.6 + r() * 2.2;
+    const m = outlined(new THREE.Mesh(new THREE.DodecahedronGeometry(sz, 0), flat(r() < 0.5 ? 0xb8a888 : 0x9a8a70)), 0.01); m.position.set(x, sz * 0.6, z); m.rotation.set(r() * 3, r() * 3, 0); scene.add(m); } }
 // cabezas de pilar que asoman del suelo
 const tTops = [];
 for (const [x, z, ry, s] of [[1.35, 0.1, 0.15, 1], [2.9, -1.6, -0.3, 0.85], [-1.7, -2.0, 0.4, 0.8]]) {
@@ -472,7 +479,7 @@ const wheelX = k.glyph('✗', '#ff4a4a', 1.0);
 const head = { a: V(0, 0, 0), f: V(0, 0, 0), d: V(0, 0, 0), s: V(0, 0, 0), h1: V(0, 0, 0), h3: V(0, 0, 0), h4: V(0, 0, 0) };
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), hv = V(0, 0, 0), hw = V(0, 0, 0);
 const camV = (x, z) => V(x + 0.2, 1.5, 9);
-const PL0 = AX - 3.3, PL1 = AX + 1.15, PLOUGH_END = c[2] + 0.12;      // el arado choca con la cabeza de pilar
+const PL0 = AX - 3.3, PL1 = AX + 1.15, PLOUGH_END = c[2] - 0.35;      // el arado choca con la cabeza de pilar
 const ploughX = t => lerp(PL0, PL1, lin(t, c[1] - 0.3, PLOUGH_END));
 
 function poseFarm(t) {
@@ -487,7 +494,7 @@ function poseFarm(t) {
     ud.legs.forEach((l, i) => { l.rotation.z = 0.42 * Math.sin(ph + (i === 0 || i === 3 ? 0 : PI)) * wk; });
     ud.head.rotation.z = 0.06 * Math.sin(t * 2.2) - 0.1 * wk * Math.abs(Math.sin(ph)); ud.head.rotation.y = moving ? 0.25 : 0.25 + 0.2 * Math.sin(t * 0.9);
     ud.tail.rotation.x = 0.35 * Math.sin(t * 3.1); ox.position.y = 0.02 * Math.abs(Math.sin(ph)) * wk;
-    const leave = T.encuentra - 0.5, pick = T.encuentra + 0.25, up = T.talladas - 0.15;
+    const leave = T.encuentra - 0.35, pick = T.encuentra + 0.25, up = T.talladas - 0.15;
     if (t < leave) {
       const x = px - 0.78;
       farmer.pose(alive({ x, z: 0.15, face: PI / 2 - 0.55, walk: wk, phase: (px - PL0) / 0.92, lean: 0.2, squash: settle(t, PLOUGH_END, 0.15) * breathe(t), y: hop(t, PLOUGH_END, 0.1),
@@ -565,7 +572,7 @@ function poseC(t) {
     p = { x, z, face: point ? -0.3 : 0.1, squash: breathe(t), y: hop(t, T.nadie - 0.1, 0.12),
       look: camV(x),
       handR: V(x + 0.3, 1.05, z + 0.3), wR: 0.8, handL: point ? V(x - 0.48, 1.32 + 0.04 * Math.sin(t * 3), z + 0.2) : V(x - 0.02, 1.12, z + 0.33), wL: point ? win(t, 0.9, T.nadie - 0.3, 0.3) : win(t, T.nadie - 0.15, c[1] + 0.3, 0.2),
-      ...moodAt(t, [[0, 'neutral'], [T.once - 0.1, 'surprised'], [T.nadie, 'worried']]) };
+      ...moodAt(t, [[0, 'surprised'], [T.nadie, 'worried']]) };
   } else if (t < c[6]) {
     const x = CX + 0.12, z = -0.55, br = V(CX - 0.3 + 0.05 * Math.sin(t * 9), 1.0 + 0.06 * Math.sin(t * 4.4), CZ + 0.24);
     p = { x, z, face: -0.45, squash: breathe(t), handR: br, wR: 1, handL: V(x + 0.05, 0.85, z + 0.3), wL: 0.5,
@@ -672,7 +679,7 @@ function frame(t) {
   // signos
   k.glyphAt(bang, t < c[3] ? head.f : head.s, 0.05, 0.55, (t >= c[2] && t < T.pero ? popIn(t, T.talladas - 0.1, T.pero) : 0) + (t >= c[3] && t < c[4] ? popIn(t, T.enorme - 0.25, c[4]) : 0), 0.1 * Math.sin(t * 8));
   k.glyphAt(xMark, findStone.position, -0.05, 0.36, t >= T.pero && t < c[3] ? popIn(t, T.simples - 0.05, c[3]) : 0, -0.1);
-  const qAt = t < c[1] ? head.a : t < c[2] ? tmp2.set(AX + 1.0, -0.15, 0.9) : head.a;
+  const qAt = t < c[1] ? head.a : t < c[2] ? tmp2.set(AX + 0.35, -0.15, 0.9) : head.a;
   const qOn = (t < c[1] ? popIn(t, T.nadie, c[1]) : 0) + (t >= c[1] && t < c[2] ? popIn(t, T.abajo - 0.1, c[2] + 0.1) : 0) + (t >= T.hoy && t < c[10] ? popIn(t, T.hoy + 0.1, c[10]) : 0) + (t >= c[10] ? popIn(t, T.nadie2 - 0.1, END + 2) : 0);
   const anaQ = t < c[1] || t >= T.hoy;
   qMarks.forEach((m, i) => k.glyphAt(m, qAt, anaQ ? [-0.46, 0.46, 0][i] : [-0.42, 0, 0.42][i] * 1.2, (anaQ ? 0.22 : 0.35 + [0, 0.25, 0][i]) + 0.04 * Math.sin(t * 5 + i), anaQ && i === 2 ? 0 : Math.max(qOn, 0) * (anaQ ? 1 : 1.6), 0.15 * Math.sin(t * 4 + i)));
@@ -691,20 +698,20 @@ function frame(t) {
 // CÁMARA
 // =====================================================================================
 k.shots([
-  { t: 0, pos: [CX + 1.5, 7.8, 15.5], look: [CX, 0.9, -1.5] },
-  { t: 0.95, pos: [CX - 0.25, 2.7, 7.0], look: [CX - 0.25, 1.4, CZ] },
-  { t: T.templo - 0.15, pos: [CX - 0.35, 1.9, CZ + 7.4], look: [CX - 0.35, 1.75, CZ] },
-  { t: T.once - 0.12, pos: [CX - 1.1, 0.5, CZ + 4.8], look: [CX - 0.75, 2.2, CZ] },
-  { t: T.nadie - 0.15, pos: [CX + 0.15, 1.6, 4.4], look: [CX + 0.15, 1.5, 0.75] },
+  // arranque: contrapicado del pilar con cielo detrás del cartel, general, detalle desde abajo, primer plano
+  { t: 0, pos: [CX + 0.9, 0.55, 4.3], look: [CX - 0.45, 2.6, CZ] },
+  { t: 1.1, pos: [CX - 0.2, 1.7, CZ + 9.6], look: [CX - 0.2, 2.9, CZ] },
+  { t: T.once - 0.12, pos: [CX - 0.9, 0.9, 3.0], look: [CX - 0.75, 2.6, CZ] },
+  { t: T.nadie - 0.15, pos: [CX + 0.15, 1.2, 4.7], look: [CX + 0.15, 2.2, 0.75] },
   // campo
-  { t: c[1], pos: [AX - 2.1, 2.2, 11.0], look: [AX - 2.1, 0.9, 0], cut: true },
-  { t: T.aran - 0.1, pos: [AX - 0.8, 2.1, 10.4], look: [AX - 0.8, 0.9, 0], glide: true },
-  { t: c[2] + 0.05, pos: [AX + 1.5, 2.1, 11.0], look: [AX + 1.5, 0.9, 0], glide: true },
-  { t: c[2] + 0.12, pos: [AX + 1.7, 1.45, 4.4], look: [AX + 0.5, 1.1, 0.2] },
+  { t: c[1], pos: [AX - 2.4, 2.2, 11.0], look: [AX - 2.4, 1.0, 0], cut: true },
+  { t: T.gener - 0.2, pos: [AX - 1.45, 0.6, 8.6], look: [AX - 1.25, 0.9, 0] },
+  { t: T.abajo - 0.45, pos: [AX + 1.2, 1.2, 8.4], look: [AX + 1.1, 0.9, 0], glide: true },
+  { t: T.abajo - 0.1, pos: [AX + 0.2, 1.1, 4.4], look: [AX + 0.2, 1.1, 0.15] },
   { t: T.encuentra - 0.05, pos: [AX + 1.1, 0.85, 4.4], look: [AX + 0.6, 0.62, 0.45] },
-  { t: T.talladas - 0.2, pos: [AX + 0.7, 1.35, 4.2], look: [AX + 0.6, 1.15, 0.3] },
+  { t: T.talladas - 0.1, pos: [AX + 0.7, 1.35, 4.2], look: [AX + 0.6, 1.15, 0.3] },
   // museo
-  { t: T.pero, pos: [MX - 0.15, 1.7, 5.8], look: [MX - 0.15, 1.2, 0], cut: true },
+  { t: T.pero, pos: [MX - 0.05, 1.6, 6.6], look: [MX - 0.05, 1.2, 0], cut: true },
   { t: T.simples - 0.2, pos: [MX + 0.5, 1.5, 3.0], look: [MX + 0.45, 1.35, -0.5] },
   // la colina, 1994
   { t: c[3], pos: [AX - 0.5, 1.7, 5.4], look: [AX - 0.5, 1.15, 0], cut: true },
@@ -715,6 +722,7 @@ k.shots([
   { t: c[4], pos: [CX, 3.8, 8.8], look: [CX, 0.9, -1.5], cut: true },
   { t: T.circulos - 0.1, pos: [CX + 0.8, 2.3, 5.4], look: [CX + 0.3, 1.2, -2] },
   { t: T.forma - 0.2, pos: [CX - 0.2, 1.95, CZ + 6.8], look: [CX - 0.2, 1.9, CZ] },
+  { t: c[5] - 0.05, pos: [CX - 1.7, 0.5, CZ + 3.0], look: [CX - 0.75, 2.6, CZ] },
   { t: T.zorros - 0.25, pos: [CX - 0.75, 2.05, CZ + 2.8], look: [CX - 0.75, 2.05, CZ] },
   { t: T.jabalies - 0.2, pos: [CX - 0.75, 1.6, CZ + 2.8], look: [CX - 0.75, 1.6, CZ] },
   { t: T.serp - 0.2, pos: [CX + 1.05, 1.7, CZ - 0.3 + 2.8], look: [CX + 0.95, 1.6, CZ - 0.3] },
@@ -750,13 +758,13 @@ k.follow(t => t < c[1] ? head.a : t < T.pero ? head.f : t < c[3] ? head.d : t < 
 // =====================================================================================
 const at3 = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
 const atW = (o, dx, dy, dz = 0) => () => { o.getWorldPosition(tmp2); return tmp2.add(V(dx, dy, dz)); };
-tag({ text: 'Göbekli Tepe, Turquía', big: true, off: BIG, from: 0.15, to: T.once - 0.15 });
+tag({ text: 'Göbekli Tepe, Turquía', big: true, off: BIG, from: -0.5, to: T.once - 0.15 });
 tag({ text: '+11.000 años', big: true, off: BIG, from: T.once - 0.05, to: T.nadie - 0.1 });
 tag({ text: '¿Para qué?', big: true, off: BIG, from: T.nadie + 0.1, to: c[1] });
 tag({ text: 'Por generaciones', big: true, off: BIG, from: c[1] + 0.1, to: T.aran + 0.3 });
-tag({ text: 'Granjero', at: at3(head.f, 0.45), off: [-60, -200], from: T.aran + 0.4, to: T.abajo - 0.35 });
+tag({ text: 'Granjero', at: at3(head.f, 0.45), off: [50, -190], from: T.aran + 0.4, to: T.abajo - 0.35 });
 tag({ text: '¿Qué hay abajo?', big: true, off: BIG, from: T.abajo - 0.1, to: c[2] + 0.1 });
-tag({ text: '1986', big: true, off: BIG, from: c[2] + 0.2, to: T.encuentra });
+tag({ text: '1986', big: true, off: BIG, from: c[2] + 0.1, to: T.talladas - 0.1 });
 tag({ text: 'Piedra tallada', at: () => tmp2.copy(findStone.position).setY(findStone.position.y + 0.15), off: [180, 300], from: T.talladas + 0.1, to: T.pero });
 tag({ text: 'Museo', at: at3(head.d, 0.45), off: [60, -210], from: T.pero + 0.15, to: T.simples - 0.3 });
 tag({ text: '¿Simples piedras?', big: true, off: BIG, from: T.simples - 0.1, to: c[3] });
@@ -770,6 +778,7 @@ tag({ text: 'Jabalíes', big: true, off: BIG, from: T.jabalies - 0.05, to: T.ser
 tag({ text: 'Serpientes', big: true, off: BIG, from: T.serp - 0.05, to: T.buitres - 0.1 });
 tag({ text: 'Buitres', big: true, off: BIG, from: T.buitres - 0.05, to: c[6] });
 tag({ text: '9500 a. C.', at: () => tmp2.set(TX, 1.45, zAgo(11600)), off: [0, -160], from: T.fecha, to: T.stone - 0.2 });
+tag({ text: '¡La fecha!', big: true, off: BIG, from: c[6] + 0.1, to: T.seis - 0.15 });
 tag({ text: '6.000 años antes', big: true, off: BIG, from: T.seis - 0.05, to: T.siete - 0.1 });
 tag({ text: 'Stonehenge', at: () => tmp2.set(TX - 0.62, 0.4, zAgo(5000)), off: [0, -230], from: T.stone, to: T.piram - 0.2 });
 tag({ text: '7.000 años antes', big: true, off: BIG, from: T.siete - 0.05, to: c[7] });
@@ -799,7 +808,8 @@ sfx(T.talladas - 0.1, 'riser_to', 0.8); sfx(T.talladas, 'pop', 0.5);
 sfx(T.simples, 'tap', 0.6);
 sfx(T.enorme - 0.25, 'riser_to', 1); sfx(T.enorme - 0.25, 'boom', 0.5);
 for (let i = 0; i < 3; i++) sfx(c[4] + 0.72 + 0.34 * i, 'thud', 0.55);
-sfx(T.fecha - 0.1, 'riser_to', 0.9); sfx(T.seis - 0.05, 'boom', 0.5);
+sfx(T.imp6, 'riser_to', 0.9); sfx(T.seis - 0.05, 'boom', 0.5);
+sfx(T.imp8, 'riser_to', 0.9); sfx(T.cazadores, 'boom', 0.45);
 sfx(T.rueda + 0.25, 'whoosh', 0.9); sfx(T.rueda, 'roll', 0.4);
 for (let i = 0; i < 4; i++) sfx(T.herr - 0.1 + i * 0.39, 'tap', 0.45);
 sfx(c[9] + 0.4, 'puff', 0.6); sfx(T.proposito, 'thud', 0.5);

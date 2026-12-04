@@ -5,7 +5,7 @@
   "resumen": "un clavo de acero se hunde y un portaaviones de cien mil toneladas flota: lo que importa es la forma hueca llena de aire y el agua que desplaza",
   "pregunta": "¿Quién iba a decir que el secreto era el aire?",
   "fuente": "https://en.wikipedia.org/wiki/Archimedes%27_principle ; https://en.wikipedia.org/wiki/Buoyancy ; https://en.wikipedia.org/wiki/Eureka_(word) ; https://en.wikipedia.org/wiki/USS_Gerald_R._Ford ; https://gard.no/en/insights/why-do-ships-float ; https://www.scientificamerican.com/article/bring-science-home-how-metal-boats-float/ (leídas el 27-nov-2026)",
-  "rate": "+14%",
+  "rate": "+16%",
   "caption": {
     "margin_v": 250
   },
@@ -23,14 +23,27 @@
     "defectos menores: en algún plano el chico del puerto queda cortado en el borde izquierdo y las burbujas del agua se ven algo planas"
   ],
   "frases": [
-    "Un clavo de acero se hunde enseguida. Pero un portaaviones de cien mil toneladas, también de acero, flota.",
+    "Un clavo de acero se hunde. Pero un portaaviones de cien mil toneladas, también de acero, flota.",
+    "Aplastado en una bola maciza, se hunde igual que el clavo.",
     "El secreto no es el material: es la forma.",
-    "El acero pesa unas ocho veces más que el agua, así que una bola maciza se hunde.",
-    "Pero si esa bola se aplasta en forma de bote, empuja mucha más agua.",
-    "Y el agua empuja de vuelta, hacia arriba, con la fuerza del peso del agua que corrió.",
+    "El acero pesa ocho veces más que el agua, así que una bola maciza se hunde.",
+    "Pero si se aplasta en forma de bote, empuja mucha más agua.",
+    "Pero ahí está lo raro: el agua empuja hacia arriba, con la fuerza del peso del agua que corrió.",
     "Es el principio de Arquímedes. Según la leyenda, vio subir el agua de su bañera y gritó: ¡Eureka!",
     "Un barco es una cáscara llena de aire: baja hasta que el agua que corre pesa lo mismo que él.",
-    "Pero si entra agua al casco, el barco pesa más, y se hunde.",
+    "Pero si entra agua al casco, pesa más y se hunde.",
     "El clavo se hunde por macizo. El barco flota por hueco."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "remate"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "canal": "historia",
+  "orden": 27,
+  "titulo": "El soldado que siguió peleando casi treinta años después de la guerra",
+  "resumen": "cómo el soldado Hiroo Onoda siguió combatiendo en la selva de Lubang casi treinta años después del fin de la guerra, porque no creía los avisos, hasta que su antiguo comandante le dio la orden en persona",
+  "pregunta": "¿Vos hubieras creído los avisos?",
+  "publicar": {
+    "titulo": "Un soldado siguió en GUERRA casi 30 años… porque creyó que todo era un truco",
+    "resumen": "Hiroo Onoda, soldado japonés, siguió escondido en la selva de la isla Lubang (Filipinas) hasta 1974, casi 30 años después del fin de la Segunda Guerra. No creyó los volantes ni las cartas de su familia y solo dejó las armas cuando su antiguo comandante viajó a darle la orden en persona. En esos años también hubo enfrentamientos con lugareños y muertes."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Hiroo_Onoda ; https://es.wikipedia.org/wiki/Hiroo_Onoda ; https://www.nippon.com/en/japan-topics/today03120/ ; https://www.nippon.com/en/articles/-/20288 (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Con tacto: durante esos años hubo tiroteos y muertes de lugareños; la cifra (hasta 30) es una acusación sin confirmar, por eso el guion no da números.",
+    "Afuera quedaron: cifras de víctimas, el indulto de Marcos y su vida posterior en Brasil. Fecha exacta de la rendición varía según la fuente (9 al 10 de marzo de 1974).",
+    "'Casi treinta años' es redondeo: fueron unos 28 años y medio desde el fin de la guerra."
+  ],
+  "frases": [
+    "Un soldado sigue peleando en la selva. Y su guerra terminó hace casi treinta años.",
+    "Pero eso no es lo más raro. Cada aviso de paz que llegaba, él lo tomaba por una trampa.",
+    "Le tiraban volantes desde el cielo. Le mandaban cartas de su familia. Y él decía: es un truco.",
+    "Tenía la orden de no rendirse jamás. Así que se escondió en las montañas con tres compañeros.",
+    "Pero la selva se fue cobrando todo. Uno se entregó, y dos murieron en tiroteos.",
+    "Y esos años también les costaron vidas a lugareños de la isla. Una parte oscura de esta historia.",
+    "Pero entonces apareció un joven aventurero, que fue hasta la selva a buscarlo.",
+    "Lo encontró, y el soldado dijo que solo se rendiría si se lo ordenaba su comandante.",
+    "El joven volvió con fotos. Y el gobierno encontró al comandante: era un librero.",
+    "El comandante viajó a la isla y le dio la orden en persona. Recién ahí, el soldado bajó las armas.",
+    "La guerra había terminado hacía casi treinta años. Pero para él, terminó ese día."
+  ],
+  "tonos": ["tension", "intriga", "normal", "normal", "tension", "intriga", "tension", "normal", "intriga", "impacto", "remate"]
+}
+

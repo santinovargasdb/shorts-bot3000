@@ -1,0 +1,35 @@
+{
+  "canal": "misterios",
+  "orden": 26,
+  "titulo": "Las luces de Hessdalen",
+  "resumen": "las luces de Hessdalen, un valle de Noruega donde flotan luces que la ciencia mide desde mil novecientos ochenta y tres sin poder explicarlas",
+  "pregunta": "¿Qué creés que son?",
+  "fuente": "https://en.wikipedia.org/wiki/Hessdalen_lights ; https://es.wikipedia.org/wiki/Luces_de_Hessdalen ; https://en.wikipedia.org/wiki/Hessdalen_AMS ; https://www.hessdalen.org/about ; resultados de búsqueda sobre la revisión científica en arXiv 2502.06794 (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Unas LUCES flotan sobre un valle de Noruega… y nadie sabe qué son",
+    "resumen": "En el valle de Hessdalen, en Noruega, aparecen luces que cambian de color y a veces duran más de una hora. Se registran con cámaras y sensores desde 1983, pero ninguna explicación se confirmó."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera por dudosos: la cifra de temperatura y velocidad de las bolas de luz y el vínculo con el escandio de las minas (Wikipedia lo marca como especulativo). Solo van como hipótesis el polvo con metales ionizado y el plasma por radiactividad de las rocas.",
+    "El aumento a 'hasta veinte por semana' (diciembre 1981 a mediados de 1984) sale de Wikipedia en inglés; 'unas veinte por año' hoy sale del sitio del proyecto, que dice que el número real podría ser mayor.",
+    "La relación entre las luces y los cambios magnéticos sale de una revisión científica citada en resultados de búsqueda (arXiv); la estación de 1998 con cámaras y magnetómetro sale de Wikipedia."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "impacto", "intriga", "tension", "normal", "remate"],
+  "frases": [
+    "En un valle de Noruega, unas luces flotan sobre las casas. Y nadie sabe qué son.",
+    "Cambian de color, flotan, se mueven. Y algunas duran más de una hora.",
+    "Hubo épocas en que llegaban a verse hasta veinte por semana. Y vienen turistas a pasar la noche mirando.",
+    "Así que un grupo decide estudiarlas. Y no paran: el proyecto sigue hasta hoy.",
+    "Años después instalan una estación automática, con cámaras y un detector magnético, dentro de un contenedor azul.",
+    "Pero ahí aparece lo más raro. Los registros muestran cambios magnéticos cuando aparecen las luces.",
+    "Las luces son reales, y se pueden medir. Pero nadie sabe qué las produce.",
+    "Una hipótesis habla de polvo con metales que se ioniza en el aire. Otra, de un plasma provocado por la radiactividad de las rocas.",
+    "Algunas luces eran aviones o faros de autos. Pero otras siguen sin explicación.",
+    "Hoy se ven unas veinte por año, y ninguna teoría se confirmó.",
+    "Y cuando cae la noche, las luces vuelven a flotar sobre el valle. Y nadie sabe qué son."
+  ]
+}

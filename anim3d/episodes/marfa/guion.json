@@ -1,0 +1,34 @@
+{
+  "canal": "misterios",
+  "orden": 37,
+  "titulo": "Las luces de Marfa",
+  "resumen": "las luces de Marfa, en el desierto de Texas: la leyenda de un vaquero, el estudio de estudiantes que las atribuyó a faros de autos y los reportes que no encajan",
+  "pregunta": "¿Faros o algo más?",
+  "fuente": "https://en.wikipedia.org/wiki/Marfa_lights ; https://es.wikipedia.org/wiki/Luces_de_Marfa ; https://www.historicmysteries.com/unexplained-mysteries/marfa-lights/40295/ (resume el Handbook of Texas y a Skeptoid) ; https://www.vice.com/en/article/scientists-cant-fully-explain-these-strange-floating-lights-in-texas (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Unas LUCES flotan sobre el desierto de Texas… y los científicos no lo explican todo",
+    "resumen": "En el desierto de Texas aparecen luces que flotan y se dividen. Un estudio de estudiantes de 2004 las atribuyó a faros de autos en la ruta 67, pero algunos reportes no encajan con esa explicación."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "La historia del vaquero (1883) es leyenda: figura en el Handbook of Texas, pero Skeptoid no halló registro de que él la contara y no está en sus memorias; por eso va dicha como leyenda.",
+    "Dejé afuera por dudosos: el año exacto del estudio de estudiantes (una fuente da 2004 y su resumen dice 2005; el trabajo de campo fue en mayo de 2004) y la fecha de publicación del estudio de Texas State (2008 de campo; 2009 o 2011 según la fuente).",
+    "El mirador oficial (2003) queda sobre la ruta 90 y mira al sur; los faros que se estudiaron son de la ruta 67. En el video queda simplificado como 'junto a la ruta'."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "tension", "intriga", "impacto", "tension", "normal", "remate"],
+  "frases": [
+    "En el desierto de Texas, unas luces flotan sobre el horizonte. Se dividen, y desaparecen.",
+    "Y según la leyenda, un vaquero ya las vio hace más de cien años.",
+    "Creyó ver la fogata de un apache. Pero cuando fueron a mirar, no había ni cenizas. Y su relato nunca se pudo confirmar.",
+    "Hoy hay hasta un mirador oficial junto a la ruta, y la gente se junta a esperarlas.",
+    "Así que unos estudiantes de física deciden investigarlas, con cámaras, un contador de autos y un auto de prueba.",
+    "Pero ahí aparece lo más raro. Cuando pasaban más autos por una ruta lejana, aparecían más luces.",
+    "Eran faros de autos. El aire del desierto los deforma, como un espejismo.",
+    "Pero no todos quedan conformes. Hay reportes de luces que van hacia atrás, o se apagan de golpe.",
+    "Y los propios científicos admiten que no todo se explica.",
+    "Y cuando cae la noche, las luces vuelven a flotar sobre el desierto. ¿Faros, o algo más?"
+  ]
+}

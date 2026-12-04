@@ -1,0 +1,36 @@
+{
+  "canal": "faceless",
+  "orden": 32,
+  "titulo": "Los cuervos y la máscara",
+  "resumen": "los cuervos recuerdan la cara de quien los atrapó, regañan la misma máscara aunque la lleve otra persona y se lo transmiten a otros cuervos",
+  "pregunta": "¿Te animarías a hacer enojar a un cuervo?",
+  "fuente": "https://www.nbcnews.com/news/amp/wbna43570637 ; https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces ; https://urban.uw.edu/news/crows-hold-grudges-against-individual-humans-for-up-to-17-years ; https://scienceblog.com/crows-memorise-face-person-wronged-hold-grudge-long/ ; resumen de búsqueda del paper de Marzluff et al. 2010 (Animal Behaviour) en manuscript.isc.ac (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Los CUERVOS le guardaron rencor a una cara… y se lo enseñaron a otros",
+    "resumen": "Desde 2006, investigadores de la Universidad de Washington atraparon y anillaron cuervos usando una máscara. Los cuervos siguieron regañando esa máscara aunque la llevara otra persona, ignoraron una máscara neutral y los que nunca fueron atrapados también aprendieron a regañarla."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes leídas: NBC News (2011), National Wildlife (NWF), nota de la Universidad de Washington (urban.uw.edu) y ScienceBlog; el paper de 2010 solo como resumen en una página espejo (PMC pidió captcha, CBC dio 403).",
+    "Dejé afuera: cuántos cuervos se atraparon (las fuentes se contradicen: siete, o 7 a 15 por sitio), los porcentajes de regaños, el '47 de 53' y que en 2023 ya ninguno regañó (sale de una sola caminata). Tampoco nombro la máscara neutral (la de un político) ni digo 'cavernícola' en la voz: NWF habla de máscaras de goma humanas y otras fuentes de una de cavernícola.",
+    "'Se lo enseñaron otros cuervos, hasta sus padres' va con 'parece': Marzluff dice 'es probable que aprendan de sus padres y sus pares'."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "normal", "impacto", "tension", "normal", "intriga", "remate"],
+  "frases": [
+    "Un hombre se pone una máscara rara, y los cuervos lo persiguen graznando.",
+    "Y lo vienen haciendo desde hace años.",
+    "Unos investigadores, con esa máscara puesta, atrapan cuervos, les ponen un anillo en la pata y los sueltan.",
+    "Pero los cuervos no olvidan esa cara.",
+    "Años después, apenas la ven, la regañan a gritos y la persiguen.",
+    "Pero lo más raro: la regañan aunque la lleve otra persona.",
+    "En cambio, con una máscara neutral, ni se inmutan.",
+    "Para ellos, lo único que importa es la cara.",
+    "Y los cuervos que nunca fueron atrapados también la regañan.",
+    "Parece que se lo enseñaron otros cuervos, hasta sus propios padres.",
+    "Un cuervo no olvida la cara que lo amenazó, y se lo transmite a los demás.",
+    "Por eso, con esa máscara, los cuervos lo persiguen."
+  ]
+}

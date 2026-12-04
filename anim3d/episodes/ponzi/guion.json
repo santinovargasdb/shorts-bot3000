@@ -19,16 +19,17 @@
     "Pérdidas: unos 20 millones de dólares de 1920 (Wikipedia, State Library de Massachusetts); otras fuentes dicen 10 millones."
   ],
   "frases": [
-    "En mil novecientos veinte, un inmigrante italiano junta millones de dólares en Boston. Y no tenía ningún negocio.",
-    "Se llama Charles Ponzi, y dice haber encontrado un truco con unos cupones de correo.",
-    "Esos cupones se compran baratos en Italia, y en Estados Unidos se canjean por más estampillas.",
-    "Así que promete algo increíble: cincuenta por ciento de ganancia en cuarenta y cinco días.",
+    "Miles de personas hacen fila en la calle para darle su plata a un solo hombre. Y él no tenía ningún negocio.",
+    "En un solo día, junta un millón de dólares.",
+    "Se llama Charles Ponzi, y dice que compra cupones de correo baratos en Italia, y los canjea por más estampillas en Estados Unidos.",
+    "Así que promete cincuenta por ciento de ganancia en cuarenta y cinco días.",
     "En enero tiene dieciocho inversores. Pero los primeros cobran, y corren la voz.",
-    "En julio hay filas de miles de personas en la calle, y llega a juntar un millón de dólares en un solo día.",
+    "Así llega julio: miles de personas en fila, y un millón en un solo día. ¿Pero de dónde sale tanta plata?",
     "Pero Ponzi casi no compra cupones. A los primeros les paga con la plata de los nuevos.",
-    "Hasta que un diario, el Boston Post, empieza a investigar.",
+    "Hasta que el Boston Post empieza a investigar.",
     "Y descubre que para cubrir todo harían falta ciento sesenta millones de cupones. Y en circulación había unos veintisiete mil.",
-    "En agosto de mil novecientos veinte, todo se derrumba. Ponzi termina preso, y la gente pierde unos veinte millones de dólares.",
+    "En agosto todo se derrumba. Ponzi termina preso, y la gente pierde unos veinte millones de dólares.",
     "Desde entonces, esta estafa tiene nombre propio: el esquema Ponzi."
-  ]
+  ],
+  "tonos": ["tension", "intriga", "normal", "normal", "tension", "intriga", "impacto", "tension", "impacto", "intriga", "remate"]
 }

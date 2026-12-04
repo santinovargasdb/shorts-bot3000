@@ -1,0 +1,49 @@
+{
+  "canal": "historia",
+  "orden": 28,
+  "titulo": "La tregua de Navidad de 1914",
+  "resumen": "cómo soldados británicos y alemanes dejaron de disparar en la Navidad de mil novecientos catorce, cantaron villancicos e intercambiaron regalos, sin que nadie lo ordenara",
+  "pregunta": "¿Vos hubieras salido de la trinchera?",
+  "publicar": {
+    "titulo": "Dos ejércitos dejaron de DISPARARSE en Navidad… y cantaron juntos",
+    "resumen": "En la Navidad de 1914, en el frente occidental de la Primera Guerra Mundial, soldados británicos y alemanes salieron de las trincheras, cantaron villancicos e intercambiaron cigarrillos, comida y botones. No fue una orden: los gobiernos habían rechazado la tregua. Los mandos la prohibieron después y no se repitió a esa escala."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Christmas_truce ; https://es.wikipedia.org/wiki/Tregua_de_Navidad ; https://www.history.co.uk/articles/the-christmas-truce-of-1914 (leídas el 3-dic-2026)",
+  "rate": "+20%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Afuera quedaron por dudosos: cifra de 100.000 participantes (sin fuente firme), marcadores de fútbol (el 3-2 sale de una versión novelada de Graves), la foto del partido (es de 1915) y la cita de Hitler.",
+    "El fútbol está dicho con cuidado: hubo partidillos improvisados en algunos sectores, según cartas; el 'gran partido' es en gran parte mito.",
+    "Licencia visual: la nieve del dibujo no la confirmé en las fuentes (hablan de helada); el soldado 'con las manos en alto' dramatiza el primer paso, sin fuente de un caso puntual."
+  ],
+  "frases": [
+    "Dos ejércitos se disparaban día y noche. Hasta que un soldado salió de la trinchera con las manos en alto.",
+    "Pero no se rendía. Y del otro lado, nadie le disparó.",
+    "Es que los alemanes habían puesto arbolitos con velas sobre las trincheras. Y cantaban villancicos.",
+    "Los británicos respondieron con los suyos. Y los gritos de saludo cruzaron la tierra de nadie.",
+    "Cada vez más soldados salieron de las trincheras. Y se dieron la mano.",
+    "Cambiaron cigarrillos, comida, alcohol, y hasta botones de los uniformes.",
+    "Pero ahí viene lo más famoso: un partido de fútbol.",
+    "Ojo: no fue el gran partido de las películas. Fueron pelotazos improvisados, en pocos lugares.",
+    "Y lo más increíble: nadie lo ordenó. Los gobiernos habían rechazado una tregua, y los soldados la hicieron solos.",
+    "Cuando los jefes se enteraron, prohibieron hablar con el enemigo. Y ya no se repitió a esa escala.",
+    "La guerra siguió casi cuatro años más. Pero esa noche, dos ejércitos cantaron lo mismo."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "tension",
+    "remate"
+  ]
+}

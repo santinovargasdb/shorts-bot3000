@@ -1,0 +1,52 @@
+{
+  "canal": "historia",
+  "orden": 29,
+  "titulo": "Victor Lustig y la Torre Eiffel",
+  "resumen": "cómo victor lustig vendió la torre eiffel a un chatarrero en mil novecientos veinticinco haciéndose pasar por funcionario",
+  "pregunta": "¿Vos hubieras pagado?",
+  "publicar": {
+    "titulo": "Le vendió la TORRE EIFFEL a un chatarrero… y el engañado jamás dijo nada",
+    "resumen": "En 1925, Victor Lustig se hizo pasar por funcionario francés, reunió a chatarreros en un hotel de París y vendió la Torre Eiffel. André Poisson, la víctima, nunca lo denunció por vergüenza."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Victor_Lustig ; https://es.wikipedia.org/wiki/Victor_Lustig ; https://www.mentalfloss.com/article/12809/smooth-operator-how-victor-lustig-sold-eiffel-tower (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dudoso y dejado afuera: cantidad de chatarreros (cinco o seis según la fuente), monto (unos 70.000 francos), paseo en limusina, la esposa de Poisson, fecha exacta. Hotel de Crillon: lo dicen Wikipedia en español y una búsqueda; Mental Floss solo dice \"hotel de lujo\".",
+    "La segunda venta: algunas fuentes dicen que la logró y otras que solo lo intentó; la voz dice \"intenta\" y \"según se cuenta\". Cuándo ocurrió varía (un mes a seis meses después de la primera).",
+    "El tren a Austria es solo ilustración: las fuentes dicen que huyó a Austria, sin detallar el medio.",
+    "Medición: movimiento 14,8; cambio cada 1,1 s; 9 cortes fuertes en 57,8 s (apenas arriba de 8/min). Defectos menores: la valija del cuadro 0 y algunos personajes de segundo plano quedan rozando el borde en primeros planos (seg 1-3, 52)."
+  ],
+  "frases": [
+    "Un hombre elegante le da la mano a otro, cobra una fortuna, y le vende la Torre Eiffel. Y no era suya.",
+    "Pero lo más raro no es la estafa. Es lo que hizo el engañado después.",
+    "Todo empieza con un diario: según la noticia, mantener la torre sale carísimo.",
+    "Así que el estafador falsifica papel oficial, se hace pasar por funcionario del gobierno, y cita a los mayores chatarreros en un hotel de lujo.",
+    "Les cuenta un secreto: el gobierno va a desarmar la torre, y vender unas siete mil toneladas de hierro.",
+    "Pero ahí aparece lo más raro: elige a uno solo, André Poisson, un hombre inseguro, ansioso por entrar en los negocios.",
+    "Así que Lustig se queja de lo poco que gana un funcionario. Y Poisson entiende la indirecta, y paga.",
+    "Con la plata, Lustig huye a Austria.",
+    "Y Poisson, muerto de vergüenza, nunca lo denuncia.",
+    "Así que Lustig vuelve a París. Y según se cuenta, intenta venderla otra vez.",
+    "Pero esta vez alguien avisa a la policía, y él huye a Estados Unidos.",
+    "La torre sigue en París. Nunca fue suya."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "tension",
+    "remate"
+  ]
+}

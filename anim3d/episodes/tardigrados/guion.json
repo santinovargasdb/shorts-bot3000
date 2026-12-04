@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 30,
+  "titulo": "El tardígrado que sobrevivió al espacio",
+  "resumen": "el tardígrado, un bicho de medio milímetro, sobrevivió al vacío del espacio en dos mil siete porque se seca y revive con una gota de agua",
+  "pregunta": "¿Qué otro bicho diminuto te imaginás que aguantaría el espacio?",
+  "fuente": "https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space ; https://en.wikipedia.org/wiki/Tardigrade ; https://es.wikipedia.org/wiki/Tardigrada ; https://www.nationalgeographic.com/science/phenomena/2008/09/08/tardigrades-become-first-animals-to-survive-vacuum-of-space/ (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El TARDÍGRADO sobrevivió al espacio… y algunos hasta tuvieron crías",
+    "resumen": "En 2007, la misión FOTON-M3 de la ESA llevó tardígrados secos al espacio: el vacío no los mató y algunos se reprodujeron. Se secan casi por completo (de 85% a 3% de agua) y reviven con una gota. Pero no son indestructibles: con luz solar sin filtro, casi todos murieron."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes leídas: ESA (FOTON-M3), Wikipedia en inglés y en español, National Geographic. Dejé afuera los días en órbita (ESA dice 12, Wikipedia y NatGeo 10), la dosis de radiación en grays y los 149 °C (solo 'por un rato').",
+    "-272 °C, el vacío y la radiación son del estado seco (tun). 85 % a 3 % de agua: Wikipedia en español. 'Hasta 10 años sin agua': ESA. 'Casi todos murieron' = con luz solar sin filtro (Wikipedia en inglés: solo tres sobrevivieron en esa condición).",
+    "El tardígrado de caricatura tiene cara y patitas simpáticas; las 'orejas' y el tamaño relativo al musgo son licencia visual. Medición: cambio de imagen cada 3,7 s (objetivo 2,5), movimiento 12,7."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "intriga", "tension", "impacto", "normal", "intriga", "remate"],
+  "frases": [
+    "Un bicho de medio milímetro sobrevivió al espacio, sin traje. Y algunos hasta tuvieron crías.",
+    "Pero lo más raro es cómo lo logró.",
+    "Es un tardígrado, vive en el musgo, y le dicen oso de agua.",
+    "Pero cuando se queda sin agua, se encoge y su cuerpo casi se apaga.",
+    "Así puede esperar años, sin comer ni tomar, como si nada.",
+    "Pero con una sola gota de agua, revive.",
+    "Y ese es el truco: pasa de ochenta y cinco por ciento de agua, a solo tres.",
+    "Así, seco, aguanta el vacío, la radiación, y hasta menos doscientos setenta y dos grados.",
+    "Pero no es indestructible: con el sol sin filtro, casi todos murieron.",
+    "Así que ese bicho que volvió del espacio, solo necesitaba una gota de agua."
+  ]
+}

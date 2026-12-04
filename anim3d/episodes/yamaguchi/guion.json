@@ -1,0 +1,51 @@
+{
+  "canal": "historia",
+  "orden": 18,
+  "titulo": "El hombre que sobrevivió a las dos bombas atómicas",
+  "resumen": "cómo tsutomu yamaguchi sobrevivió a hiroshima y a nagasaki con tres días de diferencia en mil novecientos cuarenta y cinco",
+  "pregunta": "¿Conocías su historia?",
+  "publicar": {
+    "titulo": "Sobrevivió a las DOS bombas atómicas… con 3 días de diferencia",
+    "resumen": "En agosto de 1945, el ingeniero Tsutomu Yamaguchi estaba en Hiroshima de viaje de trabajo cuando cayó la primera bomba atómica. Volvió a su ciudad, Nagasaki, y tres días después cayó la segunda. Japón lo reconoció oficialmente en 2009 y vivió hasta los 93 años."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Tsutomu_Yamaguchi ; https://es.wikipedia.org/wiki/Tsutomu_Yamaguchi ; https://www.biography.com/history-culture/a44577392/tsutomu-yamaguchi-hiroshima-and-nagasaki-bombing-survivor ; https://www.rnz.co.nz/news/top/569474/tsutomu-yamaguchi-the-man-who-survived-both-atomic-bombs ; https://www.mentalfloss.com/history/man-who-survived-hiroshima-and-nagasaki (leídas el 2-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dato dejado afuera por dudoso: las heridas exactas (las fuentes difieren entre lado izquierdo o brazos y cara) y el sello hanko olvidado (una sola fuente)",
+    "Las explosiones se muestran solo como destello, onda, papeles y hongo lejano; nada de personas dañadas",
+    "Ritmo: cambio de imagen cada 5,2 s (más lento que la referencia, 2,5 s); movimiento 9,6 y 0 % quieto. Cierre con grullas de papel (adorno, no un dato)"
+  ],
+  "frases": [
+    "Un hombre sobrevivió a una bomba atómica. Y volvió a su casa.",
+    "Pero la segunda bomba cayó justo en su ciudad.",
+    "Tres días después. Y él estaba ahí, todavía con vendas.",
+    "Tsutomu Yamaguchi, ingeniero, está en Hiroshima por trabajo cuando estalla la primera bomba, a unos tres kilómetros.",
+    "Una luz blanca y una onda lo tiran al suelo. Queda ciego, con los tímpanos rotos y quemaduras graves.",
+    "Pasa la noche en un refugio. Al día siguiente, vuelve en tren a Nagasaki. Pero lo más increíble todavía no pasó.",
+    "El nueve de agosto va a la oficina. Y le cuenta a su jefe lo que vio en Hiroshima.",
+    "El jefe no le cree. Y justo en ese momento, a las once, cae la segunda bomba.",
+    "Otra vez un destello. Según contó, pensó que el hongo lo había seguido.",
+    "Otra vez sobrevive. Pasa una semana con fiebre y vómitos.",
+    "En dos mil nueve, Japón lo reconoce oficialmente como sobreviviente de las dos. Es el único.",
+    "Muere en dos mil diez, a los noventa y tres años. Había sobrevivido a las dos."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "normal",
+    "remate"
+  ]
+}

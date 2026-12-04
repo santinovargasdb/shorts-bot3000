@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Hachik%C5%8D ; https://es.wikipedia.org/wiki/Hachik%C5%8D ; https://www.u-tokyo.ac.jp/focus/en/features/z1304_00275.html ; https://www.timeout.com/tokyo/blog/10-things-you-didnt-know-about-hachiko-081915 (leídas el 27-nov-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-2",
   "notas": [
@@ -19,15 +21,29 @@
     "La muerte del profesor se insinúa (no baja del tren); la de Hachikō se dice como 'hasta el final de su vida'."
   ],
   "frases": [
-    "En mil novecientos veinticinco, un perro se queda esperando a su dueño en una estación de Tokio. Y lo espera casi diez años.",
-    "Se llama Hachiko, es un akita, y vive con el profesor Hidesaburo Ueno.",
+    "Un perro espera en una estación a un hombre que nunca va a bajar del tren.",
+    "Y lo espera todos los días, bajo la lluvia y la nieve, durante casi diez años.",
+    "Se llama Hachiko, es un akita, y vive con el profesor Ueno.",
     "Todas las mañanas lo acompaña a la estación de Shibuya. Y todas las tardes lo espera a la salida del tren.",
     "Pero un día de mayo, el profesor se descompone en la universidad. Y esa tarde no baja del tren.",
     "Hachiko espera, y espera. Y al día siguiente vuelve a la estación.",
-    "Así pasan los cerezos, las lluvias y las nevadas. Y él sigue yendo, todos los días.",
+    "Pero la espera recién empieza. Así pasan los cerezos, las lluvias y las nevadas. Y él sigue yendo, todos los días.",
     "En mil novecientos treinta y dos, un diario cuenta su historia. Y todo Japón conoce al perro que espera.",
     "Tanto, que en mil novecientos treinta y cuatro le hacen una estatua de bronce en la estación. Y Hachiko está ahí, en la inauguración.",
     "Lo espera más de nueve años, hasta el final de su vida.",
     "Y en dos mil quince, la universidad del profesor inaugura otra estatua. La de los dos, por fin juntos."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "remate"
   ]
 }

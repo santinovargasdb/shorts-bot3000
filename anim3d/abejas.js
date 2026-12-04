@@ -16,14 +16,19 @@ const v3 = () => new THREE.Vector3();
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 // ---------- tiempos ----------
-const bailT = at('bailando');
-const encT = at('encuentra', c[1]), flor1T = at('flores', c[1]), vuelveT = at('vuelve', c[1]), colmT = at('colmena', c[1]);
-const panalT = at('panal', c[2]), danzaT = at('danza', c[2]), carreraT = at('carrera', c[2]), sacT = at('sacudiendo', c[2]), vueltaT = at('vuelta', c[2]), ochoT = at('ocho', c[2]);
-const angT = at('angulo', c[3]), vertT = at('vertical', c[3]), ang2T = at('angulo', vertT), florT = at('flores', c[3]), solT = at('sol', c[3]);
-const duraT = at('dura', c[4]), lejosT = at('lejos', c[4]), casiT = at('casi', c[4]), kmT = at('kilometro', c[4]);
-const siguenT = at('siguen', c[5]), salenT = at('salen', c[5]), derT = at('derecho', c[5]), flor3T = at('flores', c[5]);
-const karlT = at('karl', c[6]), milT = at('mil', c[6]), premioT = at('premio', c[6]), nobelT = at('nobel', c[6]);
-const mapaT = at('mapa', c[7]), baileT = at('baile', c[7]);
+// frases: 0 gancho (baila / salen derecho a las flores), 1 "no baila por diversión, esconde un dato", 2 "un científico",
+// 3 la exploradora encontró flores, 4 carrera + ocho, 5 el ángulo (impacto en 6), 6 duración = distancia, 7 Karl, 8 mapa
+const baila1T = at('baila'), salenT = at('salen', c[0]), derT = at('derecho', c[0]), flor0T = at('flores', salenT);
+const datoT = at('dato', c[1]), cadaT = at('cada', c[1]), cientT = at('cientifico', c[2]), siguenT = salenT - 0.7;
+const exploT = at('exploradora', c[3]), encT = at('encontro', c[3]), flor1T = at('flores', encT), vuelveT = at('ahora', c[3]), meneoT = at('meneo', c[3]);
+const colmT = Math.max(vuelveT + 0.9, meneoT - 0.4), danzaT = at('danza', c[3]);
+const carreraT = at('carrera', c[4]), sacT = at('sacudiendo', c[4]), vueltaT = at('vuelta', c[4]), ochoT = at('ocho', c[4]);
+const angT = at('angulo', c[5]), vertT = at('vertical', c[5]), ang2T = at('es', vertT), florT = at('flores', c[5]), solT = at('sol', c[5]);
+const duraT = at('dura', c[6]), lejosT = at('lejos', c[6]), casiT = at('casi', c[6]), kmT = at('kilometro', c[6]);
+const karlT = at('karl', c[7]), milT = at('mil', c[7]), premioT = at('premio', c[7]), nobelT = at('nobel', c[7]);
+const mapaT = at('mapa', c[8]), baileT = at('baile', c[8]);
+const CUT1 = salenT - 0.25, CUT2 = c[1], CUT3 = c[2], CUT4 = c[3], CUT5 = c[4];   // cortes de lugar
+const inField = t => (t >= CUT1 && t < CUT2) || (t >= CUT4 && t < CUT5), inGarden = t => (t >= CUT3 && t < CUT4) || t >= c[7];
 
 // ---------- piezas ----------
 function ball(parent, color, r, x, y, z, w = 0.012, seg = 20) {
@@ -294,18 +299,17 @@ const eightPts = [...runPts, ...loopR.slice(1), ...runPts.slice(1), ...loopL.sli
 const trailO = ribbon(scene, eightPts, 0.085, 0x1e1428, 0.04, 2), trail = ribbon(scene, eightPts, 0.05, 0xfff3b0, 0.045, 3);
 trailO.m.position.x = trail.m.position.x = CX;
 const preview = ribbon(scene, eightPts, 0.03, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide }), 0.05, 3); preview.m.position.x = CX;
-// el horario de la danza: carreras con meneo y vueltas alternadas
-const ARR = c[2] + 0.05;
-const SCHED = [['wig', 8.3, carreraT - 0.15], ['run', carreraT - 0.15, 11.0], ['R', 11.0, 12.1], ['run', 12.1, 13.2], ['L', 13.2, 14.3], ['run', 14.3, 15.4], ['R', 15.4, 16.4], ['run', 16.4, 17.5], ['L', 17.5, 18.6],
-  ['run', 18.65, 20.35], ['R', 20.35, 21.2], ['run', 21.2, 22.2], ['L', 22.2, 23.1], ['run', 23.1, 24.3], ['R', 24.3, 25.3], ['run', 25.3, 26.5]];
+// el horario de la danza. DEMO: baila de a poco desde el segundo 0 (gancho). SCHED: la de verdad, con el ocho que se dibuja.
+const DEMO = []; { let a = -0.25, i = 0; const seq = ['run', 'R', 'run', 'L']; while (a < c[4] - 0.4) { const kd = seq[i % 4], d = kd === 'run' ? 1.15 : 1.0; DEMO.push([kd, a, a + d]); a += d; i++; } }
+const SCHED = [['wig', c[4] - 0.4, c[4]], ['run', c[4], vueltaT - 0.1], ['R', vueltaT - 0.1, vueltaT + 1.05], ['run', vueltaT + 1.05, vueltaT + 2.05], ['L', vueltaT + 2.05, vueltaT + 3.2],
+  ['run', vueltaT + 3.2, vueltaT + 4.3], ['R', vueltaT + 4.3, vueltaT + 5.4], ['run', vueltaT + 5.4, vueltaT + 6.5], ['L', vueltaT + 6.5, vueltaT + 7.5],
+  ['run', duraT - 0.25, duraT + 1.45], ['R', duraT + 1.45, kmT - 1.08], ['run', kmT - 1.08, kmT - 0.03], ['L', kmT - 0.03, kmT + 0.85]];
 const RUN5 = SCHED[9], RUN6 = SCHED[11];
 const HEAD_RUN = Math.atan2(DR.y, DR.x);
-function danceAt(t) {
-  const ENTRY = V(CX - 1.75, 0.55, 0.15);
-  if (t < SCHED[0][1]) { const u = prog(t, ARR, SCHED[0][1] - 0.15); const p = ENTRY.clone().lerp(P0, u); return { p, h: lerp(Math.atan2(P0.y - ENTRY.y, P0.x - ENTRY.x), HEAD_RUN, prog(t, SCHED[0][1] - 0.5, SCHED[0][1])), wag: 0, walk: u > 0 && u < 1 }; }
-  for (let i = 0; i < SCHED.length; i++) {
-    const [kd, a, b] = SCHED[i];
-    if (t > b && i < SCHED.length - 1 && t < SCHED[i + 1][1]) return { p: kd === 'run' ? P1.clone() : P0.clone(), h: HEAD_RUN, wag: 0 };
+function pathAt(S, t) {
+  for (let i = 0; i < S.length; i++) {
+    const [kd, a, b] = S[i];
+    if (t > b && i < S.length - 1 && t < S[i + 1][1]) return { p: kd === 'run' ? P1.clone() : P0.clone(), h: HEAD_RUN, wag: 0 };
     if (t >= a && t <= b) {
       const u = (t - a) / (b - a);
       if (kd === 'wig') return { p: P0.clone(), h: HEAD_RUN, wag: 0.8 * win(t, a, b, 0.2) };
@@ -317,6 +321,7 @@ function danceAt(t) {
   }
   return { p: P0.clone(), h: HEAD_RUN, wag: 0 };
 }
+const danceAt = t => t < c[4] - 0.4 ? pathAt(DEMO, t) : pathAt(SCHED, t);
 const dancer = makeBee({ s: 0.62, scarf: true });
 const followers = [V(CX - 1.6, 2.55, 0.15), V(CX + 1.25, 1.75, 0.15), V(CX + 1.25, 3.35, 0.15)].map((p, i) => ({ bee: makeBee({ s: 0.5 }), home: p, kk: i * 1.3 + 0.4 }));
 const combBees = [[CX - 2.5, 4.3, 0.28, 0.5], [CX - 2.6, 1.2, 0.25, -0.4], [CX + 2.4, 4.6, 0.3, 0.45], [CX + 2.5, 1.0, 0.25, -0.5], [CX - 3.0, 5.6, 0.25, 0.35], [CX + 2.0, 2.7, 0.22, -0.6], [CX + 0.6, 5.95, 0.3, 0.4], [CX - 1.4, 5.9, 0.25, -0.45], [CX - 3.4, 2.8, 0.2, 0.5], [CX + 3.3, 3.6, 0.22, -0.4]]
@@ -431,60 +436,59 @@ const hearts = Array.from({ length: 3 }, () => k.glyph('✦', '#ffd23a', 0.2));
 // =====================================================================================
 const T = { a: v3(), b: v3(), c: v3(), h: v3(), e: v3(), d: v3() };
 let EXP = V(0, 0, 0);
-const expKeys = [[c[1], E0.x, E0.y, E0.z], [flor1T - 0.05, BIGF.x - 0.05, BIGF.y + 0.42, BIGF.z + 0.25, 0.55], [vuelveT, BIGF.x - 0.05, BIGF.y + 0.4, BIGF.z + 0.25],
-  [colmT + 0.35, HX + 0.05, 0.62, HZ + 0.75, 0.6], [c[2], HX + 0.05, 0.48, HZ + 0.5]];
+const expKeys = [[c[3], E0.x, E0.y, E0.z], [flor1T - 0.05, BIGF.x - 0.05, BIGF.y + 0.42, BIGF.z + 0.25, 0.55], [vuelveT, BIGF.x - 0.05, BIGF.y + 0.4, BIGF.z + 0.25],
+  [colmT + 0.35, HX + 0.05, 0.62, HZ + 0.75, 0.6], [c[4], HX + 0.05, 0.48, HZ + 0.5]];
 function expPos(t, out = v3()) {
-  if (t < c[1]) { const w = 2.3; return out.set(E0.x + 0.3 * Math.sin(w * t), E0.y + 0.14 * Math.sin(2 * w * t), E0.z); }
+  if (t < c[3]) { const w = 2.3; return out.set(E0.x + 0.3 * Math.sin(w * t), E0.y + 0.14 * Math.sin(2 * w * t), E0.z); }
   return keyPath(t, expKeys, out);
 }
 function poseField(t) {
-  const first = t < c[2] + 0.1, second = t >= salenT - 0.6 && t < c[6] + 0.1, on = first || second;
+  const first = t >= CUT4 - 0.1 && t < CUT5 + 0.1, second = t >= salenT - 0.6 && t < CUT2 + 0.1;
   // la exploradora
   if (first) {
-    const landed = t > flor1T - 0.1 && t < vuelveT + 0.05, inside = t > c[2] - 0.15;
-    flyPose(explorer, t, tt => expPos(tt, v3()), { kk: 0.2, flap: landed ? 0.15 : 1, sc: inside ? 1 - prog(t, c[2] - 0.15, c[2]) : 1,
-      squash: settle(t, flor1T, 0.15), ...moodAt(t, [[0, 'neutral'], [bailT - 0.1, 'happy'], [c[1] + 0.1, 'neutral'], [encT, 'surprised'], [flor1T + 0.1, 'happy'], [vuelveT + 0.2, 'neutral']]) });
+    const landed = t > flor1T - 0.1 && t < vuelveT + 0.05, inside = t > CUT5 - 0.15;
+    flyPose(explorer, t, tt => expPos(tt, v3()), { kk: 0.2, flap: landed ? 0.15 : 1, sc: inside ? 1 - prog(t, CUT5 - 0.15, CUT5) : 1,
+      squash: settle(t, flor1T, 0.15), ...moodAt(t, [[0, 'neutral'], [encT, 'surprised'], [flor1T + 0.1, 'happy'], [vuelveT + 0.2, 'neutral']]) });
     if (landed) { const p = expPos(t); explorer.pose({ t, x: p.x, y: p.y + hop(t, flor1T + 0.3, 0.06), z: p.z, ry: -PI / 2 + 0.25, flap: 0.15, mood: 'happy', kk: 0.2, squash: settle(t, flor1T, 0.15) }); }
   } else if (second) {
-    const p = keyPath(t, [[salenT - 0.5, HX + 0.05, 0.5, HZ + 0.55], [salenT, HX + 0.4, 0.8, HZ + 0.8, 0.15], [derT + 0.5, BIGF.x - 0.6, 1.45, 0.65, 0.1], [flor3T + 0.4, BIGF.x - 0.05, BIGF.y + 0.42, BIGF.z + 0.25]]);
-    const p0 = keyPath(t - 0.06, [[salenT - 0.5, HX + 0.05, 0.5, HZ + 0.55], [salenT, HX + 0.4, 0.8, HZ + 0.8, 0.15], [derT + 0.5, BIGF.x - 0.6, 1.45, 0.65, 0.1], [flor3T + 0.4, BIGF.x - 0.05, BIGF.y + 0.42, BIGF.z + 0.25]], v3());
+    const keys = [[salenT - 0.5, HX + 0.05, 0.5, HZ + 0.55], [salenT, HX + 0.4, 0.8, HZ + 0.8, 0.15], [derT + 0.2, BIGF.x - 0.6, 1.45, 0.65, 0.1], [flor0T + 0.4, BIGF.x - 0.05, BIGF.y + 0.42, BIGF.z + 0.25]];
+    const p = keyPath(t, keys), p0 = keyPath(t - 0.06, keys, v3());
     const o = orient((p.x - p0.x) / 0.06, (p.y - p0.y) / 0.06);
     explorer.pose({ t, x: p.x, y: p.y, z: p.z, ...o, sc: back(lin(t, salenT - 0.55, salenT - 0.2)), mood: 'happy', kk: 0.2 });
   } else explorer.pose({ sc: 0 });
   explorer.headPos(T.e); EXP = T.e;
-  hookTrail.show(t < c[1] + 0.2 ? lin(t, 0.4, 2.9) : 0); hookTrailO.show(t < c[1] + 0.2 ? lin(t, 0.4, 2.9) : 0);
+  hookTrail.show(0); hookTrailO.show(0);
   // abejas del campo que revolotean sobre las flores
   fieldBees.forEach((b, i) => {
     const cx = [3.6, 4.6, 1.5][i], cy = [1.3, 1.0, 1.15][i], cz = [-0.6, -1.4, -0.3][i];
     flyPose(b, t, tt => v3().set(cx + 0.45 * Math.sin(tt * (0.9 + i * 0.2) + i), cy + 0.15 * Math.sin(tt * 2.1 + i), cz), { kk: i * 1.7, mood: i === 1 ? 'happy' : 'neutral' });
   });
-  guards.forEach((b, i) => { const x = HX - 0.3 + i * 0.6 + 0.12 * Math.sin(t * 0.8 + i * 2); b.pose({ t, x, y: 0.38, z: HZ + 0.62, ry: -PI / 2 + 0.6 * Math.sin(t * 0.8 + i * 2 + 1.5), flap: 0.1, kk: i + 3 }); });
-  // las que salen y van derecho a las flores
+  guards.forEach((b, i) => { const x = HX - 0.3 + i * 0.6 + 0.12 * Math.sin(t * 0.8 + i * 2), vis = t >= CUT1 - 0.3 && t < CUT2 || t >= CUT4 - 0.3 && t < CUT5; b.pose({ t, x, y: 0.38, z: HZ + 0.62, ry: -PI / 2 + 0.6 * Math.sin(t * 0.8 + i * 2 + 1.5), flap: 0.1, kk: i + 3, sc: vis ? 1 : 0 }); });
+  // las que salen y van derecho a las flores (más rápido: tienen que llegar antes del corte)
   outBees.forEach((b, i) => {
     if (!second) { b.pose({ sc: 0 }); return; }
-    const t0 = salenT + 0.05 + i * 0.22, tgt = [[3.2, 1.05, -0.4], [4.1, 0.95, -1.0], [1.9, 0.95, -0.6], [3.7, 1.25, 0.2], [2.9, 1.25, -1.4]][i];
-    const fn = tt => keyPath(tt, [[t0, HX + 0.05, 0.45, HZ + 0.5], [t0 + 0.35, HX + 0.45 + i * 0.05, 0.75 + i * 0.08, HZ + 0.75 - i * 0.12, 0.1], [t0 + 1.7, tgt[0], tgt[1], tgt[2]]], v3());
-    flyPose(b, t, fn, { sc: back(lin(t, t0 - 0.1, t0 + 0.2)), kk: i * 2.3, mood: t > t0 + 1.7 ? 'happy' : 'neutral' });
+    const t0 = salenT - 0.05 + i * 0.16, tgt = [[3.2, 1.05, -0.4], [4.1, 0.95, -1.0], [1.9, 0.95, -0.6], [3.7, 1.25, 0.2], [2.9, 1.25, -1.4]][i];
+    const fn = tt => keyPath(tt, [[t0, HX + 0.05, 0.45, HZ + 0.5], [t0 + 0.3, HX + 0.45 + i * 0.05, 0.75 + i * 0.08, HZ + 0.75 - i * 0.12, 0.1], [t0 + 1.1, tgt[0], tgt[1], tgt[2]]], v3());
+    flyPose(b, t, fn, { sc: back(lin(t, t0 - 0.1, t0 + 0.2)), kk: i * 2.3, mood: t > t0 + 1.1 ? 'happy' : 'neutral' });
   });
-  flightLine.visible = second; if (second) flDash.userData.grow(prog(t, derT - 0.3, derT + 0.4));
+  flightLine.visible = second; if (second) flDash.userData.grow(prog(t, derT - 0.4, derT + 0.3));
   // vida
   sunRays.rotation.z = t * 0.25; sun.scale.setScalar(1 + 0.03 * Math.sin(t * 2));
   // signos
   k.glyphAt(bang, T.e, 0.12, 0.32, popIn(t, encT, vuelveT), 0.12 * Math.sin(t * 7));
   sparks.forEach((m, i) => {
-    const kk0 = Math.max(popIn(t, bailT - 0.05, c[1]), popIn(t, flor1T, vuelveT + 0.2)) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6));
-    const base = t < c[1] + 0.1 ? T.a.set(E0.x, E0.y, 0.6) : T.a.set(BIGF.x, BIGF.y + 0.35, BIGF.z + 0.3);
-    k.glyphAt(m, base, [-0.55, 0.55, -0.42, 0.45, -0.1, 0.18][i], [0.25, 0.3, -0.2, -0.22, 0.42, 0.45][i], first ? Math.max(kk0, 0) : 0, t * 1.5 + i);
+    const kk0 = popIn(t, flor1T, vuelveT + 0.2) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6));
+    k.glyphAt(m, T.a.set(BIGF.x, BIGF.y + 0.35, BIGF.z + 0.3), [-0.55, 0.55, -0.42, 0.45, -0.1, 0.18][i], [0.25, 0.3, -0.2, -0.22, 0.42, 0.45][i], first ? Math.max(kk0, 0) : 0, t * 1.5 + i);
   });
 }
 
 function poseComb(t) {
-  const on = t >= c[2] - 0.1 && t < salenT + 0.1;
+  const on = t < c[7] + 0.1;
   // la bailarina
   const d = danceAt(t);
   dancer.pose({ t, x: d.p.x, y: d.p.y, z: 0.15, rz: d.h, ry: -0.4, flap: d.wag ? 0.25 : 0.05, waggle: d.wag, kk: 0.5, sc: on ? 1 : 0,
     squash: breathe(t, 1) * (d.walk ? 1 + 0.06 * Math.sin(t * 16) : 1),
-    ...moodAt(t, [[0, 'neutral'], [danzaT, 'happy'], [vueltaT, 'neutral'], [ochoT, 'happy'], [angT, 'neutral'], [solT, 'happy'], [duraT, 'neutral'], [kmT, 'happy']]) });
+    ...moodAt(t, [[0, 'happy'], [vueltaT, 'neutral'], [ochoT, 'happy'], [angT, 'neutral'], [solT, 'happy'], [duraT, 'neutral'], [kmT, 'happy']]) });
   T.d.copy(d.p);
   vibe.forEach((g, i) => { const vis = on && d.wag > 0.3 && Math.sin(t * 30 + i * PI) > -0.3; g.visible = vis; if (!vis) return;
     const tail = T.a.copy(d.p).addScaledVector(DR, -0.4); g.position.set(tail.x + (i ? 1 : -1) * NR.x * 0.26, tail.y + (i ? 1 : -1) * NR.y * 0.26, 0.3); g.rotation.z = HEAD_RUN; });
@@ -499,7 +503,7 @@ function poseComb(t) {
   // seguidoras
   followers.forEach((f, i) => {
     // de cerca: en formación detrás de la bailarina (una atrás, dos a los costados), sin encimarse
-    const follow = prog(t, siguenT - 0.9, siguenT - 0.2), home = f.home;
+    const follow = 1, home = f.home;
     const hd = V(Math.cos(d.h), Math.sin(d.h), 0), sd = V(-hd.y, hd.x, 0);
     const [bk, sdw] = [[0.78, 0], [0.45, 0.62], [0.45, -0.62]][i];
     const near = T.c.copy(d.p).addScaledVector(hd, -bk).addScaledVector(sd, sdw);
@@ -507,7 +511,7 @@ function poseComb(t) {
     const p = T.b.copy(home).lerp(near, follow);
     const h = lerp(look + 0.15 * Math.sin(t * 1.3 + f.kk), Math.atan2(d.p.y - near.y, d.p.x - near.x), follow);
     f.bee.pose({ t, x: p.x, y: p.y, z: 0.15 + 0.02 * i, rz: h, ry: -0.4, flap: 0.1 + 0.3 * follow, waggle: 0.25 * follow * d.wag, kk: f.kk, sc: on ? 1 : 0, squash: breathe(t, f.kk),
-      mood: t > siguenT ? 'happy' : t > danzaT + 0.3 && t < ochoT ? 'surprised' : 'neutral' });
+      mood: t > c[4] + 0.1 && t < ochoT ? 'surprised' : 'happy' });
   });
   // abejas del panal, caminando
   combBees.forEach(b => { const a = t * b.sp + b.off; b.bee.pose({ t, x: b.x + b.r * Math.cos(a), y: b.y + b.r * Math.sin(a), z: 0.13, rz: a + Math.sign(b.sp) * PI / 2, ry: -0.4, flap: 0.08 + 0.4 * Math.max(0, Math.sin(t * 0.7 + b.off)), kk: b.off, sc: on ? 1 : 0, squash: breathe(t, b.off) }); });
@@ -519,7 +523,7 @@ function poseComb(t) {
   const ar = back(lin(t, vertT + 0.45, vertT + 0.75)); angC.arcG.visible = ar > 0.01; angC.arcG.scale.setScalar(Math.max(ar, 0.001));
   const lb = popIn(t, vertT + 0.6, END + 1); angC.lbl.visible = lb > 0.01; angC.lbl.scale.setScalar(Math.max(lb, 0.001));
   // el mapa
-  const cs = on ? popIn(t, ang2T - 0.3, salenT + 1) : 0;
+  const cs = on ? popIn(t, ang2T - 0.3, c[7]) : 0;
   card.visible = cs > 0.01; card.scale.setScalar(Math.max(cs, 0.001)); card.rotation.z = 0.025 * Math.sin(t * 1.4);
   let km = 1.4;
   if (t > RUN5[1] && t < RUN6[1]) km = Math.min(t - RUN5[1], RUN5[2] - RUN5[1]);
@@ -527,7 +531,7 @@ function poseComb(t) {
   const fl = prog(t, florT - 0.1, florT + 0.35);
   flBar.userData.grow(fl * km * KM / 1); flIcon.position.y = fl * km * KM; flIcon.scale.setScalar(Math.max(back(lin(t, florT - 0.1, florT + 0.25)), 0.001) * (1 + 0.06 * Math.sin(t * 5)));
   flIcon.rotation.z = TH + t * 0.6;
-  ticks.forEach((g, i) => { const s = popIn(t, duraT - 0.2 + i * 0.15, salenT + 1); g.visible = s > 0.01; g.scale.setScalar(Math.max(s, 0.001)); });
+  ticks.forEach((g, i) => { const s = popIn(t, duraT - 0.2 + i * 0.15, c[7]); g.visible = s > 0.01; g.scale.setScalar(Math.max(s, 0.001)); });
   cardSun.userData.grow(prog(t, solT - 0.6, solT - 0.15));
   const ca = back(lin(t, solT + 0.05, solT + 0.35)); cardArc.visible = ca > 0.01; cardArc.scale.setScalar(Math.max(ca, 0.001));
   // el ángulo del panal viaja y se apoya sobre el mapa
@@ -542,15 +546,15 @@ function poseComb(t) {
     ghost.g.traverse(o => { if (o.material) { o.material = o.material; } });
   }
   // cronómetro
-  const sw = on ? popIn(t, duraT - 0.5, salenT - 0.3) : 0;
+  const sw = on ? popIn(t, duraT - 0.5, c[7] - 0.2) : 0;
   stopwatch.visible = sw > 0.01; stopwatch.scale.setScalar(Math.max(sw, 0.001) * (1 + 0.04 * Math.sin(t * 6))); stopwatch.rotation.z = 0.05 * Math.sin(t * 2.2);
   let el = 0;
   if (t >= RUN5[1] && t < RUN6[1]) el = Math.min(t - RUN5[1], RUN5[2] - RUN5[1]); else if (t >= RUN6[1]) el = Math.min(t - RUN6[1], RUN6[2] - RUN6[1]);
   drawSw(`${el.toFixed(1).replace('.', ',')} s`); swHand.rotation.z = -el * PI * 2 / 2;
   // signos
   dancer.headPos(T.h);
-  k.glyphAt(qm, followers[0].bee.headPos(T.a), -0.05, 0.42, on ? popIn(t, danzaT + 0.2, ochoT) : 0, 0.15 * Math.sin(t * 6));
-  hearts.forEach((m, i) => { const f = followers[i].bee.headPos(T.b); k.glyphAt(m, f, 0.1, 0.38, on ? popIn(t, siguenT + i * 0.12, salenT) : 0, t * 2 + i); });
+  k.glyphAt(qm, followers[0].bee.headPos(T.a), -0.05, 0.42, on ? popIn(t, cadaT - 0.5, c[2] - 0.2) : 0, 0.15 * Math.sin(t * 6));
+  hearts.forEach((m, i) => { const f = followers[i].bee.headPos(T.b); k.glyphAt(m, f, 0.1, 0.38, on ? popIn(t, siguenT + i * 0.1, salenT - 0.1) : 0, t * 2 + i); });
   sparks.forEach((m, i) => {
     if (!on) return; const kk0 = popIn(t, solT, duraT - 0.2) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6));
     card.localToWorld(T.c.set(0, 0, 0.1)); k.glyphAt(m, T.c, [-0.75, 0.75, -0.6, 0.65, -0.2, 0.3][i], [0.5, 0.45, -0.3, -0.4, 0.8, 0.75][i], Math.max(kk0, 0), t * 1.5 + i);
@@ -558,7 +562,7 @@ function poseComb(t) {
 }
 
 function poseGarden(t) {
-  const on = t >= c[6] - 0.1;
+  const on = inGarden(t);
   frisch.root.visible = book.visible = pencil.visible = on; gExplorer.root.visible = on;
   if (!on) { medal.visible = false; miniBees.forEach(b => b.pose({ sc: 0 })); dishBees.forEach(b => b.pose({ sc: 0 })); frischEight.show(0); frischEightO.show(0); miniTrail.show(0); return; }
   const FXp = GX + 0.6, FZ = 0.35;
@@ -572,7 +576,7 @@ function poseGarden(t) {
     ...moodAt(t, [[0, 'neutral'], [karlT, 'happy'], [milT, 'neutral'], [nobelT, 'surprised'], [nobelT + 0.4, 'happy'], [mapaT, 'surprised'], [baileT, 'happy']]) }, t, 1.7));
   frisch.hand(0, book.position); book.position.y += 0.03; book.position.z += 0.05; book.rotation.set(-0.5, 0.25, 0.1);
   frisch.hand(1, pencil.position); pencil.rotation.set(0.3, 0, -0.5); pencil.visible = writing;
-  frisch.hand(1, medal.position); medal.position.y += 0.16; medal.position.z += 0.08; medal.visible = !writing && raise > 0.01; medal.scale.setScalar(Math.max(raise, 0.001) * (1 + 0.05 * Math.sin(t * 8))); medal.rotation.set(0, 0, 0.1 * Math.sin(t * 3));
+  frisch.hand(1, medal.position); medal.position.y += 0.16; medal.position.z += 0.08; const raiseM = raise * (1 - lin(t, mapaT - 0.5, mapaT - 0.15)); medal.visible = !writing && raiseM > 0.01; medal.scale.setScalar(Math.max(raiseM, 0.001) * (1 + 0.05 * Math.sin(t * 8))); medal.rotation.set(0, 0, 0.1 * Math.sin(t * 3));
   frisch.head.getWorldPosition(T.h);
   // abejitas en la colmena de vidrio: una baila su ocho
   miniBees.forEach((b, i) => {
@@ -595,78 +599,84 @@ function poseGarden(t) {
 }
 
 // ---------- cámara ----------
+// 0-10,8 s: gancho en el panal (baila), salen a las flores, "esconde un dato" y el científico: 12 imágenes.
+const IMP = at('y', c[6] - 0.01);   // arranca la voz de la frase de impacto (después de su silencio)
 k.shots([
-  { t: 0, pos: [E0.x, 1.45, 3.6], look: [E0.x, 1.3, 0] },
-  { t: bailT - 0.1, pos: [E0.x, 1.4, 2.4], look: [E0.x, 1.32, 0] },
-  { t: c[1], pos: [0.4, 1.9, 7.4], look: [0.4, 1.25, 0] },
+  { t: 0, pos: [CX - 0.1, 2.5, 4.4], look: [CX - 0.1, 2.4, 0] },
+  { t: 1.1, pos: [CX - 0.15, 2.5, 6.2], look: [CX - 0.15, 2.4, 0] },
+  { t: 1.85, pos: [CX - 0.2, 2.45, 4.8], look: [CX - 0.2, 2.35, 0] },
+  { t: CUT1, pos: [HX + 0.3, 1.2, 4.6], look: [HX + 0.3, 0.9, 0], cut: true },
+  { t: derT + 0.15, pos: [1.0, 1.4, 5.6], look: [1.0, 1.05, 0], glide: true },
+  { t: flor0T - 0.1, pos: [2.8, 1.4, 4.0], look: [2.8, 1.1, 0] },
+  { t: CUT2, pos: [CX - 0.15, 2.55, 6.0], look: [CX - 0.15, 2.45, 0], cut: true },
+  { t: 5.45, pos: [CX + 0.15, 2.5, 3.8], look: [CX + 0.15, 2.4, 0] },
+  { t: cadaT - 0.1, pos: [CX - 0.2, 2.55, 6.4], look: [CX - 0.2, 2.45, 0] },
+  { t: datoT - 0.5, pos: [CX + 0.05, 2.5, 4.6], look: [CX + 0.05, 2.4, 0] },
+  { t: CUT3, pos: [GX + 0.6, 1.55, 3.2], look: [GX + 0.6, 1.45, 0], cut: true },
+  { t: cientT + 0.2, pos: [GX + 0.2, 1.5, 5.6], look: [GX + 0.2, 1.4, 0] },
+  { t: CUT4, pos: [0.3, 1.55, 6.6], look: [0.3, 1.3, 0], cut: true },
   { t: flor1T - 0.05, pos: [BIGF.x - 0.1, 1.55, 3.6], look: [BIGF.x - 0.1, 1.3, 0], glide: true },
   { t: vuelveT, pos: [BIGF.x - 0.3, 1.6, 4.4], look: [BIGF.x - 0.3, 1.25, 0] },
-  { t: colmT + 0.3, pos: [HX + 0.4, 1.3, 4.2], look: [HX + 0.4, 0.95, 0], glide: true },
-  { t: c[2], pos: [CX - 1.1, 1.95, 6.0], look: [CX - 1.1, 1.8, 0], cut: true },
-  { t: danzaT - 0.2, pos: [CX - 0.25, 2.45, 8.0], look: [CX - 0.25, 2.35, 0] },
-  { t: carreraT - 0.1, pos: [CX - 0.15, 2.45, 5.8], look: [CX - 0.15, 2.4, 0] },
+  { t: colmT + 0.35, pos: [HX + 0.4, 1.3, 4.2], look: [HX + 0.4, 0.95, 0], glide: true },
+  { t: CUT5, pos: [CX - 0.15, 2.45, 5.8], look: [CX - 0.15, 2.4, 0], cut: true },
+  { t: sacT, pos: [CX + 0.0, 2.35, 4.2], look: [CX + 0.0, 2.3, 0] },
   { t: vueltaT - 0.3, pos: [CX + 0.2, 2.35, 6.6], look: [CX + 0.2, 2.3, 0] },
   { t: ochoT - 0.15, pos: [CX - 0.15, 2.55, 8.6], look: [CX - 0.15, 2.45, 0] },
-  { t: angT - 0.1, pos: [CX - 0.3, 2.6, 6.2], look: [CX - 0.3, 2.55, 0] },
-  { t: vertT - 0.2, pos: [CX - 0.5, 3.0, 5.2], look: [CX - 0.5, 2.95, 0] },
+  { t: c[5] + 0.3, pos: [CX - 0.3, 2.6, 6.2], look: [CX - 0.3, 2.55, 0] },
+  { t: vertT - 0.4, pos: [CX - 0.4, 2.7, 5.8], look: [CX - 0.4, 2.6, 0] },
   { t: ang2T - 0.15, pos: [CX - 0.15, 3.55, 10.0], look: [CX - 0.15, 3.45, 0] },
   { t: solT - 0.25, pos: [CX - 0.1, 4.7, 5.6], look: [CX - 0.1, 4.65, 0] },
-  { t: RUN5[1] - 0.05, pos: [CX - 0.6, 2.95, 7.0], look: [CX - 0.6, 2.85, 0] },
-  { t: lejosT - 0.1, pos: [CX - 0.1, 4.6, 5.2], look: [CX - 0.1, 4.55, 0] },
+  { t: c[6], pos: [CX - 0.3, 3.2, 8.0], look: [CX - 0.3, 3.1, 0] },
+  { t: RUN5[1] - 0.05, pos: [CX - 0.4, 3.6, 10.0], look: [CX - 0.4, 3.5, 0] },
+  { t: lejosT - 0.1, pos: [CX - 0.1, 4.6, 5.9], look: [CX - 0.1, 4.55, 0] },
   { t: casiT - 0.1, pos: [CX - 0.4, 3.45, 9.6], look: [CX - 0.4, 3.35, 0] },
   { t: RUN6[2] - 0.1, pos: [CX - 1.1, 3.35, 4.4], look: [CX - 1.1, 3.3, 0] },
-  { t: c[5], pos: [CX - 0.15, 2.55, 8.0], look: [CX - 0.15, 2.45, 0] },
-  { t: siguenT + 0.1, pos: [CX + 0.15, 2.55, 6.0], look: [CX + 0.15, 2.5, 0] },
-  { t: salenT, pos: [HX + 0.5, 1.15, 4.0], look: [HX + 0.5, 0.85, 0], cut: true },
-  { t: derT + 0.3, pos: [1.0, 1.4, 5.6], look: [1.0, 1.05, 0], glide: true },
-  { t: flor3T - 0.1, pos: [2.6, 1.45, 4.2], look: [2.6, 1.15, 0] },
-  { t: c[6], pos: [GX - 0.2, 1.5, 6.2], look: [GX - 0.2, 1.3, 0], cut: true },
+  { t: c[7], pos: [GX - 0.2, 1.5, 6.2], look: [GX - 0.2, 1.3, 0], cut: true },
   { t: karlT - 0.05, pos: [GX + 0.6, 1.55, 3.2], look: [GX + 0.6, 1.45, 0] },
-  { t: milT - 0.1, pos: [GX - 0.3, 1.55, 4.6], look: [GX - 0.3, 1.35, 0] },
+  { t: milT - 0.1, pos: [GX + 0.1, 1.5, 5.6], look: [GX + 0.1, 1.4, 0] },
   { t: nobelT - 0.4, pos: [GX + 0.75, 1.5, 3.0], look: [GX + 0.75, 1.45, 0] },
-  { t: mapaT - 0.1, pos: [GX + 1.2, 1.65, 4.6], look: [GX + 1.2, 1.5, 0] },
-  { t: baileT - 0.4, pos: [GX + 1.15, 1.7, 5.8], look: [GX + 1.15, 1.5, 0] },
+  { t: mapaT - 0.1, pos: [GX + 1.0, 1.65, 4.8], look: [GX + 1.0, 1.5, 0] },
+  { t: baileT - 0.4, pos: [GX + 1.1, 1.75, 7.0], look: [GX + 1.1, 1.55, 0] },
 ]);
 
 // ---------- carteles ----------
 const LOW = [540, 1470];
-tag({ text: '¡BAILANDO!', big: true, off: BIG, from: bailT - 0.05, to: c[1] });
-tag({ text: 'Abejas', at: () => E0, off: [0, -330], from: 0.2, to: bailT - 0.1 });
-tag({ text: 'Exploradora', at: () => EXP, off: [-40, -200], from: c[1] + 0.15, to: flor1T - 0.2 });
-tag({ text: '¡Flores!', big: true, off: BIG, from: flor1T, to: vuelveT + 0.1 });
-tag({ text: 'Colmena', at: () => V(HX, 1.9, HZ), off: [0, -150], from: colmT - 0.3, to: c[2] });
-tag({ text: 'Panal', at: () => V(CX - 1.6, 3.6, 0), off: [0, -120], from: panalT - 0.1, to: danzaT });
-tag({ text: 'DANZA DEL MENEO', big: true, off: BIG, from: danzaT, to: vueltaT - 0.3 });
+tag({ text: '¡BAILANDO!', big: true, off: BIG, from: -0.4, to: CUT1 });
+tag({ text: '¡A LAS FLORES!', big: true, off: BIG, from: CUT1 + 0.1, to: CUT2 - 0.05 });
+tag({ text: 'NO ES DIVERSIÓN', big: true, off: BIG, from: CUT2 + 0.05, to: cadaT - 0.05 });
+tag({ text: 'ESCONDE UN DATO', big: true, off: BIG, from: cadaT, to: CUT3 - 0.05 });
+tag({ text: 'Un científico', at: () => T.h, off: [0, -400], from: CUT3 + 0.15, to: CUT4 - 0.1 });
+tag({ text: 'Exploradora', at: () => EXP, off: [-40, -200], from: CUT4 + 0.15, to: flor1T - 0.2 });
+tag({ text: '¡Flores!', big: true, off: BIG, from: flor1T, to: vuelveT + 0.35 });
+tag({ text: 'DANZA DEL MENEO', big: true, off: BIG, from: danzaT - 0.05, to: CUT5 - 0.03 });
 tag({ text: 'Carrera recta', at: () => MID, off: [-190, -300], from: carreraT, to: vueltaT - 0.1 });
 tag({ text: 'Vuelta', at: () => loopPt(1, 0.5), off: [60, 170], from: vueltaT, to: ochoT });
 tag({ text: 'En forma de 8', big: true, off: BIG, from: ochoT, to: angT + 0.3 });
-tag({ text: 'Ángulo', at: () => V(P0.x + 0.2, P0.y + 0.55, 0.1), off: [-260, -40], from: angT + 0.2, to: vertT });
+tag({ text: 'Ángulo', at: () => V(P0.x + 0.2, P0.y + 0.55, 0.1), off: [-230, -190], from: angT + 0.2, to: vertT });
 tag({ text: 'Vertical', at: () => V(P0.x, P0.y + 1.9, 0.1), off: [-150, -40], from: vertT, to: ang2T });
 tag({ text: 'Sol', at: () => card.localToWorld(T.d.set(0, SUN_L, 0)), off: [210, -40], from: solT - 0.1, to: duraT });
 tag({ text: 'Flores', at: () => card.localToWorld(T.c.copy(flIcon.position).applyAxisAngle(Zf, -TH).add(V(HIVE_L.x, HIVE_L.y + 0.06, 0))), off: [190, 60], from: florT + 0.1, to: solT - 0.15 });
 tag({ text: '¡MISMO ÁNGULO!', big: true, off: LOW, from: solT, to: duraT - 0.05 });
 tag({ text: 'MÁS MENEO...', big: true, off: BIG, from: duraT - 0.05, to: lejosT - 0.1 });
 tag({ text: '...MÁS LEJOS', big: true, off: LOW, from: lejosT - 0.1, to: casiT - 0.1 });
-tag({ text: '1 s ≈ 1 km', big: true, off: BIG, from: kmT - 0.1, to: c[5] });
-tag({ text: 'Seguidoras', at: () => followers[1].bee.headPos(V(0, 0, 0)), off: [-60, -200], from: siguenT, to: salenT });
-tag({ text: '¡DERECHO!', big: true, off: BIG, from: derT - 0.05, to: c[6] });
+tag({ text: '1 s ≈ 1 km', big: true, off: BIG, from: kmT - 0.1, to: c[7] });
 tag({ text: 'Karl von Frisch', at: () => T.h, off: [0, -400], from: karlT, to: milT - 0.1 });
 tag({ text: '1973', big: true, off: BIG, from: milT, to: premioT - 0.1 });
 tag({ text: 'PREMIO NOBEL', big: true, off: BIG, from: premioT, to: mapaT - 0.1 });
 tag({ text: 'Un MAPA... bailado', big: true, off: BIG, from: mapaT, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(bailT - 0.05, 'riser_to', 0.9); sfx(bailT - 0.05, 'boom', 0.45);
-sfx(encT, 'pop', 0.6); sfx(flor1T, 'tap', 0.6);
-sfx(danzaT, 'riser_to', 0.8);
-sfx(ochoT, 'pop', 0.6);
-sfx(solT, 'riser_to', 1); sfx(solT, 'boom', 0.5);
-sfx(RUN5[1], 'tap', 0.7); sfx(RUN5[2], 'tap', 0.7); sfx(RUN6[1], 'tap', 0.7); sfx(RUN6[2], 'tap', 0.7);
+sfx(0.05, 'boom', 0.5);
 sfx(salenT + 0.05, 'puff', 0.5);
-sfx(nobelT, 'riser_to', 1); sfx(nobelT, 'boom', 0.45);
+sfx(encT, 'pop', 0.6); sfx(flor1T, 'tap', 0.6);
+sfx(danzaT - 0.05, 'riser_to', 0.6);
+sfx(ochoT, 'pop', 0.6);
+sfx(IMP, 'riser_to', 1); sfx(IMP, 'boom', 0.5);
+sfx(RUN5[1], 'tap', 0.7); sfx(RUN5[2], 'tap', 0.7); sfx(RUN6[1], 'tap', 0.7); sfx(RUN6[2], 'tap', 0.7);
+sfx(nobelT, 'boom', 0.45);
 sfx(mapaT, 'pop', 0.6);
 
-k.follow(t => t < c[2] ? EXP : t < salenT ? T.d : t < c[6] ? EXP : T.h);
+k.follow(t => t < CUT1 ? T.d : t < CUT2 ? EXP : t < CUT3 ? T.d : t < CUT4 ? T.h : t < CUT5 ? EXP : t < c[7] ? T.d : T.h);
 k.run(t => {
   swayers.forEach(g => { g.userData.head.rotation.z = 0.08 * Math.sin(t * 1.6 + g.userData.ph); g.rotation.z = 0.025 * Math.sin(t * 1.3 + g.userData.ph); });
   poseField(t); poseComb(t); poseGarden(t);

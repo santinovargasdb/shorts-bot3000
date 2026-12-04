@@ -14,13 +14,15 @@
   },
   "frases": [
     "Este pez caza insectos que están fuera del agua. Y los baja a escupitajos.",
-    "Es el pez arquero: mide menos de veinte centímetros, y vive en los manglares del sudeste asiático y el norte de Australia.",
-    "Ve una mosca sobre una hoja. Pero desde abajo, el agua dobla la luz, y la mosca no está donde parece.",
-    "Así que el pez corrige ese error al apuntar.",
+    "Pero lo más raro no es el chorro. Es cómo apunta.",
+    "Ve una mosca sobre una hoja. Pero la ve donde no está.",
+    "Es que el agua dobla la luz, y la mosca parece estar en otro lado. Así que el pez corrige el error.",
+    "Pero el pez arquero tiene un truco todavía mejor, y está en su boca.",
     "Apoya la lengua contra una canaleta del paladar, y forma un cañón.",
     "Cierra las agallas de golpe, y dispara un chorro que puede llegar a unos dos metros.",
-    "La mosca cae. Y en apenas una décima de segundo, el pez calcula dónde va a tocar el agua.",
-    "Así que nada hasta ahí antes de que llegue, porque los otros peces también la quieren.",
+    "La mosca cae. Y en una décima de segundo, el pez calcula dónde va a tocar el agua.",
+    "Así que nada hasta ahí antes de que llegue, porque otros peces la quieren.",
     "Y cuando la mosca cae, ya la está esperando."
-  ]
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "intriga", "normal", "tension", "impacto", "intriga", "remate"]
 }

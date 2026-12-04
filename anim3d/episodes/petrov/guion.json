@@ -1,0 +1,52 @@
+{
+  "canal": "historia",
+  "orden": 38,
+  "titulo": "Petrov y la falsa alarma de 1983",
+  "resumen": "cómo un oficial soviético dudó de una alarma de misiles en mil novecientos ochenta y tres",
+  "pregunta": "¿Vos hubieras avisado?",
+  "publicar": {
+    "titulo": "Cinco MISILES en la pantalla… y un oficial soviético que dudó",
+    "resumen": "En septiembre de 1983, el sistema de alerta soviético marcó cinco misiles estadounidenses. El oficial de guardia Stanislav Petrov juzgó que era una falsa alarma: los satélites habían confundido el sol reflejado en las nubes con lanzamientos. Pudo haber evitado algo mucho peor."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Stanislav_Petrov ; https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident ; https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html ; Britannica (resultado de búsqueda, no se pudo abrir) (leídas el 4-dic-2026)",
+  "rate": "+20%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Discutido y dejado afuera: la hora exacta (las fuentes dicen solo 'poco después de medianoche'), si Petrov informó o no a sus superiores (las versiones difieren) y cuánto habría escalado en realidad: la voz usa 'pudo haber' y no dice que 'salvó al mundo'.",
+    "Dato de Petrov (2013): dijo que nunca estuvo seguro de que la alarma fuera falsa; está en la voz. Dejado afuera: el nombre del general y las cifras de los premios.",
+    "Visual: personajes y decorados genéricos y simplificados (no son personas reales).",
+    "Medición: movimiento 11,6; cambio cada 1,1 s; 8 cortes fuertes en 52,5 s; quieto 0,8 %. Visual: en el satélite (seg. 28-33) Petrov aparece imaginado sobre las nubes mirando el reflejo; teléfono y satélite simplificados; el '?' del seg. 14 queda cerca del borde de la pantalla."
+  ],
+  "frases": [
+    "En un búnker soviético, las pantallas se ponen rojas: un misil viene hacia ellos.",
+    "Después, cuatro más. Y el oficial de guardia debe decidir.",
+    "La regla: avisar a sus jefes, que probablemente responderían con armas nucleares.",
+    "Pero algo no cierra: ¿por qué un ataque de verdad empezaría con solo cinco misiles?",
+    "Además, el sistema es nuevo, y los radares no confirman nada.",
+    "Entonces viene lo más raro: dice que es falsa alarma, por pura corazonada.",
+    "Pasan los minutos, y no llega ningún misil.",
+    "El culpable era el sol, reflejado en nubes altas, que los satélites tomaron por misiles.",
+    "Primero lo elogian. Después lo regañan por no anotarlo, y, según él, el premio nunca llega.",
+    "Se conoce quince años después, cuando un general lo cuenta en sus memorias.",
+    "Más tarde recibe premios internacionales, aunque dijo que nunca estuvo seguro.",
+    "Cinco puntos rojos en una pantalla, y un hombre que dudó. Eso pudo haber evitado lo peor."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "remate"
+  ]
+}

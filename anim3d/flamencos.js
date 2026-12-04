@@ -16,14 +16,14 @@ const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide
 
 // ---------- tiempos (de las palabras) ----------
 const rosasT = at('rosas'), grisT = at('grises'), rosaT = at('rosa', 3), comerT = at('comer');
-const pigT = at('pigmentos', c[1]), caroT = at('carotenoides', c[1]), naranjaT = at('naranja', c[1]), zanT = at('zanahoria', c[1]);
-const algasT = at('algas', c[2]), fabT = at('fabrican', c[2]), pig2T = at('pigmento', c[2]);
-const camT = at('camaroncitos', c[3]), artT = at('artemias', c[3]), comenT = at('comen', c[3]);
-const flamT = at('flamenco', c[4]), todoT = at('todo', c[4]), filtT = at('filtrando', c[4]), picoT = at('pico', c[4]), vueltaT = at('vuelta', c[4]);
-const higT = at('higado', c[5]), mandaT = at('manda', c[5]), plumT = at('plumas', c[5]);
-const aniosT = at('anos', c[6]), rosa2T = at('rosa', c[6]);
+const padres0T = at('padres', c[1]), blancos0T = at('blancos', c[1]), porqueT = at('por', c[1]);
+const caroT = at('carotenoides', c[2]), zanT = at('zanahoria', c[2]), pigT = caroT, naranjaT = zanT;
+const algasT = at('algas', c[3]), fabT = at('fabrican', c[3]), pig2T = fabT;
+const camT = at('camaroncitos', c[4]), artT = at('artemias', c[4]), comenT = at('comen', c[4]);
+const flamT = at('flamenco', c[5]), todoT = at('todo', c[5]), filtT = at('filtrando', c[5]), picoT = at('pico', c[5]), vueltaT = at('vuelta', c[5]);
+const higT = at('higado', c[6]), mandaT = at('manda', c[6]), plumT = at('plumas', c[6]);
 const destT = at('destine', c[7]), zooT = at('zoologicos', c[7]), pig3T = at('pigmento', c[7]), comidaT = at('comida', c[7]);
-const pichonT = at('pichon', c[8]), lecheT = at('leche', c[8]), bucheT = at('buche', c[8]), padresT = at('padres', c[8]), blancosT = at('blancos', c[8]);
+const pichonT = at('pichon', c[8]), lecheT = at('leche', c[8]), bucheT = at('buche', c[8]), padresT = at('padres', c[8]), blancosT = at('blancos', c[8]), impT = at('y', c[8]);
 const litT = at('literalmente', c[9]), comeT = at('come', c[9]);
 const LAG2 = filtT - 0.05;                          // vuelta a la laguna (el flamenco filtrando)
 
@@ -307,13 +307,6 @@ const lupa = new THREE.Group(); scene.add(lupa);
   const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.42, 10), flat(0x8a5a33)); handle.position.set(0.42, -0.42, 0); handle.rotation.z = PI / 4; lupa.add(handle);
   handle.add(new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.44, 10), HULL)); }
 const dots = Array.from({ length: 10 }, () => { const m = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), basic(0xff7a1a)), 0.012); m.visible = false; m.renderOrder = 4; scene.add(m); return m; });
-// calendario
-const cal = new THREE.Group(); scene.add(cal);
-{ block(cal, 0xc8443a, -0.42, 0.42, 0.28, 0.44, 0.03, -0.03, 0.016); for (const x of [-0.22, 0.22]) block(cal, 0x3b3f4a, x - 0.025, x + 0.025, 0.38, 0.5, 0.05, -0.05, 0.01);
-  const back2 = k.sign('', 0.84, 0.7, { bg: '#ffffff' }); back2.position.set(0, -0.07, 0.0); cal.add(back2); }
-const MONTHS = ['ENE', 'MAR', 'MAY', 'JUL', 'SEP', 'NOV'];
-const pages = MONTHS.map(mo => { const p = k.sign(mo, 0.8, 0.66, { bg: '#fffbe6' }); p.geometry.translate(0, -0.33, 0); p.position.set(0, 0.26, 0.04); cal.add(p); return p; });
-
 // =====================================================================================
 // BAJO EL AGUA (x = 120)
 // =====================================================================================
@@ -398,17 +391,14 @@ const puffSplash = k.puffs(4), puffSplash2 = k.puffs(4), puffZoo = k.puffs(3);
 
 // ---------- ayudas ----------
 const T = { a: V(0, 0, 0), ch: V(0, 0, 0), u: V(0, 0, 0), ut: V(0, 0, 0), z: V(0, 0, 0), kp: V(0, 0, 0), n1: V(0, 0, 0), n2: V(0, 0, 0), nc: V(0, 0, 0), tip: V(0, 0, 0), mouth: V(0, 0, 0), tmp: V(0, 0, 0), tmp2: V(0, 0, 0), body: V(0, 0, 0), art: V(0, 0, 0), alg: V(0, 0, 0), card: V(0, 0, 0), carrot: V(0, 0, 0), lupa: V(0, 0, 0), bowl: V(0, 0, 0), kh: V(0, 0, 0) };
-const inLag1 = t => t < c[2], inWater = t => t >= c[2] && t < LAG2, inLag2 = t => t >= LAG2 && t < c[7], inZoo = t => t >= c[7] && t < c[8], inNest = t => t >= c[8] && t < c[9], inEnd = t => t >= c[9];
+const inLag1 = t => t < c[3], inWater = t => t >= c[3] && t < LAG2, inLag2 = t => t >= LAG2 && t < c[7], inZoo = t => t >= c[7] && t < c[8], inNest = t => t >= c[8] && t < c[9], inEnd = t => t >= c[9];
 const AX = 0.7, AYAW = PI + 0.5;
 
 // color del flamenco de la laguna a lo largo del episodio
 function colorA(t) {
+  if (t < c[3]) { const f = prog(t, padres0T, blancos0T + 0.2) * (1 - prog(t, c[2], c[2] + 0.5)); return new THREE.Color().copy(PINK).lerp(WHITE, 0.9 * f); }
   if (t < LAG2) return pinkness(1);
-  if (t < c[9]) {
-    const fromLiver = 0.12 + 0.18 * prog(t, plumT - 0.2, c[6]);
-    const years = prog(t, c[6] + 0.3, rosa2T + 0.4);
-    return pinkness(lerp(fromLiver, 1, years));
-  }
+  if (t < c[9]) return pinkness(lerp(0.4, 1, prog(t, plumT - 0.2, c[7] - 0.2)));
   return pinkness(1);
 }
 
@@ -419,13 +409,12 @@ function poseLagoon(t) {
   A.setColor(colorA(t));
   let p;
   if (inLag1(t)) {
-    const eat = win(t, comerT - 0.5, c[1] + 0.35, 0.3);
-    p = { feed: eat, look: eat > 0.5 ? 0 : -0.35, mood: moodAt(t, [[0, 'neutral'], [rosaT - 0.1, 'happy'], [comerT - 0.5, 'neutral'], [c[1] + 0.5, 'happy'], [caroT, 'surprised'], [naranjaT, 'happy']]).mood2 };
+    const eat = win(t, comerT - 0.5, c[1] - 0.05, 0.3);
+    p = { feed: eat, look: eat > 0.5 ? 0 : -0.35, mood: moodAt(t, [[0, 'neutral'], [rosaT - 0.1, 'happy'], [comerT - 0.5, 'neutral'], [c[1] + 0.4, 'worried'], [blancos0T, 'surprised'], [c[2], 'neutral'], [caroT, 'surprised'], [zanT, 'happy']]).mood2 };
   } else if (inLag2(t)) {
-    const feed = 1 - prog(t, c[5] - 0.15, c[5] + 0.3);
-    const grow = lerp(0.88, 1, prog(t, c[6] + 0.3, rosa2T + 0.4));
-    p = { feed, sc: grow, look: feed > 0.5 ? 0 : -0.3, nod: feed > 0.5 ? 0.12 * Math.sin(t * 9) : 0,
-      mood: moodAt(t, [[0, 'neutral'], [higT, 'surprised'], [mandaT, 'neutral'], [c[6] + 0.2, 'neutral'], [rosa2T, 'happy']]).mood2 };
+    const feed = 1 - prog(t, c[6] - 0.15, c[6] + 0.3);
+    p = { feed, look: feed > 0.5 ? 0 : -0.3, nod: feed > 0.5 ? 0.12 * Math.sin(t * 9) : 0,
+      mood: moodAt(t, [[0, 'neutral'], [higT, 'surprised'], [mandaT, 'neutral'], [plumT, 'happy']]).mood2 };
   } else {
     p = { look: -0.3, y: hop(t, litT - 0.1, 0.12, 0.45), squash: settle(t, litT + 0.35, 0.1), mood: 'happy' };
   }
@@ -435,8 +424,8 @@ function poseLagoon(t) {
   const chOn = inLag1(t) || inEnd(t);
   if (chOn) {
     const hopT = grisT - 0.05;
-    chick.pose({ t, x: -0.62, y: 0.12 + hop(t, hopT, 0.14, 0.4) + hop(t, comeT - 0.2, 0.1, 0.4), z: 0.35, yaw: -0.55, squash: settle(t, hopT + 0.4, 0.15),
-      mood: moodAt(t, [[0, 'neutral'], [hopT, 'surprised'], [hopT + 0.8, 'happy'], [c[1], 'neutral'], [comeT - 0.2, 'happy']]).mood2, look: 0.25 });
+    chick.pose({ t, x: -0.62, y: 0.12 + hop(t, 0.3, 0.1, 0.4) + hop(t, hopT, 0.14, 0.4) + hop(t, comeT - 0.2, 0.1, 0.4), z: 0.35, yaw: -0.55, squash: settle(t, hopT + 0.4, 0.15),
+      mood: moodAt(t, [[0, 'neutral'], [hopT, 'surprised'], [hopT + 0.8, 'happy'], [c[1], 'neutral'], [blancos0T, 'surprised'], [blancos0T + 0.9, 'neutral'], [comeT - 0.2, 'happy']]).mood2, look: 0.25 });
     chick.head(T.ch);
   } else chick.pose({ vis: false });
   // flamencos de fondo caminando
@@ -464,7 +453,7 @@ function poseWater(t) {
     { const su = prog(t, todoT + 0.05 * (i % 6), todoT + 0.5 + 0.05 * (i % 6)) * (Math.abs(d.x - WX) < 1.7 ? 1 : 0); if (su > 0) g.position.lerp(T.ut, 0.4 * su); }
     g.rotation.z = 0.2 * Math.sin(t * 0.8 + i);
     // aparecen al empezar, fabrican pigmento, algunas se las comen las artemias
-    let sc = back(lin(t, c[2] + 0.05 * (i % 6), c[2] + 0.35 + 0.05 * (i % 6)));
+    let sc = back(lin(t, c[3] + 0.05 * (i % 6), c[3] + 0.35 + 0.05 * (i % 6)));
     const eater = ART.findIndex(a => a.alg === i);
     if (eater >= 0) sc *= 1 - prog(t, comenT + ART[eater].t0, comenT + ART[eater].t0 + 0.35);
     if (Math.abs(d.x - WX) < 1.7) sc *= 1 - prog(t, todoT + 0.1 + 0.05 * (i % 6), todoT + 0.35 + 0.05 * (i % 6));
@@ -477,7 +466,7 @@ function poseWater(t) {
   arts.forEach((a, i) => {
     if (!on) { a.pose({ t, x: 0, y: 0, sc: 0 }); return; }
     const A0 = ART[i], ag = algae[A0.alg].userData;
-    const t0 = c[3] + 0.1 + A0.t0, t1 = t0 + 1.4;
+    const t0 = c[4] + 0.1 + A0.t0, t1 = t0 + 1.4;
     const tx = ag.x + A0.dx, ty = ag.y + A0.dy;
     let x = lerp(WX + 3.6 + i * 0.3, tx, prog(t, t0, t1)), y = lerp(ty + 0.4 * Math.sin(i), ty, prog(t, t0, t1)), z = ag.z + 0.05;
     let sc = t < t0 ? 0 : 1;
@@ -571,62 +560,56 @@ const update = t => {
   { const cs = inLag1(t) ? popIn(t, pigT - 0.1, naranjaT - 0.05) : 0;
     card.visible = cs > 0.01; card.scale.setScalar(Math.max(cs, 0.001) * 0.85); card.position.set(0.05, 2.75 + 0.04 * Math.sin(t * 2), 0.3); card.rotation.z = 0.03 * Math.sin(t * 1.7);
     card.getWorldPosition(T.card);
-    const zs = inLag1(t) ? popIn(t, naranjaT - 0.15, c[2] + 0.1) : 0;
+    const zs = inLag1(t) ? popIn(t, naranjaT - 0.15, c[3] + 0.1) : 0;
     carrot.visible = zs > 0.01; carrot.scale.setScalar(Math.max(zs, 0.001)); carrot.position.set(-0.3, 2.15 + 0.05 * Math.sin(t * 2.4), 0.5); carrot.rotation.set(0, t * 1.2, 0.35 + 0.08 * Math.sin(t * 2));
     carrot.getWorldPosition(T.carrot); }
   // lupa con el hígado y los puntitos de pigmento
-  { const ls = inLag2(t) ? popIn(t, higT - 0.25, c[6] + 0.1) : 0;
+  { const ls = inLag2(t) ? popIn(t, higT - 0.25, c[7] - 0.05) : 0;
     lupa.visible = ls > 0.01; lupa.scale.setScalar(Math.max(ls, 0.001) * 0.9);
     lupa.position.set(T.body.x + 0.05, T.body.y + 0.05 + 0.02 * Math.sin(t * 2.2), 0.62); lupa.rotation.z = 0.04 * Math.sin(t * 1.5);
     T.lupa.copy(lupa.position);
-    const into = inLag2(t) && t > higT + 0.05 && t < mandaT + 0.1, out = inLag2(t) && t >= mandaT - 0.1 && t < c[6] + 0.1;
+    const into = inLag2(t) && t > higT + 0.05 && t < mandaT + 0.1, out = inLag2(t) && t >= mandaT - 0.1 && t < c[7] - 0.05;
     dots.forEach((m, i) => {
       m.visible = false;
       if (into) { const u = ((t - higT - 0.05) * 0.9 - i * 0.17) % 1; if (u > 0 && u < 1) { A.neckAt(Math.round(lerp(NECK_N - 8, 0, u)), m.position); if (u > 0.85) m.position.lerp(T.lupa, (u - 0.85) / 0.15); m.position.z += 0.12; m.visible = true; } }
       if (out) { const u = lin(t, mandaT - 0.1 + i * 0.07, mandaT + 0.6 + i * 0.07); if (u > 0 && u < 1) { const a = i * 0.63 + 0.3, tgt = T.tmp.set(T.body.x + Math.cos(a) * 0.55, T.body.y + 0.12 + Math.sin(a) * 0.32, 0.4); m.position.copy(T.lupa).lerp(tgt, u); m.visible = true; } }
     }); }
-  // calendario: hojas que vuelan
-  { const cs = inLag2(t) ? popIn(t, c[6] - 0.05, rosa2T - 0.2) : 0;
-    cal.visible = cs > 0.01; cal.scale.setScalar(Math.max(cs, 0.001) * 0.95); cal.position.set(-0.32, 2.3 + 0.03 * Math.sin(t * 2), 0.3); cal.rotation.z = -0.05;
-    const per = 0.32, n = Math.floor(Math.max(0, t - c[6] - 0.2) / per);
-    pages.forEach((p, i) => {
-      const order = (i - n % pages.length + pages.length) % pages.length;     // 0 = la de adelante
-      const flyT = c[6] + 0.2 + (n + 1) * per, u = 1 - (flyT - t) / per;
-      p.visible = order <= 1; p.position.z = 0.04 + (order === 0 ? 0.004 : 0);
-      if (order === 0 && t > c[6] + 0.2) { p.rotation.x = -2.6 * clamp01((u - 0.55) / 0.45); p.position.y = 0.26 + 0.25 * clamp01((u - 0.55) / 0.45); } else { p.rotation.x = 0; p.position.y = 0.26; }
-    }); }
   // destellos y signos
   sparks.forEach((m, i) => {
     let kk = 0, pos = T.tmp2, dx = 0, dy = 0;
-    if (inLag1(t) && i < 4) { kk = popIn(t, caroT, c[2] + 0.1) * (0.6 + 0.4 * Math.sin(t * 8 + i * 1.7)); pos.copy(T.card); dx = [-0.85, 0.85, -0.7, 0.7][i]; dy = [0.32, 0.3, -0.36, -0.36][i]; }
+    if (inLag1(t) && i < 4) { kk = popIn(t, caroT, c[3] + 0.1) * (0.6 + 0.4 * Math.sin(t * 8 + i * 1.7)); pos.copy(T.card); dx = [-0.85, 0.85, -0.7, 0.7][i]; dy = [0.32, 0.3, -0.36, -0.36][i]; }
     else if (inWater(t) && i < 6) { kk = popIn(t, fabT + 0.1, camT) * (0.6 + 0.4 * Math.sin(t * 8 + i * 1.7)); pos.copy(algae[[1, 3, 4, 0, 2, 8][i]].position); dx = 0.18; dy = 0.14; }
     else if (inZoo(t) && i < 5) { kk = popIn(t, comidaT, c[8] + 0.2); pos.copy(T.z); dx = Math.cos(i * 1.26 + t * 2) * 0.45; dy = -0.15 + Math.sin(i * 1.26 + t * 2) * 0.25; }
     else if (inEnd(t) && i < 6) { kk = popIn(t, litT - 0.1, END + 2) * (0.7 + 0.3 * Math.sin(t * 7 + i)); pos.copy(T.body); dx = Math.cos(i * 1.05 + t * 1.5) * 0.75; dy = 0.3 + Math.sin(i * 1.05 + t * 1.5) * 0.45; }
     k.glyphAt(m, pos, dx, dy, kk, t * 2 + i);
   });
-  k.glyphAt(qMark, T.z, -0.32, 0.02, inZoo(t) ? popIn(t, destT + 0.2, zooT + 0.2) : 0, 0.12 * Math.sin(t * 6));
+  k.glyphAt(qMark, inLag1(t) ? T.ch : T.z, inLag1(t) ? 0.05 : -0.32, inLag1(t) ? 0.45 : 0.02, inLag1(t) ? popIn(t, porqueT - 0.1, c[2] + 0.05) : inZoo(t) ? popIn(t, destT + 0.2, zooT + 0.2) : 0, 0.12 * Math.sin(t * 6));
   k.glyphAt(bang, T.n1, -0.35, 0.2, inNest(t) ? popIn(t, blancosT - 0.05, c[9]) : 0, 0.1 * Math.sin(t * 8));
   hearts.forEach((m, i) => k.glyphAt(m, T.nc, (i ? 0.3 : 0.12), 0.3 + 0.12 * i, inNest(t) ? popIn(t, bucheT + 0.1 * i, padresT) : 0, t * 2));
 };
 
 // ---------- cámara ----------
 k.shots([
-  // laguna: el pichón gris y el adulto rosa
-  { t: 0, pos: [0.05, 1.45, 7.6], look: [0.05, 1.2, 0] },
-  { t: rosasT - 0.2, pos: [0.55, 1.95, 3.3], look: [0.55, 1.9, 0] },
-  { t: grisT - 0.2, pos: [-0.62, 0.85, 3.4], look: [-0.62, 0.62, 0] },
-  { t: rosaT - 0.15, pos: [0.75, 1.5, 5.0], look: [0.75, 1.3, 0] },
+  // 0-9 s: el pichón gris y el adulto; el adulto se vuelve blanco (los padres al criar)
+  { t: 0, pos: [0.2, 1.3, 7.0], look: [0.2, 1.05, 0] },
+  { t: rosasT - 0.2, pos: [0.5, 1.8, 3.9], look: [0.5, 1.75, 0] },
+  { t: grisT - 0.2, pos: [-0.62, 0.75, 2.9], look: [-0.62, 0.6, 0] },
+  { t: rosaT - 0.15, pos: [0.95, 0.3, 4.4], look: [0.7, 1.6, 0] },
+  { t: comerT - 0.3, pos: [0.4, 0.75, 3.7], look: [0.4, 0.5, 0] },
+  { t: c[1], pos: [0.3, 1.3, 6.0], look: [0.3, 1.0, 0] },
+  { t: padres0T + 0.4, pos: [0.5, 1.75, 3.0], look: [0.5, 1.7, 0] },
+  { t: blancos0T - 0.3, pos: [0.95, 0.35, 4.0], look: [0.7, 1.55, 0] },
+  { t: porqueT - 0.2, pos: [-0.55, 0.8, 2.8], look: [-0.6, 0.7, 0] },
   // carotenoides y zanahoria
-  { t: c[1] + 0.1, pos: [0.45, 1.95, 3.0], look: [0.45, 1.9, 0] },
-  { t: pigT - 0.15, pos: [0.15, 1.9, 6.6], look: [0.15, 1.85, 0] },
+  { t: c[2], pos: [0.1, 1.8, 4.2], look: [0.1, 1.85, 0] },
   { t: caroT - 0.1, pos: [0.1, 2.25, 4.6], look: [0.1, 2.25, 0] },
-  { t: naranjaT - 0.2, pos: [0.05, 1.5, 6.2], look: [0.05, 1.45, 0] },
+  { t: zanT - 0.3, pos: [0.05, 1.5, 6.2], look: [0.05, 1.45, 0] },
   // bajo el agua: algas
-  { t: c[2], pos: [WX, 1.75, 5.4], look: [WX, 1.75, 0], cut: true },
+  { t: c[3], pos: [WX, 1.75, 5.4], look: [WX, 1.75, 0], cut: true },
   { t: algasT - 0.1, pos: [WX - 0.5, 1.6, 2.7], look: [WX - 0.5, 1.6, 0] },
-  { t: pig2T - 0.1, pos: [WX - 0.3, 1.8, 4.6], look: [WX - 0.3, 1.8, 0] },
+  { t: fabT - 0.1, pos: [WX - 0.3, 1.8, 4.6], look: [WX - 0.3, 1.8, 0] },
   // artemias
-  { t: c[3], pos: [WX + 0.6, 1.7, 3.2], look: [WX + 0.6, 1.7, 0] },
+  { t: c[4], pos: [WX + 0.6, 1.7, 3.2], look: [WX + 0.6, 1.7, 0] },
   { t: camT + 0.1, pos: [WX + 0.3, 1.75, 5.4], look: [WX + 0.3, 1.75, 0] },
   { t: artT - 0.15, pos: [WX - 0.15, 1.55, 2.7], look: [WX - 0.15, 1.55, 0] },
   { t: comenT - 0.1, pos: [WX + 0.4, 1.7, 4.4], look: [WX + 0.4, 1.7, 0] },
@@ -637,13 +620,10 @@ k.shots([
   { t: LAG2, pos: [0.4, 0.95, 5.6], look: [0.4, 0.8, 0], cut: true },
   { t: picoT - 0.2, pos: [0.15, 0.4, 2.5], look: [0.15, 0.25, 0] },
   // hígado
-  { t: c[5], pos: [0.55, 1.45, 5.4], look: [0.55, 1.4, 0] },
+  { t: c[6], pos: [0.55, 1.45, 5.4], look: [0.55, 1.4, 0] },
   { t: higT + 0.7, pos: [0.55, 1.35, 3.7], look: [0.55, 1.3, 0] },
   { t: mandaT - 0.15, pos: [0.6, 1.4, 5.2], look: [0.6, 1.35, 0] },
-  // varios años
-  { t: c[6], pos: [0.1, 1.7, 6.2], look: [0.1, 1.65, 0] },
-  { t: aniosT - 0.2, pos: [-0.02, 2.05, 4.1], look: [-0.02, 2.0, 0] },
-  { t: rosa2T - 0.25, pos: [0.5, 1.75, 3.4], look: [0.5, 1.7, 0] },
+  { t: plumT - 0.15, pos: [0.5, 1.75, 3.4], look: [0.5, 1.7, 0] },
   // zoológico
   { t: c[7], pos: [ZX + 0.1, 1.35, 5.4], look: [ZX + 0.1, 1.25, 0], cut: true },
   { t: destT - 0.2, pos: [ZX - 0.15, 1.85, 3.3], look: [ZX - 0.15, 1.8, 0] },
@@ -662,20 +642,22 @@ k.shots([
 ], { move: 0.16, push: 0.085, sway: 0.017 });
 
 // ---------- carteles ----------
-tag({ text: '¡NO NACEN ROSAS!', big: true, off: BIG, from: 0.6, to: grisT - 0.25 });
+// el primero ya está a pleno desde el cuadro 0 (se agrega directo para que no salga el "pop" ni el fundido)
+k.tags.add({ text: '¡NO NACEN ROSAS!', big: true, off: BIG, from: -1, to: grisT - 0.25 });
 tag({ text: 'NACEN GRISES', big: true, off: BIG, from: grisT - 0.15, to: rosaT - 0.2 });
-tag({ text: '¡SE LO COMEN!', big: true, off: BIG, from: rosaT, to: c[1] + 0.05 });
-tag({ text: 'CAROTENOIDES', big: true, off: [540, 330], from: caroT - 0.1, to: naranjaT - 0.25 });
-tag({ text: 'Zanahoria', at: () => T.carrot, off: [230, 220], from: zanT - 0.3, to: c[2] - 0.05 });
+tag({ text: '¡SE LO COMEN!', big: true, off: BIG, from: rosaT, to: c[1] - 0.05 });
+tag({ text: '¡PADRES BLANCOS!', big: true, off: BIG, from: padres0T + 0.5, to: porqueT - 0.1 });
+tag({ text: '¿POR QUÉ?', big: true, off: BIG, from: porqueT - 0.05, to: c[2] - 0.05 });
+tag({ text: 'CAROTENOIDES', big: true, off: [540, 330], from: caroT - 0.1, to: zanT - 0.25 });
+tag({ text: 'Zanahoria', at: () => T.carrot, off: [230, 220], from: zanT - 0.3, to: c[3] - 0.05 });
 tag({ text: 'Algas', at: () => T.alg, off: [-240, -280], from: algasT, to: pig2T - 0.2 });
-tag({ text: 'PIGMENTO', big: true, off: BIG, from: pig2T - 0.15, to: c[3] - 0.05 });
+tag({ text: 'PIGMENTO', big: true, off: BIG, from: pig2T - 0.15, to: c[4] - 0.05 });
 tag({ text: 'Artemia', at: () => T.art, off: [220, -260], from: artT - 0.1, to: comenT - 0.15 });
-tag({ text: '¡ÑAM!', big: true, off: BIG, from: comenT, to: c[4] - 0.05 });
+tag({ text: '¡ÑAM!', big: true, off: BIG, from: comenT, to: c[5] - 0.05 });
 tag({ text: '¡TODO JUNTO!', big: true, off: BIG, from: todoT - 0.1, to: LAG2 - 0.05 });
-tag({ text: 'PICO DADO VUELTA', big: true, off: BIG, from: picoT - 0.1, to: c[5] - 0.05 });
+tag({ text: 'PICO DADO VUELTA', big: true, off: BIG, from: picoT - 0.1, to: c[6] - 0.05 });
 tag({ text: 'Hígado', at: () => T.lupa, off: [-260, 260], from: higT, to: mandaT - 0.1 });
-tag({ text: '→ PLUMAS', big: true, off: BIG, from: mandaT, to: c[6] - 0.05 });
-tag({ text: 'VARIOS AÑOS', big: true, off: [540, 290], from: aniosT - 0.3, to: c[7] - 0.05 });
+tag({ text: '→ PLUMAS', big: true, off: BIG, from: mandaT, to: c[7] - 0.05 });
 tag({ text: '¡SE DESTIÑE!', big: true, off: BIG, from: destT - 0.1, to: zooT - 0.25 });
 tag({ text: 'Pigmento en la comida', at: () => T.bowl, off: [230, 150], from: pig3T + 0.1, to: c[8] - 0.05 });
 tag({ text: 'Pichón', at: () => T.nc, off: [230, -400], from: pichonT, to: lecheT - 0.1 });
@@ -685,18 +667,20 @@ tag({ text: '¡ES LO QUE COME!', big: true, off: BIG, from: litT - 0.2, to: END 
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.45);
-sfx(grisT - 0.2, 'riser_to', 0.8); sfx(grisT - 0.2, 'boom', 0.35);
+sfx(grisT - 0.2, 'boom', 0.3);
 sfx(comerT - 0.15, 'splash', 0.6);
+sfx(blancos0T - 0.1, 'hiss', 0.35);
+sfx(porqueT - 0.1, 'riser_to', 0.6);
 sfx(caroT - 0.1, 'riser_to', 0.8); sfx(caroT - 0.1, 'boom', 0.35);
 for (let i = 0; i < 4; i++) sfx(fabT + i * 0.08, 'tap', 0.4);
 sfx(comenT, 'tap', 0.6); sfx(comenT + 0.25, 'tap', 0.5);
 sfx(flamT - 0.25, 'splash', 0.7);
 sfx(LAG2 + 0.1, 'splash', 0.5);
 sfx(mandaT, 'riser_to', 0.7); sfx(mandaT, 'boom', 0.3);
-for (let i = 0; i < 6; i++) sfx(c[6] + 0.2 + (i + 1) * 0.32, 'tap', 0.3);
 sfx(destT - 0.1, 'riser_to', 0.8);
 sfx(pig3T - 0.05, 'roll', 0.6);
-sfx(blancosT - 0.15, 'riser_to', 0.9); sfx(blancosT - 0.15, 'boom', 0.4);
+sfx(impT, 'riser_to', 0.9); sfx(impT, 'boom', 0.4);
+sfx(blancosT - 0.15, 'boom', 0.3);
 sfx(litT - 0.2, 'boom', 0.4);
 
 k.follow(t => inWater(t) ? T.alg : inZoo(t) ? T.z : inNest(t) ? T.n1 : T.a);

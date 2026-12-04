@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 35,
+  "titulo": "La goleta Carroll A. Deering, el barco sin tripulación",
+  "resumen": "la goleta Carroll A. Deering, hallada encallada en Cabo Hatteras en mil novecientos veintiuno sin ninguno de sus once tripulantes",
+  "pregunta": "¿Qué creés que les pasó?",
+  "fuente": "https://en.wikipedia.org/wiki/Carroll_A._Deering ; https://es.wikipedia.org/wiki/Carroll_A._Deering ; https://www.nps.gov/caha/learn/historyculture/theghostship.htm ; resultados de búsqueda del Graveyard of the Atlantic Museum y NC DNCR (leídas el 4-dic-2026)",
+  "rate": "+22%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Encontraron una goleta VACÍA en la arena… y once hombres se esfumaron",
+    "resumen": "En enero de 1921, la goleta Carroll A. Deering apareció encallada en Cabo Hatteras, con las velas puestas y sin nadie a bordo. Faltaban los botes salvavidas y los instrumentos. Once tripulantes nunca aparecieron."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes: Wikipedia (en/es) y NPS. Dejé afuera por dudosos: la fecha exacta del aviso al barco faro (28 o 29 de enero según la fuente), la comida 'caliente' (se dice que es exageración) y el nombre del capitán. La comida 'preparada' sale de NPS y Wikipedia con reservas: va como la cuentan los informes.",
+    "Quien oyó el aviso era el guardián del buque faro de Cape Lookout (un barco, no una torre); en pantalla lo dibujé en la cubierta del buque faro. Piratería, motín, huracán y contrabando van como hipótesis sin pruebas; la botella fue un engaño admitido por un pescador.",
+    "Los 'once tripulantes' salen de Wikipedia (ficha y texto en español); NPS no da la cifra.",
+    "Ritmo medido: movimiento 9,2, cambio de imagen cada 1,2 s, 0 % quieto, 9 cortes fuertes en 55 s (un poco sobre el tope de 8/min: son los cambios de decorado).",
+    "Defectos menores: en ~20,5 s un guardacostas entra caminando y queda cortado contra el borde izquierdo un instante; en 5-6 s las nubes de humo de los tripulantes que se esfuman son algo grandes; las velas de la goleta parecen rectangulares."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Un barco aparece encallado en la arena, con las velas puestas. Y no hay nadie a bordo.",
+    "Once tripulantes se esfumaron sin dejar nada. Y nadie sabe adónde.",
+    "Días antes, un hombre le gritó al guardafaro desde la cubierta, con un megáfono: habían perdido las anclas.",
+    "Pero algo no cuadraba. Ningún oficial hablaba, y la tripulación daba vueltas por la popa.",
+    "Los guardacostas suben a bordo y no hay nadie. Faltan los botes salvavidas, la bitácora y los instrumentos de navegación.",
+    "Pero ahí aparece lo más raro. En la cocina hay comida preparada, como si fueran a sentarse a comer.",
+    "Y de los once hombres, jamás se encontró ni rastro. Ni uno solo.",
+    "El gobierno de Estados Unidos investiga. ¿Piratas? ¿Un motín? ¿Un huracán? ¿Contrabandistas de alcohol?",
+    "Hasta aparece una botella cerca de la costa, con un mensaje que dice que los capturaron. Pero un pescador la había falsificado.",
+    "Nada se pudo probar. Y el caso se cerró sin una respuesta oficial.",
+    "Hoy, de aquel barco encallado solo queda una pregunta: ¿adónde fueron los once?"
+  ]
+}

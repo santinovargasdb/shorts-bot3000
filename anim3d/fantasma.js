@@ -19,9 +19,11 @@ const S = (o, s) => { o.visible = s > 0.01; o.scale.setScalar(Math.max(s, 0.001)
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0), hv = V(0, 0, 0);
 
 // ---------- tiempos (palabras) ----------
-const ejT = at('ejercito', 0), erT = at('eran', 4), gomaT = at('goma', 0);
-const tropT = at('tropas', c[1]), peroT = at('pero', c[1]), fanT = at('fantasma', c[1]);
-const milT = at('mil', c[2]), artT = at('artistas', c[2]), arqT = at('arquitectos', c[2]), disT = at('disenadores', c[2]);
+const ejT = at('ejercito', 0), erT = at('eran', 0), gomaT = at('goma', 0), tank0T = at('tanques', 0);
+const peroT = at('pero', c[1]), rarT = at('raro', c[1]), quiT = at('quienes', c[1]), armT = at('armaban', c[1]), fanT = at('fantasma', c[3]);
+const vozImpacto = at('y', c[9]);       // la voz de la frase 10 (impacto) arranca después de su silencio de ~0,45 s
+const G = c[2];                        // el campo del gancho dura las frases 1 y 2; la carpa arranca en la 3
+const milT = at('mil', c[2]), artT = at('artistas', c[2]), arqT = artT + 0.5, disT = artT + 0.9;      // (arquitectos/diseñadores ya no se dicen: tiempos de relleno para las poses)
 const pinT = at('pintor', c[3]), kelT = at('ellsworth', c[3]), elT = at('el', at('kelly', c[3])), blT = at('bill', c[3]);
 const misT = at('mision', c[4]), vieT = at('viera', c[4]), noT = at('no', at('donde', c[4])), casiT = at('casi', c[4]);
 const inflT = at('inflan', c[5]), tanqT = at('tanques', c[5]), canT = at('canones', c[5]), camT = at('camiones', c[5]), goma2T = at('goma', c[5]), lejT = at('desde', c[5]), verT = at('parecen', c[5]);
@@ -477,10 +479,10 @@ const above = v => () => tmp3.copy(v).setY(v.y + 0.25);
 // =====================================================================================
 // POSES
 // =====================================================================================
-const inField = t => t < c[1] || (t >= c[5] && t < c[6]) || (t >= c[8] && t < c[10]);
+const inField = t => t < G || (t >= c[5] && t < c[6]) || (t >= c[8] && t < c[10]);
 function poseField(t) {
   // ----- tanques -----
-  const gancho = t < c[1];
+  const gancho = t < G;
   const fT = [inflT + 0.1, inflT + 0.35, inflT + 0.6];
   tanks.forEach((tk, i) => {
     let f = gancho ? 1 : inflK(t, fT[i]);
@@ -489,15 +491,17 @@ function poseField(t) {
     tk.g.visible = inField(t);
   });
   // pinchazo del gancho: la goma se hunde y rebota
-  if (gancho && t > POKE + 0.15) { const u = t - POKE - 0.15, w = 0.12 * Math.exp(-4.5 * u) * Math.sin(19 * u); hero.body.scale.set(1 + w * 0.6, 1 - w, 1 + w * 0.3); } else hero.body.scale.set(1, 1, 1);
+  // (el 1º pinchazo ya viene en curso desde el cuadro 0: la goma tiembla de entrada)
+  let wob = 0; if (gancho) for (const p0 of [-0.3, POKE]) { const u = t - p0 - 0.15; if (u > 0) wob += 0.12 * Math.exp(-4.5 * u) * Math.sin(19 * u); }
+  hero.body.scale.set(1 + wob * 0.6, 1 - wob, 1 + wob * 0.3);
   // el levantamiento (frase 8 y 9)
   const lift = t >= c[8] ? back(lin(t, LIFT, LIFT + 0.6)) : 0;
   hero.g.position.y = 0.55 * lift + 0.05 * Math.sin(t * 5) * lift;
   hero.g.rotation.y = 0.12 * Math.sin((t - LIFT) * 1.6) * lift; hero.g.rotation.z = 0.03 * Math.sin(t * 3.3) * lift;
   if (lift > 0 && t < c[10]) { const w = 0.05 * Math.sin(t * 7); hero.body.scale.set(1 + w * 0.4, 1 - w, 1); }
   liftDust(t, LIFT + 0.1, hero.g.position.x - 1.3, -0.3, -1); liftDust(t, LIFT + 0.1, hero.g.position.x + 1.3, -0.3, 1);
-  inflate(cannon, t < c[1] ? 1 : t >= c[8] ? 1 : inflK(t, canT - 0.05), t, canT - 0.05); cannon.g.visible = inField(t);
-  inflate(truck, t < c[1] ? 1 : t >= c[8] ? 1 : inflK(t, camT - 0.05), t, camT - 0.05); truck.g.visible = inField(t);
+  inflate(cannon, t < G ? 1 : t >= c[8] ? 1 : inflK(t, canT - 0.05), t, canT - 0.05); cannon.g.visible = inField(t);
+  inflate(truck, t < G ? 1 : t >= c[8] ? 1 : inflK(t, camT - 0.05), t, camT - 0.05); truck.g.visible = inField(t);
   // el de verdad: está solo en la comparación del inflado
   real.g.visible = t >= c[5] && t < c[6];
   if (real.g.visible) { const x = lerp(FX - 7.5, FX - 2.6, Math.min(1, back(lin(t, c[5], c[5] + 1.2)) )); real.g.position.x = x; real.wheels.forEach(w => { w.rotation.z = -x / 0.17; }); real.g.position.y = 0.012 * Math.sin(t * 28) * (t < c[5] + 1.2 ? 1 : 0); real.tur.rotation.y = 0.2 * Math.sin(t * 0.8);
@@ -510,12 +514,13 @@ function poseField(t) {
   const L = [[FX - 0.25, 0.08], [FX - 0.25, -0.62], [FX + 2.85, 0.08], [FX + 2.85, -0.62]];
   P.forEach((p, i) => {
     let o = null;
-    if (t < c[1]) {
-      if (i === 0) { const pk = win(t, POKE - 0.35, POKE + 0.25, 0.15);
-        o = { x: FX - 0.5, z: 0.7, face: 0.55, squash: breathe(t), handR: V(FX + 0.1, 0.92, 0.2), wR: pk, look: t > POKE - 0.4 && t < POKE + 0.2 ? V(FX + 0.2, 0.9, 0.2) : V(FX - 0.4, 1.4, 7), y: hop(t, POKE + 0.25, 0.14),
+    if (t < G) {
+      if (i === 0) { const pk = Math.max(win(t, -0.8, 0.3, 0.15), win(t, POKE - 0.35, POKE + 0.25, 0.15));
+        const near = t < 0.3 || (t > POKE - 0.4 && t < POKE + 0.2);
+        o = { x: FX - 0.5, z: 0.7, face: 0.55, squash: breathe(t), handR: V(FX + 0.1, 0.92, 0.2), wR: pk, look: near ? V(FX + 0.2, 0.9, 0.2) : V(FX - 0.4, 1.4, 7), y: hop(t, POKE + 0.25, 0.14) + hop(t, 0.3, 0.1),
           handL: t > POKE + 0.3 ? V(FX - 0.95, 1.55, 0.9) : null, wL: back(lin(t, POKE + 0.3, POKE + 0.55)),
-          ...moodAt(t, [[0, 'neutral'], [POKE + 0.1, 'surprised'], [POKE + 0.55, 'happy']]) };
-      } else if (i === 2) o = { x: FX + 3.2, z: 0.5, face: -0.4, squash: breathe(t, 2), look: V(FX + 1.8, 1.2, 3), handR: V(FX + 3.4, 1.5 + 0.08 * Math.sin(t * 8), 0.6), wR: win(t, 1.0, 3.2, 0.2), mood: 'happy' };
+          ...moodAt(t, [[0, 'sly'], [0.6, 'neutral'], [POKE + 0.1, 'surprised'], [POKE + 0.55, 'happy']]) };
+      } else if (i === 2) o = { x: FX + 3.2, z: 0.5, face: -0.4, squash: breathe(t, 2), look: V(FX + 1.8, 1.2, 3), handR: V(FX + 3.4, 1.5 + 0.08 * Math.sin(t * 8), 0.6), wR: win(t, -1, G - 0.2, 0.2), mood: 'happy' };
     } else if (t >= c[5] && t < c[6]) {
       if (i === 0) { const ph = 0.5 + 0.5 * Math.sin(t * 9), hy = 0.85 - 0.3 * ph + 0.0;
         o = { x: FX - 0.85, z: 1.05, face: 1.1, crouch: 0.25 + 0.15 * ph, handL: V(FX - 0.5, hy, 1.0), handR: V(FX - 0.2, hy, 1.1), wL: 1, wR: 1, look: V(FX + 0.5, 0.8, 0.3), mood: 'effort' };
@@ -542,8 +547,8 @@ function poseField(t) {
   guard.root.visible = t >= c[8] && t < c[10];
   if (guard.root.visible) {
     const talking = t > losT - 0.1 && t < fueT + 0.5;
-    const o = { x: FX - 0.95, z: 1.6, face: lerp(-0.9, -0.45, prog(t, guaT, guaT + 0.3)), squash: breathe(t, 4), look: t < guaT ? V(FX - 2.3, 1.4, 2.4) : V(FX - 1.9, 1.4, 4.2),
-      handL: talking ? talk(t, FX - 0.95, 1.6, -1) : null, wL: talking ? 0.9 : 0, handR: t > fueT - 0.2 ? V(FX - 0.55, 1.25 + 0.08 * Math.sin(t * 10), 1.9) : null, wR: t > fueT - 0.2 ? back(lin(t, fueT - 0.2, fueT + 0.1)) : 0,
+    const o = { x: FX - 1.1, z: 1.6, face: lerp(-0.9, -0.45, prog(t, guaT, guaT + 0.3)), squash: breathe(t, 4), look: t < guaT ? V(FX - 2.3, 1.4, 2.4) : V(FX - 1.9, 1.4, 4.2),
+      handL: talking ? talk(t, FX - 1.1, 1.6, -1) : null, wL: talking ? 0.9 : 0, handR: t > fueT - 0.2 ? V(FX - 0.55, 1.25 + 0.08 * Math.sin(t * 10), 1.9) : null, wR: t > fueT - 0.2 ? back(lin(t, fueT - 0.2, fueT + 0.1)) : 0,
       y: hop(t, fueT, 0.12), ...moodAt(t, [[0, 'neutral'], [venT, 'worried'], [guaT, 'sly'], [fueT, 'happy']]) };
     if (t < bicT) { o.face = -1.1; o.look = V(FX - 3.5, 1.3, 2); }
     guard.pose(alive({ blink: blinkAt(t, 1.4), ...o }, t, 6)); guard.head.getWorldPosition(H.g);
@@ -568,13 +573,13 @@ function poseField(t) {
       squash: breathe(t, i) * settle(t, venT + 0.1 + i * 0.1, 0.12), y2: 0,
       ...moodAt(t, [[0, 'neutral'], [venT + 0.05, 'surprised'], [manT, 'surprised'], [fueT + 0.2, 'surprised'], [fueT + 0.7, 'worried']]) };
     o.y += hop(t, venT + 0.1 + i * 0.1, 0.16) + hop(t, fueT + 0.25 + i * 0.12, 0.12);
-    if (off > 0.5 && t > LIFT + 0.4 && t < c[9]) { o.handR = V(o.x + 0.05, 1.45, o.z + 0.3); o.wR = 0.9 * win(t, LIFT + 0.4, c[9], 0.2); }      // se agarran la cabeza
+    if (off > 0.5 && t > LIFT + 0.4 && t < vozImpacto) { o.handR = V(o.x + 0.05, 1.45, o.z + 0.3); o.wR = 0.9 * win(t, LIFT + 0.4, vozImpacto, 0.2); }      // se agarran la cabeza
     cv.pose(alive({ blink: blinkAt(t, 0.3 + i), ...o }, t, 8 + i * 2)); cv.head.getWorldPosition(H['c' + i]);
   });
 }
 
 function poseTent(t) {
-  const on = (t >= c[1] && t < c[4]) || (t >= c[7] && t < c[8]);
+  const on = (t >= G && t < c[4]) || (t >= c[7] && t < c[8]);
   for (const p of [kelly, blass, archi, radioOp]) p.root.visible = on;
   brush.visible = palette.visible = sketchbook.visible = pencil.visible = ruler.visible = mic.visible = on;
   if (!on) { radioWaves.forEach(m => { m.visible = false; }); return; }
@@ -673,7 +678,7 @@ function poseOffice(t) {
   if (!on) {
     pins.forEach(p => { p.visible = false; }); stamper.visible = false; stampMark.visible = false; pointer.visible = false; pageFly.visible = false;
     // fantasma del nombre, en la carpa
-    if (t >= c[1] && t < c[2]) poseGhost(ghost, t, CX + 1.6, 1.55 + 0.5 * back(lin(t, fanT - 0.15, fanT + 0.35)), -1.55, popIn(t, fanT - 0.15, c[2] + 0.2));
+    if (t >= fanT - 0.15 && t < c[4]) poseGhost(ghost, t, CX + 2.17, 1.55 + 0.5 * back(lin(t, fanT - 0.15, fanT + 0.35)), -1.25, popIn(t, fanT - 0.15, c[4] + 0.2));
     return;
   }
   pins.forEach((p, i) => { const t0 = c[10] + 0.3 + i * 0.075; S(p, back(lin(t, t0, t0 + 0.22))); });
@@ -708,21 +713,22 @@ function poseOffice(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [FX + 0.9, 2.3, 12.0], look: [FX + 0.9, 1.0, -1.2] },
-  { t: at('estados', 0), pos: [FX + 0.1, 1.9, 9.8], look: [FX + 0.1, 1.0, -0.8] },
-  { t: ejT, pos: [FX + 1.2, 1.6, 8.6], look: [FX + 1.2, 1.0, -0.6] },
-  { t: erT - 0.05, pos: [FX + 0.15, 1.45, 7.0], look: [FX + 0.15, 1.05, 0] },
-  { t: c[1], pos: [CX, 2.3, 9.0], look: [CX, 2.1, -1], cut: true },
-  { t: tropT, pos: [CX, 2.5, 6.6], look: [CX, 2.4, -2.4] },
-  { t: at('veintitres', c[1]), pos: [CX - 0.2, 2.2, 7.6], look: [CX - 0.2, 2.3, -2.4] },
-  { t: peroT, pos: [CX + 0.9, 1.9, 7.6], look: [CX + 0.9, 1.65, -0.5] },
-  { t: c[2], pos: [CX - 0.1, 1.8, 10.5], look: [CX - 0.1, 1.3, 0] },
-  { t: at('hombres', c[2]), pos: [CX + 0.3, 1.6, 8.0], look: [CX + 0.3, 1.3, 0] },
+  // campo (frases 1 y 2): cuadro 0 = el soldado pincha el tanque de goma, que tiembla; todo en el mismo lugar, sin cortes
+  { t: 0, pos: [FX + 0.4, 1.45, 7.6], look: [FX + 0.4, 1.0, -0.2] },
+  { t: ejT - 0.1, pos: [FX + 0.9, 1.7, 10.4], look: [FX + 0.9, 1.0, -0.8] },
+  { t: tank0T, pos: [FX + 1.6, 1.8, 11.6], look: [FX + 1.4, 0.9, -1.2], glide: true },
+  { t: erT - 0.1, pos: [FX + 0.1, 1.35, 7.0], look: [FX + 0.15, 0.95, 0] },
+  { t: c[1], pos: [FX + 3.0, 1.6, 8.2], look: [FX + 3.0, 1.1, 0.4] },
+  { t: rarT - 0.1, pos: [FX - 0.25, 1.5, 6.2], look: [FX - 0.25, 1.2, 0.7] },
+  { t: armT - 0.1, pos: [FX + 0.5, 1.9, 10.6], look: [FX + 0.5, 1.0, -0.8] },
+  // carpa
+  { t: c[2], pos: [CX - 0.6, 1.8, 11.4], look: [CX - 0.6, 1.3, 0], cut: true },
+  { t: milT - 0.1, pos: [CX - 0.6, 1.6, 10.0], look: [CX - 0.6, 1.3, 0] },
   { t: artT - 0.1, pos: [CX - 1.55, 1.5, 6.2], look: [CX - 1.55, 1.2, 0] },
-  { t: disT, pos: [CX + 0.55, 1.5, 6.2], look: [CX + 0.55, 1.2, 0], glide: true },
   { t: c[3], pos: [KX - 0.25, 1.5, 5.4], look: [KX - 0.3, 1.3, 0] },
   { t: pinT, pos: [KX - 0.25, 1.45, 4.3], look: [KX - 0.3, 1.3, 0] },
   { t: elT - 0.1, pos: [BX, 1.45, 4.3], look: [BX, 1.3, 0] },
+  { t: fanT - 0.4, pos: [CX + 1.5, 1.9, 7.4], look: [CX + 1.9, 1.8, -1.0] },
   { t: c[4], pos: [EX, 1.7, 6.6], look: [EX, 1.3, 0], cut: true },
   { t: vieT, pos: [EX, 1.5, 4.4], look: [EX, 1.4, 0] },
   { t: noT, pos: [EX, 1.48, 3.5], look: [EX, 1.42, 0] },
@@ -745,9 +751,9 @@ k.shots([
   { t: venT - 0.2, pos: [FX - 2.6, 1.6, 8.6], look: [FX - 2.6, 1.1, 1.5], glide: true },
   { t: cuaT, pos: [FX - 0.3, 1.9, 12.2], look: [FX - 0.3, 1.05, 0.3] },
   { t: tanq2T, pos: [FX + 1.3, 1.5, 10.6], look: [FX + 1.3, 1.15, -0.3] },
-  { t: c[9], pos: [FX - 2.0, 1.5, 9.8], look: [FX - 2.0, 1.3, 1.8] },
-  { t: losT - 0.1, pos: [FX - 1.0, 1.5, 5.1], look: [FX - 1.0, 1.42, 1.6] },
-  { t: fueT, pos: [FX - 2.4, 1.45, 6.9], look: [FX - 2.4, 1.3, 2.2] },
+  { t: c[9], pos: [FX - 1.9, 1.15, 11.6], look: [FX - 1.9, 0.95, 1.8] },
+  { t: losT - 0.1, pos: [FX - 1.5, 1.5, 7.4], look: [FX - 1.5, 1.4, 1.6] },
+  { t: fueT, pos: [FX - 2.25, 1.45, 7.3], look: [FX - 2.25, 1.3, 2.2] },
   { t: c[10], pos: [MX - 0.4, 2.0, 7.4], look: [MX - 0.4, 1.9, -1.5], cut: true },
   { t: euT - 0.1, pos: [MX - 0.3, 2.0, 6.5], look: [MX - 0.3, 1.95, -1.5] },
   { t: c[11], pos: [MX + 1.9, 1.6, 5.2], look: [MX + 1.9, 1.1, 0] },
@@ -757,18 +763,17 @@ k.shots([
 ], { move: 0.25, push: 0.075, sway: 0.016 });
 
 // ---------- carteles ----------
-tag({ text: '1944', big: true, off: BIG, from: 0.15, to: erT - 0.1 });
-tag({ text: '¡De goma!', big: true, off: BIG, from: gomaT - 0.05, to: c[1] });
-tag({ text: 'Nombre oficial', at: () => tmp3.set(CX, 3.65, -2.3), off: [0, -90], from: tropT + 0.3, to: peroT });
-tag({ text: 'Ejército Fantasma', big: true, off: [540, 170], from: fanT - 0.1, to: c[2] });
-tag({ text: '1.100 hombres', big: true, off: [540, 170], from: milT, to: artT - 0.15 });
+const tag0 = tag({ text: '1944', big: true, off: BIG, from: 0, to: erT - 0.1 }); tag0.from = -0.4;      // ya visible en el cuadro 0
+tag0.el.style.fontSize = '132px';
+tag({ text: '¡De goma!', big: true, off: BIG, from: gomaT - 0.05, to: c[1] }).el.style.fontSize = '112px';
+tag({ text: '¿Quién los armó?', big: true, off: BIG, from: quiT - 0.15, to: c[2] }).el.style.fontSize = '92px';
+tag({ text: 'Ejército Fantasma', big: true, off: [540, 170], from: fanT - 0.1, to: c[4] });
+tag({ text: '1.100 hombres', big: true, off: [540, 290], from: milT, to: artT - 0.15 }).el.style.fontSize = '92px';
 tag({ text: 'Artistas', at: above(H.k), off: [0, -230], from: artT, to: c[3] });
-tag({ text: 'Arquitectos', at: above(H.a), off: [0, -300], from: arqT, to: c[3] });
-tag({ text: 'Diseñadores', at: above(H.b), off: [0, -230], from: disT, to: c[3] });
 tag({ text: 'Ellsworth Kelly', at: above(H.k), off: [120, -300], from: kelT - 0.1, to: elT - 0.15 });
 tag({ text: 'Pintor', big: true, off: BIG, from: pinT, to: elT - 0.15 });
-tag({ text: 'Bill Blass', at: above(H.b), off: [-100, -300], from: blT - 0.1, to: c[4] });
-tag({ text: 'Modisto', big: true, off: BIG, from: elT + 0.1, to: c[4] });
+tag({ text: 'Bill Blass', at: above(H.b), off: [210, 80], from: blT - 0.1, to: fanT - 0.45 });
+tag({ text: 'Modisto', big: true, off: BIG, from: elT + 0.1, to: fanT - 0.45 });
 tag({ text: 'Misión: engañar', big: true, off: BIG, from: misT, to: noT - 0.1 });
 tag({ text: '¡Casi nada!', big: true, off: BIG, from: casiT - 0.1, to: c[5] });
 tag({ text: 'Tanques', at: () => tmp3.set(FX + 1.15, 1.6, -0.3), off: [0, -200], from: tanqT + 0.2, to: canT - 0.05 });
@@ -796,9 +801,10 @@ tag({ text: '1996', big: true, off: BIG, from: noveT - 0.05, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
-for (const hit of [gomaT, fanT, verT, kmT, LIFT + 0.1, noveT]) sfx(hit, 'riser_to', 0.9);
+for (const hit of [gomaT, fanT, verT, kmT, LIFT + 0.1, vozImpacto, noveT]) sfx(hit, 'riser_to', 0.9);
+sfx(vozImpacto, 'boom', 0.5);
 sfx(gomaT, 'boom', 0.4); sfx(fanT, 'boom', 0.4); sfx(verT, 'boom', 0.4); sfx(kmT, 'boom', 0.45); sfx(noveT, 'boom', 0.5);
-sfx(POKE + 0.15, 'pop', 0.8);
+sfx(POKE + 0.15, 'pop', 0.8); sfx(0.02, 'pop', 0.5);
 sfx(inflT + 0.1, 'hiss', 0.7); sfx(canT, 'hiss', 0.5);
 sfx(c[5], 'roll', 0.5); sfx(c[5] + 1.05, 'thud', 0.6);
 sfx(LIFT + 0.1, 'thud', 0.4);
@@ -813,7 +819,7 @@ k.follow(() => focus);
 k.run(t => {
   poseField(t); poseTent(t); poseHill(t); poseRoad(t); poseOffice(t);
   if (t >= c[8] && t < c[10]) poseField(t);           // los franceses miran al guardia ya ubicado
-  if (!(t >= asiT - 0.01 && t < oyeT - 0.15) && !(t < c[1] || (t >= c[5] && t < c[6]) || (t >= c[8] && t < c[10])) && t < c[10]) { P[2].root.visible = false; P[3].root.visible = false; }
+  if (!(t >= asiT - 0.01 && t < oyeT - 0.15) && !(t < G || (t >= c[5] && t < c[6]) || (t >= c[8] && t < c[10])) && t < c[10]) { P[2].root.visible = false; P[3].root.visible = false; }
   if (t < c[10] && !(t >= c[8])) guard.root.visible = false;
   if (t < c[10] && !inField(t)) P[1].root.visible = false;
   // bultos de los que cargan
@@ -836,10 +842,10 @@ k.run(t => {
   k.glyphAt(bang[0], H.c0, 0.38, 0.4, t >= c[8] ? popIn(t, venT + 0.1, manT + 0.3) + popIn(t, fueT + 0.25, c[10]) : 0, 0.1 * Math.sin(t * 7));
   k.glyphAt(bang[1], H.c1, -0.38, 0.4, t >= c[8] ? popIn(t, venT + 0.2, manT + 0.3) + popIn(t, fueT + 0.35, c[10]) : 0, -0.1 * Math.sin(t * 7));
   k.glyphAt(qm, H.e, 0.42, 0.45, t >= c[4] && t < c[5] ? popIn(t, casiT - 0.1, c[5]) : t >= c[6] && t < asiT ? popIn(t, escT, asiT) : 0, 0.12 * Math.sin(t * 6));
-  k.glyphAt(qm2, H.p3, 0.05, 0.62, 0);
+  k.glyphAt(qm2, H.p0, 0.42, 0.5, t >= c[1] && t < G ? popIn(t, quiT - 0.2, G) : 0, 0.12 * Math.sin(t * 6));
   sweat.forEach((m, i) => { const on = t > kmT + 0.3 && t < c[7], u = (t * 1.7 + i / 2) % 1, s = i ? 1 : -1; m.visible = on; if (!on) return; m.position.set(H.e.x + s * (0.3 + 0.25 * u), H.e.y + 0.22 + 0.3 * u - 0.6 * u * u, 0.25); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
   const riding = t > c[8] && t < bicT + 0.2;
   speed.forEach((m, i) => { m.visible = riding; if (!riding) return; m.position.set(bikes[0].g.position.x - 0.8 - 0.15 * ((i * 3) % 4) + 0.2 * Math.sin(t * 40 + i), 0.4 + i * 0.28, LANE[0]); m.material.opacity = 0.5 + 0.4 * Math.sin(t * 50 + i * 2); });
   // qué sigue la sombra
-  if (t < c[1] || (t >= c[5] && t < c[6]) || (t >= c[8] && t < c[10])) focus.set(FX, 1.4, 0); else if (t < c[4] || (t >= c[7] && t < c[8])) focus.set(CX, 1.4, 0); else if (t < c[10] && (t < asiT || t >= oyeT - 0.15)) focus.set(EX, 1.4, 0); else if (t < c[10]) focus.set(ht.position.x, 1.4, 0); else focus.set(MX + 1, 1.4, 0);
+  if (t < G || (t >= c[5] && t < c[6]) || (t >= c[8] && t < c[10])) focus.set(FX, 1.4, 0); else if (t < c[4] || (t >= c[7] && t < c[8])) focus.set(CX, 1.4, 0); else if (t < c[10] && (t < asiT || t >= oyeT - 0.15)) focus.set(EX, 1.4, 0); else if (t < c[10]) focus.set(ht.position.x, 1.4, 0); else focus.set(MX + 1, 1.4, 0);
 });

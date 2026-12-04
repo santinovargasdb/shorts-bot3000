@@ -20,10 +20,12 @@ const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide
 const sm = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
 
 // ---------- tiempos (todo cuelga de la voz) ----------
-const flotaT = at('flota'), siT = at('si', flotaT + 0.2), pecesT = at('peces');
-const sustT = at('sustancias', c[1]), solidT = at('solidas', c[1]), aprT = at('aprietan', c[1]), hundT = at('hunden', c[1]), liqT = at('liquido', c[1]);
-const aguaT = at('agua', c[2]), congT = at('congelarse', c[2]), molT = at('moleculas', c[2]), manoT = at('mano', c[2]), hexT = at('hexagonos', c[2]), huecT = at('huecos', c[2]);
-const ocupaT = at('ocupa', c[3]), nueveT = at('nueve', c[3]), lugarT = at('lugar', c[3]), flota2T = at('flota', c[3]);
+const flotaT = at('hielo'), siT = at('hiciera'), pecesT = at('peces');
+const rarT = at('raro', c[1]), alRevT = at('reves', c[1]);
+const solidT = at('solido', c[2]), hundT = at('hunde', c[2]), liqT = at('liquido', c[2]), sustT = c[2] + 0.1, aprT = solidT + 0.3;
+const aguaT = at('agua', c[2]), congT = at('congelarse', c[2]), hexT = at('hexagonos', c[2]), huecT = at('huecos', c[2]);
+const molT = congT + 0.05, manoT = hexT - 0.5;
+const asiT = at('asi', c[3]), ocupaT = at('ocupa', c[3]), nueveT = at('nueve', c[3]), lugarT = at('lugar', c[3]), flota2T = at('flota', c[3]);
 const pesT = at('pesada', c[4]), friaT = at('fria', c[4]), cuatroT = at('cuatro', c[4]), fondoT = at('fondo', c[4]);
 const lagosT = at('lagos', c[5]), arribaT = at('arriba', c[5]), tapaT = at('tapa', c[5]), aislaT = at('aisla', c[5]);
 const pecesT2 = at('peces', c[6]), tranqT = at('tranquilos', c[6]);
@@ -203,7 +205,7 @@ const steam = Array.from({ length: 5 }, () => { const m = new THREE.Mesh(new THR
 const glass = vessel(0.3, CT, -0.1, 0.15, 0.42, 0x5fb6e8, 0.3, 0.5);
 const WS = glass.userData.level;                              // nivel del agua del vaso
 const ice = [0, 1, 2].map(() => cube(0xbfeeff, 0.095, 0.016));
-const DROP = 0.32;
+const DROP = 0.1;
 // Vaso con "otra sustancia": el sólido se hunde
 const beak = vessel(1.0, CT, -0.1, 0.15, 0.42, 0xf0a63a, 0.3, 0.75);
 const BS = beak.userData.level;
@@ -417,16 +419,19 @@ const HOLE = () => tmpH.set(MX + HEX.x, LY + HEX.y, 0);
 const tmpH = V(0, 0, 0), tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), headG = V(0, 0, 0), headS = V(0, 0, 0);
 const PAIR = lat[latIdx['3,1']];
 k.shots([
-  { t: 0, pos: [0.15, 1.5, 4.4], look: [0.15, 1.32, 0] },
-  { t: flotaT + 0.25, pos: [0.1, 1.38, 2.7], look: [0.1, 1.28, 0] },
-  { t: siT, pos: [0.0, 1.62, 3.0], look: [0.0, 1.5, 0] },
+  { t: 0, pos: [0.0, 1.5, 3.0], look: [0.0, 1.38, 0] },
+  { t: 1.5, pos: [-0.05, 1.6, 4.0], look: [-0.05, 1.5, 0] },
+  { t: siT - 0.1, pos: [0.0, 1.7, 3.0], look: [0.0, 1.6, 0] },
   { t: pecesT - 0.15, pos: [1.7, 1.25, 2.5], look: [1.7, 1.15, 0] },
-  { t: c[1], pos: [0.75, 1.45, 5.6], look: [0.75, 1.3, 0] },
-  { t: solidT, pos: [0.9, 1.45, 3.5], look: [0.9, 1.35, 0] },
-  { t: hundT - 0.1, pos: [1.0, 1.18, 2.1], look: [1.0, 1.1, 0] },
-  { t: c[2], pos: [0.45, 1.45, 3.6], look: [0.45, 1.32, 0] },
+  { t: c[1], pos: [0.65, 1.42, 4.8], look: [0.65, 1.25, 0] },
+  { t: rarT + 0.5, pos: [0.9, 1.4, 3.1], look: [0.9, 1.3, 0] },
+  { t: alRevT - 0.1, pos: [0.6, 1.3, 3.3], look: [0.6, 1.62, 0] },
+  { t: c[2], pos: [0.9, 1.45, 3.6], look: [0.9, 1.35, 0] },
+  { t: solidT - 0.1, pos: [0.85, 1.3, 2.7], look: [0.85, 1.4, 0] },
+  { t: hundT - 0.1, pos: [0.8, 1.3, 3.0], look: [0.8, 1.5, 0] },
+  { t: aguaT - 0.1, pos: [0.45, 1.45, 3.6], look: [0.45, 1.32, 0] },
   { t: CUT1, pos: [MX, LY + 0.15, 10.8], look: [MX, LY + 0.15, 0], cut: true },
-  { t: molT, pos: [MX + 0.2, LY, 7.6], look: [MX + 0.2, LY, 0] },
+  { t: molT + 0.05, pos: [MX + 0.2, LY, 7.6], look: [MX + 0.2, LY, 0] },
   { t: manoT - 0.05, pos: [MX + PAIR.x + 0.3, LY + PAIR.y, 3.2], look: [MX + PAIR.x + 0.3, LY + PAIR.y, 0] },
   { t: hexT, pos: [MX, LY, 7.8], look: [MX, LY, 0] },
   { t: huecT - 0.05, pos: [MX + HEX.x, LY + HEX.y, 4.3], look: [MX + HEX.x, LY + HEX.y, 0] },
@@ -449,14 +454,14 @@ k.shots([
 
 // ---------- carteles ----------
 const glassTop = V(0.3, CT + 0.45, -0.1), beakTop = V(1.0, CT + 0.45, -0.1), bowlTop = V(BOWL.x, BOWL.y + 0.27, BOWL.z);
-tag({ text: 'El hielo flota', big: true, off: BIG, from: 0.1, to: siT });
+tag({ text: '¿Por qué flota?', big: true, off: BIG, from: 0, to: siT + 0.1 });
 tag({ text: '¿Sin peces?', big: true, off: BIG, from: pecesT, to: c[1] });
-tag({ text: 'Hielo', at: () => tmp2.copy(ice[0].position), off: [-230, -200], from: flotaT + 0.4, to: siT + 0.2 });
+tag({ text: 'Al revés', big: true, off: BIG, from: alRevT - 0.1, to: c[2] });
+tag({ text: 'Hielo', at: () => tmp2.copy(ice[0].position), off: [-230, -200], from: flotaT + 0.5, to: siT - 0.1 });
 tag({ text: 'Otras sustancias', at: () => beakTop, off: [170, 230], from: sustT, to: hundT });
-tag({ text: 'Sólido = se hunde', big: true, off: BIG, from: hundT, to: c[2] });
+tag({ text: 'Sólido = se hunde', big: true, off: BIG, from: hundT, to: aguaT - 0.1 });
 tag({ text: '¡El agua no!', big: true, off: BIG, from: aguaT - 0.1, to: CUT1 });
-tag({ text: 'Molécula de agua', at: () => molG.localToWorld(tmp2.set(mols[24].root.position.x, mols[24].root.position.y + 0.2, 0)), off: [-220, -230], from: molT, to: manoT - 0.1 });
-tag({ text: '¡Se toman de la mano!', big: true, off: BIG, from: manoT + 0.15, to: hexT });
+tag({ text: 'Molécula de agua', at: () => molG.localToWorld(tmp2.set(mols[24].root.position.x, mols[24].root.position.y + 0.2, 0)), off: [-220, -230], from: molT + 0.05, to: manoT - 0.05 });
 tag({ text: 'Hexágonos', big: true, off: BIG, from: hexT, to: huecT });
 tag({ text: 'Hueco', at: HOLE, off: [180, -330], from: huecT + 0.1, to: c[3] });
 tag({ text: '+9% de lugar', big: true, off: BIG, from: nueveT - 0.1, to: flota2T });
@@ -474,7 +479,7 @@ tag({ text: 'Casi nada sobrevive', big: true, off: BIG, from: casiT, to: END + 1
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.45); sfx(DROP + 0.25, 'splash', 0.6); sfx(aprT + 0.55, 'splash', 0.5); sfx(hundT + 0.45, 'thud', 0.6);
-for (const hit of [nueveT, hundeT + 0.2]) sfx(hit - 0.02, 'riser_to', 1);
+for (const hit of [asiT, hundeT + 0.2]) sfx(hit - 0.02, 'riser_to', 1);
 sfx(nueveT, 'boom', 0.45); sfx(hundeT + 0.2, 'boom', 0.4);
 sfx(molT + 0.25, 'hiss', 0.5);
 for (let i = 0; i < 5; i++) sfx(manoT + 0.05 + i * 0.09, 'tap', 0.45);
@@ -493,11 +498,11 @@ function poseGirl(t) {
       handR: hold > 0.01 ? V(0.27, H(1.25), -0.15) : V(0.12, H(0.95), -0.25), wR: Math.max(hold, 0.6 * (1 - hold)),
       handL: V(x - 0.04, H(1.12), GZ + 0.3), wL: think, tilt: 0.18 * think, y: GY + hop(t, flotaT + 0.1, 0.12),
       ...moodAt(t, [[0, 'happy'], [flotaT, 'surprised'], [siT, 'neutral'], [pecesT, 'worried']]) };
-  } else if (t < c[2]) {
+  } else if (t < aguaT - 0.1) {
     const x0 = -0.2, x1 = 0.62, w0 = c[1] + 0.05, w1 = c[1] + 0.85;
     if (t < w1 + 0.1) p = { ...go(t, w0, w1, x0, x1, 0.4), y: GY };
     else {
-      const holdUp = 1 - prog(t, aprT + 0.3, aprT + 0.5), pt = win(t, hundT, c[2] + 0.1, 0.2);
+      const holdUp = 1 - prog(t, aprT + 0.3, aprT + 0.5), pt = win(t, hundT, aguaT, 0.2);
       p = { x: x1, y: GY + hop(t, hundT + 0.45, 0.1), face: 0.2, look: t < hundT ? V(1.0, H(1.25), -0.1) : V(1.0, BS - 0.15, -0.1),
         handR: holdUp > 0.01 ? V(1.0, H(1.32), -0.12) : V(0.85, H(1.05), -0.2), wR: holdUp > 0.01 ? back(lin(t, w1, w1 + 0.3)) : pt,
         ...moodAt(t, [[0, 'neutral'], [solidT, 'effort'], [aprT + 0.35, 'neutral'], [hundT + 0.4, 'surprised']]) };
@@ -553,7 +558,7 @@ function poseKitchen(t) {
   steam.forEach((m, i) => { const u = (t * 0.55 + i / 5) % 1; m.position.set(KET.x + 0.32 + 0.25 * u + 0.05 * Math.sin(t * 3 + i), KET.y + 0.33 + 0.5 * u, KET.z); m.scale.setScalar(0.5 + 1.4 * u); m.material.opacity = 0.85 * (1 - u); });
   winFlakes.forEach(m => { const d = m.userData, u = (d.u + t * d.sp) % 1; m.position.set(WIN.x + d.x + 0.04 * Math.sin(t * 2 + d.x * 9), WIN.y + WIN.h * 0.45 - u * WIN.h * 0.9, -1.56); m.rotation.z = t * 0.8; });
   glyphAt(qMark, headG, 0.05, 0.55, popIn(t, siT + 0.1, pecesT - 0.1), 0.15 * Math.sin(t * 6));
-  glyphAt(bang, headG, 0.0, 0.6, popIn(t, aguaT - 0.1, CUT1) + popIn(t, hundT + 0.4, c[2] - 0.1), 0);
+  glyphAt(bang, headG, 0.0, 0.6, popIn(t, aguaT - 0.1, CUT1) + popIn(t, hundT + 0.4, aguaT - 0.15), 0);
   kSparks.forEach((m, i) => { const kk = popIn(t, flotaT + 0.3, siT + 0.3) * (0.6 + 0.4 * Math.sin(t * 9 + i * 2)); glyphAt(m, tmp2.set(0.3, WS + 0.04, -0.1), [-0.18, 0.2, 0.02][i], [0.08, 0.12, 0.2][i], Math.max(kk, 0), t + i); });
 }
 // datos del hielo que cae (fijos: los cuadros sueltos se dibujan sin los anteriores)

@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 18,
+  "titulo": "Los tiburones son más viejos que los árboles",
+  "resumen": "los tiburones existen desde antes que los árboles: unos sesenta millones de años de diferencia",
+  "pregunta": "¿Qué otro animal creés que es más viejo que los árboles?",
+  "fuente": "https://en.wikipedia.org/wiki/Shark ; https://en.wikipedia.org/wiki/Archaeopteris ; https://en.wikipedia.org/wiki/Gilboa_fossil_forest ; https://www.discoverwildlife.com/prehistoric-life/what-was-the-first-ever-shark ; https://scienceblog.com/d-sharks-have-existed-for-roughly-450-million-years-and-for-the-first-60-million-of-them-there-wasnt-a-single-tree-anywhere-on-the-planet-just-mosses-and-liverworts-a-few-centimetres-tall/ ; resumen de WebSearch con LiveScience (403 al abrirla) (leídas el 2-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Los TIBURONES son más viejos que los árboles… por unos 60 millones de años",
+    "resumen": "Las escamas fósiles más antiguas parecidas a las de un tiburón tienen unos 450 millones de años. Los primeros árboles y bosques aparecen hace unos 385-390 millones. O sea que los tiburones nadaban decenas de millones de años antes del primer bosque."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Los primeros tiburones se conocen casi solo por escamas fósiles (unos 450 millones de años, Ordovícico tardío): se discute si eran tiburones de verdad. Los tiburones reconocibles (Cladoselache, Doliodus) son del Devónico, unos 380-419 millones; con ese criterio la ventaja sobre los árboles casi desaparece.",
+    "Árboles: bosque de Gilboa unos 385 millones, hallazgo de Somerset unos 390. Dejé afuera 'sobrevivieron a las cinco extinciones masivas' (una sola fuente) y dije 'varias'.",
+    "Los tiburones modernos propiamente dichos son de hace unos 200 millones de años: el guion habla de los primeros tiburones, no de las especies actuales."
+  ],
+  "tonos": ["tension", "normal", "normal", "tension", "intriga", "impacto", "normal", "remate"],
+  "frases": [
+    "Los tiburones son más viejos que los árboles. Nadaban por los mares mucho antes de que existiera el primer bosque.",
+    "Y no por poco: la ventaja es enorme, y los árboles tardaron muchísimo en aparecer.",
+    "Hace unos cuatrocientos cincuenta millones de años, aparecen las primeras escamas fósiles parecidas a las de un tiburón.",
+    "Pero ahí viene lo raro: en tierra firme no hay nada alto, solo musgos y plantitas bajas.",
+    "Pasan decenas de millones de años sin un solo árbol. Recién hace unos trescientos ochenta y cinco millones, brotan los primeros bosques.",
+    "O sea que los tiburones ya llevaban unos sesenta millones de años nadando.",
+    "Y después sobrevivieron a varias extinciones masivas.",
+    "Así que los tiburones no vieron nacer al primer bosque: ya estaban ahí hace rato."
+  ]
+}

@@ -23,9 +23,10 @@
     "Visual: durante la dinamita el buscador del taladro queda de espaldas/perfil (es la acción); las plantas de banana son dibujo estilizado."
   ],
   "frases": [
-    "En los años treinta, en la selva de Costa Rica, unos trabajadores encuentran algo imposible: bolas de piedra casi perfectas.",
-    "Están abriendo el monte para plantar bananas, en el delta del Diquís. Y aparecen cientos.",
-    "Hay de pocos centímetros. Y la más grande mide más de dos metros y medio, y pesa unas dieciséis toneladas.",
+    "En la selva de Costa Rica, unos trabajadores encuentran algo imposible: una bola de piedra casi perfecta.",
+    "Y no es la única. Son cientos, y una pesa unas dieciséis toneladas.",
+    "Pero lo que algunos hacen con ellas, cuesta creerlo.",
+    "Están abriendo el monte para plantar bananas, en el delta del Diquís. La más grande mide más de dos metros y medio.",
     "Las hizo un pueblo que vivió ahí hace siglos, sin máquinas: golpeando la roca con otras piedras y puliéndola con arena.",
     "Pero los que las encuentran no piensan en historia. Piensan en oro.",
     "Corre el rumor de que adentro esconden un tesoro. Así que les hacen agujeros y las vuelan con dinamita.",
@@ -33,6 +34,20 @@
     "Otras terminan de adorno en jardines, y algunas partidas se rearman en el Museo Nacional.",
     "En dos mil catorce, la UNESCO las declara Patrimonio de la Humanidad.",
     "Se sabe que estaban en fila frente a las casas de los jefes. Pero ese pueblo no dejó escritos, ni leyendas.",
-    "Y para qué las hicieron, nadie lo sabe."
+    "Y para qué las hicieron así de redondas, nadie lo sabe."
+  ],
+  "tonos": [
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "normal",
+    "intriga",
+    "remate"
   ]
 }

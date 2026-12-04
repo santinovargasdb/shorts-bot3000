@@ -10,10 +10,13 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Rosetta_Stone ; https://es.wikipedia.org/wiki/Piedra_de_Rosetta ; https://en.wikipedia.org/wiki/Jean-François_Champollion ; https://www.nationalgeographic.com/history/history-magazine/article/hieroglyphics-were-a-mystery-until-he-solved-the-rosetta-stone ; https://www.universalis.fr/encyclopedie/jean-francois-champollion/ (leídas el 27-nov-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-2",
   "notas": [
+    "Arranque reescrito (3-dic): la voz ya no dice fecha, lugar ni nombres; 1799, Egipto y Rosetta van en carteles. 'Rompen una pared' sale de Wikipedia ('uncovered when demolishing a wall within the fort').",
     "El grito y el desmayo de Champollion van como 'según se cuenta': Universalis lo presenta como tradición ('la tradition veut').",
     "'Más de 1.400 años' es cálculo propio: última inscripción jeroglífica conocida del 394-396 d. C. hasta 1822.",
     "'La pieza más visitada' sale de Wikipedia en español (cita los registros del museo); no lo confirmé en la web del museo (403).",
@@ -21,17 +24,31 @@
     "Defecto menor: en el plano de la lupa (~25 s) el sabio mira la piedra y se le ve a medias."
   ],
   "frases": [
-    "En mil setecientos noventa y nueve, unos soldados de Napoleón encuentran una piedra. Y con ella, la llave de una escritura perdida.",
-    "Están en Egipto, reforzando un fuerte viejo cerca de la ciudad de Rosetta.",
-    "Y entre las paredes aparece una losa oscura, de casi ochocientos kilos.",
-    "Tiene el mismo texto grabado tres veces: arriba en jeroglíficos, al medio en demótico, y abajo en griego antiguo.",
-    "Nadie sabe leer jeroglíficos desde hace más de mil cuatrocientos años. Pero el griego sí se entiende.",
+    "Unos soldados rompen una pared, y aparece una losa oscura.",
+    "Está cubierta de signos que ya nadie sabía leer.",
+    "Pero el mismo texto está grabado tres veces.",
+    "Arriba, en jeroglíficos. Al medio, en demótico. Y abajo, en griego antiguo.",
+    "Hacía más de mil cuatrocientos años que nadie leía jeroglíficos. Pero el griego sí se entiende.",
     "Así que el griego sirve de llave para todo lo demás.",
-    "Pero los británicos derrotan a los franceses, y se llevan la piedra a Londres.",
+    "Pero entonces todo se complica: los británicos derrotan a los franceses, y se llevan la piedra a Londres.",
     "Durante veinte años, los sabios estudian copias y no logran descifrarla del todo.",
     "Hasta que el francés Jean-François Champollion descubre que muchos signos no son ideas: son sonidos.",
     "En mil ochocientos veintidós, por fin lee el nombre de un faraón: Ramsés.",
     "Según se cuenta, corre a ver a su hermano, grita: ¡Lo tengo!, y se desmaya.",
-    "Hoy sigue en el Museo Británico. Y es su pieza más visitada."
+    "Hoy, la losa que salió de esa pared es la pieza más visitada del Museo Británico."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "intriga",
+    "impacto",
+    "normal",
+    "tension",
+    "remate"
   ]
 }

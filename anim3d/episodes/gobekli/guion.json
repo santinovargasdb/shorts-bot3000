@@ -21,17 +21,18 @@
                   "Enterrado a propósito: NatGeo lo da como hecho (Schmidt), Wikipedia dice que hoy está refutado; el guion lo cuenta como discusión",
                   "Pilares \u0027de más de cinco metros\u0027: NatGeo dice los más altos ~5,5 m y ~16 t; los pesos varían mucho según la fuente (no se dicen en voz)"
               ],
+    "tonos":  ["tension", "intriga", "tension", "intriga", "normal", "tension", "impacto", "normal", "impacto", "intriga", "remate"],
     "frases":  [
-                   "En Turquía, bajo una colina, apareció un templo de piedra de más de once mil años. Y nadie sabe para qué lo hicieron.",
-                   "Por generaciones, los granjeros aran ese campo sin saber qué hay abajo.",
-                   "En mil novecientos ochenta y seis, uno encuentra piedras talladas. Pero en el museo le dicen que son simples piedras.",
+                   "Bajo una colina apareció un templo de piedra de más de once mil años. Y nadie sabe para qué lo hicieron.",
+                   "Y estaba a un paso: por generaciones, los granjeros aran encima sin saber qué hay abajo.",
+                   "Hasta que uno encuentra piedras talladas. Pero en el museo le dicen que son simples piedras.",
                    "En mil novecientos noventa y cuatro, el arqueólogo Klaus Schmidt se da cuenta de que es algo enorme.",
                    "Excavan, y aparecen círculos de pilares gigantes en forma de T.",
-                   "Están tallados con zorros, jabalíes, serpientes y buitres.",
+                   "Pero ahí aparece lo más raro: están tallados con zorros, jabalíes, serpientes y buitres.",
                    "Y lo increíble es la fecha: es seis mil años más viejo que Stonehenge, y siete mil más que las pirámides.",
                    "Es anterior a la escritura, a la rueda y hasta a la agricultura.",
                    "Lo levantaron cazadores-recolectores, con herramientas de piedra y sin ruedas.",
                    "Durante años se creyó que lo enterraron a propósito. Hoy muchos expertos lo dudan.",
-                   "Apenas se excavó una pequeña parte. ¿Templo, lugar de reunión, o algo más? Nadie lo sabe."
+                   "Apenas se excavó una pequeña parte. ¿Templo, lugar de reunión, o algo más? Nadie sabe para qué."
                ]
 }

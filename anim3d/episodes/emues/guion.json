@@ -1,0 +1,52 @@
+{
+  "canal": "historia",
+  "orden": 17,
+  "titulo": "La Guerra de los Emúes",
+  "resumen": "cómo el ejército australiano mandó ametralladoras contra los emúes en mil novecientos treinta y dos y no pudo con ellos",
+  "pregunta": "¿Vos le hubieras apostado al ejército?",
+  "publicar": {
+    "titulo": "Australia le declaró la GUERRA a unos pájaros… y perdió",
+    "resumen": "En 1932, soldados con ametralladoras salieron a cazar emús que arrasaban los cultivos en Australia Occidental. Según el informe oficial, gastaron casi 10.000 balas, y los pájaros siguieron ahí."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Emu_War ; https://www.nationalgeographic.com/history/article/australian-emu-war-history ; https://www.britannica.com/topic/Emu-War (solo vía buscador; la página no abrió) ; https://www.historyhit.com/the-great-emu-war/ (solo vía buscador) (leídas el 2-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Cifras de emúes: Wikipedia y National Geographic dicen unos 20.000; las bajas varían mucho según la fuente, por eso se usa solo el informe oficial del mayor (986 emúes, 9.860 balas).",
+    "Dejado afuera por dudoso: los 2.500 heridos que murieron después (cifra del propio mayor, muy discutida) y las bajas de la primera semana (de 50 a 500 según la fuente).",
+    "'Ganaron los emúes' es la lectura de la prensa de la época y de los historiadores; el ejército nunca lo reconoció.",
+    "Ritmo medido: movimiento 8,5 y cambio de plano cada 2,8 s (un poco bajo el objetivo 9 / 2,5). Defecto menor: en el seg 49 queda un camión parado de fondo."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Australia le declara la guerra a unos pájaros.",
+    "Pero los emúes son veinte mil, arrasan los cultivos, y nadie logra frenarlos.",
+    "Los granjeros piden ayuda. Y el ministro manda soldados con ametralladoras.",
+    "Al mando va el mayor Meredith, con dos ametralladoras Lewis y diez mil balas.",
+    "Empieza la operación en noviembre. Pero los emúes se dividen en grupos chicos, y corren más rápido que el camión.",
+    "Pero ahí aparece lo más raro. En una emboscada junto a un dique, la ametralladora se traba. Y la bandada se escapa.",
+    "A los pocos días, con la prensa criticando, el ministro retira a los soldados.",
+    "Pero la plaga sigue, así que los manda de nuevo.",
+    "El diez de diciembre llaman de vuelta al mayor. Según su informe oficial, cayeron novecientos ochenta y seis emúes, con casi diez mil balas.",
+    "Los soldados no sufren ni una baja. Pero los emúes siguen ahí.",
+    "Años después, el gobierno prefiere pagar recompensas y levantar cercas.",
+    "Así que, ¿quién ganó la guerra? Los pájaros."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "canal": "misterios",
+  "orden": 27,
+  "titulo": "La señal Wow!",
+  "resumen": "la señal de radio fortísima que un radiotelescopio de Ohio captó en mil novecientos setenta y siete y que nunca volvió a aparecer",
+  "pregunta": "¿Qué creés que fue?",
+  "fuente": "https://en.wikipedia.org/wiki/Wow!_signal ; https://www.space.com/space-exploration/search-for-life/on-this-day-in-space-aug-15-1977-mysterious-wow-signal-boosts-search-for-e-t ; resultados de búsqueda de NPR, National Geographic y Discover (leídos el 3-dic-2026)",
+  "rate": "+20%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un astrónomo escribió “Wow!” al ver una SEÑAL del espacio… y nunca volvió a aparecer",
+    "resumen": "El 15 de agosto de 1977, el radiotelescopio Big Ear (Ohio) captó una señal de radio fortísima de 72 segundos desde Sagitario. El astrónomo Jerry Ehman la marcó con un “Wow!” en rojo. Nunca se volvió a detectar y ninguna explicación está confirmada."
+  },
+  "lote": "lote-3",
+  "notas": [],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Un astrónomo mira una hoja impresa y escribe con tinta roja una sola palabra: ¡Wow!",
+    "Es que su radiotelescopio acaba de captar algo del espacio. Algo que nadie sabe explicar.",
+    "El aparato escuchaba el cielo, buscando vida inteligente. De pronto, una señal fortísima, desde la constelación de Sagitario.",
+    "Duró setenta y dos segundos. Todo el tiempo que podía mirar ese punto del cielo.",
+    "Nadie lo notó. Días después, el astrónomo vio en las hojas una fila de números y letras de intensidad enorme. La rodeó con un círculo.",
+    "Pero ahí empieza lo más raro.",
+    "Esa señal nunca se repitió. Ni una sola vez.",
+    "La buscaron durante décadas, con mejores telescopios. Y nada.",
+    "Llegaron las explicaciones. ¿Un cometa? Se descartó.",
+    "¿Una nube de hidrógeno? Idea reciente. ¿O interferencia? Ninguna se confirmó.",
+    "Por eso es famosa: hay quien se pregunta si alguien llamó desde otro mundo. Pero no hay pruebas.",
+    "Nadie sabe qué fue. Solo quedó una palabra en rojo: ¡Wow!"
+  ]
+}

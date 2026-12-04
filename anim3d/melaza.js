@@ -20,12 +20,12 @@ const MOL = 0x4f2409, MOL2 = 0x7a3c14, MOLHI = 0xb36a30;
 
 // ---------------- tiempos ----------------
 const T = {
-  dieci: at('diecinueve'), ola0: at('ola'), arrasa: at('arrasa'), boston: at('boston'), agua0: at('agua'), melaza0: at('melaza'),
-  puerto: at('puerto', c[1]), tanque: at('tanque', c[1]), quince: at('quince', c[1]), ocho1: at('ocho', c[1]), litros: at('litros', c[1]),
-  empresa: at('empresa', c[2]), alcohol: at('alcohol', c[2]), explos: at('explosivos', c[2]),
-  pierde: at('pierde', c[3]), primer: at('primer', c[3]), pintan: at('pintan', c[3]), marron3: at('marron', c[3]), disim: at('disimular', c[3]),
-  quince4: at('quince', c[4]), templ: at('templado', c[4]), medio: at('mediodia', c[4]), rev: at('revienta', c[4]),
-  ola5: at('ola', c[5]), ocho5: at('ocho', c[5]), cincu: at('cincuenta', c[5]),
+  ola0: at('ola'), arrasa: at('arrasa'), boston: at('boston'), agua0: at('agua'), melaza0: at('melaza'),
+  tanque: at('tanque', c[1]), quince: at('quince', c[1]), ruidos: at('ruidos', c[1]), llena: at('llenarse', c[1]),
+  empresa: at('empresa', c[2]), ignora: at('ignora', c[2]), senales: at('senales', c[2]),
+  ocho1: at('ocho', c[3]), litros: at('litros', c[3]), pierde: at('pierde', c[3]), primer: at('primer', c[3]), pintan: at('pintan', c[3]), marron3: at('marron', c[3]), disim: at('disimular', c[3]),
+  enero: at('enero', c[4]), templ: at('templado', c[4]), medio: at('mediodia', c[4]), rev: at('revienta', c[4]),
+  sale5: at('sale', c[5]), ola5: at('ola', c[5]), ocho5: at('ocho', c[5]), cincu: at('cincuenta', c[5]),
   tuerce: at('tuerce', c[6]), tren: at('tren', c[6]), arranca: at('arranca', c[6]), cimien: at('cimientos', c[6]),
   enfria: at('enfriarse', c[7]), espesa: at('espesa', c[7]), pega: at('pegamento', c[7]), atrapa: at('atrapa', c[7]), caball: at('caballos', c[7]),
   mueren: at('mueren', c[8]), veint: at('veintiuna', c[8]), ciento: at('ciento', c[8]), herid: at('heridas', c[8]),
@@ -33,7 +33,7 @@ const T = {
   bomber: at('bomberos', c[10]), mar: at('mar', c[10]), puerto10: at('puerto', c[10]), marron10: at('marron', c[10]), verano: at('verano', c[10]),
   decadas: at('decadas', c[11]), vecinos: at('vecinos', c[11]), calor: at('calor', c[11]), barrio: at('barrio', c[11]), huele: at('huele', c[11]), melaza11: at('melaza', c[11]),
 };
-const BURST_A = 0.15;                 // en el gancho el tanque revienta enseguida
+const BURST_A = -0.3;                 // en el gancho el tanque revienta enseguida
 const BURST_S = T.rev + 0.05;         // en la historia, cuando dice "revienta"
 
 // ---------------- utilidades ----------------
@@ -308,7 +308,7 @@ function poseStreet(st, t, { tb, paint, molOn, cleanTank, summer }) {
   st.house.position.set(st.HXp + 2.2 * hu, 0.3 + 0.5 * Math.sin(PI * Math.min(hu * 1.3, 1)) + 0.2 * hu, -3.4 + 0.3 * hu); st.house.rotation.set(0.04 * hu, 0.12 * hu, -0.2 * hu + 0.03 * Math.sin(t * 3) * hu);
   if (summer) { st.house.position.set(st.HXp, 0.3, -3.4); st.house.rotation.set(0, 0, 0); }
   // reloj y termómetro
-  const ck = prog(t, T.quince4, T.medio + 0.1);
+  const ck = prog(t, T.enero, T.medio + 0.1);
   st.hands[0].rotation.z = -(PI / 6) * (10 + 2 * ck); st.hands[1].rotation.z = -2 * PI * (0.25 + 0.75 * ck);
   if (summer) { st.hands[0].rotation.z = -PI / 6 * 4; st.hands[1].rotation.z = -PI; }
   st.mercury.scale.y = summer ? 0.85 : 0.12 + 0.45 * prog(t, T.templ - 0.3, T.templ + 0.7);
@@ -482,7 +482,7 @@ const head = { fleer: V(0, 0, 0), obrero: V(0, 0, 0), mujer: V(0, 0, 0), kid1: V
 const toCam = (v, y = 1.45) => V(v.x, y, 6);
 const sweatAt = (on, hp, t) => sweat.forEach((m, i) => { const u = (t * 1.7 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return; m.position.set(hp.x + s * (0.3 + 0.25 * u), hp.y + 0.22 + 0.3 * u - 0.6 * u * u, hp.z + 0.3); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
 const inHook = t => t < c[1], inSum = t => t >= c[11];
-const inStreetS = t => (t >= c[1] && t < c[2]) || (t >= c[3] && t < c[9]);
+const inStreetS = t => t >= c[1] && t < c[9];
 
 function poseHook(t) {
   poseStreet(SA, t, { tb: inSum(t) ? -99 : BURST_A, paint: () => 1, molOn: tt => tt < c[1], cleanTank: inSum(t), summer: inSum(t) });
@@ -519,13 +519,16 @@ function poseHook(t) {
 function poseStory(t) {
   poseStreet(SS, t, { tb: BURST_S, paint: tt => prog(tt, T.pintan, T.disim + 0.4), molOn: () => true, cleanTank: false, summer: false });
   head.tankTop.set(SS.TX, SS.H + 0.6, SS.TZ);
-  walkersS.forEach(w => { w.root.visible = (t >= T.quince - 0.1 && t < T.ocho1 - 0.1) || (t >= T.disim - 0.1 && t < c[4]) || (t >= T.rev - 0.3 && t < BURST_S - 0.05); });
-  // ---- f2: el obrero señala el tanque ----
-  if (t >= c[1] - 0.1 && t < c[2] + 0.1) {
-    const x = SX - 2.6, z = 1.0;
-    const p = { x, z, face: -0.3, squash: breathe(t), look: t < T.tanque ? V(x, 1.5, 6) : t < T.ocho1 ? V(x - 1.5, 3.4, 3.6) : V(x, 1.5, 6),
-      ...moodAt(t, [[0, 'happy'], [T.quince, 'surprised'], [T.ocho1 + 0.2, 'happy']]), y: hop(t, T.quince, 0.12) };
-    p.handR = V(x - 0.45, 1.9, z - 0.1); p.wR = win(t, T.tanque - 0.1, T.ocho1 + 0.2, 0.2); p.handL = talk(t, x, z, -1); p.wL = win(t, T.ocho1, c[2], 0.2) * 0.7;
+  walkersS.forEach(w => { w.root.visible = (t >= T.quince - 0.1 && t < c[2]) || (t >= T.disim - 0.1 && t < c[4]) || (t >= T.rev - 0.3 && t < BURST_S - 0.05); });
+  // ---- f2-f3 (frases 1 y 2): el obrero oye los ruidos del tanque; el jefe (poseCourt) no le hace caso ----
+  { const lis = win(t, T.ruidos - 0.1, c[2] - 0.05, 0.12);
+    SS.tank.rotation.z = t < BURST_S ? 0.014 * Math.sin(t * 38) * lis : 0; SS.tank.position.x = SS.TX + (t < BURST_S ? 0.03 * Math.sin(t * 31) * lis : 0); }
+  if (t >= c[1] - 0.1 && t < c[3] + 0.1) {
+    const x = SX - 2.6, z = 1.0, toB = prog(t, c[2] - 0.1, c[2] + 0.25);
+    const p = { x, z, face: lerp(-0.3, 0.3, toB), squash: breathe(t), look: t < T.ruidos - 0.1 ? V(x - 1.5, 3.4, 3.6) : t < c[2] ? V(x, 1.5, 6) : V(SX - 0.9, 1.5, 3.4),
+      ...moodAt(t, [[0, 'neutral'], [T.quince, 'surprised'], [T.ruidos, 'worried'], [T.empresa, 'worried']]), y: hop(t, T.quince, 0.12) };
+    p.handR = t < T.ruidos - 0.1 ? V(x - 0.45, 1.9, z - 0.1) : V(x + 0.25, 1.6, z + 0.25); p.wR = win(t, T.tanque - 0.1, c[2] - 0.05, 0.15);
+    p.handL = talk(t, x, z, -1); p.wL = win(t, T.quince, c[2], 0.2) * 0.7;
     P(obrero, p, t, 3); obrero.head.getWorldPosition(head.obrero);
   }
   // ---- f4: la pérdida, los chicos juntando melaza y el pintor ----
@@ -572,7 +575,7 @@ function poseStory(t) {
       P(tn, p, t, kk); tn.head.getWorldPosition(head[j ? 'mujer' : 'obrero']);
     });
     dustB(t, runT, SX - 1.3, 0.95, -1); dustC(t, runT + 0.2, SX - 0.15, 0.35, -1);
-  } else if (!(t >= c[1] - 0.1 && t < c[2] + 0.1)) hide(obrero, mujer);
+  } else if (!(t >= c[1] - 0.1 && t < c[3] + 0.1)) hide(obrero, mujer);
   if (!(t >= c[4] && t < c[7])) hide(mujer);
   // ---- f8-f9: atrapados en la melaza espesa; los bomberos llegan ----
   if (t >= c[7] - 0.05 && t < c[9]) {
@@ -598,7 +601,7 @@ function poseStory(t) {
 }
 
 function poseDistillery(t) {
-  const on = t >= c[2] - 0.1 && t < c[3] + 0.1;
+  const on = false;
   still.userData.fire.scale.y = 1 + 0.3 * Math.sin(t * 13);
   steam.forEach((m, i) => { const u = (t * 0.6 + i / 5) % 1; m.visible = on; m.position.set(DX - 0.3 + 0.1 * Math.sin(i * 2 + t), 2.4 + 1.4 * u, -1.5 + 0.1 * i); m.scale.setScalar(0.5 + 1.2 * u); m.material.opacity = 0.75 * (1 - u); });
   const du = (t * 1.5) % 1; dropA.visible = on; dropA.position.set(DX + 1.95, 0.6 - 0.0 * du, -0.85); dropA.position.set(DX - 0.3 + 2.3 - 0.02, 0.58 - 0.05 * du, -1.35); dropA.position.y = 0.58 - 0.0; dropA.position.set(DX + 2.03, 0.62 - 0.55 * du * du + 0.0, -1.35 + 0.0); dropA.position.x = DX - 0.3 + 2.15; dropA.position.y = 0.6 - 0.12 * du; dropA.position.z = -1.35;
@@ -637,6 +640,11 @@ function poseCourt(t) {
     if (t >= T.anos && t < T.respon - 0.4) { q.handL = V(jx + 0.6, 1.75 + 0.1 * Math.sin(t * 8), jz + 0.25); q.wL = 1; }
     P(judge, q, t, 13); judge.head.getWorldPosition(head.judge);
     judge.hand(1, tmp); gavel.visible = q.wR > 0.3; gavel.position.set(tmp.x, tmp.y - 0.12, tmp.z); gavel.rotation.set(0, 0, -1.2 * (1 - gk));
+  } else if (t >= c[2] - 0.1 && t < c[3] + 0.1) {
+    const sx = SX - 0.8, sz = 0.9;
+    const p = { x: sx, z: sz, face: -0.35, squash: breathe(t), look: t < T.ignora ? V(SX - 2.2, 1.5, 3.0) : toCam(V(sx, 0, 0)), ...moodAt(t, [[0, 'sly'], [T.ignora, 'angry'], [T.senales + 0.2, 'sly']]) };
+    p.handR = V(sx + 0.5, 1.4 + 0.12 * Math.sin(t * 11), sz + 0.3); p.wR = win(t, T.ignora - 0.2, c[3], 0.15); p.handL = talk(t, sx, sz, -1, 3); p.wL = 0.6;
+    P(boss, p, t, 12); boss.head.getWorldPosition(head.boss); hide(judge); gavel.visible = false;
   } else { hide(boss, judge); gavel.visible = false; }
   // globo con la bomba
   bubble.position.set(bx + 0.78, 2.5 + 0.04 * Math.sin(t * 3), bz + 0.2); S(bubble, on ? popIn(t, T.bomba - 0.1, T.pero9 + 0.1) : 0);
@@ -688,27 +696,31 @@ const HC = t => frontX(SA, t) + 1.45;               // centro entre la cresta de
 const SC = t => frontX(SS, t) + 2.0;
 k.shots([
   // gancho (calle x = 0): el tanque revienta y la ola persigue al hombre
-  { t: 0, pos: [AX - 2.2, 2.7, 13.5], look: [AX - 3.4, 2.7, -2] },
-  { t: T.ola0 - 0.2, pos: [HC(T.ola0), 1.9, 11.0], look: [HC(T.ola0), 1.6, -0.5] },
-  { t: T.boston - 0.15, pos: [HC(T.boston), 1.9, 10.5], look: [HC(T.boston), 1.6, -0.5], glide: true },
-  { t: T.agua0 - 0.1, pos: [HC(T.agua0 + 0.3) + 0.4, 1.8, 7.6], look: [HC(T.agua0 + 0.3) + 0.4, 1.5, 0.3], glide: true },
-  { t: T.melaza0 - 0.12, pos: [HC(T.melaza0) + 0.55, 1.8, 7.6], look: [HC(T.melaza0) + 0.55, 1.5, 0.3], glide: true },
-  { t: T.melaza0 - 0.05, pos: [HC(T.melaza0 + 0.4) + 0.3, 2.2, 10.5], look: [HC(T.melaza0 + 0.4) + 0.3, 1.8, -0.5] },
-  // el tanque (calle x = 200)
-  { t: c[1], pos: [ST - 3.0, 1.6, 6.6], look: [ST - 3.2, 1.65, -1.5], cut: true },
-  { t: T.quince - 0.1, pos: [ST - 3.4, 3.0, 13.5], look: [ST - 4.0, 3.3, -3] },
-  { t: T.ocho1 - 0.1, pos: [ST - 3.6, 1.0, 5.5], look: [ST - 4.6, 3.6, -2.5] },
-  // destilería
-  { t: c[2], pos: [DX + 0.05, 1.6, 8.6], look: [DX + 0.0, 1.25, -1], cut: true },
-  { t: T.alcohol - 0.1, pos: [DX + 1.25, 1.35, 4.6], look: [DX + 1.3, 1.1, -1] },
-  { t: T.explos - 0.15, pos: [DX + 2.85, 1.5, 4.8], look: [DX + 2.85, 1.1, -1] },
+  { t: 0, pos: [AX + 0.2, 1.7, 12.5], look: [AX - 1.4, 2.6, -1.5] },
+  { t: T.arrasa + 0.1, pos: [HC(T.arrasa + 0.1) + 0.9, 2.0, 9.0], look: [HC(T.arrasa + 0.1) + 0.6, 1.6, -0.5] },
+  { t: 1.35, glide: true, pos: [HC(1.35) + 0.9, 2.0, 9.0], look: [HC(1.35) + 0.6, 1.6, -0.5] },
+  { t: T.boston - 0.05, pos: [HC(T.boston - 0.05) + 0.6, 1.7, 5.8], look: [HC(T.boston - 0.05) + 0.7, 1.5, 0.3] },
+  { t: 2.2, glide: true, pos: [HC(2.2) + 0.6, 1.7, 5.8], look: [HC(2.2) + 0.7, 1.5, 0.3] },
+  { t: 2.75, glide: true, pos: [HC(2.75) + 0.6, 1.7, 5.8], look: [HC(2.75) + 0.7, 1.5, 0.3] },
+  { t: T.agua0 - 0.1, pos: [HC(T.agua0 - 0.1) + 1.2, 4.2, 12], look: [HC(T.agua0 - 0.1) + 0.8, 1.2, -0.5] },
+  { t: 3.4, glide: true, pos: [HC(3.4) + 1.2, 4.2, 12], look: [HC(3.4) + 0.8, 1.2, -0.5] },
+  { t: T.melaza0 - 0.1, pos: [frontX(SA, T.melaza0 - 0.1) + 3.6, 1.2, 9.0], look: [frontX(SA, T.melaza0 - 0.1) + 2.4, 2.2, 0.5] },
+  { t: c[1] - 0.15, glide: true, pos: [frontX(SA, c[1]) + 3.6, 1.2, 9.0], look: [frontX(SA, c[1]) + 2.4, 2.2, 0.5] },
+  // el tanque (calle x = 200): ruidos raros, la empresa no hace caso
+  { t: c[1], pos: [ST - 3.2, 3.2, 14.0], look: [ST - 4.0, 3.2, -3], cut: true },
+  { t: T.quince - 0.15, pos: [ST - 3.6, 1.0, 5.5], look: [ST - 4.6, 3.6, -2.5] },
+  { t: T.ruidos - 0.15, pos: [ST - 2.5, 1.5, 4.2], look: [ST - 2.6, 1.6, 1.0] },
+  { t: c[2], pos: [ST - 1.7, 1.7, 8.2], look: [ST - 1.7, 1.5, 0.8] },
+  { t: T.ignora - 0.1, pos: [ST - 0.8, 1.6, 4.2], look: [ST - 0.8, 1.55, 0.9] },
   // la pérdida y la pintura
-  { t: c[3], pos: [TXs + 1.0, 1.25, 6.0], look: [TXs + 0.9, 1.15, -1.8], cut: true },
+  { t: c[3], pos: [TXs + 0.4, 3.0, 13.5], look: [TXs - 0.2, 3.3, -3] },
+  { t: T.litros - 0.15, pos: [TXs - 0.6, 0.9, 6.5], look: [TXs - 0.8, 3.8, -2.5] },
+  { t: T.pierde - 0.1, pos: [TXs + 1.25, 1.3, 7.2], look: [TXs + 1.2, 1.15, -1.8] },
   { t: T.primer + 0.1, pos: [TXs + 1.22, 1.0, 4.9], look: [TXs + 1.22, 0.7, -0.4] },
   { t: T.pintan - 0.1, pos: [TXs - 1.2, 1.9, 4.2], look: [TXs - 1.5, 1.8, -1.6] },
   { t: T.disim - 0.1, pos: [TXs + 0.6, 3.0, 13], look: [TXs + 0.2, 3.2, -2.5] },
   // el día templado y el reventón
-  { t: c[4], pos: [ST - 0.7, 1.65, 5.4], look: [ST - 0.7, 1.45, -0.5], cut: true },
+  { t: c[4], pos: [ST - 0.7, 1.7, 7.4], look: [ST - 0.7, 1.45, -0.5], cut: true },
   { t: T.templ - 0.1, pos: [ST + 3.0, 1.4, 0.6], look: [ST + 3.0, 1.4, -2.6] },
   { t: T.medio - 0.15, pos: [ST + 3.0, 2.35, 0.8], look: [ST + 3.0, 2.4, -2.7] },
   { t: T.rev - 0.3, pos: [ST - 3.0, 3.0, 13.5], look: [ST - 4.2, 3.0, -2.5] },
@@ -747,20 +759,19 @@ k.shots([
 
 // ---------------- carteles ----------------
 const TOPV = () => tmp3.copy(head.tankTop);
-tag({ text: 'Boston, 1919', big: true, off: BIG, from: 0.15, to: T.agua0 - 0.1 });
+tag({ text: 'Boston, 1919', big: true, off: BIG, from: -0.3, to: T.agua0 - 0.1 });
 tag({ text: '¿Agua?', big: true, off: BIG, from: T.agua0, to: T.melaza0 - 0.05 });
 tag({ text: '¡MELAZA!', big: true, off: BIG, from: T.melaza0, to: c[1] });
-tag({ text: 'Puerto de Boston', big: true, off: BIG, from: c[1] + 0.15, to: T.quince - 0.1 });
-tag({ text: '15 metros', big: true, off: BIG, from: T.quince, to: T.ocho1 - 0.1 });
-tag({ text: '8,7 millones', big: true, off: [540, 330], from: T.ocho1, to: c[2] });
-tag({ text: 'de litros', big: true, off: [540, 425], from: T.litros - 0.1, to: c[2] });
-tag({ text: "Melaza → alcohol", big: true, off: [540, 250], from: c[2] + 0.2, to: T.alcohol - 0.15 });
-tag({ text: 'Alcohol industrial', big: true, off: BIG, from: T.alcohol, to: T.explos - 0.1 });
-tag({ text: '→ explosivos', big: true, off: BIG, from: T.explos, to: c[3] });
+tag({ text: 'Puerto de Boston', big: true, off: BIG, from: c[1] + 0.15, to: T.quince - 0.05 });
+tag({ text: '15 metros', big: true, off: BIG, from: T.quince, to: T.ruidos - 0.1 });
+tag({ text: '¡Ruidos raros!', big: true, off: BIG, from: T.ruidos, to: c[2] - 0.05 });
+tag({ text: 'Ni caso', big: true, off: BIG, from: T.empresa, to: c[3] - 0.05 });
+tag({ text: '8,7 millones', big: true, off: [540, 330], from: T.ocho1, to: T.pierde - 0.1 });
+tag({ text: 'de litros', big: true, off: [540, 425], from: T.litros - 0.1, to: T.pierde - 0.1 });
 tag({ text: 'Pierde melaza', big: true, off: BIG, from: T.pierde, to: T.pintan - 0.15 });
 tag({ text: 'Pintado de marrón', big: true, off: BIG, from: T.pintan, to: c[4] });
-tag({ text: '15 de enero', big: true, off: BIG, from: c[4] + 0.1, to: T.templ - 0.1 });
-tag({ text: '¡Día templado!', big: true, off: BIG, from: T.templ, to: T.medio - 0.15 });
+tag({ text: '¡Día templado!', big: true, off: BIG, from: c[4] + 0.1, to: T.enero - 0.05 });
+tag({ text: '15 de enero', big: true, off: BIG, from: T.enero, to: T.medio - 0.15 });
 tag({ text: 'Mediodía', big: true, off: BIG, from: T.medio, to: T.rev - 0.25 });
 tag({ text: '¡CRACK!', big: true, off: BIG, from: T.rev, to: c[5] - 0.05 });
 tag({ text: 'Ola de ~8 metros', big: true, off: BIG, from: T.ocho5 - 0.05, to: T.cincu - 0.1 });
@@ -786,24 +797,23 @@ tag({ text: '¡Huele a melaza!', big: true, off: BIG, from: T.huele, to: END + 1
 // ---------------- sonidos ----------------
 sfx(BURST_A, 'boom', 0.55); sfx(BURST_A + 0.1, 'clang', 0.5);
 sfx(T.melaza0 - 0.05, 'riser_to', 1); sfx(T.melaza0, 'splash', 0.6);
-sfx(T.quince, 'riser_to', 1); sfx(T.quince, 'boom', 0.4);
-sfx(T.explos, 'boom', 0.5);
+sfx(T.quince, 'boom', 0.4); sfx(T.ruidos, 'clang', 0.35);
 sfx(T.pierde + 0.2, 'tap', 0.6);
-sfx(T.rev - 0.1, 'riser_to', 1); sfx(BURST_S, 'boom', 0.6); sfx(BURST_S + 0.05, 'clang', 0.6);
+sfx(BURST_S, 'boom', 0.6); sfx(T.sale5, 'riser_to', 1); sfx(BURST_S + 0.05, 'clang', 0.6);
 sfx(T.ola5, 'splash', 0.6);
 sfx(T.tuerce, 'clang', 0.55); sfx(T.arranca + 0.1, 'thud', 0.6);
-sfx(T.veint, 'thud', 0.45);
+sfx(T.mueren, 'riser_to', 1); sfx(T.veint, 'thud', 0.45);
 sfx(T.respon - 0.08, 'thud', 0.8);
 sfx(T.seis, 'riser_to', 1); sfx(T.seis, 'boom', 0.4);
 sfx(T.mar - 0.1, 'splash', 0.5);
 sfx(T.huele, 'riser_to', 1); sfx(T.huele, 'boom', 0.45);
 
 // ---------------- cuadro ----------------
-k.follow(t => t < c[1] ? head.fleer : t < c[2] ? head.obrero : t < c[3] ? head.destil : t < c[4] ? head.painter : t < c[7] ? head.obrero : t < c[9] ? head.stuck : t < c[10] ? head.boss : t < c[11] ? head.fire2 : head.vecino);
+k.follow(t => t < c[1] ? head.fleer : t < c[3] ? head.obrero : t < c[4] ? head.painter : t < c[7] ? head.obrero : t < c[9] ? head.stuck : t < c[10] ? head.boss : t < c[11] ? head.fire2 : head.vecino);
 k.run(t => {
   poseHook(t); poseStory(t); poseDistillery(t); poseCourt(t); poseHarbor(t);
   // signos
-  k.glyphAt(bang, t < c[3] ? head.obrero : head.obrero, 0, 0.62, popIn(t, T.quince, T.ocho1) + popIn(t, BURST_S + 0.05, BURST_S + 0.9), 0.1 * Math.sin(t * 9));
+  k.glyphAt(bang, t < c[3] ? head.obrero : head.obrero, 0, 0.62, popIn(t, T.ruidos, c[2]) + popIn(t, BURST_S + 0.05, BURST_S + 0.9), 0.1 * Math.sin(t * 9));
   k.glyphAt(bang2, t < c[9] ? head.stuck : head.boss, 0, 0.62, popIn(t, T.respon + 0.05, T.seis), 0.1 * Math.sin(t * 9));
   k.glyphAt(qm, head.vecino, 0.05, 0.62, popIn(t, T.barrio, T.huele), 0.15 * Math.sin(t * 5));
   sweatAt((t > T.atrapa && t < c[9]) || (t > T.respon + 0.2 && t < c[10]), t < c[9] ? head.stuck : head.boss, t);

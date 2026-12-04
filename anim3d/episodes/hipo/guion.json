@@ -1,0 +1,35 @@
+{
+  "canal": "faceless",
+  "orden": 26,
+  "titulo": "El hipo: para qué sirve",
+  "resumen": "qué pasa adentro del pecho cuando da hipo, qué lo dispara, para qué sirve nadie sabe, y el granjero que lo tuvo sesenta y ocho años",
+  "pregunta": "¿Cuál es tu remedio para el hipo?",
+  "fuente": "https://en.wikipedia.org/wiki/Hiccup ; https://es.wikipedia.org/wiki/Hipo ; https://en.wikipedia.org/wiki/Charles_Osborne_(farmer) ; https://www.guinnessworldrecords.com/world-records/67619-longest-attack-of-hiccups ; https://www.nhs.uk/conditions/hiccups/ (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Nadie sabe para qué sirve el HIPO… y un hombre lo tuvo 68 años",
+    "resumen": "El hipo es un espasmo del diafragma seguido del cierre brusco de la glotis. Los científicos no saben para qué sirve: hay hipótesis, ninguna comprobada. Charles Osborne lo tuvo de 1922 a 1990."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Hipótesis marcadas como tales: reflejo heredado de anfibios y reflejo de la lactancia (Wikipedia en inglés las llama hipótesis; ninguna está comprobada).",
+    "Osborne: Guinness dice que empezó en 1922 pesando un cerdo; Wikipedia, que preparaba uno para faenar. En el guion digo solo 'un granjero y un cerdo'. El total de hipos (430 millones) es estimado: no lo uso.",
+    "Dejé afuera 'cambios de temperatura' como disparador: las fuentes leídas (Wikipedia, NHS) no lo confirman como causa."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "intriga", "tension", "impacto", "normal", "remate"],
+  "frases": [
+    "Todos tuvimos hipo, y nadie sabe para qué sirve.",
+    "Y a un hombre no se le pasó durante sesenta y ocho años.",
+    "Adentro del pecho, el diafragma, un músculo bajo los pulmones, se contrae de golpe.",
+    "Y la glotis se cierra al instante: el aire frena en seco y suena hic.",
+    "Lo dispara algo simple: comer rápido, una gaseosa o reírse a carcajadas.",
+    "Pero eso no es lo más raro: ni se sabe para qué existe.",
+    "Hay hipótesis: un reflejo heredado de anfibios, o algo de la lactancia. Ninguna comprobada.",
+    "Todo empezó con un granjero y un cerdo: un hipo que no paró.",
+    "Hasta que una mañana, sin explicación, se le fue.",
+    "Los remedios caseros ayudan a algunos, pero sin pruebas.",
+    "Así que todos tenemos hipo, y nadie sabe para qué."
+  ]
+}

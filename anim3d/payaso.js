@@ -17,8 +17,8 @@ const ORANGE = 0xff7a1a;
 
 // ---------- tiempos ----------
 const machosT = at('machos'), unoT = at('uno'), hembraT = at('hembra');
-const anemT = at('anemona', c[1]), picaT = at('pica', c[1]), peroT = at('pero', c[1]), mucT = at('mucosa', c[1]);
-const grupoT = at('grupo', c[2]), tamT = at('tamano', c[2]), mandaT = at('manda', c[2]);
+const anemT = at('anemona', c[1]), picaT = at('pica', c[1]), peroT = at('pero', c[1]), mucT = at('ellos', c[1]);
+const grupoT = at('adentro', c[2]), tamT = at('tamano', c[2]), mandaT = at('manda', c[2]);
 const jefaT = at('hembra', c[3]), jefa2T = at('jefa', c[3]), segT = at('segundo', c[3]), machoT = at('macho', c[3]), parejaT = at('pareja', c[3]);
 const chicosT = at('chicos', c[4]), crecenT = at('crecen', c[4]), echenT = at('para', c[4]);
 const desT = at('desaparece', c[5]), convT = at('convierte', c[5]);
@@ -376,7 +376,7 @@ function poseReef(t) {
       // "pica": todos se sorprenden; "a ellos no": se meten entre los tentáculos
       if (t > picaT && t < peroT) { mood = 'surprised'; }
       const dive = smooth(lin(t, peroT - 0.05 + i * 0.08, peroT + 0.55 + i * 0.08));
-      if (id === 'F') { x = lerp(x, A0.x - 0.15, dive); y = lerp(y, 1.2, dive); z = lerp(z, 1.15, dive); }
+      if (id === 'F') { x = lerp(x, A0.x + 0.05, dive); y = lerp(y, 1.5, dive); z = lerp(z, 0.95, dive); }
       else y -= 0.18 * dive;
       if (dive > 0.05) { swim = 0.35 + 0.6 * win(t, peroT, mucT, 0.2); if (t > peroT + 0.3) mood = 'happy'; }
       if (id === 'F') muc = smooth(lin(t, mucT - 0.15, mucT + 0.3));
@@ -509,48 +509,51 @@ function poseLife(t) {
 // ---------- cámara ----------
 const L1 = LED[0], L2 = LED[1];
 k.shots([
-  { t: 0, pos: [-0.35, 1.75, 9.8], look: [-0.35, 1.4, 0] },
+  { t: 0, pos: [R1.F[0] + 0.3, 1.9, 3.7], look: [R1.F[0] + 0.1, 1.9, 0.9] },
   { t: machosT - 0.25, pos: [A0.x - 0.15, 1.55, 5.6], look: [A0.x - 0.15, 1.35, 0] },
-  { t: unoT - 0.1, pos: [R1.F[0], R1.F[1], 3.3], look: [R1.F[0], R1.F[1] - 0.05, 0.9] },
+  { t: unoT - 0.2, pos: [R1.F[0] - 0.4, 0.6, 3.4], look: [R1.F[0] - 0.1, 1.95, 0.9] },
+  { t: hembraT - 0.12, pos: [R1.F[0] + 0.1, 2.1, 3.7], look: [R1.F[0] + 0.05, 2.05, 0.9] },
   { t: c[1], pos: [A0.x + 0.1, 1.95, 5.2], look: [A0.x + 0.1, 1.45, 0] },
   { t: anemT - 0.05, pos: [A0.x + 0.75, 1.2, 3.9], look: [A0.x + 0.75, 0.95, 0.5] },
   { t: picaT - 0.15, pos: [A0.x + 1.1, 1.3, 4.3], look: [A0.x + 1.1, 1.1, 1.0] },
   { t: peroT - 0.1, pos: [A0.x, 1.5, 5.0], look: [A0.x, 1.15, 0.5] },
-  { t: mucT - 0.3, pos: [A0.x - 0.05, 1.5, 4.1], look: [A0.x - 0.05, 1.3, 1.15] },
+  { t: mucT - 0.05, pos: [A0.x - 0.05, 1.5, 4.1], look: [A0.x - 0.05, 1.3, 1.15] },
   { t: c[2], pos: [TX, 2.25, 7.7], look: [TX, 2.25, 0], cut: true },
   { t: tamT - 0.15, pos: [TX + 0.05, 2.25, 6.4], look: [TX + 0.05, 2.2, 0] },
   { t: jefaT - 0.2, pos: [L1.x + 0.1, 3.3, 2.9], look: [L1.x + 0.1, 3.2, 0] },
-  { t: segT - 0.1, pos: [TX + 0.05, 2.95, 3.9], look: [TX + 0.05, 2.85, 0] },
-  { t: c[4], pos: [TX, 1.3, 3.9], look: [TX, 1.25, 0] },
-  { t: crecenT, pos: [TX - 0.1, 1.85, 3.4], look: [TX - 0.1, 1.8, 0] },
+  { t: segT - 0.1, pos: [TX + 0.05, 2.9, 5.2], look: [TX + 0.05, 2.8, 0] },
+  { t: c[4], pos: [TX, 1.5, 5.4], look: [TX, 1.45, 0] },
+  { t: crecenT, pos: [TX - 0.1, 2.5, 6.6], look: [TX - 0.1, 2.45, 0] },
   { t: echenT - 0.1, pos: [TX, 2.05, 5.4], look: [TX, 2.0, 0] },
   { t: c[5], pos: [TX, 2.5, 6.0], look: [TX, 2.55, 0] },
   { t: convT - 0.15, pos: [TX - 0.05, 2.85, 3.2], look: [TX - 0.05, 2.8, 0] },
   { t: hembra2T + 0.35, pos: [L1.x + 0.1, 3.3, 2.7], look: [L1.x + 0.1, 3.25, 0] },
+  { t: c[5] + 1.1, pos: [L1.x + 0.2, 3.7, 3.6], look: [L1.x, 3.9, 0] },
   { t: c[6], pos: [TX, 1.85, 3.7], look: [TX, 1.8, 0] },
   { t: subeT, pos: [TX + 0.05, 1.85, 3.7], look: [TX + 0.05, 1.8, 0] },
   { t: nuevoT - 0.4, pos: [L2.x - 0.1, 2.5, 3.0], look: [L2.x - 0.1, 2.45, 0], glide: true },
   { t: nuevoT + 0.15, pos: [TX, 2.0, 6.6], look: [TX, 1.95, 0] },
   { t: c[7], pos: [A0.x, 1.6, 5.4], look: [A0.x, 1.35, 0], cut: true },
   { t: nuncaT - 0.05, pos: [A0.x + 0.3, 2.0, 4.2], look: [A0.x + 0.3, 1.8, 0.8] },
-  { t: c[8], pos: [D0.x + 0.35, 1.6, 2.4], look: [D0.x + 0.35, 1.5, -0.6] },
-  { t: peliT - 0.2, pos: [D0.x + 0.55, 1.65, 3.5], look: [D0.x + 0.55, 1.55, -0.4] },
+  { t: c[8], pos: [D0.x + 0.4, 1.55, 3.3], look: [D0.x + 0.4, 1.45, -0.6] },
+  { t: peliT - 0.2, pos: [D0.x + 0.6, 1.65, 3.8], look: [D0.x + 0.6, 1.55, -0.4] },
+  { t: peliT + 0.9, pos: [D0.x + 0.55, 1.75, 3.6], look: [D0.x + 0.55, 1.75, 0.4] },
   { t: distT - 0.35, pos: [-0.3, 1.6, 7.2], look: [-0.3, 1.35, 0] },
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'Peces payaso', big: true, off: BIG, from: 0.2, to: machosT - 0.15 });
+tag({ text: 'Peces payaso', big: true, off: BIG, from: -0.4, to: machosT - 0.15 });
 tag({ text: '¡Todos MACHOS!', big: true, off: BIG, from: machosT, to: unoT - 0.1 });
 tag({ text: 'Solo 1 HEMBRA', big: true, off: BIG, from: hembraT, to: c[1] + 0.6 });
-tag({ text: 'Anémona', at: () => V(A0.x + 0.3, 1.0, 0.8), off: [-120, 260], from: anemT - 0.1, to: picaT - 0.1 });
+tag({ text: 'Anémona', at: () => V(A0.x + 0.3, 1.0, 0.8), off: [40, 250], from: anemT - 0.1, to: picaT - 0.1 });
 tag({ text: '¡PICA!', big: true, off: [540, 1150], from: picaT, to: peroT });
-tag({ text: 'A ellos NO', big: true, off: BIG, from: peroT + 0.1, to: mucT - 0.3 });
-tag({ text: 'Mucosa especial', at: () => T.cF, off: [60, -250], from: mucT, to: c[2] });
+tag({ text: 'A ellos NO', big: true, off: BIG, from: peroT - 0.02, to: mucT + 0.55 });
+tag({ text: 'Mucosa especial', at: () => T.cF, off: [60, -250], from: mucT + 0.1, to: c[2] });
 tag({ text: 'El TAMAÑO manda', big: true, off: [540, 1000], from: tamT, to: jefaT - 0.2 });
 tag({ text: 'Hembra: la jefa', at: () => F.head(V(0, 0, 0)), off: [60, -230], from: jefaT, to: segT - 0.1 });
 tag({ text: 'Macho: su pareja', at: () => M.head(V(0, 0, 0)), off: [-30, 230], from: machoT - 0.1, to: c[4] });
 tag({ text: 'Machos chicos', at: () => S2.head(V(0, 0, 0)), off: [-120, 260], from: chicosT - 0.2, to: crecenT - 0.05 });
-tag({ text: 'Crecen DESPACIO', big: true, off: BIG, from: crecenT, to: echenT - 0.1 });
+tag({ text: 'Crecen DESPACIO', big: true, off: [540, 1000], from: crecenT, to: echenT - 0.1 });
 tag({ text: '¡Si no, los echan!', big: true, off: BIG, from: echenT, to: c[5] });
 tag({ text: 'Sin hembra…', big: true, off: [540, 300], from: desT + 0.2, to: convT - 0.15 });
 tag({ text: '¡Se vuelve HEMBRA!', big: true, off: [540, 1150], from: hembra2T - 0.1, to: c[6] + 0.3 });
@@ -569,7 +572,8 @@ sfx(mucT, 'tap', 0.5);
 sfx(jefaT + 0.1, 'thud', 0.5);
 sfx(echenT, 'tap', 0.6);
 sfx(desT, 'puff', 0.6);
-sfx(hembra2T, 'riser_to', 1); sfx(hembra2T, 'boom', 0.5);
+const impT = at('pero', c[5]);
+sfx(impT, 'riser_to', 1); sfx(impT, 'boom', 0.5); sfx(hembra2T, 'boom', 0.35);
 sfx(subeT + 0.1, 'pop', 0.7); sfx(nuevoT, 'pop', 0.7);
 sfx(peliT + 0.4, 'tap', 0.9);
 sfx(distT - 0.3, 'boom', 0.4);

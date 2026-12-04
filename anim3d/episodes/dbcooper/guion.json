@@ -1,0 +1,56 @@
+{
+  "canal": "misterios",
+  "orden": 30,
+  "titulo": "D. B. Cooper, el hombre que se tiró del avión",
+  "resumen": "el secuestro de un avión en Estados Unidos en mil novecientos setenta y uno, el hombre que se tiró en pleno vuelo con doscientos mil dólares y nunca apareció",
+  "pregunta": "¿Creés que sobrevivió al salto?",
+  "fuente": "https://en.wikipedia.org/wiki/D._B._Cooper ; https://es.wikipedia.org/wiki/D._B._Cooper ; comunicado del FBI de julio de 2016 y nota de NPR sobre el cierre (vistos en el buscador; las páginas del FBI y de NPR no cargaron enteras) (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Se tiró de un AVIÓN con 200.000 dólares… y nadie supo más de él",
+    "resumen": "En 1971, un hombre secuestró un avión en EE. UU. diciendo que tenía una bomba, pidió 200.000 dólares y cuatro paracaídas, y se tiró en pleno vuelo, de noche. Nunca lo encontraron. En 1980 un nene halló parte del dinero a orillas de un río, y en 2016 el FBI cerró la investigación activa sin resolverlo."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Verificado en Wikipedia (en y es) y en el FBI/NPR vía buscador: el pasaje decía Dan Cooper; el D. B. fue un error de prensa. 200.000 dólares y cuatro paracaídas; en 1980 un nene de 8 años halló billetes en el río Columbia; el FBI cerró la investigación activa el 8-jul-2016 tras 45 años.",
+    "Dejé afuera por dudosos: la suma hallada en 1980 (5.800 o 6.000 según la fuente), si el dinero estaba enterrado, la lluvia (un agente la menciona, otro dijo que estaba despejado: en pantalla hay lluvia fina, la voz dice solo noche), el nombre real y los sospechosos, y el número de vuelo (no lo confirmé en el buscador).",
+    "Los anteojos oscuros son la imagen popular del personaje; en las fuentes que pude abrir no figuran: las descripciones citan traje, camisa blanca y corbata fina negra.",
+    "La bomba es un maletín cerrado (en la nota decía que tenía una). El avión y los decorados son estilizados."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Un hombre de traje se tira de un avión en pleno vuelo, de noche, con una bolsa de dinero.",
+    "Y nadie volvió a verlo jamás.",
+    "Compró el pasaje en efectivo, y se sentó en la última fila.",
+    "Apenas despegaron, le pasó una nota a una azafata: decía que tenía una bomba en el maletín.",
+    "Pidió doscientos mil dólares, y cuatro paracaídas.",
+    "Aterrizaron, soltaron a los pasajeros, y le entregaron todo.",
+    "Pero lo más raro viene ahora.",
+    "Despegaron de nuevo, con la escalera trasera abierta. Y en plena noche, él se tiró.",
+    "Lo buscaron por bosques enteros, y no encontraron ni rastro de él.",
+    "Años después, un nene de ocho años halló tres paquetes de billetes a orillas de un río.",
+    "Eran parte del rescate. Pero el resto del dinero nunca apareció.",
+    "Y ni siquiera se sabe su nombre: en el pasaje decía Dan, y un error de la prensa lo convirtió en D. B.",
+    "Cuarenta y cinco años después, el FBI dejó de investigar, sin resolverlo.",
+    "Un hombre de traje se tiró a la noche con una bolsa de dinero, y nadie sabe dónde cayó."
+  ]
+}

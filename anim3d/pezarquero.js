@@ -16,16 +16,19 @@ const v3 = () => new THREE.Vector3();
 
 // ---------- tiempos (todo cuelga de la voz) ----------
 const fueraT = at('fuera'), escT = at('escupitajos');
-const arqT = at('arquero', c[1]), mideT = at('mide', c[1]), veinteT = at('veinte', c[1]), mangT = at('manglares', c[1]), sudT = at('sudeste', c[1]), ausT = at('australia', c[1]);
-const moscaT = at('mosca', c[2]), peroT = at('pero', c[2]), doblaT = at('dobla', c[2]), mosca2T = at('mosca', doblaT);
-const corrigeT = at('corrige', c[3]), apuntarT = at('apuntar', c[3]);
-const lenguaT = at('lengua', c[4]), canaletaT = at('canaleta', c[4]), canonT = at('cañón', c[4]);
-const agallasT = at('agallas', c[5]), golpeT = at('golpe', c[5]), disparaT = at('dispara', c[5]), chorroT = at('chorro', c[5]), dosT = at('dos', c[5]);
-const caeT = at('cae', c[6]), decimaT = at('decima', c[6]), calculaT = at('calcula', c[6]), tocarT = at('tocar', c[6]);
-const nadaT = at('nada', c[7]), antesT = at('antes', c[7]), otrosT = at('otros', c[7]);
-const cae2T = at('cae', c[8]);
+const chorro1T = at('chorro', c[1]), apuntaT = at('apunta', c[1]);
+const moscaT = at('mosca', c[2]), hojaT = at('hoja', c[2]), peroT = at('pero', c[2]);
+const doblaT = at('dobla', c[3]), mosca2T = at('mosca', doblaT), pareceT = at('parece', c[3]), luzT = at('luz', c[3]);
+const corrigeT = at('corrige', c[3]), apuntarT = at('error', c[3]);
+const arqT = at('arquero', c[4]), bocaT = at('boca', c[4]);
+const lenguaT = at('lengua', c[5]), canaletaT = at('canaleta', c[5]), canonT = at('cañón', c[5]);
+const agallasT = at('agallas', c[6]), golpeT = at('golpe', c[6]), disparaT = at('dispara', c[6]), chorroT = at('chorro', c[6]), dosT = at('dos', c[6]);
+const caeT = at('cae', c[7]), decimaT = at('decima', c[7]), calculaT = at('calcula', c[7]), tocarT = at('tocar', c[7]);
+const nadaT = at('nada', c[8]), antesT = at('antes', c[8]), otrosT = at('otros', c[8]);
+const cae2T = at('cae', c[9]);
+const voz7 = at('la', c[7]);                                // arranca la voz de la frase de impacto
 
-const CUT1 = c[4], CUT2 = disparaT - 0.07;
+const CUT1 = bocaT - 0.05, CUT2 = disparaT - 0.07;
 const HJ0 = escT - 0.03, HJH = HJ0 + 0.2;                 // gancho: chorro y golpe al escarabajo
 const J0 = disparaT + 0.05, JH = chorroT + 0.45;           // chorro principal: sale y llega a la mosca
 const HIT = caeT - 0.15, LAND = cae2T + 0.08;              // la mosca se suelta; la mosca toca el agua
@@ -48,7 +51,7 @@ const P1 = 0.52, F_ = rot(P1, [0.25, 0.07]), C1 = V(-0.46 - F_[0], 1.41 - F_[1],
 const PS = Math.atan2(R.y - WL, R.x - 0.15), CS = centerFor(V(0.15, WL - 0.01, 0), PS);
 const CS2 = V(CS.x - 0.05, CS.y - 0.13, 0);
 const PF = 0.87, CF = centerFor(V(L.x, WL - 0.06, 0), PF);
-const PH = Math.atan2(B.y - WL, B.x + 5.45), CH0 = V(-6.0, 1.25, 0), CHS = centerFor(V(-5.45, WL - 0.01, 0), PH), CHF = centerFor(V(LH.x, WL - 0.06, 0), PF);
+const PH = Math.atan2(B.y - WL, B.x + 5.45), CH0 = V(-5.45, 1.2, 0), CHS = centerFor(V(-5.45, WL - 0.01, 0), PH), CHF = centerFor(V(LH.x, WL - 0.06, 0), PF);
 const CI = V(-4.75, 1.42, 0);
 
 // ---------- piezas ----------
@@ -419,25 +422,22 @@ function fishPose(t) {
   let p;
   if (t < c[1]) {                                           // gancho: apunta, dispara, se lo come
     if (t < HJH + 0.08) {
-      const kk = prog(t, 2.35, 3.0), cc = V(lerp(CH0.x, CHS.x, kk), lerp(CH0.y, CHS.y, kk), 0);
-      p = { x: cc.x, y: cc.y, pitch: lerp(0.35, PH, kk), swim: 0.3 + 0.4 * win(t, 2.35, 3.0, 0.2), look: T.bug, lid: win(t, 2.5, HJH + 0.1, 0.15) * 0.45, mouth: win(t, HJ0 - 0.04, HJH + 0.05, 0.05),
+      const kk = prog(t, 0.15, 3.0), cc = V(lerp(CH0.x, CHS.x, kk), lerp(CH0.y, CHS.y, kk), 0);
+      p = { x: cc.x, y: cc.y, pitch: lerp(0.35, PH, kk), swim: 0.7 + 0.3 * win(t, 0.15, 3.0, 0.2), look: T.bug, lid: win(t, 2.5, HJH + 0.1, 0.15) * 0.45, mouth: win(t, HJ0 - 0.04, HJH + 0.05, 0.05),
         ...moodAt(t, [[0, 'neutral'], [fueraT, 'aim']]) };
     } else {
       const kk = prog(t, HJH + 0.08, HLAND - 0.1), cc = V(lerp(CHS.x, CHF.x, kk), lerp(CHS.y, CHF.y, kk), 0), lunge = hop(t, HLAND - 0.12, 0.1, 0.3);
       p = { x: cc.x + 0.6 * lunge * Math.cos(PF), y: cc.y + lunge, pitch: lerp(PH, PF, kk), swim: t < HLAND ? 1 : 0.4, look: T.bug, mouth: win(t, HLAND - 0.16, HLAND + 0.02, 0.05),
         ...moodAt(t, [[0, 'angry'], [HLAND + 0.05, 'happy']]), squash: settle(t, HLAND + 0.03, 0.1) };
     }
-  } else if (t < 6.95) {                                    // se presenta: 3/4, después de perfil con la regla
-    const kk = prog(t, c[1] - 0.1, c[1] + 0.5), cc = V(lerp(CHF.x, CI.x, kk), lerp(CHF.y, CI.y, kk), 0);
-    p = { x: cc.x, y: cc.y + hop(t, arqT, 0.1, 0.35), pitch: lerp(PF, 0, kk), face: lerp(0, -0.62, kk) * (1 - prog(t, mideT - 0.3, mideT + 0.15)), swim: 0.25,
-      look: V(cc.x, 1.6, 9), squash: settle(t, arqT + 0.35, 0.08), ...moodAt(t, [[0, 'happy'], [arqT + 0.6, 'neutral'], [veinteT + 0.3, 'happy'], [mangT - 0.2, 'neutral']]) };
-  } else if (t < CUT1) {                                    // nada hasta el manglar y mira la mosca
-    const kk = prog(t, 7.0, 10.3), cc = V(lerp(CI.x, C1.x, kk), lerp(CI.y, C1.y, kk), 0);
+  } else if (t < CUT1) {                                    // nada rápido desde el gancho hasta el manglar y mira la mosca
+    const kk = prog(t, c[1] - 0.1, moscaT - 0.1), cc = V(lerp(CHF.x, C1.x, kk), lerp(CHF.y, C1.y, kk), 0);
     const lookAt = t < mosca2T - 0.1 || t > corrigeT + 0.5 ? T.fly : A;
-    p = { x: cc.x, pitch: lerp(0, P1, prog(t, 9.6, 10.4)), swim: 0.3 + 0.6 * win(t, 7.0, 10.3, 0.4), look: t < 9.8 ? V(cc.x + 2, cc.y + 0.2, 1) : lookAt,
+    p = { x: cc.x, pitch: lerp(lerp(PF, 0, prog(t, c[1] - 0.1, c[1] + 0.6)), P1, prog(t, moscaT - 0.6, moscaT + 0.3)), swim: 0.3 + 0.7 * win(t, c[1] - 0.1, moscaT, 0.4),
+      look: t < moscaT - 0.3 ? V(cc.x + 2, cc.y + 0.2, 1) : lookAt,
       squash: settle(t, mosca2T + 0.1, 0.1), y: cc.y + hop(t, mosca2T, 0.08, 0.3),
-      ...moodAt(t, [[0, 'neutral'], [moscaT + 0.2, 'happy'], [peroT - 0.1, 'neutral'], [mosca2T, 'surprised'], [corrigeT - 0.1, 'aim'], [apuntarT + 0.25, 'happy']]) };
-  } else if (t < c[6]) {                                    // (fuera de cuadro sube a la superficie) y dispara
+      ...moodAt(t, [[0, 'happy'], [apuntaT - 0.2, 'aim'], [moscaT + 0.2, 'happy'], [peroT - 0.1, 'neutral'], [mosca2T, 'surprised'], [corrigeT - 0.1, 'aim'], [apuntarT + 0.25, 'happy']]) };
+  } else if (t < c[7]) {                                    // (fuera de cuadro sube a la superficie) y dispara
     const kk = prog(t, CUT1 + 0.5, CUT2 - 0.5);
     p = { x: lerp(C1.x, CS.x, kk), y: lerp(C1.y, CS.y, kk), pitch: lerp(P1, PS, kk), swim: 0.3, look: T.fly, lid: 0, mouth: t > J0 - 0.05 ? 0.8 + 0.12 * Math.sin(t * 20) : 0, mood: 'aim',
       squash: t > J0 ? 1 - 0.06 * Math.exp(-6 * (t - J0)) : 1 };
@@ -473,7 +473,7 @@ function bugsPose(t) {
   if (t < HIT) {
     const blast = t > JH ? 1 : 0, jit = blast * 0.02 * Math.sin(t * 47);
     fly.pose({ x: T.tmp.x + jit, y: T.tmp.y + 0.004 * Math.sin(t * 6), z: T.tmp.z + 0.03, face: -0.9 + 0.2 * blast, spin: -0.25 * blast, t, flap: blast ? 1 : 0.3 * win(t, moscaT, moscaT + 0.8, 0.15),
-      rub: blast ? 0 : 1, flail: blast * 0.4, ...moodAt(t, [[0, 'neutral'], [moscaT, 'happy'], [hojaT(), 'neutral'], [JH, 'effort']]) });
+      rub: blast ? 0 : 1, flail: blast * 0.4, ...moodAt(t, [[0, 'neutral'], [moscaT, 'happy'], [hojaT, 'neutral'], [JH, 'effort']]) });
     fly.root.visible = true; fly.root.getWorldPosition(T.fly);
   } else if (t < LAND + 0.03) {
     const tt = tau(t); fallPos(tt, T.fly);
@@ -492,7 +492,6 @@ function bugsPose(t) {
   else beetle.root.visible = false;
   beetle.root.getWorldPosition(T.bug);
 }
-const hojaT = () => at('hoja', c[2]), pareceT = () => at('parece', c[2]);
 
 function jets(t) {
   // gancho
@@ -529,7 +528,7 @@ function jets(t) {
 function lines(t) {
   // la luz que se dobla: mosca -> superficie -> ojo del pez
   const rOn = win(t, doblaT - 0.35, corrigeT + 0.4, 0.25);
-  dotLine(rayD, [R, S, T.eye], prog(t, doblaT - 0.35, at('luz', c[2]) + 0.35), t, { op: rOn });
+  dotLine(rayD, [R, S, T.eye], prog(t, doblaT - 0.35, luzT + 0.35), t, { op: rOn });
   dotLine(ghostD, [S, A], prog(t, mosca2T + 0.1, mosca2T + 0.6), t, { op: 0.85 * win(t, mosca2T, corrigeT + 0.6, 0.25), march: -1.5 });
   // puntería: primero a la falsa, después a la de verdad
   const aimTo = T.tmp.copy(A).lerp(R, prog(t, corrigeT + 0.1, corrigeT + 0.8));
@@ -580,7 +579,7 @@ function life(t) {
   // burbujas que salen del hocico del pez, solo debajo del agua
   mouthB.forEach((m, i) => { const u = ((t * 0.6 + i / mouthB.length) % 1); m.position.set(T.snout.x + 0.05 * Math.sin(t * 4 + i), T.snout.y + 0.05 + u * 0.9, 0.2); m.visible = m.position.y < WL - 0.05 && !(t > J0 && t < HIT); });
   // líneas de velocidad cuando el pez nada rápido
-  const dashing = (t > HJH + 0.1 && t < HLAND - 0.1) || (t > nadaT && t < antesT + 1.2) || (t > 7.2 && t < 9.9);
+  const dashing = (t > HJH + 0.1 && t < HLAND - 0.1) || (t > nadaT && t < antesT + 1.2) || (t > c[1] + 0.2 && t < moscaT - 0.2);
   speed.forEach((m, i) => { m.visible = dashing; if (!dashing) return; m.position.set(fish.root.position.x - 0.75 - 0.15 * ((i * 3) % 5) + 0.15 * Math.sin(t * 40 + i), fish.root.position.y - 0.25 + i * 0.1, 0.4); m.rotation.z = t > nadaT ? 0.12 : t < c[1] ? 0.6 : 0; m.material.opacity = 0.45 + 0.35 * Math.sin(t * 50 + i * 2); });
   // gotas de sudor de la mosca en la caída
   sweat.forEach((m, i) => { const on = t > HIT + 1.4 && t < LAND - 0.4, u = (t * 1.4 + i / 2) % 1, s = i ? 1 : -1; m.visible = on; if (!on) return; m.position.set(T.fly.x + s * (0.14 + 0.15 * u), T.fly.y + 0.22 + 0.2 * u - 0.4 * u * u, 0.25); sc(m, 1 - u * 0.6); });
@@ -590,34 +589,34 @@ function signs(t) {
   k.glyphAt(qGhost, A, 0.05, 0.36, popIn(t, mosca2T + 0.6, corrigeT + 0.6), 0.15 * Math.sin(t * 6));
   k.glyphAt(okMark, R, 0.0, 0.42, popIn(t, apuntarT + 0.1, CUT1 + 0.05));
   k.glyphAt(hookBang, B, 0, 0.36, popIn(t, HJH, HJH + 0.55));
-  k.glyphAt(bang, T.eye, 0.0, 0.5, popIn(t, tocarT - 0.1, c[7] + 0.4), 0.1 * Math.sin(t * 8));
+  k.glyphAt(bang, T.eye, 0.0, 0.5, popIn(t, tocarT - 0.1, c[8] + 0.4), 0.1 * Math.sin(t * 8));
   k.glyphAt(xMark, L, 0, 0.16, popIn(t, calculaT + 0.8, LAND) * (1 + 0.12 * Math.sin(t * 8)));
   k.glyphAt(rivalQ, T.rA, 0, 0.5, popIn(t, LAND + 0.2, END + 1), 0.12 * Math.sin(t * 6));
   k.glyphAt(rivalQ2, T.rB, 0, 0.45, popIn(t, LAND + 0.3, END + 1), 0.12 * Math.sin(t * 5));
   sparks.forEach((m, i) => { const kk = popIn(t, LAND + 0.15 + i * 0.08, END + 1) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, T.eye, [-0.45, 0.4, -0.3, 0.5][i], [0.25, 0.35, -0.2, -0.1][i], Math.max(kk, 0), t * 1.5 + i); });
-  const rk = popIn(t, mideT - 0.1, mangT - 0.3);
+  const rk = 0;
   ruler.visible = rk > 0.01; ruler.scale.setScalar(Math.max(rk, 0.001)); ruler.position.set(CI.x - 0.78, 0.86 + 0.01 * Math.sin(t * 2), 0.35);
 }
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [-5.3, 2.2, 6.6], look: [-5.3, 2.15, 0] },
-  { t: fueraT - 0.25, pos: [-4.85, 2.7, 3.9], look: [-4.85, 2.72, 0] },
-  { t: escT - 0.3, pos: [-5.1, 2.2, 6.1], look: [-5.1, 2.15, 0] },
-  { t: HLAND - 0.18, pos: [-4.6, 1.75, 4.1], look: [-4.6, 1.65, 0] },
-  { t: arqT - 0.1, pos: [-4.72, 1.5, 3.0], look: [-4.72, 1.45, 0] },
-  { t: mideT - 0.15, pos: [-4.75, 1.3, 5.2], look: [-4.75, 1.25, 0] },
-  { t: veinteT + 0.45, pos: [-4.6, 1.45, 6.6], look: [-4.6, 1.4, 0] },
-  { t: mangT - 0.4, pos: [-4.4, 2.7, 9.0], look: [-4.3, 2.7, 0] },
-  { t: sudT - 0.1, pos: [-2.2, 2.8, 9.6], look: [-2.1, 2.75, 0], glide: true },
-  { t: ausT - 0.1, pos: [-0.5, 2.0, 6.0], look: [-0.6, 1.85, 0] },
-  { t: moscaT - 0.3, pos: [R.x, R.y + 0.1, 3.4], look: [R.x, R.y + 0.07, 0] },
+  { t: 0, pos: [-5.5, 2.6, 6.3], look: [-5.5, 2.6, 0] },
+  { t: fueraT - 0.25, pos: [-5.5, 2.6, 5.6], look: [-5.5, 2.6, 0] },
+  { t: escT - 0.3, pos: [-5.4, 2.6, 6.6], look: [-5.4, 2.6, 0] },
+  { t: HLAND - 0.18, pos: [-4.4, 1.85, 5.2], look: [-4.4, 1.8, 0] },
+  { t: c[1] - 0.05, pos: [-4.0, 1.7, 5.4], look: [-4.0, 1.65, 0] },
+  { t: chorro1T - 0.1, pos: [-3.1, 1.8, 5.8], look: [-3.1, 1.75, 0], glide: true },
+  { t: apuntaT - 0.35, pos: [-1.0, 1.7, 5.8], look: [-1.0, 1.65, 0], glide: true },
+  { t: moscaT - 0.45, pos: [0.0, 2.3, 9.0], look: [0.0, 2.3, 0] },
+  { t: hojaT - 0.45, pos: [R.x, R.y + 0.1, 3.4], look: [R.x, R.y + 0.07, 0] },
   { t: peroT - 0.1, pos: [0.3, 2.15, 9.5], look: [0.3, 2.35, 0] },
   { t: doblaT - 0.3, pos: [0.35, 2.2, 6.2], look: [0.4, 2.4, 0] },
   { t: mosca2T - 0.2, pos: [0.3, 2.2, 8.9], look: [0.3, 2.45, 0] },
-  { t: pareceT() - 0.3, pos: [1.15, 3.0, 5.3], look: [1.15, 3.1, 0] },
+  { t: pareceT - 0.3, pos: [1.15, 3.0, 5.3], look: [1.15, 3.1, 0] },
   { t: corrigeT - 0.25, pos: [-0.2, 1.75, 4.0], look: [-0.2, 1.7, 0] },
-  { t: apuntarT - 0.15, pos: [0.3, 2.15, 6.9], look: [0.3, 2.35, 0] },
+  { t: apuntarT - 0.15, pos: [0.3, 2.15, 8.2], look: [0.3, 2.35, 0] },
+  { t: c[4] - 0.05, pos: [-0.5, 1.6, 5.0], look: [-0.5, 1.55, 0] },
+  { t: bocaT - 0.5, pos: [-0.35, 1.4, 3.4], look: [-0.35, 1.35, 0] },
   { t: CUT1, pos: [CX + 0.05, 2.15, 5.9], look: [CX + 0.05, 2.1, 0], cut: true },
   { t: canaletaT - 0.2, pos: [CX + 0.5, 2.2, 4.0], look: [CX + 0.5, 2.15, 0] },
   { t: canonT - 0.4, pos: [CX + 0.1, 2.2, 5.6], look: [CX + 0.1, 2.15, 0] },
@@ -632,32 +631,32 @@ k.shots([
   { t: nadaT - 0.25, pos: [0.8, 2.05, 6.6], look: [0.8, 2.1, 0] },
   { t: otrosT - 0.45, pos: [1.5, 2.05, 7.2], look: [1.55, 2.15, 0], glide: true },
   { t: otrosT - 0.3, pos: [2.1, 2.1, 9.2], look: [2.15, 2.2, 0] },
-  { t: c[8], pos: [2.05, 2.1, 5.6], look: [2.05, 2.3, 0] },
+  { t: c[9], pos: [2.05, 2.1, 5.6], look: [2.05, 2.3, 0] },
   { t: LAND + 0.6, pos: [1.75, 2.0, 3.7], look: [1.75, 1.95, 0] },
 ], { move: 0.2 });
 
 // ---------- carteles ----------
-tag({ text: 'Fuera del agua', big: true, off: BIG, from: fueraT - 0.1, to: escT - 0.15 });
+tag({ text: 'Caza fuera del agua', big: true, off: BIG, from: -0.25, to: escT - 0.15 });
 tag({ text: '¡A escupitajos!', big: true, off: BIG, from: escT, to: c[1] });
-tag({ text: 'Pez arquero', at: () => T.eye, off: [200, -300], from: arqT - 0.1, to: mideT + 0.2 });
-tag({ text: 'Menos de 20 cm', big: true, off: BIG, from: veinteT - 0.15, to: mangT - 0.35 });
-tag({ text: 'Manglares', at: () => T.tmp2.set(-5.55, 2.45, -0.9), off: [200, -300], from: mangT - 0.1, to: sudT + 0.6 });
-tag({ text: 'Sudeste asiático', big: true, off: BIG, from: sudT - 0.1, to: ausT - 0.15 });
-tag({ text: 'Norte de Australia', big: true, off: BIG, from: ausT - 0.1, to: c[2] - 0.05 });
+tag({ text: 'Pez arquero · menos de 20 cm', at: () => T.eye, off: [200, -300], from: c[1] + 0.1, to: moscaT - 0.1 });
+tag({ text: '¿Cómo apunta?', big: true, off: BIG, from: apuntaT - 0.25, to: moscaT - 0.1 });
+tag({ text: 'Manglares · Asia y Australia', at: () => T.tmp2.set(-0.9, 3.3, -1.5), off: [0, -300], from: apuntaT - 0.1, to: moscaT - 0.1 });
 tag({ text: 'Mosca', at: () => T.fly, off: [-230, -260], from: moscaT, to: peroT - 0.1 });
+tag({ text: 'La ve mal', big: true, off: BIG, from: peroT, to: doblaT - 0.35 });
 tag({ text: 'La luz se dobla', big: true, off: BIG, from: doblaT - 0.3, to: mosca2T - 0.1 });
 tag({ text: 'Donde parece', at: () => A, off: [-260, -170], from: mosca2T + 0.5, to: corrigeT - 0.3 });
 tag({ text: 'Donde está', at: () => T.fly, off: [-120, 210], from: mosca2T + 0.9, to: corrigeT - 0.3 });
-tag({ text: 'Corrige el error', big: true, off: BIG, from: corrigeT, to: CUT1 });
+tag({ text: 'Corrige el error', big: true, off: BIG, from: corrigeT, to: c[4] - 0.1 });
+tag({ text: '¿Su truco?', big: true, off: BIG, from: c[4] + 0.1, to: CUT1 });
 tag({ text: 'Lengua', at: () => T.tmp.set(CX + 0.3, tongue.position.y + diag.position.y, 0.1), off: [-150, 330], from: lenguaT - 0.05, to: canonT - 0.4 });
-tag({ text: 'Canaleta del paladar', at: () => T.tmp2.set(CX + 0.62, diag.position.y + 0.1, 0.1), off: [-80, -380], from: canaletaT - 0.05, to: c[5] });
-tag({ text: '¡Un cañón!', big: true, off: BIG, from: canonT - 0.15, to: c[5] });
+tag({ text: 'Canaleta del paladar', at: () => T.tmp2.set(CX + 0.62, diag.position.y + 0.1, 0.1), off: [-80, -380], from: canaletaT - 0.05, to: c[6] });
+tag({ text: '¡Un cañón!', big: true, off: BIG, from: canonT - 0.15, to: c[6] });
 tag({ text: 'Agallas', at: () => T.tmp.set(CX - 0.6, diag.position.y - 0.2, 0.1), off: [170, 340], from: agallasT - 0.1, to: CUT2 });
 tag({ text: '¡De golpe!', big: true, off: BIG, from: golpeT - 0.1, to: CUT2 });
-tag({ text: 'Hasta unos 2 metros', big: true, off: BIG, from: dosT - 0.25, to: c[6] });
+tag({ text: 'Hasta unos 2 metros', big: true, off: BIG, from: dosT - 0.25, to: c[7] });
 tag({ text: 'Cámara lenta', off: [540, 260], from: HIT + 0.5, to: LAND - 0.3 });
 tag({ text: '0,1 segundos', big: true, off: BIG, from: decimaT - 0.2, to: calculaT - 0.3 });
-tag({ text: 'Acá va a caer', at: () => L, off: [-60, -330], from: calculaT + 0.9, to: c[7] + 0.4 });
+tag({ text: 'Acá va a caer', at: () => L, off: [-60, -330], from: calculaT + 0.9, to: c[8] + 0.4 });
 tag({ text: '¡Llega antes!', big: true, off: BIG, from: antesT - 0.1, to: otrosT - 0.2 });
 tag({ text: 'Competencia', at: () => T.rA, off: [-230, -250], from: otrosT + 0.3, to: LAND });
 tag({ text: '¡Atrapada!', big: true, off: BIG, from: LAND + 0.1, to: END + 1 });
@@ -670,7 +669,7 @@ sfx(mosca2T + 0.6, 'pop', 0.6); sfx(apuntarT + 0.1, 'tap', 0.7);
 sfx(canonT, 'riser_to', 0.9); sfx(canonT, 'boom', 0.4);
 sfx(golpeT, 'thud', 0.8);
 sfx(J0, 'hiss', 0.6);
-sfx(HIT, 'riser_to', 0.9); sfx(HIT, 'thud', 0.55);
+sfx(voz7, 'riser_to', 0.9); sfx(HIT, 'thud', 0.55);
 [0, 0.3, 0.6].forEach(d => sfx(calculaT - 0.1 + d, 'tap', 0.45));
 sfx(nadaT - 0.05, 'whoosh', 0.7); sfx(otrosT, 'whoosh', 0.4);
 sfx(LAND, 'riser_to', 0.9); sfx(LAND, 'splash', 0.7); sfx(LAND + 0.1, 'boom', 0.35);

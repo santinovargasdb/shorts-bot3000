@@ -22,20 +22,21 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0), hv = V(0, 0, 0);
 // ---------------- tiempos ----------------
 const T = {
   excurs: at('excursionistas'), cortan: at('cortan'), adentro: at('adentro'), huyen: at('huyen'), descalzos: at('descalzos'),
-  febrero: at('febrero', c[1]), urales: at('urales', c[1]), lidera: at('lidera', c[1]), igor: at('igor', c[1]), veinti: at('veintitres', c[1]),
-  acampan: at('acampan', c[2]), ladera2: at('ladera', c[2]), treinta: at('treinta', c[2]),
-  noche3: at('noche', c[3]), pasa: at('pasa', c[3]), rajan: at('rajan', c[3]), salen: at('salen', c[3]), medias: at('medias', c[3]),
+  vuelve: at('vuelve', c[1]), vida: at('vida', c[1]), nadie1: at('nadie', c[1]), sabe1: at('sabe', c[1]), hizo: at('hizo', c[1]), salir: at('salir', c[1]),
+  febrero: at('febrero', c[2]), urales: at('urales', c[2]), lidera: at('lidera', c[2]), igor: at('igor', c[2]),
+  acampan: at('acampan', c[2]), treinta: at('treinta', c[2]),
+  noche3: at('noche', c[3]), rajan: at('rajan', c[3]), salen: at('salen', c[3]), medias: at('medias', c[3]),
   kilometro: at('kilometro', c[4]), pino: at('pino', c[4]), bosque: at('bosque', c[4]),
-  semanas: at('semanas', c[5]), vacia: at('vacia', c[5]), ninguno: at('ninguno', c[5]),
-  mayoria: at('mayoria', c[6]), frio: at('frio', c[6]), tres: at('tres', c[6]), fracturas: at('fracturas', c[6]), craneo: at('craneo', c[6]), pecho: at('pecho', c[6]),
+  semanas: at('semanas', c[5]), vacia: at('vacia', c[5]), ninguno: at('muertos', c[5]),
+  mayoria: at('mayoria', c[6]), frio: at('frio', c[6]), raro: at('raro', c[6]), tres: at('tres', c[6]), fracturas: at('fracturas', c[6]),
   investig: at('investigacion', c[7]), fuerza: at('fuerza', c[7]), nacen: at('nacen', c[7]), yeti: at('yeti', c[7]), pruebas: at('pruebas', c[7]), militares: at('militares', c[7]),
   cientif: at('cientificos', c[8]), suiza: at('suiza', c[8]), avalancha: at('avalancha', c[8]), placa: at('placa', c[8]),
   cavaron: at('cavaron', c[9]), viento: at('viento', c[9]), horas: at('horas', c[9]),
   bloque: at('bloque', c[10]), camioneta: at('camioneta', c[10]), caer: at('caer', c[10]), heridas: at('heridas', c[10]), simularon: at('simularon', c[10]), frozen: at('frozen', c[10]),
-  explica: at('explica', c[11]), paso: at('paso', c[11]), nadie: at('nadie', c[11]),
+  explica: at('explica', c[11]), paso: at('huyeron', c[11]), nadie: at('nadie', c[11]),
 };
 const HIT = T.caer + 0.45;
-const ESC0 = T.huyen + 0.15, ESC1 = T.salen + 0.2;      // empiezan a salir cuando ya terminó el zoom                 // el bloque cae sobre la carpa
+const ESC0 = -0.7, ESC1 = T.salen + 0.2;      // empiezan a salir cuando ya terminó el zoom                 // el bloque cae sobre la carpa
 
 // ---------------- utilidades ----------------
 function canvasTex(w, h, paint) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
@@ -221,7 +222,7 @@ const thermo = new THREE.Group(); thermo.position.set(CX - 2.0, 0, 1.2); scene.a
 const mercG = new THREE.CylinderGeometry(0.02, 0.02, 0.56, 8); mercG.translate(0, 0.28, 0);
 const merc = new THREE.Mesh(mercG, basic(0xd63c3c)); merc.position.set(0, 0.79, 0.09); thermo.add(merc);
 // huellas (aparecen cuando pasa cada uno)
-const ESC = HK.map((_, i) => ({ x0: -0.35, z0: 0.62, x1: 7.6 + (i % 3) * 0.35, z1: 1.2 + (i % 3) * 0.6, d: i * 0.42 }));
+const ESC = HK.map((_, i) => ({ x0: -0.35, z0: 0.62, x1: 4.2 + (i % 3) * 1.2 + Math.floor(i / 3) * 0.5, z1: 1.0 + (i % 3) * 0.5 + Math.floor(i / 3) * 0.9, d: i * 0.3 }));
 const prints = [], printGeo = new THREE.CircleGeometry(0.06, 10), printMat = basic(0x7f8cb8);
 ESC.forEach((e, i) => { const n = 22; for (let j = 0; j < n; j++) { const u = (j + 0.5) / n, m = new THREE.Mesh(printGeo, printMat); m.rotation.x = -PI / 2; m.scale.set(1.1, 2.0, 1);
   m.position.set(lerp(e.x0, e.x1, u) + 0.0, 0.006, lerp(e.z0, e.z1, u) + (j % 2 ? 0.09 : -0.09)); m.rotation.z = -Math.atan2(e.z1 - e.z0, e.x1 - e.x0) + PI / 2; m.userData = { i, u }; m.visible = false; scene.add(m); prints.push(m); } });
@@ -393,14 +394,14 @@ const steam = Array.from({ length: 3 }, (_, i) => { const m = new THREE.Mesh(new
 // POSES
 // =====================================================================================
 const head = Array.from({ length: 9 }, () => V(0, 0, 0)), hR = [V(0, 0, 0), V(0, 0, 0)], hI = V(0, 0, 0), hA = V(0, 0, 0), hB = V(0, 0, 0);
-const scen = t => t < c[1] ? 'hook' : t < c[2] ? 'trail' : t < c[3] + 0.35 ? 'camp' : t < c[4] ? 'esc' : t < c[5] ? 'pine' : t < c[6] ? 'rescue' : t < c[8] ? 'office' : t < c[9] ? 'lab' : 'aval';
+const scen = t => t < c[2] ? 'hook' : t < T.acampan - 0.1 ? 'trail' : t < c[3] + 0.35 ? 'camp' : t < c[4] ? 'esc' : t < c[5] ? 'pine' : t < c[6] ? 'rescue' : t < c[8] ? 'office' : t < c[9] ? 'lab' : 'aval';
 /** Huida desde la carpa: sale por los cortes y corre cuesta abajo (a la derecha). */
 function escPose(i, t, t0) {
-  const e = ESC[i], s = t0 + e.d, dur = 3.4;
+  const e = ESC[i], s = t0 + e.d, dur = 3.4, run = t < s + 0.25 + dur;
   if (t < s) return null;
   const u = lin(t, s + 0.25, s + 0.25 + dur), x = lerp(e.x0, e.x1, u), z = lerp(e.z0, e.z1, u), dx = e.x1 - e.x0, dz = e.z1 - e.z0;
   const pop = back(lin(t, s, s + 0.25));
-  return { x, z, face: Math.atan2(dx, dz), walk: t > s + 0.2 ? 1 : 0, phase: Math.hypot(dx, dz) * u / 1.4, stride: 0.7, lean: 0.28, squash: Math.max(pop, 0.05),
+  return { x, z, face: Math.atan2(dx, dz), walk: t > s + 0.2 && run ? 1 : 0, phase: Math.hypot(dx, dz) * u / 1.4, stride: 0.7, lean: run ? 0.28 : 0.05, crouch: run ? 0 : 0.12, squash: Math.max(pop, 0.6),
     look: V(x + 1.5, 1.2, z + 2.5), ...moodAt(t, [[0, 'surprised'], [s + 1.0, 'worried']]) };
 }
 function poseHikers(t) {
@@ -410,13 +411,13 @@ function poseHikers(t) {
     if (sc === 'hook') p = escPose(i, t, ESC0);
     else if (sc === 'esc') p = escPose(i, t, ESC1);
     else if (sc === 'trail') {
-      const x = TX - 1.4 + 0.62 * (t - c[1]) - i * 0.62, z = 1.1 - i * 0.95, ph = (x - TX) / 0.84;
+      const x = TX - 1.4 + 0.62 * (t - c[2]) - i * 0.62, z = 1.1 - i * 0.95, ph = (x - TX) / 0.84;
       p = { x, z, face: PI / 2 - 0.45, walk: 1, phase: ph + i * 0.3, stride: 0.42, lean: 0.1, look: i === 0 && t > T.igor - 0.2 ? V(x + 0.4, 1.4, z + 6) : V(x + 2, 1.3, z + 1.5),
         handR: V(x + 0.35, 0.8 + 0.06 * Math.sin(ph * 2 * PI), z + 0.25), wR: 1, ...moodAt(t, [[0, 'neutral'], [T.igor, i === 0 ? 'happy' : 'neutral']]) };
       pack = true; pole = true;
     } else if (sc === 'camp' && t < c[3] + 0.35) {
       const slots = [[0.6, 1.1], [1.7, 1.15], [2.8, 1.1], [3.9, 1.15], [1.15, 2.4], [2.25, 2.45], [3.35, 2.4], [1.7, 3.7], [2.8, 3.7]];
-      const [sx, sz] = slots[i], arr = c[2] + 0.1 + i * 0.07, x = CX + sx, z = sz;
+      const [sx, sz] = slots[i], arr = T.acampan - 0.1 + i * 0.07, x = CX + sx, z = sz;
       const cold = t > T.treinta - 0.2;
       p = { x: x + (cold ? 0.012 * Math.sin(t * 40 + i) : 0), z, face: -0.55, squash: settle(t, arr, 0.12) * breathe(t, i), y: hop(t, T.acampan + 0.25 + i * 0.03, 0.12),
         look: i === 0 && t < T.treinta ? V(TENT.x, 1.0, TENT.z) : V(x - 0.3, 1.4, z + 6), crouch: cold ? 0.12 : 0,
@@ -507,9 +508,9 @@ function frame(t) {
   const inCamp = sc === 'hook' || sc === 'camp' || sc === 'esc' || sc === 'rescue' || sc === 'aval';
   tent.g.visible = inCamp;
   let tentK = 1, cutK = 0, open = 0, lit = 0, squash = 1, shake = 0, knifeOn = 0, knifeY = 0.45;
-  if (sc === 'hook') { const u = prog(t, T.cortan - 0.1, T.adentro + 0.35); cutK = u; knifeOn = win(t, T.cortan - 0.2, T.huyen - 0.1, 0.12); knifeY = 0.45 - 0.82 * u; open = prog(t, T.huyen - 0.2, T.huyen + 0.3); lit = 1 - 0.6 * open; shake = win(t, T.cortan - 0.3, T.huyen, 0.2); }
-  else if (sc === 'camp') { tentK = back(lin(t, T.acampan + 0.1, T.acampan + 0.45)); lit = prog(t, T.ladera2, T.ladera2 + 0.5); }
-  else if (sc === 'esc') { lit = 1 - 0.7 * prog(t, T.salen, T.salen + 0.5); shake = win(t, T.pasa - 0.1, T.salen, 0.2); const u = prog(t, T.rajan - 0.05, T.salen - 0.1); cutK = u; knifeOn = win(t, T.rajan - 0.15, T.salen - 0.05, 0.12); knifeY = 0.45 - 0.82 * u; open = prog(t, T.salen - 0.2, T.salen + 0.3); }
+  if (sc === 'hook') { const u = prog(t, -0.6, T.adentro + 0.7); cutK = u; knifeOn = win(t, -0.5, T.huyen - 0.1, 0.12); knifeY = 0.45 - 0.82 * u; open = prog(t, 0.1, 1.3); lit = 1 - 0.6 * open; shake = win(t, -0.3, T.huyen, 0.2); }
+  else if (sc === 'camp') { tentK = back(lin(t, T.acampan + 0.1, T.acampan + 0.45)); lit = prog(t, T.acampan + 0.3, T.acampan + 0.8); }
+  else if (sc === 'esc') { lit = 1 - 0.7 * prog(t, T.salen, T.salen + 0.5); shake = win(t, T.noche3 - 0.1, T.salen, 0.2); const u = prog(t, T.rajan - 0.05, T.salen - 0.1); cutK = u; knifeOn = win(t, T.rajan - 0.15, T.salen - 0.05, 0.12); knifeY = 0.45 - 0.82 * u; open = prog(t, T.salen - 0.2, T.salen + 0.3); }
   else if (sc === 'rescue') { cutK = 1; open = 1; squash = 0.55; }
   else if (sc === 'aval') {
     lit = 1 - prog(t, HIT, HIT + 0.3) * 0.85; squash = lerp(1, 0.32, prog(t, HIT - 0.3, HIT + 0.1));
@@ -521,13 +522,13 @@ function frame(t) {
   tent.knife.visible = knifeOn > 0.02; tent.knife.position.set(-0.55 + 0.4 * (sc === 'esc' && t > T.rajan + 0.6 ? 1 : 0), knifeY, 0.0); tent.knife.scale.setScalar(Math.max(knifeOn, 0.001));
   const flick = 0.85 + 0.1 * Math.sin(t * 13) + 0.05 * Math.sin(t * 29);
   tent.mat.emissive.setRGB(0.3 * lit * flick, 0.17 * lit * flick, 0.03 * lit * flick);
-  const inside = sc === 'hook' ? 1 - prog(t, ESC0 - 0.1, ESC0 + 0.3) : sc === 'esc' ? 1 - prog(t, ESC1 - 0.1, ESC1 + 0.3) : sc === 'aval' && t > T.viento - 0.2 && t < HIT ? 1 : 0;
+  const inside = sc === 'hook' ? 1 - prog(t, 1.0, 2.0) : sc === 'esc' ? 1 - prog(t, ESC1 - 0.1, ESC1 + 0.3) : sc === 'aval' && t > T.viento - 0.2 && t < HIT ? 1 : 0;
   tent.shadowMat.opacity = 0.55 * lit * inside; tent.people.forEach((p, i) => { p.position.y = -0.05 + 0.03 * (i % 2) + 0.025 * Math.sin(t * (sc === 'esc' || sc === 'hook' ? 14 : 2) + i * 1.7) * (1 + 2 * shake); }); tent.glow.material.opacity = 0.5 * lit * flick; tent.pl.intensity = 3 * lit * flick;
   tent.snowCap.visible = sc === 'rescue';
 
   // --- termómetro ---
   thermo.visible = sc === 'camp'; merc.scale.y = Math.max(lerp(0.75, 0.12, prog(t, T.treinta - 0.3, T.treinta + 0.6)), 0.01);
-  thermo.scale.setScalar(Math.max(back(lin(t, c[2] + 0.2, c[2] + 0.5)), 0.001)); thermo.rotation.z = 0.04 * Math.sin(t * 3);
+  thermo.scale.setScalar(Math.max(back(lin(t, T.acampan + 0.1, T.acampan + 0.45)), 0.001)); thermo.rotation.z = 0.04 * Math.sin(t * 3);
 
   // --- huellas ---
   const showPrints = sc === 'hook' || sc === 'esc' || sc === 'rescue' || (sc === 'aval' && t >= c[11]);
@@ -582,10 +583,10 @@ function frame(t) {
 
   // --- signos ---
   const tentTop = tmp.set(TENT.x - 0.35, 0.85, TENT.z + 0.75);
-  k.glyphAt(bang, tentTop, -0.55, 0.0, 0 * (sc === 'esc' ? popIn(t, T.pasa - 0.05, T.rajan - 0.1) : 0), 0.12 * Math.sin(t * 9));
+  k.glyphAt(bang, tentTop, -0.55, 0.0, 0 * (0), 0.12 * Math.sin(t * 9));
   k.glyphAt(bang2, sc === 'rescue' ? hR[1] : tentTop, sc === 'rescue' ? 0.0 : 0.55, sc === 'rescue' ? 0.55 : 0.1, sc === 'rescue' ? popIn(t, T.vacia, T.ninguno) : 0, -0.12 * Math.sin(t * 9));
-  const qOn = sc === 'aval' && t >= c[11] ? popIn(t, T.paso - 0.2, END + 2) : 0;
-  qMarks.forEach((m, i) => k.glyphAt(m, tmp2.set(TENT.x, 1.9, TENT.z), [-0.6, 0, 0.6][i], [0, 0.25, 0][i] + 0.05 * Math.sin(t * 5 + i), qOn * 1.3, 0.15 * Math.sin(t * 4 + i)));
+  const qOn = sc === 'hook' ? popIn(t, T.nadie1 - 0.05, c[2] - 0.1) : sc === 'aval' && t >= c[11] ? popIn(t, T.paso - 0.2, END + 2) : 0;
+  qMarks.forEach((m, i) => k.glyphAt(m, tmp2.set(TENT.x, 1.3, TENT.z + 0.4), [-0.5, 0, 0.5][i], [0, 0.2, 0][i] + 0.05 * Math.sin(t * 5 + i), qOn * 1.3, 0.15 * Math.sin(t * 4 + i)));
   flakes.forEach((m, i) => {
     let on = 0, p = null;
     if (sc === 'aval' && t > T.frozen - 0.8 && t < c[11]) { on = prog(t, T.frozen - 0.8, T.frozen - 0.4); p = tmp2.set(slabEnd.x, 1.9, slabEnd.z + 0.8); }
@@ -596,7 +597,7 @@ function frame(t) {
   // temblor de frío (pino)
   shiver.forEach((m, i) => k.glyphAt(m, head[[2, 6][i]], [-0.38, 0.38][i], 0.05 + 0.04 * Math.sin(t * 9 + i), sc === 'pine' ? popIn(t, T.pino + 0.2, c[5]) : 0, 0));
   // polvo de nieve
-  puffA(t, ESC0 + 0.1, -0.35, 0.75, 1); puffB(t, ESC1 + 0.1, -0.35, 0.75, 1);
+  puffA(t, 0.2, -0.35, 0.75, 1); puffB(t, ESC1 + 0.1, -0.35, 0.75, 1);
   puffC(t, HIT, slabEnd.x - 1.6, 0.7, -1, 0.4); puffD(t, HIT + 0.05, slabEnd.x + 1.6, 0.7, 1, 0.4);
   puffE(t, T.pino - 0.1, PX - 0.8, 1.4, -1); puffF(t, c[9] + 0.5, CX - 3.4, -1.15, -1, 0.3);
 }
@@ -606,24 +607,27 @@ function frame(t) {
 // =====================================================================================
 const esX = (t, t0) => { const u = lin(t, t0 + 0.4, t0 + 3.6); return lerp(-0.3, 3.6, u); };
 k.shots([
-  // gancho: la carpa de noche, el cuchillo, la huida
-  { t: 0, pos: [CX + 5.8, 2.6, 10.0], look: [CX - 0.4, 1.5, -1.5] },
-  { t: T.excurs - 0.15, pos: [CX + 2.3, 1.35, 4.8], look: [CX - 0.3, 0.75, -0.2] },
-  { t: T.cortan - 0.15, pos: [CX - 0.45, 1.0, 2.1], look: [CX - 0.45, 0.75, -0.1] },
-  { t: T.huyen - 0.2, pos: [CX + 1.4, 1.7, 9.8], look: [CX + 0.4, 0.9, 0.5] },
+  // gancho: la carpa de noche rajada, los excursionistas saliendo (mismo lugar: zoom de un tirón, sin cut)
+  { t: 0, pos: [CX + 0.6, 1.7, 8.4], look: [CX - 0.1, 0.95, 0.4] },
+  { t: T.cortan + 0.05, pos: [CX + 1.4, 0.6, 6.4], look: [CX + 0.5, 1.2, 0.6] },
+  { t: T.adentro - 0.3, pos: [CX - 1.3, 1.0, 1.9], look: [CX - 0.5, 0.8, 0.2] },
+  { t: T.descalzos - 0.3, pos: [CX + 4.0, 0.7, 6.4], look: [CX + 3.7, 0.6, 1.5] },
+  { t: c[1], pos: [CX + 5.6, 5.0, 12.8], look: [CX + 5.9, 0.5, 2.4] },
+  { t: T.nadie1 - 0.15, pos: [CX + 0.5, 1.1, 4.6], look: [CX - 0.2, 0.85, -0.2] },
+  { t: T.hizo - 0.1, pos: [CX - 0.4, 0.85, 1.6], look: [CX - 0.4, 0.7, -0.1] },
   // febrero, los Urales
-  { t: c[1], pos: [TX + 0.5, 2.8, 10.5], look: [TX - 2.6, 1.5, -2.5], cut: true },
+  { t: c[2], pos: [TX + 0.5, 2.8, 10.5], look: [TX - 2.6, 1.5, -2.5], cut: true },
   { t: T.lidera - 0.15, pos: [TX + 2.4, 1.6, 5.4], look: [TX + 0.2, 1.2, 0.4] },
   { t: T.igor - 0.1, pos: [TX + 2.4, 1.6, 4.4], look: [TX + 0.55, 1.3, 1.1] },
-  { t: c[2] - 0.02, pos: [TX + 3.7, 1.6, 4.4], look: [TX + 1.85, 1.3, 1.1], glide: true },
+  { t: T.acampan - 0.5, pos: [TX + 3.7, 1.6, 4.4], look: [TX + 1.85, 1.3, 1.1], glide: true },
   // acampan
-  { t: c[2], pos: [CX + 2.3, 3.0, 13.5], look: [CX + 2.2, 1.0, 1.5], cut: true },
-  { t: T.treinta - 0.25, pos: [CX - 1.5, 1.3, 4.6], look: [CX - 1.95, 1.05, 1.2] },
-  // de noche pasa algo
-  { t: c[3] + 0.35, pos: [CX - 0.3, 1.25, 3.4], look: [CX - 0.3, 0.8, -0.3] },
-  { t: T.rajan - 0.15, pos: [CX - 0.5, 0.95, 2.0], look: [CX - 0.45, 0.72, -0.1] },
+  { t: T.acampan - 0.1, pos: [CX + 2.3, 3.0, 13.5], look: [CX + 2.2, 1.0, 1.5], cut: true },
+  { t: T.treinta - 0.15, pos: [CX - 1.5, 1.3, 4.6], look: [CX - 1.95, 1.05, 1.2] },
+  // de noche rajan la lona
+  { t: c[3] - 0.2, pos: [CX - 0.3, 1.25, 3.4], look: [CX - 0.3, 0.8, -0.3] },
+  { t: T.rajan - 0.2, pos: [CX - 0.5, 0.95, 2.0], look: [CX - 0.45, 0.72, -0.1] },
   { t: T.salen - 0.2, pos: [CX + 1.5, 1.8, 9.8], look: [CX + 0.6, 0.9, 0.6] },
-  { t: T.medias - 0.15, pos: [CX + 2.6, 1.0, 8.8], look: [CX + 2.6, 0.8, 1.0] },
+  { t: T.medias - 0.15, pos: [CX + 1.6, 1.2, 8.8], look: [CX + 1.4, 0.9, 1.0] },
   // el pino
   { t: c[4], pos: [PX - 1.0, 2.6, 11.0], look: [PX - 1.4, 1.1, 1.0], cut: true },
   { t: T.pino - 0.2, pos: [PX, 3.6, 15.5], look: [PX, 2.7, -0.5] },
@@ -631,13 +635,13 @@ k.shots([
   // el rescate
   { t: c[5], pos: [CX + 0.3, 2.4, 12.5], look: [CX + 0.2, 1.0, 0.4], cut: true },
   { t: T.vacia - 0.2, pos: [CX + 1.1, 1.5, 6.0], look: [CX + 0.9, 0.85, 0.5] },
-  { t: T.ninguno - 0.15, pos: [CX - 0.8, 1.6, 4.2], look: [CX - 1.0, 1.35, 1.4] },
+  { t: T.ninguno - 0.15, pos: [CX - 0.7, 1.6, 4.6], look: [CX - 1.05, 1.4, 1.6] },
   // la oficina
-  { t: c[6], pos: [OX - 0.45, 1.85, 5.8], look: [OX - 0.45, 1.75, -1.0], cut: true },
+  { t: c[6], pos: [OX - 0.3, 1.85, 6.4], look: [OX - 0.3, 1.75, -1.0], cut: true },
   { t: T.tres - 0.15, pos: [CH.x, CH.y + 0.25, 2.6], look: [CH.x, CH.y + 0.25, -1.73] },
   { t: c[7], pos: [OX + 0.1, 1.75, 3.6], look: [OX + 0.1, 1.15, -0.4] },
   { t: T.fuerza - 0.2, pos: [OX - 0.05, 1.7, 3.4], look: [OX - 0.05, 1.3, -0.2] },
-  { t: T.nacen - 0.1, pos: [OX + 0.15, 2.05, 6.0], look: [OX + 0.15, 1.95, -0.5] },
+  { t: T.nacen - 0.1, pos: [OX + 0.15, 2.05, 7.6], look: [OX + 0.15, 1.95, -0.5] },
   // el laboratorio
   { t: c[8], pos: [LX + 0.6, 1.8, 8.6], look: [LX, 1.6, -0.5], cut: true },
   { t: T.avalancha - 0.15, pos: [LX, 2.3, 6.6], look: [LX, 2.25, -0.8] },
@@ -649,8 +653,8 @@ k.shots([
   { t: T.heridas - 0.2, pos: [CX + 1.6, 1.0, 5.2], look: [CX - 0.1, 0.7, -0.4] },
   { t: T.simularon - 0.1, pos: [CX + 5.2, 3.0, 8.6], look: [CX - 0.3, 1.3, -1.2] },
   // final
-  { t: c[11], pos: [CX + 2.4, 3.8, 11.0], look: [CX + 1.6, 0.6, 0.2] },
-  { t: T.paso - 0.15, pos: [CX + 1.3, 2.0, 8.2], look: [CX + 0.5, 1.4, -0.5] },
+  { t: c[11], pos: [CX + 0.9, 3.4, 12.0], look: [CX + 0.1, 0.8, 0.2] },
+  { t: T.paso - 0.15, pos: [CX + 1.0, 2.0, 8.2], look: [CX, 1.0, -0.2] },
 ]);
 k.follow(t => { const sc = scen(t); return sc === 'office' ? hI : sc === 'lab' ? hA : sc === 'rescue' ? hR[0] : head[0]; });
 
@@ -658,16 +662,16 @@ k.follow(t => { const sc = scen(t); return sc === 'office' ? hI : sc === 'lab' ?
 // CARTELES
 // =====================================================================================
 const above = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: '1959', big: true, off: BIG, from: 0.12, to: T.excurs - 0.2 });
-tag({ text: '9 excursionistas', big: true, off: BIG, from: T.excurs - 0.1, to: T.cortan - 0.15 });
-tag({ text: '¡Desde adentro!', big: true, off: BIG, from: T.adentro - 0.1, to: T.huyen - 0.2 });
-tag({ text: 'Descalzos', big: true, off: BIG, from: T.descalzos - 0.05, to: c[1] });
-tag({ text: 'Urales, URSS', big: true, off: BIG, from: c[1] + 0.1, to: T.lidera - 0.15 });
-tag({ text: 'Ígor Diátlov, 23', at: above(head[0], 0.45), off: [60, -230], from: T.igor - 0.05, to: c[2] });
-tag({ text: '-30 °C', big: true, off: BIG, from: T.treinta - 0.1, to: c[3] + 0.3 });
-tag({ text: 'De noche…', big: true, off: BIG, from: T.noche3 - 0.1, to: T.rajan - 0.2 });
-tag({ text: 'Cortes desde adentro', at: () => tmp2.set(TENT.x - 0.4, 0.75, TENT.z + 0.55), off: [80, -380], from: T.rajan + 0.1, to: T.salen - 0.25 });
-tag({ text: 'En medias o descalzos', big: true, off: BIG, from: T.medias - 0.1, to: c[4] });
+tag({ text: '1959', big: true, off: BIG, from: -0.4, to: T.adentro - 0.2 });
+tag({ text: '¡Desde adentro!', big: true, off: BIG, from: T.adentro - 0.15, to: T.descalzos - 0.1 });
+tag({ text: 'Descalzos', big: true, off: BIG, from: T.descalzos - 0.05, to: c[1] + 0.1 });
+tag({ text: 'Sin sobrevivientes', big: true, off: BIG, from: T.vuelve - 0.1, to: T.nadie1 - 0.1 });
+tag({ text: '¿Por qué salieron?', big: true, off: BIG, from: T.nadie1 - 0.05, to: c[2] - 0.05 });
+tag({ text: 'Urales, URSS', big: true, off: BIG, from: c[2] + 0.1, to: T.lidera - 0.15 });
+tag({ text: 'Ígor Diátlov, 23', at: above(head[0], 0.45), off: [60, -230], from: T.igor - 0.05, to: T.acampan - 0.15 });
+tag({ text: '-30 °C', big: true, off: BIG, from: T.treinta - 0.1, to: c[3] + 0.25 });
+tag({ text: 'Cortes desde adentro', at: () => tmp2.set(TENT.x - 0.4, 0.75, TENT.z + 0.55), off: [80, -380], from: T.rajan + 0.05, to: T.medias - 0.2 });
+tag({ text: 'En medias', big: true, off: BIG, from: T.medias - 0.1, to: c[4] });
 tag({ text: '≈ 1,5 km', big: true, off: BIG, from: T.kilometro - 0.1, to: T.pino - 0.2 });
 tag({ text: 'Un pino', at: () => tmp2.set(PX + 0.2, 4.2, -1.6), off: [150, -120], from: T.pino, to: T.bosque - 0.15 });
 tag({ text: '26 de febrero', big: true, off: BIG, from: c[5] + 0.1, to: T.vacia - 0.2 });
@@ -695,15 +699,16 @@ tag({ text: '¿Qué pasó esa noche?', big: true, off: BIG, from: T.paso - 0.1, 
 // SONIDOS
 // =====================================================================================
 sfx(0, 'boom', 0.5);
-sfx(T.cortan - 0.1, 'riser_to', 0.8); sfx(T.adentro - 0.05, 'boom', 0.45);
+sfx(T.adentro - 0.05, 'boom', 0.45);
 sfx(T.huyen - 0.1, 'puff', 0.5);
 sfx(T.treinta - 0.1, 'hiss', 0.35);
-sfx(T.rajan, 'riser_to', 0.8); sfx(T.rajan + 0.05, 'boom', 0.4);
-sfx(T.ninguno - 0.1, 'riser_to', 0.9); sfx(T.ninguno - 0.05, 'boom', 0.5);
+sfx(T.rajan + 0.05, 'tap', 0.4);
+const IMP1 = at('la', c[6]), IMP2 = at('un', c[10]);          // arranca la voz tras el silencio de cada impacto
+sfx(IMP1 - 0.03, 'riser_to', 0.9); sfx(IMP1, 'boom', 0.5);
 sfx(T.fuerza - 0.05, 'thud', 0.6);
-sfx(T.avalancha - 0.1, 'riser_to', 0.8); sfx(T.avalancha - 0.05, 'boom', 0.45);
 sfx(T.bloque, 'tap', 0.5);
+sfx(IMP2 - 0.03, 'riser_to', 0.9); sfx(IMP2, 'boom', 0.5);
 sfx(HIT - 0.4, 'roll', 0.6); sfx(HIT, 'thud', 0.9);
-sfx(T.paso - 0.15, 'riser_to', 1); sfx(T.paso - 0.1, 'boom', 0.6);
+sfx(T.paso - 0.15, 'boom', 0.5);
 
 k.run(frame);

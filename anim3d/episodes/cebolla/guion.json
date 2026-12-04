@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 17,
+  "titulo": "Por qué la cebolla hace llorar",
+  "resumen": "por qué cortar una cebolla hace llorar: el gas que se fabrica al romper sus células",
+  "pregunta": "¿Cuántas veces lloraste cortando cebolla?",
+  "fuente": "https://en.wikipedia.org/wiki/Syn-propanethial-S-oxide ; https://es.wikipedia.org/wiki/Cebolla ; https://en.wikipedia.org/wiki/Onion ; https://www.chm.bris.ac.uk/motm/pso/psoh.htm (Univ. de Bristol) ; https://www.discovermagazine.com/why-do-onions-make-us-cry-3138 (leídas el 2-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Por qué la CEBOLLA hace llorar… el gas que no existía",
+    "resumen": "Una cebolla entera no tiene el gas que irrita los ojos: se fabrica al romper sus células, cuando una enzima se mezcla con compuestos de azufre. Los nervios de la córnea avisan y los ojos largan lágrimas para lavarlo."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera los trucos (cuchillo afilado, enfriar la cebolla): las fuentes los presentan como sugerencias o discutidos, no comprobados.",
+    "Se simplifica: en realidad intervienen dos enzimas (alinasa y la sintasa del factor lagrimal) y el gas es el syn-propanotial S-óxido."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "impacto", "normal", "intriga", "normal", "remate"],
+  "frases": [
+    "Cortar una cebolla hace llorar. Y la culpa es de un gas que no existía hasta ese momento.",
+    "Pero ese gas no estaba guardado en la cebolla. ¿De dónde sale?",
+    "Dentro de sus células, guarda compuestos con azufre, separados de una enzima.",
+    "Pero el cuchillo rompe las células, así que la enzima se mezcla con esos compuestos.",
+    "Y ahí viene lo raro: otra enzima completa la reacción, y se fabrica un gas irritante.",
+    "Como es volátil, el gas sube por el aire y llega hasta el ojo.",
+    "Los nervios de la córnea detectan la irritación, y avisan al cerebro.",
+    "Así que las glándulas lagrimales sueltan lágrimas, para diluir y lavar el gas.",
+    "Por eso una cebolla entera no hace llorar a nadie: el gas se fabrica recién al cortarla."
+  ]
+}

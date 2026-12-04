@@ -11,15 +11,18 @@ import { tex, surface, picture } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('esferas', { sky: [[0, '#2a2152'], [0.42, '#7a3f74'], [0.76, '#e0705e'], [1, '#ffb25a']], light: { ambient: 1.45, sun: 1.7 } });
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, c: cR, at, END, sfx, tag, BIG } = k;
+// c[] con los indices del guion viejo (c[1]=c[2]=bananas; c[3]=pueblo ... c[10]=final): las frases 1-3 nuevas son el arranque
+const c = [cR[0], cR[3], cR[3], cR[4], cR[5], cR[6], cR[7], cR[8], cR[9], cR[10], cR[11]];
 const AMB = scene.children.find(o => o.isAmbientLight);
 const AX = 0, BX = 40, CX = 80, DX = 120, MX = 160, EX = 200;
 
 // ---------------- tiempos ----------------
 const T = {
-  trab: at('trabajadores'), impos: at('imposible'), bolas: at('bolas'), perf: at('perfectas'),
-  bananas: at('bananas', c[1]), delta: at('delta', c[1]), aparecen: at('aparecen', c[1]), cientos: at('cientos', c[1]),
-  pocos: at('pocos', c[2]), grande: at('grande', c[2]), metros: at('metros', c[2]), pesa: at('pesa', c[2]), diec: at('dieciseis', c[2]),
+  trab: at('trabajadores'), impos: at('imposible'), bolas: at('bola'), perf: at('perfecta'),
+  y2: at('y', cR[1]), cientos: at('cientos', cR[1]), pesa: at('pesa', cR[1]), diec: at('dieciseis', cR[1]),
+  hacen: at('hacen', cR[2]), cuesta: at('cuesta', cR[2]),
+  bananas: at('bananas', cR[3]), delta: at('delta', cR[3]), grande: at('grande', cR[3]), metros: at('metros', cR[3]),
   pueblo: at('pueblo', c[3]), siglos: at('siglos', c[3]), maquinas: at('maquinas', c[3]), golpeando: at('golpeando', c[3]), puliendo: at('puliendola', c[3]), arena: at('arena', c[3]),
   historia: at('historia', c[4]), oro: at('oro', c[4]),
   rumor: at('rumor', c[5]), tesoro: at('tesoro', c[5]), agujeros: at('agujeros', c[5]), vuelan: at('vuelan', c[5]), dinamita: at('dinamita', c[5]),
@@ -219,7 +222,7 @@ const pushBush = bush(0, 0, 0, 0.5, 0x4a8a3a);
 const field = [];
 { const r = rng(55); for (let i = 0; i < 34; i++) { let x, z; do { x = -7.5 + r() * 16; z = -2.2 - r() * 9.5; } while ((x > -1.8 && x < 3.4 && z > -3.6) || Math.abs(((z + 2.9) % 1.8 + 1.8) % 1.8) < 0.5);
     const rr = 0.16 + r() * r() * 0.6, m = stoneBall(rr, i); m.position.set(AX + x, rr * 0.92, z); m.userData = { r: rr, t0: 0 }; field.push(m); }
-  field.sort((a, b) => b.position.z - a.position.z); field.forEach((m, i) => { m.userData.t0 = T.aparecen - 0.1 + i * 0.035; }); }
+  field.sort((a, b) => b.position.z - a.position.z); field.forEach((m, i) => { m.userData.t0 = T.cientos - 0.1 + i * 0.035; }); }
 // regla con la medida
 const ruler = new THREE.Group(); ruler.position.set(GSX + GSR + 0.25, 0, GSZ + 0.3); scene.add(ruler);
 { block(ruler, 0xffd23a, -0.03, 0.03, 0, 2.5, 0.02, -0.02, 0.012);
@@ -445,31 +448,32 @@ const CAM = V(0, 1.4, 9);                                       // "mirar a cám
 const camAt = (x, y = 1.45) => V(x + 0.15, y, 9);
 /** Machetazo: a = 1 arriba, 0 abajo; hit = tiempo desde el último golpe. */
 function chop(t, k0, rate = 1.7) { const u = ((t * rate + k0) % 1 + 1) % 1; const a = u < 0.6 ? u / 0.6 : u < 0.72 ? 1 - (u - 0.6) / 0.12 : 0; return { a, hit: (u >= 0.72 ? u - 0.72 : u + 0.28) / rate }; }
-const W1X0 = AX - 1.85, W1Z0 = 0.75, W2X0 = AX + 3.05, W2Z0 = 0.7;
+const W1X0 = AX - 1.35, W1Z0 = 0.75, W2X0 = AX + 2.35, W2Z0 = 0.7;
 const W1SX = AX - 0.98, W1SZ = -0.55;                         // al lado de la esfera
 const CLEAR = T.impos - 0.25;
+const WALK0 = T.perf + 0.8, WALK1 = T.pesa - 0.55;
 
 function poseA(t) {
-  const on = t < c[3]; for (const o of [W1, W2, driver]) o.root.visible = on; mac1.visible = on && t < c[1] + 1.4; mac2.visible = on && t < c[2] - 0.8;
-  if (!on) { tiny.visible = false; return; }
+  const on = t < c[3]; for (const o of [W1, W2, driver]) o.root.visible = on; mac1.visible = on && t < WALK0; mac2.visible = on && t < T.diec; tiny.visible = false;
+  if (!on) return;
   // --- obrero 1 ---
   let p;
   if (t < CLEAR) {
     const ch = chop(t, 0.1), x = W1X0;
-    p = { x, z: W1Z0, face: 0.95, look: t < 1.2 ? V(x + 0.8, 1.0, W1Z0 + 1.6) : V(x + 0.9, 1.1, W1Z0 + 1.2), handR: V(x + lerp(0.55, 0.14, ch.a), lerp(0.82, 1.78, ch.a), W1Z0 + lerp(0.42, 0.16, ch.a)), wR: 1,
+    p = { x, z: W1Z0, face: 0.7, look: t < 1.2 ? V(x + 0.8, 1.0, W1Z0 + 1.6) : V(x + 0.9, 1.1, W1Z0 + 1.2), handR: V(x + lerp(0.55, 0.14, ch.a), lerp(0.82, 1.78, ch.a), W1Z0 + lerp(0.42, 0.16, ch.a)), wR: 1,
       handL: V(x + 0.15, 0.95, W1Z0 + 0.3), wL: 0.5, lean: 0.1 + 0.12 * (1 - ch.a), mood: 'effort' };
-    mac1.rotation.set(0, 0, lerp(-1.95, 0.5, ch.a)); leaves1(t, t - ch.hit, AX - 1.2, 0.9, W1Z0 - 0.1, 0.6);
-  } else if (t < c[1] + 1.4) {
-    const x = lerp(W1X0, W1X0 - 0.35, back(lin(t, CLEAR, CLEAR + 0.4)));
-    p = { x, z: W1Z0, face: 0.6, y: hop(t, CLEAR + 0.05, 0.22), squash: settle(t, CLEAR + 0.45, 0.16), look: t < T.perf ? V(GSX, 1.4, GSZ) : t < c[1] + 0.2 ? camAt(x) : V(GSX, 1.6, GSZ),
-      handR: V(x + 0.3, 1.55, W1Z0 + 0.3), wR: win(t, CLEAR, c[1], 0.2), handL: V(x - 0.3, 1.5, W1Z0 + 0.3), wL: win(t, CLEAR, c[1], 0.2),
+    mac1.rotation.set(0, 0, lerp(-1.95, 0.5, ch.a)); leaves1(t, t - ch.hit, AX - 0.8, 0.9, W1Z0 - 0.1, 0.6);
+  } else if (t < WALK0) {
+    const x = lerp(W1X0, W1X0 - 0.15, back(lin(t, CLEAR, CLEAR + 0.4)));
+    p = { x, z: W1Z0, face: 0.6, y: hop(t, CLEAR + 0.05, 0.22), squash: settle(t, CLEAR + 0.45, 0.16), look: t < T.perf ? V(GSX, 1.4, GSZ) : t < WALK0 - 0.3 ? camAt(x) : V(GSX, 1.6, GSZ),
+      handR: V(x + 0.3, 1.55, W1Z0 + 0.3), wR: win(t, CLEAR, WALK0, 0.2), handL: V(x - 0.3, 1.5, W1Z0 + 0.3), wL: win(t, CLEAR, WALK0, 0.2),
       ...moodAt(t, [[0, 'effort'], [CLEAR, 'surprised'], [T.perf + 0.3, 'happy']]) };
     mac1.rotation.set(0, 0, -0.3);
   } else if (t < T.pesa - 0.1) {
-    const wk = go(t, c[1] + 1.4, c[1] + 3.4, W1X0 - 0.35, W1SX, 0.42), z = lerp(W1Z0, W1SZ, lin(t, c[1] + 1.4, c[1] + 3.4));
-    const arrived = t > c[1] + 3.4;
-    p = arrived ? { x: W1SX, z: W1SZ, face: 0.45, look: t < T.grande ? V(GSX, 1.7, GSZ) : camAt(W1SX), handR: V(W1SX + 0.42, 1.25, W1SZ + 0.02), wR: 1, handL: talk(t, W1SX, W1SZ, -1, 1), wL: t > T.grande ? 0.7 : 0.3,
-      squash: settle(t, c[1] + 3.4, 0.1) * breathe(t), ...moodAt(t, [[0, 'happy'], [T.grande, 'surprised'], [T.metros + 0.4, 'happy']]) }
+    const wk = go(t, WALK0, WALK1, W1X0 - 0.15, W1SX, 0.42), z = lerp(W1Z0, W1SZ, lin(t, WALK0, WALK1));
+    const arrived = t > WALK1;
+    p = arrived ? { x: W1SX, z: W1SZ, face: 0.45, look: V(GSX, 1.7, GSZ), handR: V(W1SX + 0.42, 1.25, W1SZ + 0.02), wR: 1, handL: talk(t, W1SX, W1SZ, -1, 1), wL: 0.3,
+      squash: settle(t, WALK1, 0.1) * breathe(t), mood: 'happy' }
       : { ...wk, z, mood: 'happy' };
     mac1.rotation.set(0, 0, -0.3);
   } else {
@@ -477,33 +481,26 @@ function poseA(t) {
     p = { x: W1SX + sh, z: W1SZ, face: push ? 1.05 : 0.5, lean: push ? 0.38 : 0.05, crouch: push ? 0.25 : 0,
       look: push ? (t < T.diec - 0.2 ? V(GSX, 1.0, GSZ) : camAt(W1SX, 1.2)) : camAt(W1SX), handR: push ? V(W1SX + 0.45, 1.05, W1SZ - 0.12) : V(W1SX + 0.2, 1.62, W1SZ + 0.2), wR: 1,
       handL: push ? V(W1SX + 0.42, 1.3, W1SZ - 0.3) : V(W1SX - 0.25, 0.95, W1SZ + 0.25), wL: push ? 1 : 0.4,
-      squash: push ? 1 : settle(t, T.diec + 0.6, 0.14), ...moodAt(t, [[0, 'happy'], [T.pesa, 'effort'], [T.diec + 0.6, 'worried']]) };
+      squash: push ? 1 : settle(t, T.diec + 0.6, 0.14), ...moodAt(t, [[0, 'happy'], [T.pesa, 'effort'], [T.diec + 0.6, 'worried'], [T.grande, 'surprised']]) };
+    mac1.rotation.set(0, 0, -0.3);
   }
   W1.pose(alive({ blink: blinkAt(t, 0), ...p }, t, 0)); W1.head.getWorldPosition(head.w1);
   W1.hand(1, hv); mac1.position.copy(hv);
   // --- obrero 2 ---
   if (t < CLEAR) {
     const ch = chop(t, 0.55, 1.6), x = W2X0;
-    p = { x, z: W2Z0, face: -0.95, look: V(x - 0.9, 1.1, W2Z0 - 0.1), handR: V(x - lerp(0.55, 0.14, ch.a), lerp(0.82, 1.78, ch.a), W2Z0 + lerp(0.42, 0.16, ch.a)), wR: 1,
+    p = { x, z: W2Z0, face: -0.7, look: V(x - 0.8, 1.1, W2Z0 + 1.2), handR: V(x - lerp(0.55, 0.14, ch.a), lerp(0.82, 1.78, ch.a), W2Z0 + lerp(0.42, 0.16, ch.a)), wR: 1,
       handL: V(x - 0.15, 0.95, W2Z0 + 0.3), wL: 0.5, lean: 0.1 + 0.12 * (1 - ch.a), mood: 'effort' };
-    mac2.rotation.set(0, 0, -lerp(-1.95, 0.5, ch.a)); leaves2(t, t - ch.hit, AX + 2.35, 0.9, W2Z0 - 0.1, 0.6);
-  } else if (t < c[2] - 0.7) {
-    const x = lerp(W2X0, W2X0 + 0.3, back(lin(t, CLEAR, CLEAR + 0.4))), point = win(t, T.aparecen - 0.2, c[2] - 0.8, 0.25);
-    p = { x, z: W2Z0, face: -0.5, y: hop(t, CLEAR + 0.1, 0.2), squash: settle(t, CLEAR + 0.5, 0.16), look: t < c[1] ? V(GSX, 1.4, GSZ) : t < T.aparecen - 0.2 ? camAt(x) : V(AX + 1, 1.2, -6),
-      handR: point > 0 ? V(x - 0.45, 1.5, W2Z0 - 0.2) : V(x - 0.3, 1.5, W2Z0 + 0.3), wR: Math.max(win(t, CLEAR, c[1], 0.2), point), handL: talk(t, x, W2Z0, 1, 2), wL: win(t, c[1], T.aparecen, 0.3) * 0.7,
-      ...moodAt(t, [[0, 'effort'], [CLEAR, 'surprised'], [c[1] + 0.4, 'happy'], [T.aparecen, 'surprised']]) };
-    mac2.rotation.set(0, 0, 0.3);
+    mac2.rotation.set(0, 0, -lerp(-1.95, 0.5, ch.a)); leaves2(t, t - ch.hit, AX + 2.0, 0.9, W2Z0 - 0.1, 0.6);
   } else {
-    const x = W2X0 + 0.3, bend = win(t, c[2] - 0.75, c[2] - 0.2, 0.2), holding = t > c[2] - 0.4;
-    p = { x, z: W2Z0, face: -0.3, crouch: 0.8 * bend, lean: 0.3 * bend, look: t < c[2] ? V(x - 0.3, 0.2, W2Z0 + 0.4) : t < T.grande - 0.1 ? V(x - 0.25, 1.4, W2Z0 + 0.5) : t < T.metros ? camAt(x) : V(GSX, 1.6, GSZ),
-      handR: holding ? (t < T.grande ? V(x - 0.24, 1.32, W2Z0 + 0.38) : V(x - 0.3, 1.1, W2Z0 + 0.3)) : V(x - 0.3, 0.12, W2Z0 + 0.38), wR: Math.max(bend, holding ? 1 : 0),
-      handL: talk(t, x, W2Z0, 1, 2), wL: t > T.grande ? 0.6 : 0.2, squash: breathe(t, 2),
-      ...moodAt(t, [[0, 'happy'], [c[2], 'surprised'], [T.pocos + 0.4, 'happy'], [T.grande, 'surprised'], [T.diec, 'surprised']]) };
+    const x = lerp(W2X0, W2X0 + 0.1, back(lin(t, CLEAR, CLEAR + 0.4))), point = win(t, T.cientos - 0.2, T.diec + 0.4, 0.25);
+    p = { x, z: W2Z0, face: -0.5, y: hop(t, CLEAR + 0.1, 0.2), squash: settle(t, CLEAR + 0.5, 0.16), look: t < T.perf ? V(GSX, 1.4, GSZ) : t < T.cientos - 0.2 || t > cR[2] ? camAt(x) : V(AX + 1, 1.2, -6),
+      handR: point > 0 ? V(x - 0.45, 1.5, W2Z0 - 0.2) : t > cR[2] && t < cR[3] ? V(x - 0.3, 1.5, W2Z0 + 0.3) : V(x - 0.3, 1.1, W2Z0 + 0.3), wR: Math.max(win(t, CLEAR, T.perf + 0.8, 0.2), point, win(t, cR[2], cR[3], 0.2)), handL: talk(t, x, W2Z0, 1, 2), wL: t > T.cientos - 0.4 ? 0.7 : 0.3,
+      ...moodAt(t, [[0, 'effort'], [CLEAR, 'surprised'], [T.perf + 0.4, 'happy'], [T.cientos, 'surprised'], [cR[2], 'worried'], [cR[3] + 0.3, 'happy'], [T.grande, 'surprised']]) };
+    mac2.rotation.set(0, 0, 0.3);
   }
   W2.pose(alive({ blink: blinkAt(t, 0.8), ...p }, t, 2)); W2.head.getWorldPosition(head.w2);
   W2.hand(1, hv); mac2.position.copy(hv);
-  if (t > c[2] - 0.4) { tiny.position.copy(hv).add(tmp.set(0, 0.05, 0.04)); } else tiny.position.set(W2X0 - 0.0, 0.06, W2Z0 + 0.38);
-  tiny.visible = true;
   // --- tractor y conductor ---
   const tx = lerp(TRX0, TRX1, lin(t, 0, TRT1)), moving = t < TRT1, idle = 0.012 * Math.sin(t * 38);
   tractor.g.position.set(tx, Math.abs(idle) + (moving ? 0.015 * Math.abs(Math.sin(t * 9)) : 0), -0.65); tractor.g.rotation.z = moving ? 0.015 * Math.sin(t * 7) : 0;
@@ -655,7 +652,7 @@ function frame(t) {
     pos.needsUpdate = true; });
 
   // ---------- selva: el monte que se cae, la esfera, el bananal ----------
-  curtain.forEach(b => { const d = b.userData, t0 = CLEAR + d.i * 0.035, u = prog(t, t0, t0 + 0.35);
+  curtain.forEach(b => { const d = b.userData, t0 = [3, 4, 5, 6, 7, 8, 9, 10].includes(d.i) ? -1 : CLEAR + d.i * 0.035, u = prog(t, t0, t0 + 0.35);
     const shake = t < CLEAR ? 0.03 * Math.sin(t * 23 + d.i) * (d.x < GSX ? 1 : 1) : 0;
     b.visible = u < 0.99; b.scale.setScalar(Math.max(1 - u, 0.001) * (1 + shake));
     b.position.set(d.x + (d.x - GSX) * 1.6 * u, d.y + 0.6 * u - 2.5 * u * u, d.z + 1.2 * u); });
@@ -664,7 +661,7 @@ function frame(t) {
   shine.material.opacity = t >= T.bolas - 0.2 && t < c[3] ? 0.3 + 0.12 * Math.sin(t * 3) : 0.12;
   field.forEach(m => { const s = back(lin(t, m.userData.t0, m.userData.t0 + 0.3)); m.visible = s > 0.01; m.scale.setScalar(Math.max(s, 0.001)); });
   { const rs = t < c[3] ? back(lin(t, T.metros - 0.35, T.metros + 0.05)) * (1 - prog(t, c[3] - 0.2, c[3])) : 0; ruler.visible = rs > 0.01; ruler.scale.set(1, Math.max(rs, 0.001), 1); }
-  if (t > T.pesa && t < c[3]) sweat.forEach((s, i) => { const u = ((t - T.pesa) * 1.4 + i / 3) % 1; s.visible = true; s.position.set(head.w1.x + (i - 1) * 0.22 * (0.6 + u), head.w1.y + 0.3 - 0.25 * u * u + 0.1 * u, head.w1.z + 0.2); s.scale.setScalar(1 - 0.5 * u); });
+  if (t > T.pesa && t < T.diec + 1.0) sweat.forEach((s, i) => { const u = ((t - T.pesa) * 1.4 + i / 3) % 1; s.visible = true; s.position.set(head.w1.x + (i - 1) * 0.22 * (0.6 + u), head.w1.y + 0.3 - 0.25 * u * u + 0.1 * u, head.w1.z + 0.2); s.scale.setScalar(1 - 0.5 * u); });
   // ---------- aldea ----------
   pShine.material.opacity = t >= T.puliendo && t < c[4] ? 0.55 + 0.25 * Math.sin(t * 6) : 0;
   { const pos = sand.geometry.attributes.position; const on = t >= c[3] && t < c[4]; sand.visible = on;
@@ -714,11 +711,11 @@ function frame(t) {
   const bang1 = (t < c[1] ? popIn(t, CLEAR, T.perf) : 0), bang2 = t >= c[4] && t < c[7] ? popIn(t, RUN0, EXP + 0.3) : 0;
   k.glyphAt(bangs[0], t < c[3] ? head.w1 : head.h2, 0.05, 0.62, Math.max(bang1, bang2), 0.1 * Math.sin(t * 8));
   k.glyphAt(bangs[1], t < c[3] ? head.w2 : head.h1, 0.05, 0.62, t < c[3] ? bang1 : bang2, -0.1 * Math.sin(t * 8));
-  const qAt = t < c[7] ? head.h2 : t < c[10] ? head.ch : head.ra;
+  const qAt = t < c[3] ? head.w2 : t < c[7] ? head.h2 : t < c[10] ? head.ch : head.ra;
   const qOn = (t >= c[6] && t < c[7] ? popIn(t, T.nada, T.solo - 0.1) : 0) + (t >= c[9] && t < c[10] ? popIn(t, T.leyendas - 0.1, c[10]) : 0);
   qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i], 0.5 + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), qOn, 0.15 * Math.sin(t * 4 + i)));
   sparks.forEach((m, i) => { let on = 0, P = tmp, dx = 0, dy = 0;
-    if (t < c[1]) { on = popIn(t, T.bolas - 0.1, c[1] + 0.3); P = tmp.set(GSX, GSR - 0.1, GSZ + 0.8); dx = [-1.3, 1.3, -0.9, 0.95, 0, -1.4, 1.4][i]; dy = [0.6, 0.7, 1.25, 1.2, 1.55, -0.3, -0.2][i]; }
+    if (t < c[1]) { on = popIn(t, T.bolas - 0.1, T.perf + 1.0); P = tmp.set(GSX, GSR - 0.1, GSZ + 0.8); dx = [-1.3, 1.3, -0.9, 0.95, 0, -1.4, 1.4][i]; dy = [0.6, 0.7, 1.25, 1.2, 1.55, -0.3, -0.2][i]; }
     else if (t >= c[3] && t < c[4]) { on = popIn(t, T.arena - 0.2, c[4]); P = tmp.set(PSX, PSR, 0.3); dx = [-0.45, 0.45, -0.3, 0.32, 0, -0.5, 0.5][i]; dy = [0.25, 0.3, 0.6, 0.55, 0.7, -0.05, 0][i]; }
     else if (t >= c[8] && t < c[9]) { on = popIn(t, T.patrimonio - 0.2, c[9]); P = tmp.set(unesco.position.x, 1.6, unesco.position.z + 0.1); dx = [-0.9, 0.9, -0.7, 0.75, 0, -0.95, 0.95][i]; dy = [0.4, 0.45, 0.65, 0.6, 0.7, -0.3, -0.25][i]; }
     else if (t >= c[9] && t < c[10]) { on = popIn(t, T.casas - 0.2, T.casas + 1.2); P = tmp.copy(head.ch); dx = [-0.45, 0.45, -0.35, 0.4, 0, -0.5, 0.5][i]; dy = [0.4, 0.42, -0.1, -0.15, 0.62, -0.5, -0.45][i]; }
@@ -729,21 +726,23 @@ function frame(t) {
 // CÁMARA
 // =====================================================================================
 k.shots([
-  // selva
-  { t: 0, pos: [AX - 1.9, 2.2, 7.4], look: [AX - 1.9, 1.1, -0.2] },
-  { t: 1.3, pos: [AX - 2.5, 2.0, 6.3], look: [AX - 2.2, 1.2, 0], glide: true },
-  { t: T.trab - 0.15, pos: [AX - 2.3, 1.7, 5.3], look: [AX - 1.7, 1.2, 0.5] },
-  { t: CLEAR - 0.1, pos: [AX + 0.6, 2.2, 8.8], look: [AX + 0.6, 1.4, -0.8] },
-  { t: T.bolas - 0.1, pos: [AX + 0.6, 1.9, 5.9], look: [AX + 0.6, 1.35, -1.2] },
-  { t: T.perf + 0.1, pos: [AX - 2.0, 1.55, 2.7], look: [AX - 2.0, 1.4, 0.6] },
-  { t: c[1], pos: [AX + 0.5, 4.2, 12], look: [AX + 0.5, 1.3, -3] },
-  { t: T.bananas - 0.25, pos: [AX + 3.2, 1.8, 3.4], look: [AX + 3.9, 1.4, -2.4] },
-  { t: T.delta - 0.2, pos: [AX + 0.5, 3.6, 10], look: [AX + 0.5, 1.2, -3] },
-  { t: T.aparecen - 0.05, pos: [AX + 1, 6, 15], look: [AX + 1, 0.6, -5.5], glide: true },
-  { t: T.pocos - 0.25, pos: [AX + 2.9, 1.6, 4.3], look: [AX + 2.9, 1.3, 0.7] },
-  { t: T.grande - 0.2, pos: [AX + 0.95, 2.3, 10.2], look: [AX + 0.95, 1.3, -0.8] },
-  { t: T.pesa - 0.15, pos: [AX - 0.55, 1.55, 3.3], look: [AX - 0.4, 1.2, -0.6] },
-  { t: T.diec + 0.35, pos: [AX + 0.1, 1.9, 6.4], look: [AX + 0.1, 1.3, -1] },
+  // selva (arranque: cambio de imagen cada ~1,3 s)
+  { t: 0, pos: [AX + 0.45, 2.0, 12.0], look: [AX + 0.45, 1.5, -0.2] },
+  { t: 1.0, pos: [AX - 1.5, 1.6, 3.7], look: [AX - 1.5, 1.35, 0.7] },
+  { t: T.trab + 0.15, pos: [AX + 2.0, 1.6, 3.9], look: [AX + 2.35, 1.45, 0.7] },
+  { t: CLEAR - 0.1, pos: [AX + 0.6, 0.4, 5.0], look: [AX + 0.6, 1.9, -1.2] },
+  { t: T.bolas - 0.1, pos: [AX + 0.6, 2.4, 10.4], look: [AX + 0.6, 1.4, -0.8] },
+  { t: T.perf - 0.35, pos: [AX + 0.5, 1.7, 4.4], look: [AX + 0.6, 1.4, -1.2] },
+  { t: T.y2, pos: [AX + 0.5, 4.4, 14], look: [AX + 0.5, 1.3, -3] },
+  { t: T.cientos - 0.2, pos: [AX + 1, 6, 15], look: [AX + 1, 0.6, -5.5], glide: true },
+  { t: T.pesa - 0.3, pos: [AX - 0.55, 1.55, 3.3], look: [AX - 0.4, 1.2, -0.6] },
+  { t: T.diec + 0.35, pos: [AX - 0.3, 1.9, 6.4], look: [AX - 0.3, 1.3, -1] },
+  { t: cR[2], pos: [AX + 2.2, 1.6, 3.9], look: [AX + 2.5, 1.45, 0.7] },
+  { t: T.cuesta - 0.3, pos: [AX - 0.9, 1.5, 2.6], look: [AX - 1.0, 1.5, -0.55] },
+  { t: cR[3] - 0.05, pos: [AX + 3.2, 1.8, 3.4], look: [AX + 3.9, 1.4, -2.4] },
+  { t: T.delta - 0.3, pos: [AX + 0.5, 3.6, 10], look: [AX + 0.5, 1.2, -3] },
+  { t: T.grande - 0.2, pos: [AX + 0.9, 2.3, 11.4], look: [AX + 0.9, 1.3, -0.8] },
+  { t: T.metros - 0.3, pos: [AX + 1.3, 1.9, 8.8], look: [AX + 1.3, 1.4, -0.4] },
   // aldea (flashback)
   { t: c[3], pos: [RSX - 0.3, 1.5, 4.6], look: [RSX - 0.3, 0.95, 0.3], cut: true },
   { t: T.pueblo + 0.35, pos: [BX + 0.3, 2.6, 8.8], look: [BX + 0.3, 1.3, -1.2] },
@@ -783,16 +782,15 @@ k.follow(t => t < c[3] ? (t < CLEAR ? head.w1 : t < c[1] ? giant.position : head
 // CARTELES
 // =====================================================================================
 const above = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Años 30', big: true, off: BIG, from: 0.15, to: 1.5 });
-tag({ text: 'Costa Rica', big: true, off: BIG, from: 1.55, to: CLEAR - 0.15 });
-tag({ text: 'Tractor', at: () => tmp2.set(tractor.g.position.x + 0.2, 1.6, -0.65), off: [0, -90], from: 0.6, to: T.trab - 0.2 });
-tag({ text: '¡Casi perfectas!', big: true, off: BIG, from: T.bolas, to: c[1] });
+tag({ text: 'Años 30', big: true, off: BIG, from: -0.3, to: 1.5 });
+tag({ text: 'Costa Rica', big: true, off: BIG, from: 1.5, to: T.bolas - 0.1 });
+tag({ text: '¡Casi perfectas!', big: true, off: BIG, from: T.bolas, to: cR[1] + 0.35 });
+tag({ text: '¡Cientos!', big: true, off: BIG, from: T.cientos, to: T.pesa - 0.2 });
+tag({ text: '16 toneladas', big: true, off: BIG, from: T.diec - 0.1, to: cR[2] - 0.15 });
+tag({ text: '¿Qué hacen?', big: true, off: BIG, from: T.hacen - 0.1, to: cR[3] - 0.2 });
 tag({ text: 'Bananeras', at: () => tmp2.set(AX + 4.1, 2.1, -2.3), off: [0, -120], from: T.bananas - 0.1, to: T.delta - 0.25 });
-tag({ text: 'Delta del Diquís', big: true, off: BIG, from: T.delta, to: T.aparecen - 0.1 });
-tag({ text: '¡Cientos!', big: true, off: BIG, from: T.aparecen + 0.2, to: c[2] });
-tag({ text: 'Pocos centímetros', at: () => tiny.position, off: [-150, -170], from: T.pocos, to: T.grande - 0.25 });
-tag({ text: '+2,5 m', at: () => tmp2.set(ruler.position.x, 2.6, ruler.position.z), off: [0, -60], from: T.metros, to: T.pesa - 0.2 });
-tag({ text: '16 toneladas', big: true, off: BIG, from: T.diec - 0.1, to: c[3] });
+tag({ text: 'Delta del Diquís', big: true, off: BIG, from: T.delta, to: T.grande - 0.15 });
+tag({ text: '+2,5 m', at: () => tmp2.set(ruler.position.x, 2.6, ruler.position.z), off: [0, -60], from: T.metros - 0.1, to: c[3] - 0.15 });
 tag({ text: 'Hace siglos', big: true, off: BIG, from: T.siglos - 0.15, to: T.maquinas - 0.15 });
 tag({ text: 'Sin máquinas', big: true, off: BIG, from: T.maquinas - 0.1, to: T.golpeando - 0.2 });
 tag({ text: 'Piedra contra piedra', at: () => hammer.position, off: [40, -220], from: T.golpeando, to: T.puliendo - 0.2 });
@@ -819,13 +817,15 @@ sfx(0, 'boom', 0.45);
 sfx(0.4, 'roll', 0.35);
 sfx(CLEAR, 'thud', 0.6);
 sfx(T.bolas - 0.15, 'riser_to', 0.9); sfx(T.bolas - 0.15, 'boom', 0.5);
-for (const d of [0, 0.4, 0.8]) sfx(T.aparecen + d, 'pop', 0.35);
+sfx(T.y2 - 0.02, 'riser_to', 0.9); sfx(T.y2, 'boom', 0.5);
+for (const d of [0, 0.4, 0.8]) sfx(T.cientos + d, 'pop', 0.35);
 sfx(T.pesa + 0.1, 'thud', 0.4);
-sfx(T.diec - 0.1, 'riser_to', 0.8); sfx(T.diec - 0.1, 'boom', 0.45);
+sfx(T.diec - 0.1, 'boom', 0.45);
 for (let i = 0; i < 3; i++) sfx(T.golpeando + 0.1 + i * 0.43, 'tap', 0.45);
 sfx(T.oro - 0.15, 'riser_to', 0.8); sfx(T.oro - 0.15, 'pop', 0.5);
 sfx(T.agujeros - 0.1, 'drill', 0.5);
 sfx(RUN0 - 0.3, 'hiss', 0.45);
+sfx(at('adentro', cR[7]) - 0.02, 'riser_to', 0.8);
 sfx(EXP, 'riser_to', 0.9); sfx(EXP, 'boom', 0.9); sfx(EXP + 0.05, 'thud', 0.7);
 sfx(T.solo - 0.1, 'thud', 0.35);
 sfx(T.rearman + 0.1, 'clang', 0.55);

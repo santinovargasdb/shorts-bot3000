@@ -1,0 +1,36 @@
+{
+  "canal": "historia",
+  "orden": 24,
+  "titulo": "La epidemia de baile de Estrasburgo",
+  "resumen": "cómo una mujer empezó a bailar sin parar en una calle de Estrasburgo en mil quinientos dieciocho y en semanas se le sumaron cientos",
+  "pregunta": "¿Vos qué teoría creés?",
+  "publicar": {
+    "titulo": "Una mujer empezó a BAILAR en la calle… y no pudo parar",
+    "resumen": "En julio de 1518, en Estrasburgo, una mujer empezó a bailar sin parar y, según las crónicas, en un mes ya eran casi 400. Las autoridades pagaron músicos y armaron escenarios. Las muertes y la causa (hongo del centeno o histeria colectiva) siguen discutidas."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518 ; https://es.wikipedia.org/wiki/Epidemia_de_baile_de_1518 ; https://publicdomainreview.org/essay/the-dancing-plague-of-1518/ ; https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania (leídas el 3-dic-2026)",
+  "rate": "+18%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Cifras discutidas: 'más de treinta' a los pocos días y 'casi cuatrocientos' al mes salen de crónicas (las estimaciones van de 50 a 400); el guion lo dice 'según las crónicas'.",
+    "Las muertes ('hasta quince por día') no tienen cita y los registros de la ciudad no las mencionan: el guion las cuenta como rumor discutido.",
+    "Causa sin confirmar: cornezuelo (descartado por el historiador John Waller) o histeria colectiva (su explicación preferida). Un hallazgo de dato: la mujer se llamaba Troffea, pero no se dice en la voz."
+  ],
+  "frases": [
+    "Una mujer empieza a bailar en plena calle. Y no puede parar.",
+    "Pasan los días, y ya no baila sola: decenas la imitan sin poder detenerse.",
+    "Según las crónicas, en un mes ya eran casi cuatrocientos, con los pies sangrando.",
+    "Los médicos creyeron que era sangre demasiado caliente. Y recetaron más baile.",
+    "Así que la ciudad contrató músicos, y armó escenarios en los mercados.",
+    "Pero ahí aparece lo más raro: salió al revés, y cada vez bailaba más gente.",
+    "Entonces prohibieron la música, y llevaron a los peores a un santuario, con zapatos rojos y agua bendita.",
+    "Se cuenta que llegaron a morir quince por día.",
+    "Pero los registros de la ciudad no mencionan ni una muerte. Y hay historiadores que dudan.",
+    "Entonces, ¿qué los obligaba a bailar? Una teoría culpa a un hongo del centeno. Pero un historiador la descarta.",
+    "Otra, la más aceptada, habla de histeria colectiva, en una ciudad con hambre y miedo. Nadie lo sabe seguro.",
+    "Una sola mujer bailando en la calle. Y nadie pudo detenerla."
+  ],
+  "tonos": ["tension","intriga","normal","tension","normal","intriga","tension","impacto","normal","intriga","normal","remate"]
+}

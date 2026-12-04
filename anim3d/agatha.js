@@ -16,12 +16,12 @@ const SX = 0, HX = 40, NX = 80, LKX = 90, PX = 120, HT = 160;
 
 // ---------------- tiempos ----------------
 const T = {
-  agatha: at('agatha'), reina: at('reina'), desap: at('desaparece'), once: at('once'), nunca: at('nunca'), porque: at('que', c[0] + 6),
-  noche: at('noche', c[1]), sale: at('sale', c[1]), casa: at('casa', c[1]), auto: at('auto', c[1]), vuelve: at('vuelve', c[1]),
+  agatha: at('agatha'), reina: at('reina'), desap: at('desaparece'), once: at('once'), nunca: at('nunca'),
+  noche: at('noche', c[1]), sale: at('sale', c[1]), auto: at('auto', c[1]), vuelve: at('vuelve', c[1]),
   manana: at('manana', c[2]), abandonado: at('abandonado', c[2]), pendiente: at('pendiente', c[2]), luces: at('luces', c[2]), ropa: at('ropa', c[2]),
   lago: at('lago', c[3]), silent: at('silent', c[3]), dragan: at('dragan', c[3]), pero: at('pero', c[3]), nada: at('nada', c[3]),
   policias: at('policias', c[4]), miles: at('miles', c[4]), perros: at('perros', c[4]), aviones: at('aviones', c[4]),
-  diarios: at('diarios', c[5]), cosa: at('cosa', c[5]), arthur: at('arthur', c[5]), sherlock: at('sherlock', c[5]), lleva: at('lleva', c[5]), guante: at('guante', c[5]), medium: at('medium', c[5]),
+  diarios: at('diarios', c[5]), cosa: at('cosa', c[5]), arthur: at('conan', c[5]), sherlock: at('sherlock', c[5]), lleva: at('lleva', c[5]), guante: at('guante', c[5]), medium: at('medium', c[5]),
   encuentran: at('encuentran', c[6]), hotel: at('hotel', c[6]), harrogate: at('harrogate', c[6]), tresc: at('trescientos', c[6]),
   registrada: at('registrada', c[7]), nombre: at('nombre', c[7]), apellido: at('apellido', c[7]), amante: at('amante', c[7]), marido: at('marido', c[7]),
   medicos: at('medicos', c[8]), memoria: at('memoria', c[8]), otros: at('otros', c[8]), planeo: at('planeo', c[8]),
@@ -621,18 +621,18 @@ function poseAgatha(t) {
   if (t < c[1]) {                                         // estudio: escribe... y desaparece
     const gone = T.desap + 0.05; scaleK = 1 - back(lin(t, gone, gone + 0.3)) * (t > gone ? 1 : 0);
     if (t > gone + 0.3) { agatha.root.visible = false; return; }
-    const typing = t < T.agatha - 0.1 || (t > T.reina + 0.6 && t < T.desap - 0.3);
+    const typing = t < T.desap - 0.3;
     p = { x: AGX, z: 0, y: 0.09, face: AGF, crouch: 1, lean: 0.12, squash: breathe(t),
       handL: typing ? keyPt(-1, t) : V(AGX + 0.3, 1.0, 0.35), wL: 1, handR: typing ? keyPt(1, t + 0.13) : t < T.desap - 0.3 ? talk(t, AGX + 0.1, 0.0, 1) : V(AGX + 0.32, 1.25, 0.32), wR: 1,
       look: typing ? tw.position.clone().setY(1.0) : V(AGX + 0.4, 1.45, 9),
-      ...moodAt(t, [[0, 'neutral'], [T.agatha, 'happy'], [T.reina + 0.6, 'neutral'], [T.desap - 0.35, 'surprised']]) };
+      ...moodAt(t, [[0, 'neutral'], [T.reina + 0.3, 'sly'], [T.desap - 0.35, 'surprised']]) };
     p.y += hop(t, T.desap - 0.35, 0.08);
   } else if (t < c[2]) {                                  // casa: sale y se sube al auto
     if (t < WALK1 + 0.25) {
       const u = lin(t, WALK0, WALK1), x = lerp(HOUSE_DOOR, CAR0 - 0.2, u), z = lerp(-2.6, DOORZ, u), dist = Math.hypot(CAR0 - 0.2 - HOUSE_DOOR, DOORZ + 2.6) * u;
       const walking = t > WALK0 && t < WALK1, fA = t < WALK1 ? Math.atan2(CAR0 - 0.2 - HOUSE_DOOR, DOORZ + 2.6) : 0.3;
       p = { x, z, face: t < WALK1 ? Math.atan2(CAR0 - 0.2 - HOUSE_DOOR, DOORZ + 2.6) : 0.3, walk: win(t, WALK0 - 0.02, WALK1 + 0.1, 0.12), phase: dist / 0.92, stride: 0.46,
-        look: walking ? V(x + 0.6, 1.4, 9) : V(CAR0, 1.0, CARZ), handR: V(x + 0.3 * Math.cos(fA), 0.62, z - 0.3 * Math.sin(fA)), wR: 1, squash: settle(t, WALK1), ...moodAt(t, [[0, 'worried'], [T.casa, 'neutral'], [WALK1, 'worried']]) };
+        look: walking ? V(x + 0.6, 1.4, 9) : V(CAR0, 1.0, CARZ), handR: V(x + 0.3 * Math.cos(fA), 0.62, z - 0.3 * Math.sin(fA)), wR: 1, squash: settle(t, WALK1), ...moodAt(t, [[0, 'worried'], [c[1] + 0.3, 'neutral'], [WALK1, 'worried']]) };
     } else {                                              // adentro del auto
       const cx = carX(t); tmp2.set(cx + SEAT.x, SEAT.y, CARZ + SEAT.z);
       car.wheelS.getWorldPosition(hv);
@@ -811,7 +811,7 @@ function frame(t) {
   qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i], (t >= c[8] && t < c[9] ? 0.05 : 0.5) + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0), 0.15 * Math.sin(t * 4 + i)));
   k.glyphAt(bang, t < c[6] ? head.c2 : head.cl, 0.05, 0.62, (t >= c[3] && t < c[4] ? popIn(t, T.pero - 0.05, T.nada) : 0) + (t >= c[7] && t < c[8] ? popIn(t, T.apellido, T.amante - 0.2) : 0), 0.1 * Math.sin(t * 8));
   k.glyphAt(heart, frameP.position, 0, 0.5 + 0.03 * Math.sin(t * 4), t >= c[7] && t < c[8] ? popIn(t, T.amante + 0.1, c[8]) * (0.85 + 0.15 * Math.sin(t * 8)) : 0, 0);
-  sparks.forEach((m, i) => { const on = t < c[1] ? popIn(t, T.desap, T.once) : t >= c[5] && t < c[6] ? popIn(t, T.medium - 0.1, c[6]) : 0;
+  sparks.forEach((m, i) => { const on = t < c[1] ? popIn(t, -0.4, T.once) : t >= c[5] && t < c[6] ? popIn(t, T.medium - 0.1, c[6]) : 0;
     const at0 = t < c[1] ? tmp.set(AGX, 1.1, 0.1) : tmp.set(TBX, 1.05, 0.1), a = i * PI / 3 + t * 1.5;
     k.glyphAt(m, at0, 0.45 * Math.cos(a), 0.35 * Math.sin(a), on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
   zzz.forEach((m, i) => { const on = t >= c[5] && t < c[6] ? popIn(t, T.guante, c[6]) : 0, u = (t * 0.7 + i / 3) % 1; k.glyphAt(m, crystal.position, -0.1 + 0.25 * u, 0.4 + 0.5 * u, on * Math.sin(PI * u), 0.3 * Math.sin(t * 3 + i)); });
@@ -824,17 +824,17 @@ const fogObj = new THREE.Fog(0x7a80a6, 7, 30);
 // =====================================================================================
 const RX0 = HT + 1.75;
 k.shots([
-  { t: 0, pos: [SX + 0.1, 2.0, 6.6], look: [SX + 0.1, 1.3, 0] },
-  { t: T.agatha - 0.2, pos: [AGX + 0.25, 1.45, 2.4], look: [AGX + 0.05, 1.35, 0] },
-  { t: T.reina - 0.1, pos: [SX + 0.45, 1.4, 1.9], look: [SX - 0.15, 1.05, 0] },
-  { t: T.desap - 0.25, pos: [AGX + 0.35, 1.6, 3.4], look: [AGX + 0.2, 1.2, 0] },
-  { t: T.once - 0.1, pos: [SX + 0.6, 2.0, 4.3], look: [SX + 0.9, 1.75, -1.2] },
-  { t: T.nunca - 0.1, pos: [AGX + 0.2, 1.35, 2.6], look: [AGX, 0.95, 0] },
+  { t: 0, pos: [AGX + 0.7, 1.0, 3.4], look: [AGX + 0.2, 1.35, 0] },
+  { t: 1.0, pos: [AGX + 0.5, 1.5, 2.4], look: [AGX + 0.15, 1.4, 0] },
+  { t: T.desap - 0.2, pos: [AGX + 0.35, 1.6, 3.4], look: [AGX + 0.2, 1.2, 0] },
+  { t: T.once - 0.1, pos: [SX + 1.2, 2.3, 0.8], look: [SX + 1.3, 2.35, -1.77] },
+  { t: T.nunca - 0.1, pos: [AGX + 0.6, 1.5, 3.8], look: [AGX + 0.3, 0.9, 0] },
   { t: c[1], pos: [HOUSE_DOOR + 0.4, 1.7, 3.4], look: [HOUSE_DOOR + 0.2, 1.35, -2.0], cut: true },
   { t: T.sale - 0.1, pos: [HOUSE_DOOR + 0.9, 1.6, 3.9], look: [HOUSE_DOOR + 0.6, 1.25, -0.6], glide: true },
   { t: T.auto - 0.4, pos: [CAR0 + 0.3, 1.9, 5.8], look: [CAR0 + 0.3, 1.0, CARZ] },
   { t: T.vuelve - 0.3, pos: [CAR0 + 2.5, 1.9, 6.2], look: [CAR0 + 4.5, 1.0, CARZ] },
-  { t: T.vuelve + 0.35, pos: [HX + 0.2, 2.1, 6.4], look: [HX - 0.4, 1.4, -2.0] },
+  { t: 8.5, pos: [HX + 3.0, 1.8, 8.2], look: [HX + 4.6, 0.9, 0.35] },
+  { t: 10.5, pos: [HX + 10, 1.8, 8.2], look: [HX + 12.0, 0.9, 0.35], glide: true },
   { t: c[2], pos: [NX - 1.0, 1.8, 5.6], look: [NX + 0.2, 0.8, 0], cut: true },
   { t: T.abandonado - 0.1, pos: [NX + 1.9, 1.4, 3.6], look: [NX + 0.9, 0.85, 0] },
   { t: T.luces - 0.15, pos: [NX + 2.9, 1.25, 2.2], look: [NX + 1.6, 0.95, 0.1] },
@@ -849,7 +849,8 @@ k.shots([
   { t: T.aviones - 0.2, pos: [NX + 4.4, 1.9, 5.2], look: [NX + 4.6, 3.8, -4.0] },
   { t: c[5], pos: [PX - 1.55, 1.6, 2.6], look: [PX - 1.55, 1.55, -0.9], cut: true },
   { t: T.cosa - 0.1, pos: [PX - 1.5, 1.6, 1.4], look: [PX - 1.5, 1.6, -0.8] },
-  { t: T.arthur - 0.15, pos: [PX - 0.15, 1.6, 3.5], look: [PX - 0.15, 1.3, 0] },
+  { t: 29.05, pos: [PX - 0.3, 1.55, 3.0], look: [PX - 0.3, 1.4, 0] },
+  { t: T.arthur - 0.15, pos: [PX - 0.2, 1.5, 2.3], look: [PX - 0.2, 1.4, 0] },
   { t: T.sherlock - 0.15, pos: [PX - 0.1, 1.65, 2.5], look: [PX - 0.1, 1.55, 0] },
   { t: T.lleva - 0.1, pos: [PX + 0.25, 1.85, 4.0], look: [PX + 0.25, 1.1, 0] },
   { t: T.medium - 0.25, pos: [TBX + 0.4, 1.4, 2.3], look: [TBX + 0.4, 1.15, 0] },
@@ -875,13 +876,12 @@ k.follow(t => t < c[2] ? head.a : t < c[5] ? head.c1 : t < c[6] ? head.d : head.
 // CARTELES
 // =====================================================================================
 const at3 = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Inglaterra, 1926', big: true, off: BIG, from: 0.15, to: T.agatha - 0.1 });
-tag({ text: 'Agatha Christie', at: at3(head.a, 0.45), off: [0, -200], from: T.agatha, to: T.reina - 0.1 });
+tag({ text: 'Agatha Christie', big: true, off: BIG, from: -0.3, to: T.reina - 0.1 });
 tag({ text: 'La reina del misterio', big: true, off: BIG, from: T.reina, to: T.desap - 0.2 });
 tag({ text: '¡Desaparece!', big: true, off: BIG, from: T.desap + 0.05, to: T.once - 0.1 });
 tag({ text: '11 días', big: true, off: BIG, from: T.once, to: T.nunca - 0.1 });
 tag({ text: '¿Por qué?', big: true, off: BIG, from: T.nunca, to: c[1] });
-tag({ text: '3 de diciembre', big: true, off: BIG, from: c[1] + 0.1, to: T.auto - 0.4 });
+tag({ text: '3 de diciembre de 1926', big: true, off: BIG, from: c[1] + 0.1, to: T.auto - 0.4 });
 tag({ text: 'Su Morris Cowley', at: () => tmp2.set(CAR0 + 0.3, 1.5, CARZ), off: [0, -240], from: T.auto - 0.3, to: T.vuelve - 0.3 });
 tag({ text: 'No vuelve', big: true, off: BIG, from: T.vuelve, to: c[2] });
 tag({ text: 'Newlands Corner', big: true, off: BIG, from: c[2] + 0.1, to: T.abandonado - 0.1 });
@@ -925,7 +925,7 @@ sfx(T.aviones, 'whoosh', 0.7);
 sfx(c[5] + 0.05, 'whoosh', 0.5); sfx(c[5] + 0.55, 'whoosh', 0.4); sfx(c[5] + 1.05, 'whoosh', 0.4);
 sfx(T.medium - 0.2, 'riser_to', 0.9); sfx(T.medium - 0.15, 'boom', 0.4);
 sfx(T.hotel - 0.1, 'riser_to', 0.9); sfx(T.hotel - 0.1, 'boom', 0.5);
-sfx(T.apellido, 'riser_to', 1); sfx(T.apellido, 'boom', 0.55);
+sfx(c[7] + 0.45, 'riser_to', 1); sfx(T.apellido, 'boom', 0.55);
 sfx(T.planeo, 'tap', 0.6);
 sfx(T.menciona - 0.1, 'thud', 0.5);
 sfx(T.propio, 'riser_to', 1); sfx(T.propio, 'boom', 0.6);

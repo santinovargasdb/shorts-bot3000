@@ -16,16 +16,16 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 // ---------- tiempos (palabras) ----------
-const perroT = at('perro', 0), estT = at('estacion', 0), tokT = at('tokio', 0), yT = at('y', 4.5), casiT = at('casi', 0);
-const llamaT = at('hachiko', c[1]), akitaT = at('akita', c[1]), profT = at('profesor', c[1]), uenoT0 = at('ueno', c[1]);
-const acomT = at('acompa', c[2]), shibT = at('shibuya', c[2]), tardesT = at('todas', at('shibuya', c[2])), salT = at('salida', c[2]), trenT = at('tren', c[2]);
-const mayoT = at('mayo', c[3]), prof2T = at('profesor', c[3]), descT = at('descompone', c[3]), univT = at('universidad', c[3]), esaT = at('esa', c[3]), bajaT = at('baja', c[3]), tren2T = at('tren', at('baja', c[3]));
-const esp1T = at('espera', c[4]), esp2T = at('espera', esp1T + 0.2), sigT = at('al', c[4]), vuelveT = at('vuelve', c[4]);
-const cerT = at('cerezos', c[5]), lluT = at('lluvias', c[5]), nevT = at('nevadas', c[5]), sigueT = at('sigue', c[5]), todosT = at('todos', c[5]);
-const n32T = at('mil', c[6]), diarioT = at('diario', c[6]), histT = at('historia', c[6]), japT = at('japon', c[6]), perro2T = at('perro', c[6]);
-const tantoT = at('tanto', c[7]), n34T = at('mil', c[7]), estatT = at('estatua', c[7]), bronT = at('bronce', c[7]), hachT = at('hachiko', c[7]), inaugT = at('inaugur', c[7]);
-const masT = at('mas', c[8]), nueveT = at('nueve', c[8]), hastaT = at('hasta', c[8]), vidaT = at('vida', c[8]);
-const n15T = at('dos', c[9]), univ2T = at('universidad', c[9]), inaug2T = at('inaugura', c[9]), otraT = at('otra', c[9]), losT = at('la', at('estatua', c[9])), finT = at('por', c[9]), juntosT = at('juntos', c[9]);
+const perroT = at('perro', 0), estT = at('estacion', 0), hombreT = at('hombre', 0), nuncaT = at('nunca', 0), bajarT = at('bajar', 0), lluviaT = at('lluvia', c[1]), nieveT = at('nieve', c[1]), casiT = at('casi', c[1]);
+const llamaT = at('hachiko', c[2]), akitaT = at('akita', c[2]), profT = at('profesor', c[2]), uenoT0 = at('ueno', c[2]);
+const acomT = at('acompa', c[3]), shibT = at('shibuya', c[3]), tardesT = at('todas', at('shibuya', c[3])), salT = at('salida', c[3]), trenT = at('tren', c[3]);
+const mayoT = at('mayo', c[4]), prof2T = at('profesor', c[4]), descT = at('descompone', c[4]), univT = at('universidad', c[4]), esaT = at('esa', c[4]), bajaT = at('baja', c[4]), tren2T = at('tren', at('baja', c[4]));
+const esp1T = at('espera', c[5]), esp2T = at('espera', esp1T + 0.2), sigT = at('al', c[5]), vuelveT = at('vuelve', c[5]);
+const cerT = at('cerezos', c[6]), lluT = at('lluvias', c[6]), nevT = at('nevadas', c[6]), sigueT = at('sigue', c[6]), todosT = at('todos', c[6]);
+const n32T = at('mil', c[7]), diarioT = at('diario', c[7]), histT = at('historia', c[7]), japT = at('japon', c[7]), perro2T = at('perro', c[7]);
+const tantoT = at('tanto', c[8]), n34T = at('mil', c[8]), estatT = at('estatua', c[8]), bronT = at('bronce', c[8]), hachT = at('hachiko', c[8]), inaugT = at('inaugur', c[8]);
+const masT = at('mas', c[9]), nueveT = at('nueve', c[9]), hastaT = at('hasta', c[9]), vidaT = at('vida', c[9]);
+const n15T = at('dos', c[10]), univ2T = at('universidad', c[10]), inaug2T = at('inaugura', c[10]), otraT = at('otra', c[10]), losT = at('la', at('estatua', c[10])), finT = at('por', c[10]), juntosT = at('juntos', c[10]);
 
 // ---------- cielos y luces ----------
 const SKY = {
@@ -38,17 +38,18 @@ const SKY = {
 const amb = scene.children.find(o => o.isAmbientLight);
 const LIGHT = { day: [1.72, 2.05, 0xfff0d6], dusk: [1.45, 1.9, 0xffb98a], night: [0.95, 0.55, 0x9fb0ff], rain: [1.55, 0.85, 0xdfe6f0], snow: [1.8, 1.2, 0xf2f5ff] };
 function skyAt(t) {
-  if (t < c[1]) return 'dusk';
+  if (t < nieveT - 0.1) return 'rain';
+  if (t < c[2]) return 'snow';
   if (t < tardesT) return 'day';
-  if (t < c[3]) return 'dusk';
+  if (t < c[4]) return 'dusk';
   if (t < esaT) return 'day';
   if (t < esp2T) return 'dusk';
   if (t < sigT) return 'night';
   if (t < lluT - 0.18) return 'day';
   if (t < nevT - 0.1) return 'rain';
   if (t < sigueT - 0.1) return 'snow';
-  if (t < c[8]) return 'day';
-  if (t < c[9]) return 'dusk';
+  if (t < c[9]) return 'day';
+  if (t < c[10]) return 'dusk';
   return 'day';
 }
 
@@ -224,7 +225,7 @@ function makeTrain() {
   return { g, wheels, doors };
 }
 // llegadas (stop: llega en arr, sale en dep) y pasadas sin parar
-const STOPS = [[1.9, 4.9], [salT - 0.75, c[3] + 0.6], [esaT + 0.55, esp1T + 0.95]];
+const STOPS = [[1.0, 3.9], [salT - 0.75, c[4] + 0.6], [esaT + 0.55, esp1T + 0.95]];
 const PASSES = [[cerT - 0.3, cerT + 2.6], [sigueT + 0.2, sigueT + 1.9], [japT - 1.2, japT + 1.6], [inaugT - 0.6, inaugT + 2.4], [masT - 0.3, masT + 3.5]];
 function trainState(t) {
   for (const [a, d] of STOPS) {
@@ -502,19 +503,19 @@ const ctrN = ctr.querySelector('#ctrN');
 const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 let lastN = -1, lastChange = -9;
 function dayCount(t) {
-  if (t < c[4] || t >= c[9]) return null;
+  if (t < c[5] || t >= c[10]) return null;
   if (t < sigT) return 1;
-  if (t < c[5]) return 2;
-  if (t < c[6]) return Math.round(2 * Math.pow(2693 / 2, prog(t, c[5] + 0.2, c[6] - 0.15) ** 1.15));     // 21-may-1925 -> 4-oct-1932
+  if (t < c[6]) return 2;
+  if (t < c[7]) return Math.round(2 * Math.pow(2693 / 2, prog(t, c[6] + 0.2, c[7] - 0.15) ** 1.15));     // 21-may-1925 -> 4-oct-1932
   if (t < n34T) return 2693;
-  if (t < c[8]) return Math.round(lerp(2693, 3257, prog(t, n34T, n34T + 1.3)));                          // -> 21-abr-1934
+  if (t < c[9]) return Math.round(lerp(2693, 3257, prog(t, n34T, n34T + 1.3)));                          // -> 21-abr-1934
   return Math.round(lerp(3257, 3578, prog(t, masT, hastaT + 0.3)));                                       // -> 8-mar-1935
 }
 function poseCounter(t) {
   const n = dayCount(t);
   if (n === null) { ctr.style.opacity = 0; return; }
   if (n !== lastN) { ctrN.textContent = fmt(n); if (Math.abs(n - lastN) === 1 || lastN < 0) lastChange = t; lastN = n; }
-  const a = Math.min(prog(t, c[4], c[4] + 0.25), 1 - prog(t, c[9] - 0.2, c[9]));
+  const a = Math.min(prog(t, c[5], c[5] + 0.25), 1 - prog(t, c[10] - 0.2, c[10]));
   ctr.style.opacity = a; const pop = 1 + 0.25 * Math.exp(-8 * Math.max(0, t - lastChange)) * (t >= lastChange ? 1 : 0);
   ctr.style.transform = `translate(-50%,-50%) scale(${pop.toFixed(3)})`;
 }
@@ -546,15 +547,17 @@ const DOGH = () => head.dog;
 function poseDog(t) {
   let p = { t, blink: blinkAt(t, 0.7) };
   const sitAt = (face = 0.45) => Object.assign(p, { x: SPOT.x, z: SPOT.z, face: face + 0.05 * Math.sin(t * 0.9), sit: 1 });
-  if (t < c[1]) {                       // gancho: espera sentado en la salida, mira el tren
-    sitAt(0.4); p.look = t < perroT ? GATE : t < yT ? V(-0.9, 0.8, 2.6) : t < casiT ? GATE : V(-0.95, 0.75, 2.6);
-    p.wag = 0.25; p.mood = t < yT ? 'neutral' : 'worried'; p.tilt = t > casiT ? 0.18 * Math.sin(prog(t, casiT, casiT + 0.4) * PI / 2) : 0; p.droop = t > casiT ? 0.25 : 0;
+  if (t < c[2]) {                       // gancho: espera sentado en la salida, mira el tren
+    sitAt(0.4); p.look = t < 1.1 ? V(-0.9, 0.8, 2.6) : t < nuncaT ? GATE : t < bajarT + 0.9 ? V(-0.9, 0.8, 2.6) : t < casiT ? GATE : V(-0.95, 0.75, 2.6);
+    p.wag = t < nuncaT ? 0.8 : 0.2; p.mood = t < nuncaT ? 'neutral' : 'worried';
+    p.tilt = t > bajarT ? 0.18 * Math.sin(prog(t, bajarT, bajarT + 0.4) * PI / 2) : 0; p.droop = t > bajarT ? 0.3 : 0;
+    p.snow = back(lin(t, nieveT, nieveT + 0.7));
     p.squash = settle(t, perroT, 0.06);
-  } else if (t < c[2]) {                // casa: salta alrededor del profesor
+  } else if (t < c[3]) {                // casa: salta alrededor del profesor
     const bx = HX - 0.85;
     if (t < profT + 0.2) {
-      const jump = hop(t, c[1] + 0.2, 0.22, 0.42) + hop(t, c[1] + 0.75, 0.18, 0.4) + hop(t, llamaT + 0.2, 0.2, 0.42);
-      Object.assign(p, { x: bx + 0.15 * Math.sin(t * 3), z: 0.55, face: 0.6 + 0.4 * Math.sin(t * 2.2), y: jump, wag: 1, mood: 'happy', look: toCam(head.dog), squash: settle(t, c[1] + 0.62, 0.15) * settle(t, llamaT + 0.62, 0.15) });
+      const jump = hop(t, c[2] + 0.2, 0.22, 0.42) + hop(t, c[2] + 0.75, 0.18, 0.4) + hop(t, llamaT + 0.2, 0.2, 0.42);
+      Object.assign(p, { x: bx + 0.15 * Math.sin(t * 3), z: 0.55, face: 0.6 + 0.4 * Math.sin(t * 2.2), y: jump, wag: 1, mood: 'happy', look: toCam(head.dog), squash: settle(t, c[2] + 0.62, 0.15) * settle(t, llamaT + 0.62, 0.15) });
       if (t > akitaT - 0.1) Object.assign(p, { sit: prog(t, akitaT - 0.1, akitaT + 0.15), x: bx, face: 0.35, y: 0, tilt: 0.25 * Math.sin(prog(t, akitaT, akitaT + 0.5) * PI), mood: 'pant', wag: 0.7, look: V(bx + 0.2, 0.9, 2.6) });
     } else {
       const g = path(t, [[profT + 0.2, bx, 0.55], [profT + 0.75, HX - 0.2, 0.62]], 0.32);
@@ -562,28 +565,28 @@ function poseDog(t) {
       if (g.done) p.face = 0.9 + 0.1 * Math.sin(t * 2);
     }
   } else if (t < tardesT) {             // a la estación con el profesor
-    const g = path(t, [[c[2], -4.7, 0.95], [shibT - 0.35, -0.9, 0.95], [shibT + 0.1, -0.9, -0.3]], 0.32);
+    const g = path(t, [[c[3], -4.7, 0.95], [shibT - 0.35, -0.9, 0.95], [shibT + 0.1, -0.9, -0.3]], 0.32);
     Object.assign(p, g, { wag: 0.9, mood: 'pant', look: g.walk > 0.5 ? V(g.x + 1.5, 0.8, 2.4) : head.ueno, sit: prog(t, shibT + 0.1, shibT + 0.35) });
     if (g.done) { p.face = 0.5; p.mood = 'happy'; }
-  } else if (t < c[3]) {                // a la tarde: lo espera y lo recibe
+  } else if (t < c[4]) {                // a la tarde: lo espera y lo recibe
     sitAt(0.5); p.look = t < salT ? GATE : head.ueno; p.wag = t < salT - 0.3 ? 0.3 : 1; p.mood = t < salT ? 'neutral' : 'happy';
     if (t > salT + 0.1) { p.sit = 1 - prog(t, salT + 0.1, salT + 0.35); p.y = hop(t, salT + 0.2, 0.06); }
     if (t > trenT + 0.1) { p.up = prog(t, trenT + 0.1, trenT + 0.3); p.sit = 0; p.face = lerp(0.5, 1.25, prog(t, trenT, trenT + 0.3)); p.y = 0.03 * Math.sin(t * 9); }
   } else if (t < esaT) {                // (aula) no está
     hachi.root.visible = false; return;
-  } else if (t < c[4]) {                // esa tarde: se para, mira a cada uno... y no baja
+  } else if (t < c[5]) {                // esa tarde: se para, mira a cada uno... y no baja
     sitAt(0.45); p.look = t < bajaT ? GATE : V(lerp(0, 3, prog(t, bajaT, tren2T)), 1.2, lerp(-1.6, -0.6, prog(t, bajaT, tren2T)));
     p.sit = 1 - prog(t, esaT + 0.35, esaT + 0.6); p.wag = t < tren2T ? 0.8 : 0.15 * (1 - prog(t, tren2T, tren2T + 0.4));
     p.mood = t < tren2T ? 'neutral' : 'worried'; p.droop = 0.5 * prog(t, tren2T, tren2T + 0.4); p.y = hop(t, esaT + 0.6, 0.05);
     if (t > tren2T) p.look = V(-0.95, 0.75, 2.6);
   } else if (t < sigT) {                // espera, y espera (se hace de noche)
-    sitAt(0.4); p.sit = prog(t, c[4], c[4] + 0.35); p.droop = 0.4; p.mood = 'worried'; p.look = GATE; p.tilt = 0.15 * Math.sin(t * 1.3);
+    sitAt(0.4); p.sit = prog(t, c[5], c[5] + 0.35); p.droop = 0.4; p.mood = 'worried'; p.look = GATE; p.tilt = 0.15 * Math.sin(t * 1.3);
     if (t > esp2T) { p.mood = 'neutral'; p.blink = Math.max(p.blink, 0.6 * win(t, esp2T + 0.3, sigT - 0.05, 0.25)); p.droop = 0.3; }
-  } else if (t < c[5]) {                // al día siguiente vuelve al trote
+  } else if (t < c[6]) {                // al día siguiente vuelve al trote
     const g = path(t, [[sigT + 0.05, -4.6, 0.35], [vuelveT + 0.05, -0.9, -0.3]], 0.32);
     Object.assign(p, g, { wag: 0.8, mood: 'pant', look: V(g.x + 1.5, 0.8, 2.2), sit: prog(t, vuelveT + 0.05, vuelveT + 0.3) });
     if (g.done) { p.face = 0.45; p.look = GATE; p.mood = 'neutral'; p.squash = settle(t, vuelveT + 0.3, 0.1); }
-  } else if (t < c[6]) {                // las estaciones del año
+  } else if (t < c[7]) {                // las estaciones del año
     sitAt(0.45); p.look = GATE; p.wag = 0.3; p.mood = 'neutral';
     if (t >= cerT - 0.1 && t < lluT - 0.18) { p.look = V(-3.0, 2.0, 0.5); p.mood = 'happy'; p.wag = 0.8; }
     if (t >= lluT - 0.18 && t < nevT - 0.1) { p.droop = 0.7; p.mood = 'worried'; p.look = V(-0.9, 2.4, 1.2); }
@@ -594,15 +597,15 @@ function poseDog(t) {
       Object.assign(p, g, { sit: prog(t, todosT - 0.05, todosT + 0.2), wag: 0.8, mood: 'pant', look: V(g.x + 1.5, 0.8, 2.2) });
       if (g.done) { p.face = 0.4; p.look = V(-0.95, 0.75, 2.6); p.mood = 'neutral'; p.squash = settle(t, todosT + 0.2, 0.1); }
     }
-  } else if (t < c[7]) {                // el diario y la gente
+  } else if (t < c[8]) {                // el diario y la gente
     sitAt(0.4); p.look = t < japT ? GATE : V(-0.95, 0.8, 2.6); p.wag = t > japT ? 1 : 0.3; p.mood = t > japT + 0.2 ? 'happy' : 'neutral';
     if (t > histT && t < japT) { p.look = head.read; p.tilt = 0.2; p.mood = 'surprised'; }
     p.y = hop(t, japT + 0.6, 0.06);
-  } else if (t < c[8]) {                // la estatua de 1934, con él ahí
+  } else if (t < c[9]) {                // la estatua de 1934, con él ahí
     sitAt(0.35); p.look = t < estatT ? V(-0.95, 0.8, 2.6) : t < hachT ? head.stat : V(-1.0, 0.8, 2.6); p.wag = 0.8;
     p.mood = t < estatT ? 'happy' : t < bronT + 0.1 ? 'surprised' : 'happy'; p.y = hop(t, bronT + 0.15, 0.08) + hop(t, hachT + 0.1, 0.08);
-  } else if (t < c[9]) {                // más de nueve años: se acuesta tranquilo
-    Object.assign(p, { x: -1.05, z: -0.3, face: 0.3, lie: prog(t, c[8], c[8] + 0.5), sit: 1 - prog(t, c[8], c[8] + 0.5), wag: 0.15, look: head.stat, mood: 'neutral', droop: 0.15 });
+  } else if (t < c[10]) {                // más de nueve años: se acuesta tranquilo
+    Object.assign(p, { x: -1.05, z: -0.3, face: 0.3, lie: prog(t, c[9], c[9] + 0.5), sit: 1 - prog(t, c[9], c[9] + 0.5), wag: 0.15, look: head.stat, mood: 'neutral', droop: 0.15 });
     if (t > hastaT - 0.2) { p.look = null; p.mood = 'sleep'; p.rest = prog(t, hastaT, vidaT + 0.2); p.blink = 0; }
   } else { hachi.root.visible = false; return; }
   hachi.root.visible = true; hachi.pose(p); hachi.head(head.dog);
@@ -611,17 +614,17 @@ function poseDog(t) {
 // ---------- el profesor ----------
 function poseUeno(t) {
   let on = false, p = null, w = 0;
-  if (t >= c[1] && t < c[2]) {
+  if (t >= c[2] && t < c[3]) {
     on = true; const ux = HX + 0.45, uz = 0.25;
     p = { x: ux, z: uz, face: -0.35, look: t < profT ? head.dog : V(ux, 1.5, 2.6), squash: breathe(t), ...moodAt(t, [[0, 'happy'], [profT, 'neutral'], [uenoT0, 'happy']]) };
     p.handR = talk(t, ux, uz, 1); p.wR = t > profT && t < profT + 0.9 ? 0.6 : 0;
     if (t > profT + 0.9) { p.crouch = 0.45 * prog(t, profT + 0.9, profT + 1.2); p.look = head.dog; p.handR = head.dog.clone().add(tmp.set(0.02, 0.17 + 0.03 * Math.sin(t * 8), 0)); p.wR = prog(t, profT + 1.0, profT + 1.3); p.face = -0.75; }
-  } else if (t >= c[2] && t < tardesT) {
-    on = true; const g = path(t, [[c[2], -4.3, 0.3], [shibT - 0.35, 0.1, 0.35], [shibT + 0.15, 0.1, 0.35], [shibT + 0.55, 0.0, -0.9], [tardesT, 0.0, -1.85]]);
+  } else if (t >= c[3] && t < tardesT) {
+    on = true; const g = path(t, [[c[3], -4.3, 0.3], [shibT - 0.35, 0.1, 0.35], [shibT + 0.15, 0.1, 0.35], [shibT + 0.55, 0.0, -0.9], [tardesT, 0.0, -1.85]]);
     p = { ...g, y: yPlat(g.z), look: g.walk > 0.5 ? V(g.x + 1.4, 1.4, 2.4) : head.dog, mood: 'happy' };
     if (t > shibT - 0.4 && t < shibT + 0.2) { p.face = -0.7; p.handR = V(g.x + 0.15, 1.75 + 0.06 * Math.sin(t * 14), g.z + 0.25); p.wR = win(t, shibT - 0.35, shibT + 0.15, 0.1); }
     if (t < shibT - 0.4) { p.handR = talk(t, g.x, g.z, 1, 2); p.wR = 0.4; p.look = t < acomT ? toCam(head.dog) : head.dog; }
-  } else if (t >= salT - 0.4 && t < c[3]) {
+  } else if (t >= salT - 0.4 && t < c[4]) {
     on = true; const t0 = salT - 0.15, g = path(t, [[t0, 0.0, -2.55], [t0 + 0.55, 0.0, -1.6], [t0 + 1.05, -0.2, -0.2]]);
     p = { ...g, y: yPlat(g.z), look: head.dog, ...moodAt(t, [[0, 'neutral'], [t0 + 0.4, 'happy']]) };
     if (g.done) { p.face = -1.25; p.crouch = 0.2; p.handR = head.dog.clone().add(tmp.set(0.1, 0.12, 0.08)); p.wR = prog(t, t0 + 1.05, t0 + 1.25); p.handL = null; }
@@ -630,11 +633,11 @@ function poseUeno(t) {
   if (!on) { hide(ueno); brief.visible = false; }
   else { if (!p.handL) { p.handL = V(p.x - 0.22, 0.82, p.z + 0.05); p.wL = 0.25; } P(ueno, p, t, 3); ueno.head.getWorldPosition(head.ueno); brief.visible = true; ueno.hand(0, brief.position); brief.rotation.set(0, p.face || 0, 0.05 * Math.sin(t * 5)); }
   // en el aula, sin sombrero
-  if (t >= c[3] && t < esaT) {
+  if (t >= c[4] && t < esaT) {
     const ux = AX + 0.25, uz = -1.82, bad = prog(t, descT, descT + 0.3);
     const pp = { x: ux, z: uz, face: lerp(-0.75, -0.25, bad), squash: breathe(t), lean: 0.08 * bad + 0.04 * Math.sin(t * 2) * bad, crouch: 0.5 * prog(t, univT, univT + 0.8),
       look: t < prof2T ? V(AX - 0.1, 1.6, -2.2) : t < descT ? V(ux, 1.5, 2.6) : V(ux + 0.2, 1.0, 2.0), ...moodAt(t, [[0, 'neutral'], [descT, 'worried']]) };
-    if (t < descT) { pp.handL = V(AX - 0.12 + 0.12 * Math.sin(t * 4.5), 1.6 + 0.07 * Math.sin(t * 7.3), -2.15); pp.wL = win(t, c[3] + 0.2, prof2T + 0.1, 0.2) + (t > prof2T ? win(t, prof2T + 0.1, descT, 0.2) * 0.0 : 0); pp.handR = t > prof2T ? talk(t, ux, uz, 1) : null; pp.wR = t > prof2T ? 0.6 : 0; }
+    if (t < descT) { pp.handL = V(AX - 0.12 + 0.12 * Math.sin(t * 4.5), 1.6 + 0.07 * Math.sin(t * 7.3), -2.15); pp.wL = win(t, c[4] + 0.2, prof2T + 0.1, 0.2) + (t > prof2T ? win(t, prof2T + 0.1, descT, 0.2) * 0.0 : 0); pp.handR = t > prof2T ? talk(t, ux, uz, 1) : null; pp.wR = t > prof2T ? 0.6 : 0; }
     else { uenoIn.head.getWorldPosition(tmp); pp.handL = tmp.clone().add(tmp2.set(-0.05, 0.12, 0.26)); pp.wL = prog(t, descT, descT + 0.25); pp.handR = V(ux + 0.4, 0.95, uz + 0.25); pp.wR = 0.6; }
     P(uenoIn, pp, t, 5); uenoIn.head.getWorldPosition(head.uIn);
     // la tiza: en la mano, y se cae
@@ -648,7 +651,7 @@ function poseUeno(t) {
 // ---------- pasajeros y tren ----------
 function posePassengers(t) {
   const ts = trainState(t);
-  train.g.visible = !!ts && (t < c[3] || t >= esaT) && t < c[9];
+  train.g.visible = !!ts && (t < c[4] || t >= esaT) && t < c[10];
   if (train.g.visible) {
     train.g.position.x = ts.x; train.wheels.forEach(w => { w.rotation.z = -ts.x / 0.22; });
     train.doors.forEach(d => { d.position.x = d.userData.s * (0.093 + 0.19 * ts.open); });
@@ -667,12 +670,12 @@ function posePassengers(t) {
     P(tn, { ...g, y: yPlat(g.z), mood: 'neutral', look: V(g.x + (side === 'R' ? 1.5 : -1.5), 1.4, 2.4) }, t, i * 1.7);
   });
   pass.forEach(tn => { if (!used.has(tn)) tn.root.visible = false; });
-  if (t >= c[3] && t < esaT) pass.forEach(tn => { tn.root.visible = false; });
+  if (t >= c[4] && t < esaT) pass.forEach(tn => { tn.root.visible = false; });
 }
 
 // ---------- gente que lee el diario y se junta ----------
 function poseCrowd(t) {
-  const on = t >= c[6] - 0.05 && t < c[8];
+  const on = t >= c[7] - 0.05 && t < c[9];
   if (!on) { crowd.forEach(x => { x.root.visible = false; }); kid.root.visible = false; newspaper.visible = false; return; }
   const reveal = t >= bronT;
   crowd.forEach((tn, i) => {
@@ -716,7 +719,7 @@ function poseCrowd(t) {
 // ---------- estatuas ----------
 function poseStatues(t) {
   // 1934 en Shibuya: aparece en el pedestal tapada, le sacan la tela
-  const on34 = t >= estatT - 0.25 && t < c[9];
+  const on34 = t >= estatT - 0.25 && t < c[10];
   statue34.visible = on34;
   if (on34) {
     const s = back(lin(t, estatT - 0.25, estatT + 0.1)); statue34.scale.set(1, Math.max(s, 0.001), 1);
@@ -727,7 +730,7 @@ function poseStatues(t) {
     statDog34.root.visible = off > 0.2; statDog34.head(head.stat);
   } else statDog34.root.visible = false;
   // 2015 en la universidad: el reencuentro
-  const on15 = t >= c[9];
+  const on15 = t >= c[10];
   statDog15.root.visible = statUeno.root.visible = statBrief.visible = on15;
   if (on15) {
     statDog15.pose({ x: UX - 0.32, y: 0.5, z: -0.5, face: 1.05, up: 0.85, mood: 'happy', t: 0.4, wag: 0, look: V(UX + 0.3, 1.95, -0.6) });
@@ -743,121 +746,128 @@ function poseStatues(t) {
 function poseWorld(t) {
   const sk = skyAt(t); scene.background = SKY[sk];
   const [a, s, col] = LIGHT[sk]; if (amb) amb.intensity = a; k.light.sun.intensity = s; k.light.sun.color.setHex(col);
-  const inSt = t < c[1] || (t >= c[2] && t < c[3]) || (t >= esaT && t < c[9]);
+  const inSt = t < c[2] || (t >= c[3] && t < c[4]) || (t >= esaT && t < c[10]);
   // reloj de la estación: vuela en las esperas
-  const fast = t >= c[4] && t < c[6] ? (t - c[4]) * (t > c[5] ? 9 : 2.5) : 0, base = 17.5 + (t < c[1] ? 0 : 0);
+  const fast = t >= c[5] && t < c[7] ? (t - c[5]) * (t > c[6] ? 9 : 2.5) : 0, base = 17.5 + (t < c[2] ? 0 : 0);
   hands[0].rotation.z = -(base + fast) / 12 * 2 * PI; hands[1].rotation.z = -((base + fast) % 1) * 2 * PI - t * 0.3;
   // cerezo según la estación
   let leaf = 0x7fc46a, bl = 0;
-  if (t < c[2]) { leaf = 0x7fc46a; }
+  if (t < c[3]) { leaf = 0x7fc46a; }
   if (t >= cerT - 0.15 && t < lluT - 0.18) { leaf = 0xffb7cf; bl = back(lin(t, cerT - 0.15, cerT + 0.2)); }
   else if (t >= lluT - 0.18 && t < nevT - 0.1) leaf = 0x5fae4d;
   else if (t >= nevT - 0.1 && t < sigueT) leaf = 0xeef2f8;
-  else if (t >= sigueT && t < c[6]) leaf = 0xe8862a;
-  else if (t >= c[6] && t < c[8]) leaf = 0x7fc46a;
-  else if (t >= c[8] && t < c[9]) { leaf = 0xffc4d6; bl = 1; }
+  else if (t >= sigueT && t < c[7]) leaf = 0xe8862a;
+  else if (t >= c[7] && t < c[9]) leaf = 0x7fc46a;
+  else if (t >= c[9] && t < c[10]) { leaf = 0xffc4d6; bl = 1; }
   canopyMat.color.setHex(leaf); blossoms.forEach((b, i) => { b.visible = bl > 0.01; b.scale.setScalar(Math.max(bl, 0.001) * (0.8 + 0.4 * Math.sin(i))); });
   cherry.rotation.z = 0.025 * Math.sin(t * 1.4) + (sk === 'rain' ? 0.02 * Math.sin(t * 5) : 0);
   // suelo: mojado y nevado
   wetGround.material.opacity = sk === 'rain' ? 0.35 : 0;
-  snowGround.material.opacity = t >= nevT - 0.1 && t < sigueT ? 0.92 * prog(t, nevT - 0.1, nevT + 0.6) : t >= sigueT && t < sigueT + 0.6 ? 0.92 * (1 - prog(t, sigueT, sigueT + 0.6)) : 0;
+  snowGround.material.opacity = t < c[2] ? 0.92 * prog(t, nieveT - 0.1, nieveT + 0.6) : t >= nevT - 0.1 && t < sigueT ? 0.92 * prog(t, nevT - 0.1, nevT + 0.6) : t >= sigueT && t < sigueT + 0.6 ? 0.92 * (1 - prog(t, sigueT, sigueT + 0.6)) : 0;
   // partículas que caen
   let mode = null, cx = -1.2, cz = 0.2, amt = 1, span = 4.6;
   if (inSt) {
-    if (t >= cerT - 0.15 && t < lluT - 0.18) mode = 'petal';
+    if (t < c[2]) { mode = t < nieveT - 0.1 ? 'rain' : 'snow'; amt = 0.55 + 0.45 * prog(t, 0, 0.3); }
+    else if (t >= cerT - 0.15 && t < lluT - 0.18) mode = 'petal';
     else if (sk === 'rain') mode = 'rain';
     else if (t >= nevT - 0.1 && t < sigueT + 0.2) mode = 'snow';
-    else if (t >= sigueT + 0.2 && t < c[6]) mode = 'leaf';
-    else if (t >= bronT + 0.05 && t < c[8]) { mode = 'confetti'; cx = -1.6; amt = prog(t, bronT, bronT + 0.3); }
-    else if (t >= c[8] && t < c[9]) { mode = 'petal'; amt = 0.4; }
-  } else if (t >= c[9]) { mode = 'ginkgo'; cx = UX; cz = 0; amt = 0.6 + 0.4 * prog(t, finT, juntosT); span = 3.5; }
+    else if (t >= sigueT + 0.2 && t < c[7]) mode = 'leaf';
+    else if (t >= bronT + 0.05 && t < c[9]) { mode = 'confetti'; cx = -1.6; amt = prog(t, bronT, bronT + 0.3); }
+    else if (t >= c[9] && t < c[10]) { mode = 'petal'; amt = 0.4; }
+  } else if (t >= c[10]) { mode = 'ginkgo'; cx = UX; cz = 0; amt = 0.6 + 0.4 * prog(t, finT, juntosT); span = 3.5; }
   weather(t, mode, cx, cz, amt, span);
   ripples.forEach((m, i) => { const on = sk === 'rain'; m.visible = on; if (!on) return; const u = (t * 1.6 + i / 5) % 1; m.position.set(-1.6 + ((i * 0.73) % 1) * 1.6, 0.012, -0.1 + ((i * 0.37) % 1) * 1.0); m.scale.setScalar(0.4 + 2.2 * u); m.material.opacity = 0.8 * (1 - u); });
   // noche: estrellas y luna; lapso de tiempo: el sol cruza el cielo
   const night = sk === 'night';
   stars.forEach((g, i) => k.glyphAt(g, tmp.set(-3.2 + (i * 0.71) % 1 * 5.6, 3.4 + ((i * 0.37) % 1) * 2.6, -9.3), 0, 0, night ? (0.6 + 0.4 * Math.sin(t * 6 + i * 1.7)) * prog(t, esp2T, esp2T + 0.3) : 0, 0));
   moon.visible = night; moon.position.set(1.6, 5.2, -9.5);
-  const lapse = t >= sigueT + 0.1 && t < c[6];
-  const duskSun = t >= c[8] && t < c[9];
+  const lapse = t >= sigueT + 0.1 && t < c[7];
+  const duskSun = t >= c[9] && t < c[10];
   sunDisc.visible = lapse || duskSun;
   if (lapse) { const a2 = ((t - sigueT) * 3.0) % PI; sunDisc.position.set(-3.6 + 5.6 * a2 / PI, 2.8 + 3.0 * Math.sin(a2), -9.5); sunDisc.rotation.z = t * 3; }
-  if (duskSun) { const u = prog(t, c[8], c[9]); sunDisc.position.set(-3.2, lerp(3.6, 1.6, u), -9.5); sunDisc.rotation.z = t; sunDisc.scale.setScalar(1.3); } else sunDisc.scale.setScalar(1);
+  if (duskSun) { const u = prog(t, c[9], c[10]); sunDisc.position.set(-3.2, lerp(3.6, 1.6, u), -9.5); sunDisc.rotation.z = t; sunDisc.scale.setScalar(1.3); } else sunDisc.scale.setScalar(1);
 }
 
 // ---------- signos ----------
 function poseGlyphs(t) {
-  k.glyphAt(qMark, head.dog, 0.05, 0.42, popIn(t, tren2T + 0.1, c[4] + 0.6), 0.15 * Math.sin(t * 5));
+  k.glyphAt(qMark, head.dog, 0.05, 0.42, popIn(t, tren2T + 0.1, c[5] + 0.6), 0.15 * Math.sin(t * 5));
   hearts.forEach((g, i) => {
     let s = 0, at2 = head.dog, dx = [-0.25, 0.22, 0][i], dy = [0.35, 0.42, 0.55][i];
-    if (t >= trenT + 0.1 && t < c[3]) s = popIn(t, trenT + 0.2 + i * 0.12, c[3]);
-    if (t >= c[1] && t < c[2]) s = popIn(t, profT + 1.1 + i * 0.15, c[2]);
-    if (t >= japT + 0.4 && t < c[7]) s = popIn(t, japT + 0.5 + i * 0.15, c[7]);
-    if (t >= c[9]) { at2 = tmp3.copy(head.sD).lerp(head.sU, 0.5); s = popIn(t, juntosT - 0.3 + i * 0.15, END + 2); dy += 0.15; }
+    if (t >= trenT + 0.1 && t < c[4]) s = popIn(t, trenT + 0.2 + i * 0.12, c[4]);
+    if (t >= c[2] && t < c[3]) s = popIn(t, profT + 1.1 + i * 0.15, c[3]);
+    if (t >= japT + 0.4 && t < c[8]) s = popIn(t, japT + 0.5 + i * 0.15, c[8]);
+    if (t >= c[10]) { at2 = tmp3.copy(head.sD).lerp(head.sU, 0.5); s = popIn(t, juntosT - 0.3 + i * 0.15, END + 2); dy += 0.15; }
     const bob = 0.06 * Math.sin(t * 4 + i * 2);
     k.glyphAt(g, at2, dx, dy + bob, s * (0.9 + 0.1 * Math.sin(t * 8 + i)), 0.2 * Math.sin(t * 3 + i));
   });
-  bang.forEach((g, i) => { const hh = head.crowd[[1, 2, 3][i]]; k.glyphAt(g, hh, 0.05, 0.48, t >= c[6] && t < c[8] ? popIn(t, japT + 1.0 + i * 0.12, japT + 2.2) + popIn(t, bronT + 0.05 + i * 0.1, bronT + 1.2) : 0, 0.15 * Math.sin(t * 6 + i)); });
+  bang.forEach((g, i) => { const hh = head.crowd[[1, 2, 3][i]]; k.glyphAt(g, hh, 0.05, 0.48, t >= c[7] && t < c[9] ? popIn(t, japT + 1.0 + i * 0.12, japT + 2.2) + popIn(t, bronT + 0.05 + i * 0.1, bronT + 1.2) : 0, 0.15 * Math.sin(t * 6 + i)); });
   sparks.forEach((g, i) => {
     let s = 0, at2 = head.stat;
     if (t >= bronT && t < hachT + 0.5) s = (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) * popIn(t, bronT + 0.2 + i * 0.05, hachT + 0.5);
-    if (t >= c[9]) { at2 = tmp3.copy(head.sD).lerp(head.sU, 0.5); s = (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) * (popIn(t, otraT, losT) + popIn(t, finT, END + 2)); }
+    if (t >= c[10]) { at2 = tmp3.copy(head.sD).lerp(head.sU, 0.5); s = (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) * (popIn(t, otraT, losT) + popIn(t, finT, END + 2)); }
     k.glyphAt(g, at2, [-0.5, 0.5, -0.4, 0.45, 0.0, -0.2][i], [0.25, 0.3, -0.25, -0.2, 0.5, -0.45][i], s, t * 1.5 + i);
   });
   if (t >= nevT - 0.1 && t < sigueT + 0.6) snowPuff(t, sigueT + 0.05, head.dog.x - 0.1, head.dog.z, -1, head.dog.y);
   if (t >= sigueT && t < sigueT + 0.6) dustA(t, sigueT + 0.1, head.dog.x + 0.1, head.dog.z, 1, head.dog.y);
   if (t >= bronT - 0.1 && t < bronT + 1) clothPuff(t, bronT, statueSpot.x, statueSpot.z + 0.3, 1, 0.9);
-  if (t >= salT - 0.3 && t < c[3]) dustB(t, trenT + 0.1, SPOT.x + 0.2, SPOT.z, 1);
+  if (t >= salT - 0.3 && t < c[4]) dustB(t, trenT + 0.1, SPOT.x + 0.2, SPOT.z, 1);
 }
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [-0.3, 2.2, 9.4], look: [-0.2, 1.3, -1.8] },
-  { t: perroT - 0.1, pos: [-0.7, 1.0, 3.1], look: [-0.85, 0.62, -0.3] },
-  { t: estT - 0.1, pos: [0.9, 2.0, 6.4], look: [0.6, 1.6, -2.2] },
-  { t: yT - 0.05, pos: [-0.95, 1.1, 3.7], look: [-0.9, 0.78, -0.3] },
-  { t: c[1], pos: [HX - 0.2, 1.9, 7.6], look: [HX - 0.2, 1.2, -1.0], cut: true },
+  { t: 0, pos: [-0.75, 0.7, 3.6], look: [-0.9, 1.25, -0.5] },
+  { t: 1.0, pos: [1.2, 1.9, 6.2], look: [0.5, 1.5, -2.2] },
+  { t: 1.3, pos: [0.35, 1.45, 3.1], look: [0.1, 1.25, -1.8] },
+  { t: nuncaT - 0.15, pos: [-1.0, 0.92, 2.2], look: [-0.9, 0.72, -0.3] },
+  { t: c[1] - 0.05, pos: [-0.55, 0.3, 2.7], look: [-0.9, 0.95, -0.3] },
+  { t: c[1] + 0.9, pos: [-0.8, 0.95, 3.4], look: [-0.9, 0.72, -0.3] },
+  { t: lluviaT - 0.3, pos: [-0.2, 2.6, 8.6], look: [-0.5, 1.7, -1.6] },
+  { t: nieveT - 0.15, pos: [-1.4, 1.2, 3.0], look: [-0.9, 0.8, -0.3] },
+  { t: casiT - 0.25, pos: [-1.4, 2.0, 6.8], look: [-1.2, 1.3, -0.8] },
+  { t: c[2], pos: [HX - 0.2, 1.9, 7.6], look: [HX - 0.2, 1.2, -1.0], cut: true },
   { t: llamaT - 0.1, pos: [HX - 0.7, 1.05, 3.4], look: [HX - 0.8, 0.7, 0.4] },
-  { t: akitaT - 0.05, pos: [HX - 0.95, 0.95, 2.75], look: [HX - 0.85, 0.65, 0.45] },
+  { t: akitaT - 0.05, pos: [HX - 0.95, 0.95, 3.5], look: [HX - 0.85, 0.85, 0.45] },
   { t: profT - 0.1, pos: [HX + 0.35, 1.6, 3.3], look: [HX + 0.35, 1.45, 0.2] },
   { t: uenoT0 + 0.3, pos: [HX - 0.1, 1.45, 4.6], look: [HX - 0.1, 0.95, 0.3] },
-  { t: c[2], pos: [-3.6, 1.6, 5.4], look: [-3.6, 1.0, 0.3], cut: true },
+  { t: c[3], pos: [-3.6, 1.6, 5.4], look: [-3.6, 1.0, 0.3], cut: true },
   { t: acomT + 0.4, pos: [-1.0, 1.6, 5.0], look: [-1.0, 1.0, 0.1], glide: true },
   { t: shibT - 0.4, pos: [-0.4, 1.6, 4.4], look: [-0.4, 1.2, -0.6] },
-  { t: tardesT, pos: [-0.7, 1.1, 3.4], look: [-0.85, 0.7, -0.4] },
+  { t: tardesT, pos: [-0.6, 1.1, 3.5], look: [-0.7, 0.7, -0.4] },
   { t: salT - 0.5, pos: [-0.45, 1.7, 5.8], look: [-0.45, 1.2, -1.4] },
   { t: trenT - 0.2, pos: [-0.55, 1.3, 4.6], look: [-0.55, 0.95, -0.4] },
-  { t: c[3], pos: [AX + 0.4, 1.9, 7.6], look: [AX + 0.4, 1.45, -1.5], cut: true },
+  { t: c[4], pos: [AX + 0.4, 1.9, 7.6], look: [AX + 0.4, 1.45, -1.5], cut: true },
   { t: prof2T - 0.1, pos: [AX + 0.7, 1.65, 2.6], look: [AX + 0.5, 1.5, -1.7] },
   { t: descT - 0.05, pos: [AX + 0.55, 1.55, 1.25], look: [AX + 0.3, 1.45, -1.7] },
   { t: univT + 0.4, pos: [AX + 0.5, 1.9, 8.0], look: [AX + 0.5, 1.35, -1.2] },
   { t: esaT, pos: [0.4, 1.9, 6.6], look: [0.0, 1.35, -2.4], cut: true },
   { t: bajaT - 0.05, pos: [-0.4, 1.3, 3.9], look: [-0.45, 1.0, -1.3] },
-  { t: tren2T, pos: [-0.95, 0.9, 2.1], look: [-0.9, 0.72, -0.3] },
+  { t: tren2T, pos: [-0.72, 0.9, 2.2], look: [-0.7, 0.72, -0.3] },
   { t: esp1T + 0.3, pos: [-0.6, 1.6, 4.8], look: [-0.5, 1.0, -1.2] },
   { t: esp2T, pos: [-0.5, 2.2, 7.4], look: [-0.5, 1.6, -1.5] },
   { t: sigT, pos: [-2.6, 1.3, 4.4], look: [-2.4, 0.8, -0.2] },
   { t: vuelveT, pos: [-1.1, 1.15, 3.2], look: [-0.95, 0.72, -0.3], glide: true },
-  { t: c[5], pos: [-2.1, 1.9, 6.3], look: [-2.2, 1.6, -0.8] },
+  { t: c[6], pos: [-1.2, 1.9, 6.3], look: [-1.2, 1.3, -0.8] },
+  { t: c[6] + 1.2, pos: [-1.0, 1.1, 3.4], look: [-0.9, 0.75, -0.3] },
   { t: cerT - 0.05, pos: [-1.7, 1.4, 3.6], look: [-2.1, 1.45, -0.7] },
-  { t: lluT - 0.18, pos: [-0.95, 0.95, 2.35], look: [-0.9, 0.72, -0.3] },
+  { t: lluT - 0.18, pos: [-0.75, 0.95, 2.45], look: [-0.7, 0.72, -0.3] },
   { t: nevT - 0.1, pos: [-1.3, 1.45, 3.9], look: [-1.1, 0.85, -0.5] },
   { t: sigueT, pos: [-0.2, 2.6, 8.6], look: [-0.5, 1.7, -1.6] },
-  { t: todosT, pos: [-0.85, 0.95, 2.3], look: [-0.9, 0.72, -0.3] },
-  { t: c[6], pos: [-2.0, 1.6, 4.9], look: [-2.1, 1.2, -0.2], cut: true },
-  { t: diarioT - 0.05, pos: [-2.55, 1.35, 4.5], look: [-2.7, 1.05, 0.4] },
-  { t: histT + 0.25, pos: [-2.45, 1.4, 5.0], look: [-2.5, 1.05, 0.3] },
-  { t: japT, pos: [-1.5, 2.1, 7.6], look: [-1.5, 1.1, -0.6] },
+  { t: todosT, pos: [-0.72, 0.95, 2.5], look: [-0.7, 0.72, -0.3] },
+  { t: c[7], pos: [-2.0, 1.6, 4.9], look: [-2.1, 1.2, -0.2], cut: true },
+  { t: diarioT - 0.05, pos: [-2.75, 1.35, 4.8], look: [-2.8, 1.05, 0.4] },
+  { t: histT + 0.25, pos: [-2.7, 1.4, 5.2], look: [-2.75, 1.05, 0.3] },
+  { t: japT, pos: [-2.0, 2.1, 8.2], look: [-2.0, 1.1, -0.6] },
   { t: perro2T - 0.1, pos: [-1.2, 1.2, 5.0], look: [-1.2, 0.8, -0.4] },
-  { t: tantoT, pos: [-1.6, 2.0, 9.2], look: [-1.6, 1.0, -0.6] },
-  { t: n34T - 0.1, pos: [-1.7, 1.9, 8.0], look: [-1.7, 1.0, -0.6] },
-  { t: estatT - 0.15, pos: [-1.9, 1.4, 5.2], look: [-2.0, 1.0, -0.75] },
-  { t: bronT, pos: [-1.8, 1.4, 4.4], look: [-1.8, 1.05, -0.75] },
+  { t: tantoT, pos: [-1.4, 2.0, 9.2], look: [-1.4, 1.0, -0.6] },
+  { t: n34T - 0.1, pos: [-1.45, 1.9, 8.0], look: [-1.45, 1.0, -0.6] },
+  { t: estatT - 0.15, pos: [-1.5, 1.4, 5.6], look: [-1.5, 1.0, -0.75] },
+  { t: bronT, pos: [-1.2, 1.4, 5.2], look: [-1.2, 1.05, -0.75] },
   { t: hachT - 0.1, pos: [-1.35, 1.4, 8.4], look: [-1.35, 0.9, -0.6] },
   { t: inaugT - 0.1, pos: [-1.6, 2.3, 9.2], look: [-1.6, 1.1, -0.8] },
-  { t: c[8], pos: [-1.5, 1.4, 6.6], look: [-1.5, 0.8, -0.5], cut: true },
+  { t: c[9], pos: [-1.5, 1.4, 6.6], look: [-1.5, 0.8, -0.5], cut: true },
   { t: hastaT, pos: [-1.15, 1.0, 3.8], look: [-1.1, 0.5, -0.35] },
   { t: vidaT + 0.25, pos: [-1.5, 2.6, 6.8], look: [-1.6, 1.8, -1.5], glide: true },
-  { t: c[9], pos: [UX, 2.0, 8.2], look: [UX, 1.4, -1.5], cut: true },
+  { t: c[10], pos: [UX, 2.0, 8.2], look: [UX, 1.4, -1.5], cut: true },
   { t: univ2T - 0.05, pos: [UX, 2.4, 7.2], look: [UX, 2.0, -2] },
   { t: inaug2T, pos: [UX + 0.05, 1.4, 5.4], look: [UX + 0.05, 0.75, -0.6] },
   { t: losT - 0.05, pos: [UX + 0.05, 1.5, 4.5], look: [UX + 0.05, 0.85, -0.6] },
@@ -865,27 +875,27 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: '1925', big: true, off: BIG, from: 0.15, to: estT - 0.15 });
-tag({ text: 'Estación de Shibuya', at: () => tmp3.set(4.0, 2.8, -0.9), off: [-220, -230], from: estT, to: yT - 0.05 });
-tag({ text: 'Tokio', big: true, off: BIG, from: tokT, to: yT - 0.05 });
-tag({ text: 'Casi 10 años', big: true, off: BIG, from: casiT, to: c[1] });
+const tagTop = tag({ text: 'Tokio, 1925', big: true, off: BIG, from: 0, to: nuncaT + 0.9 }); tagTop.from = -0.4;   // ya visible en el cuadro 0
+tag({ text: 'Estación de Shibuya', at: () => tmp3.set(4.0, 2.8, -0.9), off: [-220, -230], from: 1.0, to: nuncaT - 0.1 });
+tag({ text: 'Lluvia y nieve', big: true, off: BIG, from: lluviaT - 0.1, to: casiT - 0.1 });
+tag({ text: 'Casi 10 años', big: true, off: BIG, from: casiT, to: c[2] });
 tag({ text: 'Hachikō', at: above(DOGH, 0.38), off: [160, -230], from: llamaT, to: akitaT - 0.1 });
 tag({ text: 'Raza akita', big: true, off: BIG, from: akitaT, to: profT - 0.15 });
-tag({ text: 'Prof. Hidesaburō Ueno', at: above(() => head.ueno, 0.45), off: [-60, -300], from: profT + 0.1, to: c[2] });
+tag({ text: 'Prof. Hidesaburō Ueno', at: above(() => head.ueno, 0.45), off: [-60, -300], from: profT + 0.1, to: c[3] });
 tag({ text: 'Cada mañana', big: true, off: BIG, from: acomT - 0.4, to: shibT - 0.4 });
 tag({ text: 'Cada tarde', big: true, off: BIG, from: tardesT + 0.05, to: salT - 0.5 });
 tag({ text: '21 de mayo de 1925', big: true, off: BIG, from: mayoT - 0.1, to: descT - 0.1 });
 tag({ text: 'Universidad Imperial de Tokio', at: () => tmp3.set(AX - 0.4, 2.5, -2.2), off: [60, -240], from: univT, to: esaT });
-tag({ text: '¿Y el profesor?', big: true, off: BIG, from: tren2T + 0.15, to: c[4] + 0.6 });
-tag({ text: 'Al día siguiente', big: true, off: BIG, from: sigT + 0.05, to: c[5] });
-tag({ text: 'Todos los días', big: true, off: BIG, from: todosT, to: c[6] });
+tag({ text: '¿Y el profesor?', big: true, off: BIG, from: tren2T + 0.15, to: c[5] + 0.6 });
+tag({ text: 'Al día siguiente', big: true, off: BIG, from: sigT + 0.05, to: c[6] });
+tag({ text: 'Todos los días', big: true, off: BIG, from: todosT, to: c[7] });
 tag({ text: '1932', big: true, off: BIG, from: n32T, to: diarioT - 0.1 });
 tag({ text: 'Diario Asahi', at: () => newspaper.position, off: [200, -260], from: diarioT + 0.15, to: japT - 0.1 });
-tag({ text: '¡Todo Japón!', big: true, off: BIG, from: japT + 0.15, to: c[7] });
+tag({ text: '¡Todo Japón!', big: true, off: BIG, from: japT + 0.15, to: c[8] });
 tag({ text: '1934', big: true, off: BIG, from: n34T, to: bronT - 0.1 });
 tag({ text: 'Estatua de bronce', at: () => tmp3.set(statueSpot.x, 1.55, statueSpot.z), off: [140, -260], from: bronT + 0.3, to: hachT - 0.1 });
-tag({ text: '¡Con él presente!', big: true, off: BIG, from: at('ahi', c[7]) - 0.05, to: c[8] });
-tag({ text: '+9 años', big: true, off: [540, 470], from: nueveT, to: c[9] });
+tag({ text: '¡Con él presente!', big: true, off: BIG, from: at('ahi', c[8]) - 0.05, to: c[9] });
+tag({ text: '+9 años', big: true, off: [540, 470], from: nueveT, to: c[10] });
 tag({ text: '2015', big: true, off: BIG, from: n15T, to: univ2T - 0.05 });
 tag({ text: 'Universidad de Tokio', at: () => tmp3.set(UX - 0.2, 4.2, -4.6), off: [40, -200], from: univ2T, to: inaug2T });
 tag({ text: 'Hachikō y Ueno', at: () => tmp3.set(UX + 0.05, 2.5, -0.6), off: [0, -210], from: otraT, to: losT - 0.1 });
@@ -893,6 +903,7 @@ tag({ text: 'Por fin juntos', big: true, off: BIG, from: finT, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
+sfx(at('pero', c[4]), 'riser_to', 0.8); sfx(at('pero', c[4]) + 0.02, 'boom', 0.5);
 sfx(STOPS[0][0] - 1.6, 'roll', 0.45);
 sfx(salT - 2.2, 'roll', 0.35);
 sfx(descT + 0.62, 'thud', 0.6);
@@ -906,7 +917,7 @@ sfx(n15T, 'riser_to', 1); sfx(n15T, 'boom', 0.45);
 sfx(juntosT - 0.25, 'pop', 0.5);
 
 // ---------- cuadro ----------
-k.follow(t => t >= c[9] ? head.sD : (t >= c[3] && t < esaT) ? head.uIn : head.dog);
+k.follow(t => t >= c[10] ? head.sD : (t >= c[4] && t < esaT) ? head.uIn : head.dog);
 k.run(t => {
   poseWorld(t);
   poseUeno(t); poseDog(t); poseUeno(t);           // dos pasadas: se miran entre ellos

@@ -186,7 +186,8 @@ def full(ep: str) -> None:
     if not (OUT / ep / "timing.json").exists():
         raise SystemExit(f"falta out/{ep}/timing.json: correr antes python -m anim3d.narrar {ep}")
     _estado(ep, estado="en_cola", mensaje="encolado", medicion=None)
-    flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
+    # CREATE_NO_WINDOW y no DETACHED_PROCESS: sin consola, cada node/ffmpeg hijo abría su propia ventana
+    flags = subprocess.CREATE_NO_WINDOW | subprocess.CREATE_NEW_PROCESS_GROUP
     subprocess.Popen([sys.executable, "-m", "anim3d.render", ep, "_worker"], cwd=str(ROOT), creationflags=flags,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, close_fds=True)
     print(f"encolado: {ep}. Seguir con: python -m anim3d.render {ep} wait")

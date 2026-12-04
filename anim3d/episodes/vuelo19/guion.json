@@ -1,0 +1,57 @@
+{
+  "canal": "misterios",
+  "orden": 29,
+  "titulo": "El Vuelo 19 y los cinco aviones que se perdieron",
+  "resumen": "el vuelo diecinueve, cinco aviones torpederos de la Marina de Estados Unidos que se perdieron sobre el mar en mil novecientos cuarenta y cinco, y el hidroavión que salió a buscarlos",
+  "pregunta": "¿Creés que fue solo un error de orientación?",
+  "fuente": "https://en.wikipedia.org/wiki/Flight_19 ; https://es.wikipedia.org/wiki/Vuelo_19 ; https://en.wikipedia.org/wiki/Bermuda_Triangle (Lloyd's, Guardia Costera y Kusche) ; resumen del Naval History and Heritage Command visto en buscador (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Cinco aviones se PERDIERON sobre el mar… y el que salió a buscarlos también",
+    "resumen": "El 5 de diciembre de 1945, cinco aviones torpederos de la Marina de EE. UU. se perdieron en un vuelo de entrenamiento desde Florida, con 14 hombres a bordo. Un hidroavión con 13 tripulantes salió a buscarlos y también desapareció. Nunca se confirmaron restos."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "La brújula que gira en el cuadro 0 es una licencia visual: las fuentes dicen que el líder reportó las brújulas fuera de servicio, no cómo se veían.",
+    "Dejé afuera por dudosos: la hora exacta del último mensaje (18:20 o 19:04 según la fuente), los últimos diálogos por radio, el clima (se cuenta distinto) y las expediciones que hallaron otros aviones.",
+    "Datos de la Marina: la causa del Mariner es probable explosión en vuelo; la pérdida de los Avenger figura como causa desconocida. La explicación de desorientación y combustible es la más aceptada, no una prueba.",
+    "Segunda fuente seria: resumen del Naval History and Heritage Command visto en el buscador (su web no cargó); Lloyd's, Guardia Costera y Kusche vienen de Wikipedia.",
+    "Ritmo medido: movimiento 10,0, un cambio cada 1,8 s, 10 cortes en 57 s (pasa el tope de 8), 0 % quieto. Defectos: el Mariner es de formas simples; las llamas del petrolero son conos chicos; en la cabina a veces el cielo vacío ocupa la mitad del cuadro (seg 6-7)."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Cinco aviones de guerra vuelan sobre el mar, y la brújula de su líder ya no sirve.",
+    "Y los cinco desaparecieron, con catorce hombres a bordo.",
+    "Pero su líder estaba seguro de saber dónde estaban.",
+    "Era un vuelo de entrenamiento. Y por radio, el líder dice que sus dos brújulas fallaron.",
+    "Cree estar sobre los cayos de Florida. Pero volaba sobre otras islas, hacia mar abierto.",
+    "Atardece, y planea bajar todos juntos al agua cuando al primero le queden diez galones.",
+    "Pero lo peor viene después.",
+    "Sale un hidroavión a buscarlos, con trece hombres. Y también desaparece.",
+    "Un petrolero ve llamas sobre el mar, y se cree que explotó en pleno vuelo.",
+    "De los cinco aviones, nunca apareció un resto confirmado.",
+    "Y ese caso volvió famoso al Triángulo de las Bermudas.",
+    "Pero la explicación más aceptada es simple: se desorientaron y se quedaron sin combustible.",
+    "Y según las fuentes, ahí no desaparecen más barcos y aviones que en otras zonas transitadas.",
+    "Cinco aviones siguieron a una brújula que ya no servía. Y nunca llegaron."
+  ]
+}

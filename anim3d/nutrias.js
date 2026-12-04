@@ -15,14 +15,17 @@ const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide
 const v3 = () => new THREE.Vector3();
 
 // ---------- tiempos (todo cuelga de la voz) ----------
-const flotT = at('flotando'), patasT = at('patas'), sepT = at('separarse');
-const dormT = at('dormidas', c[1]), corrT = at('corriente', c[1]), adentroT = at('adentro', c[1]);
-const agarT = at('agarran', c[2]), nutT = at('nutria', c[2]), enrT = at('enrollan', c[2]), algT = at('algas', c[2]), anclaT = at('ancla', c[2]);
-const solasT = at('solas', c[3]), balsT = at('balsas', c[3]), grandeT = at('grande', c[3]), dosT = at('dos', c[3]);
-const heladaT = at('helada', c[4]), grasaT = at('grasa', c[4]);
-const abrigaT = at('abriga', c[5]), pelajeT = at('pelaje', c[5]), densoT = at('denso', c[5]), cientoT = at('ciento', c[5]), pelosT = at('pelos', c[5]), cmT = at('centimetro', c[5]);
-const criasT = at('crias', c[6]), panzaT = at('panza', c[6]), mamaT = at('mama', c[6]), boteT = at('bote', c[6]);
-const niT = at('ni', c[7]), pierdenT = at('pierden', c[7]);
+const flotT = at('flotando'), patasT = at('patas'), sepT = at('carino');
+const perdT = at('perderse', c[1]), siempreT = at('siempre', c[1]);
+const dormT = at('dormidas', c[2]), corrT = at('corriente', c[2]), adentroT = at('adentro', c[2]);
+const agarT = at('agarran', c[3]), nutT = at('nutria', c[3]), enrT = at('enrollan', c[3]), algT = at('algas', c[3]), anclaT = at('ancla', c[3]);
+const raroT = at('raro', c[4]), solasT = at('solas', c[4]), balsT = at('balsas', c[5]), grandeT = at('grande', c[5]), dosT = at('dos', c[5]);
+const heladaT = at('helada', c[6]), grasaT = at('grasa', c[6]);
+const abrigaT = at('abriga', c[7]), pelajeT = at('pelaje', c[7]), densoT = at('denso', c[7]), cientoT = at('ciento', c[7]), pelosT = at('pelos', c[7]), cmT = at('centimetro', c[7]);
+const criasT = at('crias', c[8]), panzaT = at('panza', c[8]), mamaT = at('mama', c[8]), boteT = at('bote', c[8]);
+const niT = at('ni', c[9]), pierdenT = at('pierden', c[9]);
+// arranque de la voz tras el silencio de las frases de impacto (el silencio está dentro de la frase)
+const v5 = at('juntan', c[5]) - 0.2, v7 = at('abriga', c[7]) - 0.5;
 
 // ---------- piezas ----------
 function ell(parent, color, a, b, cc, x, y, z, w = 0.016) {
@@ -253,7 +256,7 @@ const P = makeOtter({ s: 0.46, fur: 0x9a7350, belly: 0xb08a64, face: 0xeadbc0 })
 const RAFT = [
   [-2.7, -1.7, -0.3, 1], [-1.75, -2.0, 0.2, 0], [-0.9, -3.4, -0.2, 1], [0.05, -3.5, 0.25, 0], [1.3, -2.1, -0.35, 1], [2.25, -2.2, 0.15, 0],
   [3.4, -1.4, 0.3, -1], [-3.4, -3.6, 0.1, -1], [1.7, -4.6, -0.2, 1], [2.75, -4.8, 0.2, 0], [-2.0, -5.4, 0.3, -1], [-0.2, -6.2, -0.1, -1], [3.9, -3.4, -0.3, -1], [-4.2, -5.0, 0.35, -1],
-].map(([x, z, dy, pair], i) => ({ o: makeOtter({ fur: [0x6e4a31, 0x7a5236, 0x664430, 0x735034][i % 4], face: [0xdcc9a6, 0xe2d2b4, 0xd6c09c][i % 3] }), x, z, yaw: -PI / 2 + dy, pair, t0: solasT + 0.15 + i * 0.13, ph: i * 1.3 }));
+].map(([x, z, dy, pair], i) => ({ o: makeOtter({ fur: [0x6e4a31, 0x7a5236, 0x664430, 0x735034][i % 4], face: [0xdcc9a6, 0xe2d2b4, 0xd6c09c][i % 3] }), x, z, yaw: -PI / 2 + dy, pair, t0: c[4] + 0.55 + i * 0.12, ph: i * 1.3 }));
 // algas enrolladas en la nutria C, con el tallo que baja hasta el fondo (el ancla)
 const wrap = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 26), flat(KELP[i])); outlined(m, 0.015); C.body.add(m); m.scale.set(0.27, 0.3, 1); m.position.set(-0.1 + i * 0.32, 0, 0); m.rotation.y = PI / 2; return m; });
 const tether = rodMesh(scene, 0.03, 0x7d6a26, 0.014);
@@ -320,25 +323,25 @@ function poseHook(t) {
   const xa = -0.45 - 0.3 * pull, xb = 0.45 + 0.3 * pull;
   const ya = float(xa, t), yb = float(xb, t);
   mid.set((xa + xb) / 2, WL + 0.34 + 0.03 * Math.sin(t * 2.2), 0.5);
-  const hold = t < 1.0 ? 0 : back(lin(t, 1.0, 1.5));                     // al principio se buscan las patas
+  const hold = back(lin(t, -0.5, 0.1));                                     // ya agarradas en el cuadro 0
   const wake = win(t, agarT - 0.1, enrT, 0.2);
   A.pose({ t, x: xa, y: ya, z: 0, yaw: -PI / 2 - 0.15 - 0.1 * pull, roll: 0.5 * slope(xa, t) - 0.1, pawR: mid, wR: hold, look: lookCam(xa, ya, 0, hA), mood: wake > 0.5 ? 'surprised' : 'sleep', blink: blinkAt(t, 0.3), kick: pull, ph: 0 });
   B.pose({ t, x: xb, y: yb, z: 0, yaw: -PI / 2 + 0.15 + 0.1 * pull, roll: 0.5 * slope(xb, t) + 0.1, pawL: mid, wL: hold, look: lookCam(xb, yb, 0, hB), mood: wake > 0.5 ? 'awake' : 'sleep', blink: blinkAt(t, 1.4), kick: pull, ph: 2 });
   A.headPos(hA); B.headPos(hB);
   const asleep = !(wake > 0.5);
   zz(t, 0, hA, asleep, 0); zz(t, 1, hA, asleep, 0.5); zz(t, 2, hB, asleep, 0.25);
-  hearts.forEach((m, i) => { const u = ((t * 0.5 + i / 3) % 1); k.glyphAt(m, mid, (i - 1) * 0.15, 0.15 + 0.6 * u, (t > patasT - 0.2 && t < c[1] + 0.2) || (t > nutT && t < enrT) ? Math.sin(PI * u) : 0, 0.2 * Math.sin(t * 3 + i)); });
+  hearts.forEach((m, i) => { const u = ((t * 0.5 + i / 3) % 1); k.glyphAt(m, mid, (i - 1) * 0.15, 0.15 + 0.6 * u, (t > 0.3 && t < c[1] + 0.4) || (t > nutT && t < enrT) ? Math.sin(PI * u) : 0, 0.2 * Math.sin(t * 3 + i)); });
 }
 function poseDrift(t) {
   // D duerme sola y la corriente se la lleva mar adentro
-  const on = t < c[2] + 0.5; D.show(on); if (!on) { zzz[3].visible = zzz[4].visible = false; return; }
-  const u = prog(t, dormT - 0.1, c[2] + 0.4);
-  const x = lerp(-2.9, -4.7, u), z = lerp(0.1, -2.0, u), y = float(x, t);
-  const scared = t > adentroT - 0.15;
+  const on = t > 2.7 && t < c[3] + 0.5; D.show(on); if (!on) { zzz[3].visible = zzz[4].visible = false; return; }
+  const u = prog(t, 2.7, c[3] + 0.4), rise = back(lin(t, 2.7, 3.2));
+  const x = lerp(-2.9, -4.7, u), z = lerp(0.1, -2.0, u), y = lerp(WL - 1.0, float(x, t), rise);
+  const scared = t > perdT - 0.15;
   D.pose({ t, x, y, z, yaw: -PI / 2 + 0.35 + 0.5 * u + 0.08 * Math.sin(t * 1.5), roll: 0.5 * slope(x, t), look: lookCam(x, y, z, hD), mood: scared ? 'surprised' : 'sleep', blink: blinkAt(t, 0.9), kick: scared ? 1 : 0, ph: 4 });
   D.headPos(hD);
   zz(t, 3, hD, !scared, 0.1); zz(t, 4, hD, !scared, 0.6);
-  k.glyphAt(bang, hD, 0, 0.45, popIn(t, adentroT - 0.1, c[2] + 0.3), 0.1 * Math.sin(t * 8));
+  k.glyphAt(bang, hD, 0, 0.45, popIn(t, perdT - 0.1, c[3] + 0.3), 0.1 * Math.sin(t * 8));
 }
 function poseKelp(t) {
   const x = 2.6, z = -0.2, y = float(x, t);
@@ -369,13 +372,13 @@ function poseCold(t) {
   const cold = t < abrigaT - 0.1, shiv = cold ? 0.025 * Math.sin(t * 46) : 0;
   E.pose({ t, x: x + shiv, y, z: 0.1, yaw: -PI / 2 + 0.15, roll: 0.5 * slope(x, t) + (cold ? 0.04 * Math.sin(t * 40) : 0),
     pawL: E.pt(0.27, 0.3, -0.06, q1), pawR: E.pt(0.27, 0.3, 0.06, q2), wL: cold ? 1 : 0, wR: cold ? 1 : 0,              // se abraza
-    look: hE.set(x + 0.2, y + 2.4, 8), mood: t < c[4] + 0.25 ? 'awake' : cold ? 'cold' : 'happy', blink: blinkAt(t, 0.2), ph: 1 });
+    look: hE.set(x + 0.2, y + 2.4, 8), mood: t < c[6] + 0.25 ? 'awake' : cold ? 'cold' : 'happy', blink: blinkAt(t, 0.2), ph: 1 });
   E.headPos(hE);
-  breath.forEach((m, i) => { const u = ((t * 0.8 + i / 4) % 1); m.visible = cold && t > c[4]; if (!m.visible) return; m.position.set(hE.x + 0.08 + 0.3 * u, hE.y - 0.1 + 0.25 * u, hE.z + 0.35); m.scale.setScalar(0.5 + 1.4 * u); m.material.opacity = 0.75 * (1 - u); });
-  shiverL.forEach((m, i) => { const sd = i % 2 ? 1 : -1; m.visible = cold && t > c[4] && Math.sin(t * 20 + i) > -0.3; if (!m.visible) return; m.position.set(hE.x + sd * (0.36 + 0.03 * Math.sin(t * 30)), hE.y + 0.08 - (i >> 1) * 0.12, hE.z + 0.2); m.rotation.z = sd * 0.3; });
-  sparks.forEach((m, i) => { const kk = t > abrigaT ? popIn(t, abrigaT + i * 0.08, c[6]) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, hE, [-0.5, 0.5, -0.4, 0.55][i], [0.2, 0.35, -0.25, -0.1][i], Math.max(kk, 0), t * 1.5 + i); });
+  breath.forEach((m, i) => { const u = ((t * 0.8 + i / 4) % 1); m.visible = cold && t > c[6]; if (!m.visible) return; m.position.set(hE.x + 0.08 + 0.3 * u, hE.y - 0.1 + 0.25 * u, hE.z + 0.35); m.scale.setScalar(0.5 + 1.4 * u); m.material.opacity = 0.75 * (1 - u); });
+  shiverL.forEach((m, i) => { const sd = i % 2 ? 1 : -1; m.visible = cold && t > c[6] && Math.sin(t * 20 + i) > -0.3; if (!m.visible) return; m.position.set(hE.x + sd * (0.36 + 0.03 * Math.sin(t * 30)), hE.y + 0.08 - (i >> 1) * 0.12, hE.z + 0.2); m.rotation.z = sd * 0.3; });
+  sparks.forEach((m, i) => { const kk = t > abrigaT ? popIn(t, abrigaT + i * 0.08, c[8]) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, hE, [-0.5, 0.5, -0.4, 0.55][i], [0.2, 0.35, -0.25, -0.1][i], Math.max(kk, 0), t * 1.5 + i); });
   // cartel de grasa tachado
-  const fk = popIn(t, c[4] + 1.1, abrigaT + 0.2);
+  const fk = popIn(t, c[6] + 1.1, abrigaT + 0.2);
   fat.visible = fk > 0.01; fat.scale.setScalar(Math.max(fk, 0.001)); fat.position.set(BX + 0.42, WL + 1.0 + 0.03 * Math.sin(t * 2.4), 0.5); fat.rotation.z = 0.06 * Math.sin(t * 1.7);
   k.glyphAt(xMark, fat.position, 0, 0, t > grasaT - 0.1 ? back(lin(t, grasaT - 0.1, grasaT + 0.15)) * (1 - prog(t, abrigaT, abrigaT + 0.2)) : 0, -0.1);
   // termómetro que baja
@@ -383,10 +386,10 @@ function poseCold(t) {
   merc.scale.y = lerp(0.55, 0.06, prog(t, heladaT - 0.2, heladaT + 0.6)) + 0.01 * Math.sin(t * 5);
   // lupa sobre el pelaje y el círculo agrandado
   const lu = prog(t, abrigaT - 0.15, abrigaT + 0.45);
-  lupa.visible = t > abrigaT - 0.2 && t < c[6];
+  lupa.visible = t > abrigaT - 0.2 && t < c[8];
   lupa.position.set(lerp(BX + 1.3, BX - 0.15, lu) + 0.03 * Math.sin(t * 2), lerp(WL + 1.6, WL + 0.38, lu) + 0.03 * Math.sin(t * 2.6), 0.75); lupa.rotation.z = 0.1 * Math.sin(t * 1.4);
   const pk = back(lin(t, pelajeT - 0.1, pelajeT + 0.3));
-  furPanel.visible = pk > 0.01 && t < c[6]; furPanel.scale.setScalar(Math.max(pk, 0.001)); furPanel.position.y = FY + 0.03 * Math.sin(t * 1.6);
+  furPanel.visible = pk > 0.01 && t < c[8]; furPanel.scale.setScalar(Math.max(pk, 0.001)); furPanel.position.y = FY + 0.03 * Math.sin(t * 1.6);
   const shown = Math.floor(lerp(450, NH, prog(t, cientoT - 0.2, cmT + 0.3)));
   hairs.count = shown;
   for (let i = 0; i < shown; i++) { const d = hairData[i]; hp.set(d.x, d.y, d.z); hq.setFromAxisAngle(Zax, d.a0 + 0.22 * Math.sin(t * 2.2 + d.ph + d.x * 2)); hm.compose(hp, hq, hs); hairs.setMatrixAt(i, hm); }
@@ -394,7 +397,7 @@ function poseCold(t) {
   sq.visible = t > cmT - 0.3; sq.scale.setScalar(back(lin(t, cmT - 0.3, cmT)));
 }
 function poseMom(t) {
-  const on = t > c[6] - 0.05; M.show(on); P.show(on); if (!on) { zzz[6].visible = zzz[7].visible = false; return; }
+  const on = t > c[8] - 0.05; M.show(on); P.show(on); if (!on) { zzz[6].visible = zzz[7].visible = false; return; }
   const x = -6.2, z = 0.8, y = float(x, t);
   const pupAt = M.pt(0.05, 0.36, 0, q1);
   M.pose({ t, x, y, z, yaw: -0.15, roll: 0.5 * slope(x, t), pawL: P.pt(0.2, 0.1, 0.2, q2), pawR: P.pt(0.2, 0.1, -0.2, fw), wL: 0.9, wR: 0.9, look: hM.set(x + 0.3, y + 2.6, 8), mood: t > panzaT ? 'happy' : 'awake', blink: blinkAt(t, 0.5), ph: 3 });
@@ -412,72 +415,74 @@ function poseMom(t) {
 // CÁMARA
 // =====================================================================================
 k.shots([
-  { t: 0, pos: [0, 2.5, 6.6], look: [0, 1.15, 0] },
-  { t: flotT, pos: [0, 2.25, 5.2], look: [0, 1.2, 0] },
-  { t: patasT - 0.3, pos: [0, 2.2, 4.9], look: [0, 1.3, 0.35] },
-  { t: sepT - 0.1, pos: [0.15, 2.4, 5.6], look: [0.15, 1.3, 0.3] },
-  { t: c[1] + 0.3, pos: [-2.9, 2.2, 4.9], look: [-2.9, 1.1, 0], glide: true },
-  { t: corrT - 0.1, pos: [-3.3, 2.5, 6.0], look: [-3.4, 1.05, -0.4] },
+  { t: 0, pos: [0, 2.4, 6.2], look: [0, 1.25, 0.2] },
+  { t: 1.2, pos: [0, 2.1, 5.9], look: [0, 1.35, 0.4], glide: true },
+  { t: 2.0, pos: [0.9, 2.6, 7.2], look: [0.1, 1.2, 0] },
+  { t: 3.0, pos: [-2.9, 2.2, 5.0], look: [-2.9, 1.1, 0] },
+  { t: perdT - 0.35, pos: [-3.2, 2.1, 4.8], look: [-3.4, 1.1, -0.9] },
+  { t: c[2] + 0.1, pos: [-3.3, 2.5, 6.0], look: [-3.4, 1.05, -0.4] },
   { t: adentroT - 0.35, pos: [-4.0, 2.1, 3.9], look: [-4.1, 1.1, -1.3] },
-  { t: agarT - 0.25, pos: [0, 2.2, 5.0], look: [0, 1.2, 0] },
+  { t: agarT - 0.25, pos: [0, 2.3, 6.6], look: [0, 1.25, 0] },
   { t: nutT - 0.15, pos: [0, 2.45, 6.7], look: [0, 1.3, 0.3] },
   { t: enrT - 0.25, pos: [2.6, 2.1, 4.6], look: [2.6, 1.0, -0.2] },
   { t: algT + 0.3, pos: [2.6, 1.85, 3.6], look: [2.6, 1.05, -0.2] },
   { t: anclaT - 0.2, pos: [2.7, 0.0, 6.6], look: [2.75, -0.95, -0.3], glide: true },
-  { t: c[3] + 0.05, pos: [0.4, 3.0, 8.6], look: [0.4, 1.2, -1.6] },
-  { t: solasT + 0.5, pos: [0.3, 3.7, 10.4], look: [0.3, 1.1, -2.3] },
-  { t: balsT - 0.2, pos: [0.3, 3.2, 8.2], look: [0.3, 1.2, -2.6] },
+  { t: c[4] + 0.05, pos: [0.4, 3.0, 8.6], look: [0.4, 1.2, -1.6] },
+  { t: solasT - 0.3, pos: [0.3, 3.7, 12.6], look: [0.3, 1.1, -2.3] },
+  { t: balsT - 0.2, pos: [0.3, 3.4, 11.0], look: [0.3, 1.2, -2.6] },
   { t: grandeT - 0.1, pos: [0.3, 4.8, 13.2], look: [0.3, 1.1, -3.0] },
-  { t: dosT - 0.1, pos: [0.3, 4.2, 10.8], look: [0.3, 1.3, -3.0] },
-  { t: c[4], pos: [BX + 0.1, 2.1, 5.0], look: [BX + 0.1, 1.25, 0], cut: true },
+  { t: dosT - 0.1, pos: [0.3, 4.2, 12.6], look: [0.3, 1.3, -3.0] },
+  { t: c[6], pos: [BX + 0.1, 2.1, 5.0], look: [BX + 0.1, 1.25, 0], cut: true },
   { t: heladaT - 0.2, pos: [BX - 0.4, 1.85, 3.5], look: [BX - 0.4, 1.3, 0.2] },
-  { t: grasaT - 0.5, pos: [BX, 2.0, 4.9], look: [BX, 1.45, 0.2] },
-  { t: abrigaT - 0.1, pos: [BX - 0.3, 1.75, 3.2], look: [BX - 0.3, 1.35, 0.4] },
-  { t: densoT, pos: [FX, FY, 3.9], look: [FX, FY, 0], glide: true },
-  { t: cientoT - 0.1, pos: [FX, FY, 3.0], look: [FX, FY, 0] },
-  { t: pelosT - 0.1, pos: [FX - 0.4, FY - 0.25, 4.8], look: [FX - 0.4, FY - 0.25, 0], glide: true },      // viaje en vez de salto: el salto contaba como corte
+  { t: grasaT - 0.5, pos: [BX + 0.15, 2.0, 5.8], look: [BX + 0.15, 1.45, 0.2] },
+  { t: abrigaT - 0.1, pos: [BX - 0.2, 1.85, 4.3], look: [BX - 0.2, 1.35, 0.4] },
+  { t: densoT, pos: [FX, FY, 5.9], look: [FX, FY, 0], glide: true },
+  { t: cientoT - 0.1, pos: [FX, FY, 5.4], look: [FX, FY, 0] },
+  { t: pelosT - 0.1, pos: [FX, FY - 0.25, 6.4], look: [FX, FY - 0.25, 0], glide: true },      // viaje en vez de salto: el salto contaba como corte
   { t: cmT + 0.25, pos: [BX + 1.15, 2.3, 7.6], look: [BX + 1.15, 1.9, 0] },
-  { t: c[6], pos: [-6.0, 2.3, 5.0], look: [-6.0, 1.25, 0.8], cut: true },
+  { t: c[8], pos: [-6.0, 2.3, 5.0], look: [-6.0, 1.25, 0.8], cut: true },
   { t: panzaT - 0.2, pos: [-6.0, 2.15, 4.0], look: [-6.0, 1.35, 0.8] },
   { t: mamaT - 0.05, pos: [-6.2, 2.4, 5.0], look: [-6.2, 1.3, 0.8] },
   { t: boteT - 0.3, pos: [-5.8, 2.7, 6.4], look: [-5.8, 1.25, 0.6] },
-  { t: c[7] + 0.05, pos: [-4.0, 3.2, 8.6], look: [-3.6, 1.2, -1.0] },
+  { t: c[9] + 0.05, pos: [-4.0, 3.2, 8.6], look: [-3.6, 1.2, -1.0] },
   { t: END, pos: [-2.8, 4.2, 11.5], look: [-2.4, 1.3, -2.0], glide: true },
 ], { move: 0.16 });
 
 // =====================================================================================
 // CARTELES
 // =====================================================================================
-tag({ text: 'Nutrias marinas', big: true, off: BIG, from: 0.15, to: patasT - 0.35 });
-tag({ text: '¡De la mano!', big: true, off: BIG, from: patasT - 0.1, to: c[1] });
+tag({ text: 'Nutrias marinas', big: true, off: BIG, from: 0.05, to: 2.3 });
+tag({ text: '¿Solo cariño?', big: true, off: BIG, from: 2.4, to: c[1] - 0.1 });
+tag({ text: '¡Se pierde!', big: true, off: BIG, from: perdT - 0.1, to: c[2] - 0.1 });
 tag({ text: 'Corriente', at: () => q1.set(-2.2, WL + 0.05, 0.6), off: [180, -260], from: corrT - 0.1, to: adentroT - 0.2 });
-tag({ text: 'Mar adentro', big: true, off: BIG, from: adentroT - 0.2, to: c[2] });
+tag({ text: 'Mar adentro', big: true, off: BIG, from: adentroT - 0.2, to: c[3] });
 tag({ text: '¡No se suelta!', big: true, off: BIG, from: nutT - 0.2, to: enrT - 0.3 });
 tag({ text: 'Algas', at: () => C.pt(-0.1, 0.25, 0.3, fw), off: [-260, -120], from: algT - 0.2, to: anclaT - 0.4 });
-tag({ text: 'Como un ancla', big: true, off: BIG, from: anclaT - 0.15, to: c[3] });
+tag({ text: 'Como un ancla', big: true, off: BIG, from: anclaT - 0.15, to: c[4] });
+tag({ text: 'No duermen solas', big: true, off: BIG, from: c[4] + 0.1, to: c[5] - 0.1 });
 tag({ text: 'Balsas', big: true, off: BIG, from: balsT - 0.1, to: dosT - 0.2 });
-tag({ text: '+2.000 nutrias', big: true, off: BIG, from: dosT - 0.1, to: c[4] });
+tag({ text: '+2.000 nutrias', big: true, off: BIG, from: dosT - 0.1, to: c[6] });
 tag({ text: 'Agua helada', big: true, off: BIG, from: heladaT - 0.15, to: grasaT - 0.4 });
-tag({ text: 'Sin grasa', big: true, off: BIG, from: grasaT - 0.1, to: c[5] });
+tag({ text: 'Sin grasa', big: true, off: BIG, from: grasaT - 0.1, to: c[7] });
 tag({ text: 'Pelaje', at: () => E.pt(0.2, 0.3, 0.25, hD), off: [-220, -330], from: pelajeT, to: densoT + 0.25 });
 tag({ text: 'El más denso', big: true, off: BIG, from: densoT, to: cientoT - 0.15 });
-tag({ text: '150.000 pelos', big: true, off: BIG, from: cientoT - 0.1, to: c[6] });
-tag({ text: 'En 1 cm²', at: () => q2.set(FX + 0.25, FY - 0.25, FZ + 0.05), off: [0, 300], from: cmT - 0.2, to: c[6] });
+tag({ text: '150.000 pelos', big: true, off: BIG, from: cientoT - 0.1, to: c[8] });
+tag({ text: 'En 1 cm²', at: () => q2.set(FX + 0.25, FY - 0.25, FZ + 0.05), off: [0, 300], from: cmT - 0.2, to: c[8] });
 tag({ text: 'Cría', at: () => hP, off: [230, -300], from: criasT, to: boteT - 0.2 });
 tag({ text: 'Mamá', at: () => hM, off: [-330, 260], from: mamaT - 0.1, to: boteT - 0.2 });
-tag({ text: 'Un bote propio', big: true, off: BIG, from: boteT - 0.15, to: c[7] });
+tag({ text: 'Un bote propio', big: true, off: BIG, from: boteT - 0.15, to: c[9] });
 tag({ text: '¡Siempre juntas!', big: true, off: BIG, from: niT - 0.1, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(0, 'splash', 0.35); sfx(patasT, 'pop', 0.6);
-sfx(corrT, 'riser', 0.35); sfx(adentroT - 0.1, 'pop', 0.7);
+sfx(perdT - 0.1, 'pop', 0.7); sfx(corrT, 'riser', 0.35);
 sfx(nutT - 0.1, 'thud', 0.5);
-sfx(solasT + 0.2, 'splash', 0.7); sfx(solasT + 1.0, 'splash', 0.5);
-sfx(dosT, 'riser_to', 1); sfx(dosT, 'boom', 0.45);
+sfx(raroT, 'whoosh', 0.4); sfx(c[4] + 0.7, 'splash', 0.7); sfx(c[4] + 1.5, 'splash', 0.5);
+sfx(v5, 'riser_to', 1); sfx(dosT, 'boom', 0.45);
 sfx(grasaT - 0.05, 'thud', 0.8);
 sfx(abrigaT + 0.3, 'tap', 0.6);
-sfx(cientoT, 'riser_to', 1); sfx(cientoT, 'boom', 0.45);
-sfx(c[7] + 0.1, 'splash', 0.4);
+sfx(v7, 'riser_to', 1); sfx(cientoT, 'boom', 0.45);
+sfx(c[9] + 0.1, 'splash', 0.4);
 
 // =====================================================================================
 // CUADRO
@@ -495,8 +500,8 @@ k.run(t => {
   glint.material.opacity = 0.28 + 0.08 * Math.sin(t * 3);
   glints.forEach(g => { const u = Math.sin(t * 2.5 + g.ph); g.m.position.set(SUNX + 0.6 * Math.sin(g.ph * 3 + t * 0.6), WL + 0.01, g.z); g.m.material.opacity = Math.max(0, u) * 0.9; g.m.scale.x = 0.6 + 0.6 * Math.max(0, u); });
   // la corriente: rayas que corren por la superficie y por el frente del agua
-  const fon = Math.max(win(t, corrT - 0.3, c[2] + 0.2, 0.3), win(t, agarT - 0.3, enrT, 0.3));
-  const fcx = t < c[2] + 0.2 ? -3.4 : 0;
+  const fon = Math.max(win(t, c[1] + 0.6, c[3] + 0.2, 0.3), win(t, agarT - 0.3, enrT, 0.3));
+  const fcx = t < c[3] + 0.2 ? -3.4 : 0;
   flow.forEach((m, i) => { const u = ((t * 0.9 + i * 0.137) % 1); m.visible = fon > 0.01; if (!m.visible) return; m.position.set(fcx + 2.4 - 4.8 * u + 0.3 * Math.sin(i), WL + 0.03, -1.6 + (i % 5) * 0.55); m.material.opacity = fon * Math.sin(PI * u) * 0.85; m.scale.x = 0.6 + 0.4 * Math.sin(i * 2.1); });
   flowFront.forEach((m, i) => { const u = ((t * 0.8 + i * 0.21) % 1); m.visible = fon > 0.01; if (!m.visible) return; m.position.set(fcx + 2.6 - 5.2 * u, WL - 0.35 - i * 0.28, ZF + 0.03); m.material.opacity = fon * Math.sin(PI * u) * 0.7; });
 

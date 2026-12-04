@@ -11,24 +11,31 @@ import { tex, draw, surface, picture, painting, hills } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('stonehenge', { sky: [[0, '#0b0e2c'], [0.3, '#1f2558'], [0.5, '#4a3f78'], [0.66, '#a0618a'], [0.8, '#e88f78'], [1, '#f7c88a']], light: { ambient: 1.5, sun: 1.55 } });
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, c: cc, at, END, sfx, tag, BIG } = k;
 k.light.sun.color.set(0xffe2c8);
 const SX = 0, CZ = -3, R = 4.4, MX = 40, MZ = -1, FX = 80, WX = 120, LX = 160;
 
 // ---------------- tiempos ----------------
+// cc[i] = inicio de la frase i (12 frases). Arranque: 0 gancho (Stonehenge) | 1 distancia (mapa) | 2 piedra sin origen (laboratorio) |
+// 3 bosque + Preseli (Stonehenge y mapa) | 4 campo | 5 trineo | 6 balsa + re-gancho (mar) | 7-9 laboratorio | 10 sol | 11 cierre.
+// c[i] conserva el sentido de la versión anterior (c[1] = bosque, c[2] = azules, c[3] = campo ... c[10] = cierre).
+const c = [cc[0], cc[3], at('azules', cc[3]) - 0.2, cc[4], cc[5], cc[6], cc[7], cc[8], cc[9], cc[10], cc[11]];
 const T = {
-  alguien: at('alguien'), stoneh: at('stonehenge'), nadie0: at('nadie'), piedras0: at('piedras'),
-  gigantes: at('gigantes', c[1]), ton1: at('toneladas', c[1]), bosque: at('bosque', c[1]), km1: at('kilometros', c[1]),
-  azules: at('azules', c[2]), chicas: at('chicas', c[2]), colinas: at('colinas', c[2]), preseli: at('preseli', c[2]), gales: at('gales', c[2]), doscientos: at('doscientos', c[2]),
+  alguien: at('alguien'), ton0: at('toneladas'), nadie0: at('nadie'), lleg0: at('llegaron'),
+  pero1: at('pero', cc[1]), raro1: at('raro', cc[1]), otras1: at('otras', cc[1]), dosc1: at('doscientos', cc[1]), km1b: at('kilometros', cc[1]),
+  y2: at('y', cc[2]), salio2: at('salio', cc[2]),
+  gigantes: at('gigantes', c[1]), bosque: at('bosque', c[1]), km1: at('kilometros', c[1]),
+  azules: at('azules', c[2]), colinas: at('colinas', c[2]), preseli: at('preseli', c[2]), gales: at('gales', c[2]),
   pesa: at('pesa', c[3]), dos3: at('dos', c[3]), llegaron3: at('llegaron', c[3]), ochenta: at('ochenta', c[3]),
   teoria: at('teoria', c[4]), arrastraban: at('arrastraban', c[4]), sogas: at('sogas', c[4]), trineos: at('trineos', c[4]), troncos: at('troncos', c[4]),
-  balsas: at('balsas', c[5]), mar: at('mar', c[5]),
+  balsas: at('balsas', c[5]), mar: at('mar', c[5]), pero6: at('pero', c[5] + 1.5), sola: at('sola', c[5]),
   v24: at('veinticuatro', c[6]), geologos: at('geologos', c[6]), cristales: at('cristales', c[6]), altar: at('altar', c[6]), seis: at('seis', c[6]),
   anuncian: at('anuncian', c[7]), escocia: at('escocia', c[7]), setecientos: at('setecientos', c[7]),
-  v26: at('veintiseis', c[8]), estudio: at('estudio', c[8]), probable: at('probable', c[8]), nadie8: at('nadie', c[8]), salio: at('salio', c[8]),
+  v26: at('veintiseis', c[8]), estudio: at('estudio', c[8]), probable: at('probable', c[8]), nadie8: at('nadie', c[8]), salio: at('salio', c[8]), pero8: at('pero', c[8]),
   apunta: at('apunta', c[9]), sol9: at('sol', c[9]), solsticio: at('solsticio', c[9]), sale: at('sale', c[9]), entrada: at('entrada', c[9]),
   despues: at('despues', c[10]), siguen: at('siguen', c[10]), nadie10: at('nadie', c[10]), llegaron10: at('llegaron', c[10]),
 };
+T.doscientos = T.dosc1;
 const MAP0 = T.bosque - 0.25;                         // corte al mapa
 
 // ---------------- utilidades ----------------
@@ -411,7 +418,7 @@ scene.fog = new THREE.Fog(0x8a6f98, 14, 90);
 // POSES
 // =====================================================================================
 const head = { c: V(0, 0, 0), a: V(0, 0, 0), b: V(0, 0, 0), w: [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)] };
-const stoneA = t => t < MAP0, mapOn = t => t >= MAP0 && t < c[3], fieldOn = t => t >= c[3] && t < c[5], seaOn = t => t >= c[5] && t < c[6], labOn = t => t >= c[6] && t < c[9], stoneB = t => t >= c[9];
+const stoneA = t => t < cc[1] || (t >= cc[3] && t < MAP0), labEarly = t => t >= cc[2] && t < cc[3], mapOn = t => (t >= cc[1] && t < cc[2]) || (t >= MAP0 && t < c[3]), fieldOn = t => t >= c[3] && t < c[5], seaOn = t => t >= c[5] && t < c[6], labOn = t => labEarly(t) || (t >= c[6] && t < c[9]), stoneB = t => t >= c[9];
 const CH0 = V(SX + 0.3, 0, CZ + R + 1.35), CH1 = V(SX + 0.62, 0, CZ + R + 0.1);
 const PUSH = V(sarsenPos[13][0] - 0.33, 1.15, sarsenPos[13][1] + 0.18);
 const crowd = [[-1.7, 0.2], [-0.9, -0.3], [0, 0.2], [0.9, -0.3], [1.7, 0.2]];      // al final, a los lados de la entrada
@@ -419,28 +426,16 @@ const CROWD_Z = CZ - R - 6.6;
 
 function poseChief(t) {
   let p = null;
-  if (stoneA(t)) {
-    const W0 = T.piedras0 - 0.1, W1 = c[1] + 0.1;
-    if (t < W0) {
-      p = { x: CH0.x, z: CH0.z, face: 0.1, squash: breathe(t) * settle(t, T.alguien, 0.1), y: hop(t, T.alguien - 0.05, 0.12),
-        look: t < T.alguien ? V(CH0.x - 1.5, 2.2, CZ) : V(CH0.x, 1.5, 9),
-        handR: t > T.alguien - 0.1 && t < T.nadie0 ? V(CH0.x + 0.4, 1.55, CH0.z - 0.2) : talk(t, CH0.x, CH0.z, 1), wR: t > T.alguien - 0.1 && t < T.nadie0 ? 1 : 0.5,
-        handL: t > T.nadie0 ? V(CH0.x - 0.16, 1.72, CH0.z + 0.12) : V(CH0.x - 0.3, 0.75, CH0.z + 0.1), wL: t > T.nadie0 ? win(t, T.nadie0, W0, 0.2) : 0.5,
-        ...moodAt(t, [[0, 'neutral'], [T.alguien, 'happy'], [T.nadie0 - 0.05, 'worried']]) };
-      if (t > T.nadie0) p.tilt = 0.12 * Math.sin(t * 3);
-    } else if (t < W1) {
-      p = { ...go(t, W0, W1, CH0.x, CH1.x, 0.3), mood: 'neutral' }; p.z = lerp(CH0.z, CH1.z, prog(t, W0, W1)); p.face = 0.6; p.look = V(PUSH.x, 1.5, PUSH.z + 2);
-    } else {
-      const shove = 0.5 + 0.5 * Math.sin((t - W1) * 9);
-      p = { x: CH1.x, z: CH1.z, face: 0.95, lean: 0.25 + 0.06 * shove, crouch: 0.15, squash: breathe(t),
-        handL: V(PUSH.x - 0.02 * shove, 1.25, PUSH.z + 0.05), handR: V(PUSH.x - 0.02 * shove, 0.98, PUSH.z + 0.12), wL: 1, wR: 1,
-        look: t < T.gigantes ? V(PUSH.x, 1.7, PUSH.z) : V(CH1.x + 1.5, 1.6, CH1.z + 3), y: hop(t, T.km1, 0.1),
-        ...moodAt(t, [[0, 'worried'], [T.ton1 + 0.6, 'worried']]) };
-    }
+  if (stoneA(t)) {                                                                 // empuja la piedra gigante, sudando
+    const shove = 0.5 + 0.5 * Math.sin(t * 9);
+    p = { x: CH1.x, z: CH1.z, face: 0.5, lean: 0.25 + 0.06 * shove, crouch: 0.15, squash: breathe(t), y: hop(t, T.ton0, 0.1),
+      handL: V(PUSH.x - 0.02 * shove, 1.25, PUSH.z + 0.05), handR: V(PUSH.x - 0.02 * shove, 0.98, PUSH.z + 0.12), wL: 1, wR: 1,
+      look: V(CH1.x + 1.0, 1.6, CH1.z + 3),
+      ...moodAt(t, [[0, 'worried'], [T.nadie0 - 0.05, 'surprised'], [cc[3], 'worried']]) };
   } else if (stoneB(t)) {
     const [dx, dz] = crowd[2]; return poseCrowdMember(chief, t, SX + dx, CROWD_Z + dz, 2, head.c);
   } else { chief.root.visible = false; return; }
-  chief.root.visible = true; chief.pose(alive({ blink: blinkAt(t, 0), ...p }, t, 0)); chief.head.getWorldPosition(head.c);
+  chief.root.visible = true; chief.pose(alive({ blink: blinkAt(t, 1.0), ...p }, t, 0)); chief.head.getWorldPosition(head.c);
 }
 /** Al final: miran salir el sol (a la cámara de afuera le dan la cara), levantan los brazos y festejan. */
 function poseCrowdMember(toon, t, x, z, i, out) {
@@ -544,14 +539,13 @@ function frame(t) {
   glowA.material.opacity = 0.75 + 0.25 * rise;
   dawnLight.intensity = stoneB(t) ? 1.4 * rise : 0;
   const rk = stoneB(t) ? prog(t, T.sale - 0.2, T.entrada + 0.3) : 0; const rk2 = rk * (1 - prog(t, c[10] - 0.4, c[10] - 0.1)); rays.visible = rk2 > 0.01; rays.material.opacity = rk2 * (0.85 + 0.15 * Math.sin(t * 4));
-  mists.forEach(o => { o.m.visible = (stoneA(t) && t > 2.9) || (stoneB(t) && t < c[10] - 0.05) || fieldOn(t) || seaOn(t); });
+  mists.forEach(o => { o.m.visible = stoneA(t) || (stoneB(t) && t < c[10] - 0.05) || fieldOn(t) || seaOn(t); });
   bgWalkers.forEach(w => { w.root.visible = !stoneB(t); }); tourists.forEach(w => { w.root.visible = t >= c[10] - 0.1; });
   // mapa
   arrowWW.set(mapOn(t) ? prog(t, T.bosque + 0.05, T.km1 + 0.3) : 0, t);
-  arrowPRE.set(mapOn(t) ? lin(t, T.gales - 0.1, T.doscientos + 0.6) : 0, t);
+  arrowPRE.set(t >= cc[1] && t < cc[2] ? lin(t, T.otras1 - 0.1, T.km1b + 0.55) : t >= MAP0 && mapOn(t) ? lin(t, T.gales - 0.1, c[3] + 0.1) : 0, t);
   if (!(mapOn(t) && t > T.bosque)) buddySarsen.visible = false;
-  if (!(mapOn(t) && t > T.gales - 0.1)) buddyBlue.visible = false;
-  prePillars.forEach((s, i) => { s.scale.y = mapOn(t) ? Math.max(back(lin(t, T.colinas + i * 0.12, T.colinas + 0.3 + i * 0.12)), 0.001) : 1; });
+  prePillars.forEach((s, i) => { s.scale.y = t >= MAP0 && mapOn(t) ? Math.max(back(lin(t, T.colinas + i * 0.12, T.colinas + 0.3 + i * 0.12)), 0.001) : 1; });
   preHills.forEach((h, i) => { h.scale.y = 0.75 * (1 + 0.06 * Math.sin(t * 3 + i)); });
   mapClouds.forEach((g, i) => { g.visible = !(t > c[2] - 0.2 && t < T.colinas); const p0 = gmP(...PLACES.SH, 1.2); g.position.set(p0.x + g.userData.dx + ((t * 0.12 + i) % 3) - 1.5, 4.6 + 0.2 * i, p0.z + g.userData.dz - 2.5); });
   // campo
@@ -575,16 +569,17 @@ function frame(t) {
   lampL.rotation.z = 0.05 * Math.sin(t * 1.3);
   // signos
   k.glyphAt(xMark, wmP(-3.4, 58.45, 0.08), 0.0, 0.0, labOn(t) ? popIn(t, T.probable - 0.05, c[9]) * 1.2 : 0, -0.1);
-  const qAt = stoneA(t) ? head.c : labOn(t) ? tmp2.copy(wmP(-3.5, 57.6, 0.1)) : tmp2.set(SX, 1.6, CZ + 1);
-  const qOn = stoneA(t) ? popIn(t, T.nadie0 + 0.1, T.piedras0 + 0.4) : labOn(t) ? popIn(t, T.nadie8, c[9]) : stoneB(t) ? popIn(t, T.nadie10 - 0.1, END + 2) : 0;
-  const qs = stoneB(t) ? 3.4 : labOn(t) ? 0.6 : 1;
-  qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i] * qs, (stoneA(t) ? 0.5 : 0) + [0, 0.16, 0][i] * qs + 0.04 * Math.sin(t * 5 + i) * qs, qOn * qs, 0.15 * Math.sin(t * 4 + i)));
+  const qAt = stoneA(t) ? head.c : labEarly(t) ? head.a : labOn(t) ? tmp2.copy(wmP(-3.5, 57.6, 0.1)) : tmp2.set(SX, 1.6, CZ + 1);
+  const qOn = stoneA(t) ? (t < cc[1] ? popIn(t, T.nadie0 + 0.05, cc[1]) : 0) : labEarly(t) ? popIn(t, T.y2 + 0.3, cc[3]) : labOn(t) ? popIn(t, T.nadie8, c[9]) : stoneB(t) ? popIn(t, T.nadie10 - 0.1, END + 2) : 0;
+  const qs = stoneB(t) ? 2.6 : labOn(t) && !labEarly(t) ? 0.6 : stoneA(t) || labEarly(t) ? 0.75 : 1;
+  const qy = stoneA(t) || labEarly(t) ? 0.5 : 0;
+  qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i] * qs + 0, qy + [0, 0.16, 0][i] * qs + 0.04 * Math.sin(t * 5 + i) * qs, qOn * qs, 0.15 * Math.sin(t * 4 + i)));
   k.glyphAt(bang, head.w[0], 0.05, 0.6, fieldOn(t) && t < c[4] ? popIn(t, T.ochenta - 0.05, c[4]) : 0, 0.1 * Math.sin(t * 8));
   k.glyphAt(checkMark, wmP(-3.4, 58.45, 0.1), 0.18, 0.12, labOn(t) ? popIn(t, T.escocia + 0.1, T.probable - 0.1) : 0, 0);
   sparks.forEach((m, i) => { const on = stoneB(t) ? popIn(t, T.sale, c[10] + 0.5) : labOn(t) ? popIn(t, T.cristales + 0.1, T.altar - 0.1) : 0;
     const base = stoneB(t) ? tmp.set(SX - 1.3 + [-3, 3, -2.2, 2.4, 0, -4][i], sunY + [2, 1.6, -1.8, -1.4, 3, 0][i], -66) : bubble.position;
     k.glyphAt(m, base, stoneB(t) ? 0 : [-0.5, 0.5, -0.4, 0.45, 0, 0.3][i], stoneB(t) ? 0 : [0.4, 0.38, -0.4, -0.38, 0.55, -0.1][i], on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)) * (stoneB(t) ? 9 : 1), t * 2 + i); });
-  sweat(t, 0, head.c, stoneA(t) && t > c[1] + 0.3, -1);
+  sweat(t, 0, head.c, stoneA(t), -1);
   sweat(t, 3, head.w[0], fieldOn(t) && t < T.llegaron3, 1);
   if (fieldOn(t) && t >= c[4]) sweat(t, 3, head.w[1], true, 1);
   puffA(t, T.arrastraban - 0.3, sledgeX(t) - 1.0, DRAG_Z, -1); puffB(t, T.troncos, sledgeX(t) - 0.9, DRAG_Z + 0.4, -1); puffC(t, T.llegaron3, FX + 1.5, -1.5, 1); puffD(t, c[8] + 0.2, LX + 3.6, 0.3, 1);
@@ -594,42 +589,52 @@ function frame(t) {
 // CÁMARA
 // =====================================================================================
 const SH = gmP(...PLACES.SH, 0), PRE = gmP(...PLACES.PRE, 0), WW = gmP(...PLACES.WW, 0);
+const MID = V((PRE.x + SH.x) / 2, 0, (PRE.z + SH.z) / 2);
 k.shots([
-  // Stonehenge al amanecer
-  { t: 0, pos: [SX + 3, 7.6, CZ + 19], look: [SX, 1.2, CZ - 0.5] },
-  { t: T.nadie0 - 0.15, pos: [CH0.x + 0.05, 1.5, CH0.z + 2.6], look: [CH0.x + 0.05, 1.45, CH0.z], glide: true },
-  { t: c[1] - 0.2, pos: [SX - 0.6, 0.75, CZ + R + 3.6], look: [PUSH.x + 0.2, 1.7, PUSH.z - 0.4] },
-  { t: T.ton1 - 0.1, pos: [CH1.x + 1.5, 1.6, CH1.z + 3.2], look: [CH1.x + 0.15, 1.45, CH1.z - 0.2] },
-  // mapa
+  // 0 gancho: empuja una piedra gigante al amanecer (acción desde el cuadro 0)
+  { t: 0, pos: [CH1.x + 0.5, 0.7, CH1.z + 6.0], look: [CH1.x + 0.4, 1.85, CH1.z - 0.3] },
+  { t: 1.3, pos: [CH1.x + 0.3, 1.5, CH1.z + 2.9], look: [CH1.x + 0.05, 1.45, CH1.z - 0.1] },
+  { t: T.nadie0 - 0.2, pos: [CH1.x - 0.1, 0.5, CH1.z + 3.6], look: [CH1.x + 0.1, 1.9, CH1.z - 0.3] },
+  // 1 distancia: el mapa, Preseli -> Stonehenge (la cámara viaja con la flecha)
+  { t: cc[1], pos: [MID.x, 10.5, MID.z + 2.0], look: [MID.x, 0, MID.z - 0.1], cut: true },
+  { t: T.otras1 - 0.6, pos: [PRE.x + 0.4, 3.3, PRE.z + 1.0], look: [PRE.x + 0.4, 0, PRE.z - 0.1] },
+  { t: T.otras1 - 0.1, pos: [PRE.x + 0.7, 3.3, PRE.z + 0.9], look: [PRE.x + 0.7, 0, PRE.z - 0.1] },
+  { t: T.km1b + 0.4, pos: [SH.x - 0.5, 3.3, SH.z + 1.3], look: [SH.x - 0.5, 0, SH.z + 0.1], glide: true },
+  // 2 una piedra sin origen: el póster y el geólogo
+  { t: cc[2], pos: [LX - 0.85, 1.9, 4.3], look: [LX - 0.85, 1.9, -1.77], cut: true },
+  { t: cc[2] + 1.55, pos: [LX - 0.55, 1.5, 3.4], look: [LX - 0.55, 1.4, 0.2] },
+  // 3 bosque y colinas de Preseli
+  { t: cc[3], pos: [CH1.x + 0.5, 1.1, CH1.z + 3.6], look: [CH1.x + 0.4, 1.7, CH1.z - 0.3], cut: true },
   { t: MAP0, pos: [SH.x + 0.12, 2.3, SH.z + 2.0], look: [SH.x + 0.05, 0, SH.z - 0.1], cut: true },
-  { t: c[2], pos: [PRE.x + 0.95, 8.2, PRE.z + 6.4], look: [PRE.x + 0.95, 0, PRE.z - 0.3] },
+  { t: c[2] - 0.1, pos: [PRE.x + 0.95, 8.2, PRE.z + 6.4], look: [PRE.x + 0.95, 0, PRE.z - 0.3] },
   { t: T.colinas - 0.2, pos: [PRE.x + 0.08, 1.7, PRE.z + 0.75], look: [PRE.x + 0.08, 0, PRE.z + 0.1] },
   { t: T.gales - 0.15, pos: [PRE.x + 1.0, 6.0, PRE.z + 4.4], look: [PRE.x + 1.0, 0, PRE.z + 0.4] },
-  { t: T.doscientos + 0.4, pos: [SH.x - 0.3, 2.3, SH.z + 1.9], look: [SH.x - 0.3, 0, SH.z + 0.1] },
-  { t: T.doscientos + 0.75, pos: [SH.x - 0.55, 6.8, SH.z + 5.8], look: [SH.x - 0.55, 0, SH.z - 0.5] },
-  // campo de Preseli
+  // 4 campo de Preseli
   { t: c[3], pos: [FX - 0.1, 1.75, 4.3], look: [FX - 0.15, 1.15, 0.1], cut: true },
   { t: T.llegaron3 - 0.15, pos: [FX + 0.25, 2.2, 5.6], look: [FX + 0.35, 1.1, -3] },
+  // 5 trineo
   { t: c[4] - 0.2, pos: [sledgeX(c[4]) + 2.6, 2.4, 9.6], look: [sledgeX(c[4]) + 2.4, 1.0, 0] },
   { t: T.sogas - 0.2, pos: [sledgeX(T.sogas) + 2.3, 1.6, 6.4], look: [sledgeX(T.sogas) + 2.3, 1.2, 0.1] },
   { t: T.trineos - 0.15, pos: [sledgeX(T.trineos) + 0.2, 1.9, 8.4], look: [sledgeX(T.trineos) + 0.2, 0.8, 0.3] },
   { t: T.troncos - 0.1, pos: [sledgeX(T.troncos) + 1.4, 0.8, 3.4], look: [sledgeX(T.troncos) + 0.7, 0.3, DRAG_Z] },
-  // mar
+  // 6 mar (balsa) y re-gancho
   { t: c[5], pos: [WX + 0.6, 2.4, 10.8], look: [WX - 0.5, 0.7, 0.1], cut: true },
   { t: T.balsas - 0.15, pos: [WX + 0.3, 2.1, 10.2], look: [WX - 0.3, 0.7, 0.1] },
-  // laboratorio
-  { t: c[6], pos: [LX - 0.4, 1.75, 4.2], look: [LX - 0.6, 1.45, 0] , cut: true },
+  { t: T.pero6 - 0.2, pos: [WX - 0.1, 1.6, 8.6], look: [WX - 0.1, 0.8, 0.1] },
+  { t: T.sola - 0.3, pos: [WX + 0.2, 1.6, 9.0], look: [WX + 0.2, 0.75, 0.1] },
+  // 7-9 laboratorio
+  { t: c[6], pos: [LX - 0.35, 1.75, 4.2], look: [LX - 0.35, 1.45, 0], cut: true },
   { t: T.geologos - 0.1, pos: [LX - 0.95, 1.5, 3.3], look: [LX - 1.0, 1.4, 0.2] },
   { t: T.cristales - 0.2, pos: [LX - 1.05, 1.9, 5.3], look: [LX - 1.05, 1.75, 0.2] },
   { t: T.altar - 0.15, pos: [LX - 1.2, 2.1, 2.2], look: [LX - 1.25, 2.1, -1.7] },
   { t: c[7], pos: [LX + 0.5, 2.0, 5.9], look: [LX + 0.5, 1.95, -1] },
   { t: T.escocia - 0.15, pos: [WMAP.cx - 0.1, 3.1, 0.8], look: [WMAP.cx - 0.1, 3.05, -1.77] },
-  { t: T.escocia + 0.5, pos: [WMAP.cx + 0.08, 2.35, 1.5], look: [WMAP.cx + 0.08, 2.3, -1.77], glide: true },
-  { t: c[8], pos: [LX + 0.75, 1.9, 5.2], look: [LX + 0.75, 1.8, -0.6] },
+  { t: T.escocia + 0.5, pos: [WMAP.cx + 0.08, 2.7, 1.8], look: [WMAP.cx + 0.08, 2.65, -1.77], glide: true },
+  { t: c[8], pos: [LX + 0.75, 2.4, 5.2], look: [LX + 0.75, 2.35, -0.6] },
   { t: T.estudio + 0.2, pos: [LX + 2.2, 1.55, 3.2], look: [LX + 2.2, 1.4, 0.25] },
-  { t: T.probable - 0.15, pos: [WMAP.cx, 2.8, 2.4], look: [WMAP.cx, 2.75, -1.77] },
-  { t: T.nadie8 - 0.1, pos: [LX + 0.45, 2.05, 3.8], look: [LX + 0.45, 2.0, -1] },
-  // Stonehenge: el sol del solsticio
+  { t: T.probable - 0.15, pos: [WMAP.cx, 3.1, 2.4], look: [WMAP.cx, 3.05, -1.77] },
+  { t: T.nadie8 - 0.1, pos: [LX + 0.45, 2.0, 3.8], look: [LX + 0.45, 2.65, -1] },
+  // 10-11 Stonehenge: el sol del solsticio
   { t: c[9], pos: [SX - 0.85, 1.45, CROWD_Z - 6.3], look: [SX - 0.85, 1.4, CROWD_Z], cut: true },
   { t: T.solsticio - 0.15, pos: [SX + 0.5, 3.6, CZ + 13.5], look: [SX - 0.6, 3.2, -50], cut: true },
   { t: T.sale - 0.15, pos: [SX + 0.6, 3.1, CZ + 12], look: [SX - 0.8, 3.9, -50] },
@@ -643,24 +648,26 @@ k.follow(t => stoneA(t) ? head.c : mapOn(t) ? SH : fieldOn(t) ? head.w[0] : seaO
 // CARTELES
 // =====================================================================================
 const at3 = (v, dy) => () => tmp3.copy(v).setY(v.y + dy);
-tag({ text: 'Hace +4.000 años', big: true, off: BIG, from: 0.15, to: T.alguien - 0.1 });
-tag({ text: 'Stonehenge', big: true, off: BIG, from: T.stoneh - 0.1, to: T.nadie0 - 0.15 });
-tag({ text: '¿Cómo las trajeron?', big: true, off: BIG, from: T.nadie0, to: c[1] - 0.2 });
-tag({ text: '~25 toneladas', big: true, off: BIG, from: T.ton1 - 0.15, to: MAP0 });
-tag({ text: 'Sarsen', at: () => tmp3.set(sarsenPos[13][0], 2.1, sarsenPos[13][1]), off: [150, -160], from: T.gigantes, to: T.ton1 - 0.2 });
+tag({ text: 'Stonehenge', big: true, off: BIG, from: -0.3, to: 1.05 });
+tag({ text: 'Hace +4.000 años', at: () => tmp3.set(sarsenPos[13][0] - 0.2, 2.9, sarsenPos[13][1]), off: [-170, -250], from: 0.2, to: 2.6 });
+tag({ text: '25 toneladas', big: true, off: BIG, from: 1.0, to: T.nadie0 - 0.1 });
+tag({ text: '¿Cómo llegaron?', big: true, off: BIG, from: T.nadie0 - 0.05, to: cc[1] });
+tag({ text: '+200 km', big: true, off: BIG, from: T.dosc1 - 0.1, to: cc[2] });
+tag({ text: '¿De dónde salió?', big: true, off: BIG, from: T.y2 - 0.05, to: cc[2] + 1.5 });
+tag({ text: 'Sarsen', at: () => tmp3.set(sarsenPos[13][0], 2.1, sarsenPos[13][1]), off: [150, -160], from: T.gigantes, to: MAP0 - 0.05 });
 tag({ text: 'Bosque', at: () => tmp3.copy(WW).setY(0.1), off: [130, -150], from: MAP0 + 0.3, to: T.km1 - 0.2 });
 tag({ text: '25 km', big: true, off: BIG, from: T.km1 - 0.1, to: c[2] });
 tag({ text: 'Piedras azules', big: true, off: BIG, from: T.azules - 0.1, to: T.colinas - 0.25 });
 tag({ text: 'Preseli (Gales)', at: () => tmp3.copy(PRE).setY(0.15), off: [60, -200], from: T.colinas, to: T.gales + 0.5 });
-tag({ text: '+200 km', big: true, off: BIG, from: T.doscientos - 0.1, to: c[3] });
 tag({ text: '~2 toneladas', big: true, off: BIG, from: T.dos3 - 0.1, to: T.llegaron3 - 0.1 });
 tag({ text: 'Hasta 80', big: true, off: BIG, from: T.ochenta - 0.1, to: c[4] - 0.1 });
 tag({ text: 'Teoría 1', big: true, off: BIG, from: T.teoria - 0.1, to: T.sogas - 0.2 });
 tag({ text: 'Sogas', at: () => ropes[0].position, off: [140, -220], from: T.sogas, to: T.trineos - 0.2 });
 tag({ text: 'Trineo', at: () => tmp3.set(sledgeX(T.trineos) + 0.2, 0.75, DRAG_Z), off: [-150, -260], from: T.trineos, to: T.troncos - 0.15 });
 tag({ text: 'Troncos', at: () => tmp3.set(sledgeX(T.troncos) + 1.15, 0.2, DRAG_Z + 0.4), off: [170, -230], from: T.troncos, to: c[5] });
-tag({ text: 'Teoría 2: por mar', big: true, off: BIG, from: c[5] + 0.05, to: c[6] });
-tag({ text: 'Balsa', at: () => tmp3.copy(raft.position).add(V(-0.6, 0.3, 0.5)), off: [-120, 180], from: T.balsas, to: c[6] });
+tag({ text: 'Teoría 2: por mar', big: true, off: BIG, from: c[5] + 0.05, to: T.pero6 - 0.1 });
+tag({ text: '1 sola piedra', big: true, off: BIG, from: T.pero6, to: c[6] - 0.1 });
+tag({ text: 'Balsa', at: () => tmp3.copy(raft.position).add(V(-0.6, 0.3, 0.5)), off: [-120, 180], from: T.balsas, to: T.pero6 - 0.1 });
 tag({ text: '2024', big: true, off: BIG, from: c[6] + 0.05, to: T.geologos + 0.4 });
 tag({ text: 'Geólogo', at: at3(head.a, 0.42), off: [170, -150], from: T.geologos, to: T.cristales - 0.3 });
 tag({ text: 'Cristales diminutos', big: true, off: BIG, from: T.cristales, to: T.altar - 0.2 });
@@ -679,14 +686,13 @@ tag({ text: '¿Cómo llegaron?', big: true, off: BIG, from: T.nadie10, to: END +
 // SONIDOS
 // =====================================================================================
 sfx(0, 'boom', 0.5);
-sfx(T.nadie0 - 0.1, 'riser_to', 0.9); sfx(T.nadie0 - 0.1, 'boom', 0.4);
-sfx(T.ton1, 'thud', 0.6);
-sfx(T.doscientos - 0.1, 'riser_to', 0.9); sfx(T.doscientos - 0.1, 'boom', 0.45);
+sfx(T.ton0, 'thud', 0.6);
+sfx(T.y2, 'riser_to', 0.95); sfx(T.y2, 'boom', 0.5);
 sfx(T.dos3, 'thud', 0.55);
 sfx(T.troncos, 'roll', 0.5);
 sfx(T.balsas, 'splash', 0.6);
 sfx(T.geologos + 0.1, 'tap', 0.5); sfx(T.cristales, 'pop', 0.55);
-sfx(T.setecientos - 0.1, 'riser_to', 0.9); sfx(T.setecientos - 0.1, 'boom', 0.45);
+sfx(T.pero8, 'riser_to', 0.95); sfx(T.pero8, 'boom', 0.55);
 sfx(T.probable - 0.05, 'thud', 0.7);
 sfx(T.sale, 'riser_to', 1); sfx(T.sale, 'boom', 0.55);
 sfx(T.nadie10, 'riser_to', 1); sfx(T.nadie10, 'boom', 0.6);

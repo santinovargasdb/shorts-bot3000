@@ -1,0 +1,36 @@
+{
+  "canal": "historia",
+  "orden": 36,
+  "titulo": "Dagen H: Suecia cambia de lado",
+  "resumen": "cómo suecia pasó de manejar por la izquierda a manejar por la derecha en una sola madrugada de mil novecientos sesenta y siete",
+  "pregunta": "¿Vos te hubieras animado?",
+  "publicar": {
+    "titulo": "Un país entero CAMBIÓ de lado de la calle… en una sola madrugada",
+    "resumen": "El 3 de septiembre de 1967, Suecia pasó de manejar por la izquierda a manejar por la derecha. A las 4:50 frenó todo el tránsito, y a las 5:00 arrancaron del otro lado. En el referéndum de 1955, el 82,9 % había votado en contra."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Dagen_H ; https://es.wikipedia.org/wiki/Dagen_H ; https://en.wikipedia.org/wiki/1955_Swedish_driving_side_referendum ; https://www.mentalfloss.com/history/day-everyone-sweden-had-start-driving-other-side-road (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Referéndum de 1955: 82,9 % en contra (Wikipedia en inglés, Mental Floss); otra versión en español dice 83 % y la de es.wikipedia 85 %: se usó 'más de ocho de cada diez'.",
+    "Dejado afuera por dudoso: cifra exacta de carteles (350.000 según una sola fuente), si los accidentes bajaron por la prudencia (se dice 'según se cree'), cuándo volvieron a lo normal (seis semanas o 1969 según la fuente), nombre de la canción y del logo.",
+    "Escenas de ilustración: el policía del reloj y los operarios son caricatura; el detalle de quién guió a los autos a las 4:50 varía según la fuente."
+  ],
+  "frases": [
+    "Un domingo de madrugada, todos los autos de un país cruzan a la vez de un lado de la calle al otro.",
+    "Y si alguien se equivocaba, chocaba de frente.",
+    "Todo empieza con una votación: más de ocho de cada diez personas pidieron no cambiar nada.",
+    "Pero el gobierno lo aprobó igual, porque los vecinos ya manejaban por la derecha.",
+    "Así que lanzan una campaña, con canciones, afiches, y hasta ropa con una gran H.",
+    "Pero ahí aparece lo más raro: durante la noche, operarios cambian miles de carteles.",
+    "Y a las cinco menos diez, todos los autos frenan, y cambian de carril.",
+    "Y a las cinco en punto, todo el país arranca del otro lado.",
+    "Pero los colectivos viejos tenían la puerta del lado equivocado. Así que compraron más de mil nuevos.",
+    "Y al día siguiente, hubo menos accidentes que de costumbre. Según se cree, por la prudencia.",
+    "Pero con el tiempo, todo volvió a la normalidad.",
+    "Y así, en una sola madrugada, un país entero cambió de lado."
+  ],
+  "tonos": ["tension","intriga","normal","tension","normal","intriga","tension","impacto","tension","intriga","normal","remate"]
+}

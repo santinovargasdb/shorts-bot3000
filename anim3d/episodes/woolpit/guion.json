@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 32,
+  "titulo": "Los niños verdes de Woolpit",
+  "resumen": "los dos niños de piel verde que, según dos cronistas medievales, aparecieron junto a un pozo en Woolpit, Inglaterra, en el siglo doce",
+  "pregunta": "¿Cuento popular o algo que de verdad pasó?",
+  "fuente": "https://en.wikipedia.org/wiki/Green_children_of_Woolpit ; https://www.historic-uk.com/CultureUK/The-Green-Children-of-Woolpit/ ; resultados de búsqueda de The Collector y Univ. de Canterbury (leídos el 3-dic-2026)",
+  "rate": "+20%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Dos niños de piel VERDE aparecieron junto a un pozo… y nadie supo de dónde venían",
+    "resumen": "Según dos cronistas medievales, en el siglo XII un niño y una niña de piel verde aparecieron en Woolpit (Inglaterra), hablaban un idioma desconocido y solo comían habas crudas. Es una leyenda: nadie sabe qué pasó de verdad."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Es una LEYENDA de dos crónicas medievales (Guillermo de Newburgh y Ralph de Coggeshall): se cuenta como 'según los cronistas'. Las crónicas difieren en detalles; el guion solo usa lo que coincide o lo atribuye.",
+    "Dejado afuera por dudoso: la historia de la niña 'Agnes' casada con un arcediano, el veneno de arsénico del cuento moderno y la fecha exacta (solo se sabe que fue bajo el rey Esteban, 1135-1154).",
+    "Visual: dramatización; la 'tierra de San Martín' es una imaginación. El pozo de piedra reemplaza al pozo de lobos real (una trampa tapada)."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Dos niños de piel verde aparecen junto a un pozo, en plena cosecha.",
+    "Hablan un idioma que nadie conoce. Y no quieren comer nada.",
+    "Así lo cuentan dos cronistas medievales. Y los llevan a la casa de un caballero.",
+    "Días sin probar bocado. Hasta que ven unas habas crudas, y se tiran a comerlas.",
+    "Pero el final es triste: el niño, el más débil, enferma y muere poco después de bautizarse.",
+    "La niña sí sobrevive. Poco a poco come de todo, y su piel pierde el verde.",
+    "Pero ahí aparece lo más raro.",
+    "Ya habla inglés, y cuenta que oyó un ruido de campanas, y de pronto estaba allí.",
+    "Venían de una tierra de San Martín, donde el sol nunca sale y todo es penumbra.",
+    "Hay quien dice que eran niños flamencos, perdidos tras una guerra, y que el verde era anemia por mala alimentación.",
+    "Otros creen que es un viejo cuento popular.",
+    "Nadie sabe qué pasó. Solo queda un pueblo que lleva el nombre de ese pozo."
+  ]
+}

@@ -26,6 +26,40 @@ from src.transcribe import Word
 HERE = Path(__file__).resolve().parent
 MAX_GAP = 0.36          # ninguna pausa dentro de una frase dura más que esto
 PAUSE = 0.16            # aire entre una frase y la siguiente
+
+# Sube y baja de la voz (2-dic-2026: vidIQ marcó que la voz suena igual en "se partieron en el aire" que en
+# todo lo demás). edge-tts no acepta SSML, pero sí velocidad/tono/volumen por llamada, y cada frase es una
+# llamada: el guion puede marcar `tonos` (lista alineada con `frases`; lo que falta es "normal").
+# rate y volume en %, pitch en Hz (sobre la voz del canal), antes = silencio dramático previo en segundos.
+TONOS = {
+    "normal":  {"rate": 0,   "pitch": 0,  "volume": 0,  "antes": 0.0},
+    "intriga": {"rate": -8,  "pitch": -6, "volume": -4, "antes": 0.12},   # suspenso: más lenta y grave
+    "tension": {"rate": 6,   "pitch": 3,  "volume": 4,  "antes": 0.0},    # se acelera: "pero…", la amenaza
+    "impacto": {"rate": -6,  "pitch": 8,  "volume": 10, "antes": 0.45},   # la revelación: silencio y fuerza
+    "remate":  {"rate": -10, "pitch": -3, "volume": 2,  "antes": 0.35},   # cierre, pausado
+}
+
+
+def _pct(v: str) -> int:
+    return int(str(v).strip().rstrip("%") or 0)
+
+
+def prosodia(base_rate: str, tono: str) -> dict:
+    """Parámetros de edge-tts + silencio previo para una frase con ese tono."""
+    if tono not in TONOS:
+        raise ValueError(f"tono desconocido: {tono!r} (usá {', '.join(TONOS)})")
+    t = TONOS[tono]
+    return {"rate": f"{_pct(base_rate) + t['rate']:+d}%", "pitch": f"{t['pitch']:+d}Hz",
+            "volume": f"{t['volume']:+d}%", "antes": t["antes"]}
+
+
+def tonos_de(guion: dict) -> list[str]:
+    """Un tono por frase (lista alineada con `frases`; si falta, "normal")."""
+    tonos = list(guion.get("tonos") or [])
+    n = len(guion["frases"])
+    if len(tonos) > n:
+        raise ValueError(f"`tonos` tiene {len(tonos)} elementos y hay {n} frases")
+    return [t or "normal" for t in tonos] + ["normal"] * (n - len(tonos))
 CAPTION = {"font": "Montserrat Black", "font_size": 84, "margin_v": 720, "outline": 6, "shadow": 2,
            "uppercase": False, "highlight_color": "&H00FFFFFF"}
 
@@ -36,7 +70,8 @@ def _dur(path: Path) -> float:
     return float(r.stdout.strip())
 
 
-def _synth_words(text: str, mp3: Path, voice: str, rate: str) -> list[Word]:
+def _synth_words(text: str, mp3: Path, voice: str, rate: str, pitch: str = "+0Hz",
+                 volume: str = "+0%") -> list[Word]:
     """Como src.tts.synthesize pero pidiendo los tiempos por PALABRA: las versiones nuevas de
     edge-tts dan tiempos por oración salvo que se pida boundary='WordBoundary' (sin eso el
     subtítulo salía vacío). El resto del motor no lo nota porque alinea con Whisper."""
@@ -45,9 +80,10 @@ def _synth_words(text: str, mp3: Path, voice: str, rate: str) -> list[Word]:
 
     async def run() -> list[Word]:
         try:
-            com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+            com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume,
+                                       boundary="WordBoundary")
         except TypeError:                           # edge-tts viejo: ya da palabras por defecto
-            com = edge_tts.Communicate(text, voice, rate=rate)
+            com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume)
         ws: list[Word] = []
         with open(mp3, "wb") as f:
             async for chunk in com.stream():
@@ -84,19 +120,23 @@ def narrar(episode: str) -> dict:
     out.mkdir(parents=True, exist_ok=True)
 
     frases, words, wavs, t = [], [], [], 0.0
-    for i, text in enumerate(guion["frases"]):
+    for i, (text, tono) in enumerate(zip(guion["frases"], tonos_de(guion))):
+        p = prosodia(rate, tono)
         mp3 = out / f"f{i:02d}.mp3"
-        raw = _synth_words(text, mp3, voice=channel["tts_voice"], rate=rate)
+        raw = _synth_words(text, mp3, voice=channel["tts_voice"], rate=p["rate"], pitch=p["pitch"], volume=p["volume"])
         if not raw:
             raise RuntimeError(f"edge-tts no devolvió tiempos de palabra para la frase {i + 1}")
         keep, ws = tighten(raw)
         sel = "+".join(f"between(t\\,{a:.3f}\\,{b:.3f})" for a, b in keep)
         wav = out / f"f{i:02d}.wav"
+        antes = p["antes"] if i else 0.0           # el gancho arranca sin silencio
+        delay = f"adelay=delays={int(antes * 1000)}:all=1," if antes else ""
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-af",
-                        f"aselect='{sel}',asetpts=N/SR/TB,apad=pad_dur={PAUSE}", "-ar", "44100", "-ac", "2", str(wav)], check=True)
+                        f"aselect='{sel}',asetpts=N/SR/TB,{delay}apad=pad_dur={PAUSE}", "-ar", "44100", "-ac", "2", str(wav)], check=True)
         d = _dur(wav)
-        frases.append({"start": round(t, 3), "end": round(t + d, 3), "text": text})
-        words += [Word(start=t + w.start, end=t + w.end, text=w.text) for w in ws]
+        # La frase arranca con su silencio (la escena puede usarlo para el "riser" antes de la revelación).
+        frases.append({"start": round(t, 3), "end": round(t + d, 3), "text": text, "tono": tono})
+        words += [Word(start=t + antes + w.start, end=t + antes + w.end, text=w.text) for w in ws]
         wavs.append(wav)
         t += d
 

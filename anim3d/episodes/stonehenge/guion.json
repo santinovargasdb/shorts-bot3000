@@ -19,19 +19,35 @@
     "Giro nuevo: el estudio de 2024 (Nature, Escocia, ~700 km) fue puesto en duda por Pirrie et al., Journal of the Geological Society, 5-nov-2026; el guion cuenta los dos",
     "'Hasta ochenta' piedras azules: Wikipedia dice 'up to 80' originalmente (43 hoy); trineos y balsas son teorías, dichas como teorías",
     "Stonehenge en caricatura: más chico que el real, con algunas piedras caídas; la gente es ilustración. La flecha a Escocia es aproximada (el estudio dice 'norte/noreste de Escocia', no un punto exacto)",
-    "Visual: el sol sale más alto que en la realidad para que se vea sobre las piedras; defectos chicos: al final los turistas se ven de espaldas y chicos, y la gente del solsticio queda tapada por las piedras en los planos de sol"
+    "Visual: el sol sale más alto que en la realidad para que se vea sobre las piedras; defectos chicos: al final los turistas se ven de espaldas y chicos, y la gente del solsticio queda tapada por las piedras en los planos de sol",
+    "Arranque reescrito (3-dic): gancho + distancia + piedra sin origen antes del segundo 12; fechas y nombres al cartel; el origen de la Piedra del Altar queda como misterio (estudio 2024 vs 2026)"
   ],
   "frases": [
-    "Hace más de cuatro mil años, alguien levantó Stonehenge. Y nadie sabe bien cómo trajo las piedras.",
-    "Las gigantes pesan unas veinticinco toneladas, y vinieron de un bosque a veinticinco kilómetros.",
-    "Pero las piedras azules, más chicas, llegaron desde las colinas de Preseli, en Gales. A más de doscientos kilómetros.",
-    "Cada una pesa unas dos toneladas. Y llegaron a ser hasta ochenta.",
-    "Una teoría dice que las arrastraban con sogas, sobre trineos de madera y troncos.",
-    "Otra, que las cargaban en balsas y las llevaban por el mar.",
-    "En dos mil veinticuatro, unos geólogos analizan cristales diminutos de la Piedra del Altar, de seis toneladas.",
-    "Y anuncian que vino del norte de Escocia. A unos setecientos kilómetros.",
+    "Alguien trajo piedras de veinticinco toneladas. Y nadie sabe bien cómo llegaron.",
+    "Pero eso no es lo más raro. Otras vinieron desde más de doscientos kilómetros.",
+    "Y de una, ni siquiera se sabe de dónde salió.",
+    "Las gigantes vinieron de un bosque a veinticinco kilómetros. Las azules, de las colinas de Preseli, en Gales.",
+    "Las azules pesan unas dos toneladas. Y llegaron a ser hasta ochenta.",
+    "Una teoría dice que las arrastraban con sogas, sobre trineos y troncos.",
+    "Otra, que las cargaban en balsas por el mar. Pero lo más raro estaba en una sola piedra.",
+    "En dos mil veinticuatro, unos geólogos analizan cristales de la Piedra del Altar, de seis toneladas.",
+    "Y anuncian que vino del norte de Escocia, a unos setecientos kilómetros.",
     "Pero en dos mil veintiséis, otro estudio dice que es muy poco probable. Y nadie sabe de dónde salió.",
-    "Lo que sí se sabe es que apunta al sol. En el solsticio de verano, el sol sale justo por su entrada.",
-    "Más de cuatro mil años después, las piedras siguen ahí. Y nadie sabe bien cómo llegaron."
+    "Lo que sí se sabe es que apunta al sol. En el solsticio de verano, sale justo por su entrada.",
+    "Cuatro mil años después, las piedras siguen ahí. Y nadie sabe bien cómo llegaron."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "impacto",
+    "normal",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "remate"
   ]
 }

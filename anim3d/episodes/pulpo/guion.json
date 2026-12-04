@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 27,
+  "titulo": "El pulpo: tres corazones y sangre azul",
+  "resumen": "el pulpo tiene tres corazones, uno se frena cuando nada; su sangre es azul por el cobre y dos tercios de sus neuronas están en los brazos",
+  "pregunta": "¿Cuál de las tres rarezas del pulpo te voló más la cabeza?",
+  "fuente": "https://en.wikipedia.org/wiki/Octopus ; https://es.wikipedia.org/wiki/Octopoda ; https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/ ; https://www.livescience.com/how-many-hearts-does-an-octopus-have (solo resultado de búsqueda; la página no cargó completa) (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El PULPO tiene tres corazones… y uno se le frena al nadar",
+    "resumen": "El pulpo tiene 3 corazones: dos mandan la sangre a las branquias y uno al resto del cuerpo, que se frena cuando nada. Su sangre es azul por la hemocianina, que usa cobre en vez de hierro, y dos tercios de sus neuronas están en los brazos."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes leídas: Wikipedia en inglés y en español, y Scientific American (sangre azul, cobre vs. hierro). Live Science solo como resultado de búsqueda; Smithsonian y Shedd dieron 403.",
+    "Dejé afuera la presión de 75 mmHg, las 500 millones de neuronas y el porqué exacto de que el corazón se frene al nadar (Live Science dice que no está claro).",
+    "Dos tercios de las neuronas en los brazos: lo dicen las dos Wikipedias; 'actúan con bastante independencia' es una paráfrasis de la en inglés."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "impacto", "normal", "intriga", "remate"],
+  "frases": [
+    "Un pulpo tiene tres corazones, y uno se le frena cuando nada.",
+    "Y su sangre no es roja. Y su cerebro no está solo en la cabeza.",
+    "Dos corazones mandan la sangre a las branquias. El tercero, al resto del cuerpo.",
+    "Pero el tercero se frena apenas el pulpo nada, y se agota rápido.",
+    "Así que casi siempre prefiere arrastrarse por el fondo.",
+    "Pero lo más raro viene ahora: esa sangre.",
+    "Es azul, porque lleva cobre en vez del hierro de la nuestra.",
+    "Y eso le sirve en aguas frías y con poco oxígeno.",
+    "En sus brazos hay dos tercios de sus neuronas, y se mueven con bastante independencia.",
+    "Tres corazones, sangre azul y brazos casi independientes. Y apenas nada, uno se le frena."
+  ]
+}

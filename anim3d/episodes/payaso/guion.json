@@ -17,20 +17,31 @@
   "lote": "lote-2",
   "notas": [
     "\"Empiezan siendo machos\" = son protándricos (maduran primero como machos; de juveniles tienen tejido de los dos sexos). Simplificado, como lo dicen la UT y casi todas las fuentes de divulgación.",
-    "La mucosa: el estudio de OIST (2025) dice que casi no tiene ácido siálico, el azúcar que dispara los aguijones; el mecanismo exacto todavía se discute. En el guion quedó solo 'mucosa especial'.",
+    "La mucosa (casi sin ácido siálico, estudio OIST 2025; mecanismo aún discutido) ya no va en la voz: el cartel 'Mucosa especial' queda solo en pantalla.",
     "\"Buscando a Nemo\" solo en la voz (y por eso en el subtítulo); nada de la película en pantalla.",
     "Defecto menor: el pez cirujano que se pica (7 s) y la anémona son simples, de dibujo muy esquemático; los tentáculos de la anémona parecen bolitas verdes.",
     "Tercera persona revisada; el cierre menciona 'Buscando a Nemo' solo hablado (en la peli el padre se haría hembra al morir la madre, por eso 'habría sido muy distinta')."
   ],
   "frases": [
     "Todos los peces payaso empiezan su vida siendo machos. Y solo uno llega a ser hembra.",
-    "Viven entre los tentáculos de una anémona, que pica. Pero a ellos no, gracias a una mucosa especial en la piel.",
-    "Ahí vive un grupo, y el tamaño decide quién manda.",
+    "Viven entre los tentáculos de una anémona, que pica. Pero a ellos no.",
+    "Y ahí adentro, el tamaño decide quién manda.",
     "La más grande es la hembra, la jefa. El segundo es el macho, su pareja.",
-    "Y los demás son machos chicos, que crecen despacio a propósito, para que no los echen.",
+    "Pero lo raro está en los machos chicos: crecen despacio a propósito, para que no los echen.",
     "Pero si la hembra desaparece, su pareja se convierte en hembra.",
     "Y el más grande de los chicos sube un lugar y pasa a ser el nuevo macho.",
     "Así, la anémona nunca se queda sin pareja.",
     "En la vida real, la película Buscando a Nemo habría sido muy distinta."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "normal",
+    "remate"
   ]
 }

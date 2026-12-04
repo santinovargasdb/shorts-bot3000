@@ -1,0 +1,46 @@
+{
+  "canal": "faceless",
+  "orden": 23,
+  "titulo": "El tiburón de Groenlandia, el vertebrado más longevo",
+  "resumen": "el tiburón de Groenlandia es el vertebrado más longevo conocido: un estudio de dos mil dieciséis estimó que el más grande tenía entre doscientos setenta y dos y quinientos doce años",
+  "pregunta": "¿Qué harías vos con cuatrocientos años de vida?",
+  "fuente": "https://en.wikipedia.org/wiki/Greenland_shark ; https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age ; https://www.sciencenews.org/article/study-ranks-greenland-shark-longest-lived-vertebrate ; https://www.pbs.org/newshour/science/meet-the-oldest-known-vertebrate-in-the-world ; Nielsen et al., Science 353:702-704 (2016), https://pubmed.ncbi.nlm.nih.gov/27516602/ (vía resumen de WebSearch: PubMed pedía cookies y Science dio 403) (leídas el 3-dic-2026)",
+  "rate": "+20%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Este TIBURÓN pudo nacer hace 400 años… y nada despacísimo",
+    "resumen": "Un estudio de 2016 (Science) midió carbono 14 en el cristalino de 28 tiburones de Groenlandia. El más grande, de unos 5 metros, tenía entre 272 y 512 años (lo más probable, unos 400). Crece medio a un centímetro por año y madura cerca de los 150."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "La edad es una estimación estadística (392 ± 120 años para el más grande, rango 272-512): solo 28 tiburones se midieron con carbono 14 y algún investigador externo duda de que lleguen a casi 400. Dije 'tenía entre 272 y 512' y 'lo más probable, unos 400'.",
+    "Crecimiento (0,5-1 cm por año) sale de un estudio de marcado de 1936-1952 y la velocidad (0,34 m/s) de un estudio de 2012, no del de 2016. Madurez: 'unos 150' (Wikipedia; la prensa dice 156 ± 22).",
+    "Dejé afuera dieta, profundidad y 'sobreviven a focas': no los leí en dos fuentes. 'Vertebrado más longevo' vale solo entre vertebrados (hay almejas más viejas). El 'quizás ya vio cuatro siglos' del cierre es un remate, no un dato.",
+    "Visual: la mayor parte sigue en el mismo mar helado (cambia el ángulo); sumé barco científico con cinta, laboratorio con microscopio y velero de época. El velero es genérico (no hay fecha en el cartel)."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Este tiburón nada tan lento que parece dormido. Y es el vertebrado más longevo que se conoce.",
+    "Pero eso no es lo más raro: para saber su edad, tuvieron que mirarle los ojos.",
+    "En el cristalino queda guardado el carbono catorce del agua en que nació.",
+    "Midieron veintiocho tiburones. Y el más grande, de cinco metros, tenía entre doscientos setenta y dos y quinientos doce años.",
+    "Lo más probable: unos cuatrocientos. Pero, ¿cómo llega tan lejos?",
+    "Crece apenas entre medio y un centímetro por año.",
+    "Y tarda unos ciento cincuenta años en madurar.",
+    "Nada a treinta y cuatro centímetros por segundo, en agua helada.",
+    "Así que no está dormido: quizás ya vio cuatro siglos."
+  ]
+}

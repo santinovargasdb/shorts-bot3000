@@ -21,18 +21,19 @@ const CZ = 0.905;                                                    // plano de
 // ---------------- tiempos ----------------
 const T = {
   vacia: at('vacia'), relatos: at('relatos'), ataudes: at('ataudes'), movian: at('movian'),
-  boveda: at('boveda', c[1]), cementerio: at('cementerio', c[1]), christ: at('christ', c[1]),
-  doce: at('doce', c[2]), abren: at('abren', c[2]), thomas: at('thomas', c[2]), y1: at('ataudes', c[2]), hijas: at('hijas', c[2]),
-  cajones: at('cajones', c[3]), plomo: at('plomo', c[3]), hacian: at('hacian', c[3]), mover: at('mover', c[3]),
+  vozY1: at('y', c[1]), cada: at('cada', c[1]), abrian: at('abrian', c[1]),
+  doce: at('primera', c[2]), abren: at('primera', c[2]), thomas: at('entierro', c[2]), y1: at('ataudes', c[2]), hijas: at('hijas', c[2]),
+  cajones: at('livianos', c[3]), plomo: at('plomo', c[3]), hacian: at('hacian', c[3]), mover: at('mover', c[3]),
   acomodan: at('acomodan', c[4]), sellan: at('sellan', c[4]), losa: at('losa', c[4]), cemento: at('cemento', c[4]),
   d16: at('dieciseis', c[5]), d19: at('diecinueve', c[5]), otra6: at('otra', c[5]), revuelto: at('revuelto', c[5]),
   gob: at('gobernador', c[6]), lord: at('lord', c[6]), echan: at('echan', c[6]), arena: at('arena', c[6]), marca: at('marca', c[6]), sello: at('sello', c[6]),
   abril: at('abril', c[7]), vuelven: at('vuelven', c[7]), sello2: at('sello', c[7]), intacto: at('intacto', c[7]), arena2: at('arena', c[7]), huella: at('huella', c[7]),
-  tirados: at('tirados', c[8]),
+  tirados: at('tirados', c[8]), vozY8: at('y', c[8]),
   sacan: at('sacan', c[9]), separado: at('separado', c[9]), vacia2: at('vacia', c[9]),
   inund: at('inundaciones', c[10]), temb: at('temblores', c[10]), broma: at('broma', c[10]), hay: at('hay', c[10]), casi: at('casi', c[10]),
   mas: at('mas', c[11]), nadie: at('nadie', c[11]), movia: at('movia', c[11]),
 };
+c[8] = T.vozY8 - 0.02;                                               // la revelación (impacto) cae justo cuando arranca la voz
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), hv = V(0, 0, 0);
 
 // ---------------- texturas ----------------
@@ -446,7 +447,7 @@ const head = { r: V(0, 0, 0), g: V(0, 0, 0), b: [V(0, 0, 0), V(0, 0, 0), V(0, 0,
 const cam3 = (x, y) => V(x, y + 1.35, 9);                                    // mirar a cámara
 
 // los cargadores con el ataúd de Thomas Chase (F3-F4)
-const CARRY = [[9.0, -8.9], [T.abren + 0.3, -6.3], [T.y1 - 0.15, -1.2], [T.y1 + 0.2, -0.75], [T.mover - 0.6, -0.75], [T.mover + 0.15, 1.4]];
+const CARRY = [[8.6, -6.3], [T.y1 - 0.3, -1.2], [T.y1 + 0.05, -0.75], [T.mover - 0.6, -0.75], [T.mover + 0.15, 1.4]];
 const SETDOWN = T.mover + 0.15;
 const BZ = [0.45, -0.5, 0.45, -0.5], BDX = [0.82, 0.82, -0.82, -0.82];
 function carryState(t) {
@@ -500,7 +501,7 @@ function poseRector(t) {
   const L = { handR: null, wR: 1 };
   if (t >= 8.6 && t < c[6]) {
     if (t < T.acomodan + 0.45) {                                        // baja detrás de los cargadores, con el farol en alto
-      const q = path(t, [[9.0, -11.0], [T.abren + 0.3, -8.4], [T.y1 + 0.05, -2.5]]), y = stairY(q.x);
+      const q = path(t, [[8.6, -8.0], [T.y1 + 0.05, -2.5]]), y = stairY(q.x);
       p = { x: q.x, y, z: 0.05, walk: q.walk, phase: Math.abs(q.x) / 0.92, face: q.walk > 0.5 ? PI / 2 : 0.4, look: q.walk > 0.5 ? V(q.x + 2, y + 1.3, 3) : V(1.0, 0.6, -0.4),
         ...moodAt(t, [[0, 'neutral'], [T.y1 - 0.05, 'surprised'], [T.hijas + 0.4, 'worried']]) };
       p.y += hop(t, T.y1 - 0.05, 0.18);
@@ -591,11 +592,15 @@ function poseA(t) {
 function poseCoffins(t) {
   const set = (st, opts = {}) => { for (let i = 0; i < 6; i++) placeCoffin(i, st[i], opts); };
   const rev = (tr, i, base = {}) => ({ sq: settle(t, tr + 0.03 * i, 0.28), dy: hop(t, tr + 0.03 * i - 0.12, 0.18, 0.3), ...base });
-  if (t < c[1]) {                                                    // gancho: se mueven solos
-    const shiver = win(t, T.ataudes, T.movian, 0.2);
+  if (t < c[2]) {                                                    // gancho: se mueven solos (ya en movimiento desde el cuadro 0)
+    const shiver = t < 4.7 ? 1 : 0.5;
+    const tA = -0.45, tB = T.movian - 0.3, tC = T.cada - 0.3;
     for (let i = 0; i < 6; i++) {
-      const u = back(lin(t, T.movian - 0.1 + i * 0.09, T.movian + 0.45 + i * 0.09));
-      placeCoffin(i, mixS(ORDER2[i], SC3[i], u), { dy: 0.025 * shiver * Math.abs(Math.sin(t * 30 + i)) + hop(t, T.movian - 0.1 + i * 0.09, 0.3, 0.45), wob: 0.05 * shiver * Math.sin(t * 25 + i), sq: settle(t, T.movian + 0.45 + i * 0.09, 0.2) });
+      const d = 0.09 * i;
+      let st = mixS(ORDER2[i], SC3[i], back(lin(t, tA + d, tA + 1.2 + d)));
+      st = mixS(st, SC4[i], back(lin(t, tB + d, tB + 0.75 + d)));
+      st = mixS(st, SC3[i], back(lin(t, tC + d, tC + 0.75 + d)));
+      placeCoffin(i, st, { dy: 0.025 * shiver * Math.abs(Math.sin(t * 30 + i)) + hop(t, tA + d, 0.3, 0.45) + hop(t, tB + d, 0.3, 0.45) + hop(t, tC + d, 0.3, 0.45), wob: 0.05 * shiver * Math.sin(t * 25 + i), sq: settle(t, tA + 0.9 + d, 0.2) * settle(t, tB + 0.75 + d, 0.2) * settle(t, tC + 0.75 + d, 0.2) });
     }
     return;
   }
@@ -631,7 +636,7 @@ function frame(t) {
   gA.position.set(0, 0, 0);
   poseCoffins(t);
   // la losa: se corre hacia atrás para abrir
-  const openA = prog(t, T.abren, T.abren + 0.45) * (1 - prog(t, T.losa - 0.45, T.losa + 0.05));
+  const openA = prog(t, T.abrian - 0.15, T.abrian + 0.3) * (1 - prog(t, T.losa - 0.45, T.losa + 0.05));
   const openB = prog(t, c[5] + 0.1, c[5] + 0.5) * (1 - prog(t, T.marca - 0.05, T.marca + 0.3));
   const openC = prog(t, T.intacto + 0.75, T.intacto + 1.15) * (t < c[11] ? 1 : 0);
   const open = Math.max(t < c[5] ? openA : 0, t >= c[5] && t < c[7] ? openB : 0, t >= c[7] ? openC : 0, t >= T.sacan - 0.5 && t < c[11] ? 1 : 0);
@@ -646,10 +651,10 @@ function frame(t) {
   const sandK = t >= c[6] ? lin(t, T.echan - 0.15, T.echan + 1.0) : 0;
   sand.visible = sandK > 0.01 && t < c[11]; sand.scale.x = Math.max(sandK, 0.001);
   // oscuridad de la tumba cerrada
-  const dk = Math.max(t >= 5.25 && t < T.y1 + 0.2 ? prog(t, 5.4, 5.9) * (1 - prog(t, T.y1 - 0.55, T.y1 - 0.08)) : 0,
+  const dk = Math.max(t >= c[2] && t < T.y1 + 0.2 ? prog(t, c[2], c[2] + 0.4) * (1 - prog(t, T.y1 - 0.55, T.y1 - 0.08)) : 0,
     t >= T.losa && t < T.d16 + 0.2 ? prog(t, T.losa, T.losa + 0.4) * (1 - prog(t, T.d16 - 0.5, T.d16 - 0.1)) : 0,
     t >= T.marca && t < T.arena2 + 0.2 ? prog(t, T.marca + 0.2, T.marca + 0.5) * (1 - prog(t, T.intacto + 0.9, T.arena2 - 0.05)) : 0);
-  darkM.opacity = 0.74 * dk; darkVeil.visible = dk > 0.01;
+  darkM.opacity = 0.55 * dk; darkVeil.visible = dk > 0.01;
   // agua
   const lvl = t >= c[10] && t < T.temb ? prog(t, T.inund - 0.05, T.inund + 0.8) : 0;
   waterFront.visible = waterTop.visible = waveLine.visible = lvl > 0.01;
@@ -714,32 +719,35 @@ function frame(t) {
     m.visible = on; if (!on) return; m.position.set(h.x + s * (0.3 + 0.25 * u), h.y + 0.22 + 0.3 * u - 0.6 * u * u, h.z + 0.25); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
   puffA(t, T.mover + 0.45, 1.0, 0.1, -1); puffB(t, T.mover + 0.5, 1.9, 0.1, 1);
   puffC(t, T.losa + 0.05, SX0 + 0.1, 0.9, -1, S + 0.1); puffC(t, T.marca + 0.05, SX0 + 0.1, 0.9, -1, S + 0.1);
-  puffD(t, T.abren + 0.1, SX0 + 0.2, 0.9, -1, S + 0.1); puffE(t, T.y1, 1.0, 0.0, 1, 0.1);
+  puffD(t, T.abrian - 0.1, SX0 + 0.2, 0.9, -1, S + 0.1); puffE(t, T.y1, 1.0, 0.0, 1, 0.1);
   if (t >= c[5] && t < c[6]) { puffD(t, T.d16 - 0.1, -0.5, 0, -1); puffE(t, T.d19 + 0.15, 1.0, 0, 1); }
   if (t >= c[7] && t < c[9]) { puffD(t, c[8] + 0.02, -0.2, 0.2, -1); puffE(t, c[8] + 0.05, 1.6, 0.1, 1); }
 }
 
 // ---------------- cámara ----------------
 k.shots([
-  { t: 0, pos: [-0.8, 2.6, 12.0], look: [-0.8, 2.2, 0] },
-  { t: T.vacia - 0.1, pos: [0, 1.45, 7.2], look: [0, 1.1, 0] },
-  { t: T.ataudes - 0.15, pos: [0.2, 1.05, 4.6], look: [0.2, 0.6, -0.5] },
-  { t: c[1], pos: [-1.0, 3.6, 9.8], look: [-1.0, 3.3, -2] },
-  { t: T.cementerio - 0.1, pos: [-3.6, 4.6, 6.5], look: [-4.2, 4.4, -8] },
-  { t: c[2], pos: [-5.2, 3.7, 8.2], look: [-5.2, 3.2, 0] },
+  { t: 0, pos: [0.3, 0.8, 4.6], look: [0.3, 0.4, 0] },
+  { t: T.vacia - 0.05, pos: [-1.5, 0.85, 3.9], look: [-1.5, 0.5, -0.5] },
+  { t: 2.25, pos: [-1.0, 4.0, 10.5], look: [-1.0, 3.5, -2] },
+  { t: 3.3, pos: [1.3, 0.9, 4.0], look: [1.3, 0.5, -0.5] },
+  { t: 4.45, pos: [0.6, 0.8, 5.4], look: [0.6, 0.45, 0] },
+  { t: c[1], pos: [-4.2, 3.1, 6.2], look: [-4.2, 2.6, 0] },
+  { t: 6.0, pos: [-0.3, 0.8, 5.6], look: [-0.3, 0.45, 0] },
+  { t: 7.1, pos: [-4.1, 2.95, 4.8], look: [-4.1, 2.7, 0.3] },
+  { t: c[2], pos: [-5.8, 3.7, 8.2], look: [-5.8, 3.2, 0] },
   { t: T.abren + 0.35, pos: [-5.0, 3.5, 7.6], look: [-5.0, 3.0, 0] },
-  { t: T.y1 - 0.25, pos: [-0.9, 1.5, 6.6], look: [-0.9, 1.05, 0], glide: true },
+  { t: T.y1 - 0.25, pos: [-1.2, 1.55, 7.4], look: [-1.2, 1.05, 0], glide: true },
   { t: T.y1 - 0.2, pos: [0.0, 1.35, 6.4], look: [0.0, 1.0, 0] },
-  { t: T.hijas - 0.1, pos: [1.2, 0.95, 3.5], look: [1.2, 0.55, -0.6] },
-  { t: c[3], pos: [-0.7, 1.35, 4.6], look: [-0.7, 1.15, 0] },
-  { t: T.plomo - 0.15, pos: [-0.75, 1.3, 4.0], look: [-0.75, 1.0, -0.1] },
-  { t: T.hacian - 0.1, pos: [-0.6, 1.45, 5.9], look: [-0.6, 1.1, 0] },
+  { t: T.hijas - 0.1, pos: [1.5, 1.0, 5.4], look: [1.5, 0.6, -0.3] },
+  { t: c[3], pos: [-0.9, 1.4, 7.2], look: [-0.9, 1.1, 0] },
+  { t: T.plomo - 0.15, pos: [-0.75, 1.4, 7.4], look: [-0.75, 1.0, 0] },
+  { t: T.hacian - 0.1, pos: [-0.5, 1.5, 8.0], look: [-0.5, 1.1, 0] },
   { t: T.mover - 0.4, pos: [0.6, 1.3, 5.6], look: [0.6, 1.0, 0], },
   { t: c[4], pos: [0.1, 1.35, 6.2], look: [0.1, 0.9, 0] },
-  { t: T.sellan, pos: [-5.0, 4.0, 6.6], look: [-5.0, 3.2, 0] },
-  { t: T.losa - 0.15, pos: [-5.15, 3.75, 5.2], look: [-5.15, 3.0, 0] },
+  { t: T.sellan, pos: [-5.8, 4.0, 6.6], look: [-5.8, 3.2, 0] },
+  { t: T.losa - 0.15, pos: [-5.6, 3.75, 5.8], look: [-5.6, 3.0, 0] },
   { t: c[5], pos: [-1.6, 2.6, 10.0], look: [-1.6, 1.9, 0] },
-  { t: T.d16 - 0.15, pos: [-0.8, 1.35, 7.2], look: [-0.8, 0.95, 0] },
+  { t: T.d16 - 0.15, pos: [-1.0, 1.35, 8.0], look: [-1.0, 0.95, 0] },
   { t: T.d19 - 0.15, pos: [0.3, 1.05, 4.5], look: [0.3, 0.65, -0.4] },
   { t: T.revuelto - 0.15, pos: [-2.2, 1.45, 3.2], look: [-2.2, 1.3, 0.3] },
   { t: c[6], pos: [-7.2, 4.0, 6.8], look: [-7.2, 3.65, 0] },
@@ -752,27 +760,28 @@ k.shots([
   { t: T.vuelven - 0.1, pos: [-5.0, 4.0, 5.6], look: [-5.0, 3.2, 0] },
   { t: T.intacto - 0.6, pos: [-4.5, 3.7, 2.6], look: [-4.5, 2.85, 0.2] },
   { t: T.arena2 - 0.1, pos: [-1.6, 0.85, 3.3], look: [-1.6, 0.3, 0] },
-  { t: c[8], pos: [-0.5, 1.75, 9.6], look: [-0.5, 1.2, 0] },
+  { t: c[8], pos: [0.5, 0.6, 7.6], look: [0.5, 0.45, 0] },
   { t: T.tirados - 0.15, pos: [0.8, 1.05, 4.2], look: [0.8, 0.6, -0.4] },
   { t: c[9], pos: [-0.8, 1.6, 7.4], look: [-0.8, 1.2, 0] },
-  { t: T.separado - 0.2, pos: [-5.5, 3.2, 10.5], look: [-5.5, 2.8, -1] },
+  { t: T.separado - 0.2, pos: [-6.9, 3.2, 10.5], look: [-6.9, 2.8, -1] },
   { t: T.vacia2 - 0.15, pos: [-0.3, 1.25, 7.0], look: [-0.3, 0.85, 0] },
   { t: c[10], pos: [0.0, 1.2, 5.6], look: [0.0, 0.85, 0] },
   { t: T.temb - 0.05, pos: [AX, 2.2, 8.6], look: [AX, 1.8, -1], cut: true },
   { t: T.broma - 0.15, pos: [AX + 1.35, 1.3, 4.0], look: [AX + 1.35, 1.05, 0] },
   { t: T.hay - 0.1, pos: [AX - 0.9, 1.45, 4.2], look: [AX - 0.9, 1.25, 0] },
-  { t: T.casi - 0.1, pos: [AX - 0.75, 1.35, 2.9], look: [AX - 0.75, 1.1, 0.3] },
+  { t: T.casi - 0.1, pos: [AX - 0.75, 1.35, 3.8], look: [AX - 0.75, 1.1, 0.3] },
   { t: c[11], pos: [-0.6, 3.0, 13.5], look: [-0.6, 2.6, 0], cut: true },
-  { t: T.nadie - 0.15, pos: [0.0, 1.35, 6.0], look: [0.0, 1.0, 0] },
+  { t: T.nadie - 0.15, pos: [0.2, 0.75, 5.8], look: [0.2, 0.7, 0] },
 ]);
 k.follow(() => head.r);
 
 // ---------------- carteles ----------------
-tag({ text: 'Barbados', big: true, off: BIG, from: 0.15, to: T.relatos - 0.1 });
-tag({ text: '¿Se movían solos?', big: true, off: BIG, from: T.movian - 0.2, to: c[1] });
-tag({ text: 'Bóveda Chase', at: () => V(-0.6, S + 0.5, 0.5), off: [-120, -330], from: T.boveda, to: T.cementerio - 0.1 });
-tag({ text: 'Christ Church', at: () => V(-4.6, S + 4.7, -8.5), off: [200, -160], from: T.christ - 0.25, to: c[2] });
-tag({ text: '1812', big: true, off: BIG, from: c[2] + 0.1, to: T.abren + 0.3 });
+tag({ text: 'Barbados', big: true, off: BIG, from: -0.6, to: 2.0 });
+tag({ text: 'Bóveda Chase', big: true, off: BIG, from: 2.1, to: 3.6 });
+tag({ text: '¿Se movían solos?', big: true, off: BIG, from: T.movian - 0.2, to: 5.0 });
+tag({ text: 'No fue una vez', big: true, off: BIG, from: T.vozY1 + 0.05, to: T.cada - 0.1 });
+tag({ text: 'Cada vez', big: true, off: [540, 1150], from: T.cada - 0.05, to: c[2] });
+tag({ text: '1812', big: true, off: BIG, from: c[2] + 0.1, to: T.thomas - 0.1 });
 tag({ text: 'Thomas Chase', at: () => coffins[3].position, off: [80, -300], from: T.thomas, to: T.y1 - 0.25 });
 tag({ text: 'Sus hijas', at: () => coffins[0].position, off: [-150, -330], from: T.hijas - 0.05, to: c[3] });
 tag({ text: 'De plomo', big: true, off: BIG, from: T.plomo - 0.1, to: T.hacian - 0.15 });
@@ -801,8 +810,9 @@ tag({ text: '¿Qué los movía?', big: true, off: BIG, from: T.nadie - 0.1, to: 
 
 // ---------------- sonidos ----------------
 sfx(0, 'boom', 0.5);
-sfx(T.movian - 0.1, 'riser_to', 0.9); sfx(T.movian, 'roll', 0.6); sfx(T.movian + 0.45, 'thud', 0.6);
-sfx(T.abren, 'roll', 0.55);
+sfx(T.movian - 0.3, 'roll', 0.6); sfx(T.movian + 0.45, 'thud', 0.6);
+sfx(T.vozY1, 'riser_to', 1); sfx(T.vozY1, 'boom', 0.5);
+sfx(T.abrian - 0.15, 'roll', 0.55);
 sfx(T.y1 - 0.1, 'riser_to', 1); sfx(T.y1 - 0.1, 'boom', 0.5);
 sfx(SETDOWN + 0.4, 'thud', 0.8);
 sfx(T.losa + 0.05, 'thud', 0.8);
@@ -810,7 +820,7 @@ sfx(T.d16 - 0.15, 'riser_to', 0.9); sfx(T.d16 - 0.15, 'boom', 0.45); sfx(T.d19 +
 sfx(T.echan, 'hiss', 0.45);
 sfx(T.sello, 'thud', 0.7);
 sfx(T.intacto, 'tap', 0.7);
-sfx(c[8] + 0.02, 'riser_to', 1); sfx(c[8] + 0.02, 'boom', 0.6);
+sfx(T.vozY8, 'riser_to', 1); sfx(T.vozY8, 'boom', 0.6);
 sfx(c[10] + 0.05, 'splash', 0.7);
 sfx(T.temb, 'boom', 0.55); sfx(T.temb + 0.15, 'thud', 0.7);
 sfx(T.nadie - 0.1, 'riser_to', 1); sfx(T.nadie - 0.1, 'boom', 0.55);

@@ -14,9 +14,9 @@ const S = (o, s) => { o.visible = s > 0.01; o.scale.setScalar(Math.max(s, 0.001)
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 
 // ---------- tiempos (palabras) ----------
-const hanT = at('hanoi', 0), guerT = at('guerra', 0), yT = at('y', 3), ganT = at('ganaron', 0);
-const franT = at('franceses', c[1]), vietT = at('vietnam', c[1]), cloT = at('cloacas', c[1]), barT = at('barrio', c[1]);
-const llenT = at('llenan', c[2]), salT = at('salen', c[2]), inoT = at('inodoros', c[2]), casT = at('casas', c[2]);
+const hanT = at('pago', 0), guerT = at('cazada', 0), yT = at('termino', 0), ganT = at('ratas', yT);
+const peorT = at('peor', c[1]), cloT = at('cloacas', c[2]), subT = at('subian', c[2]);
+const llenT = at('llenaron', c[2]), inoT = at('ratas', peorT), casT = at('inodoros', c[1]);
 const pesT = at('peste', c[3]), asi4T = at('asi', c[3]), contT = at('contrata', c[3]), cazT = at('cazadores', c[3]);
 const junT = at('junio', c[4]), veinT = at('veinte', c[4]), diaT = at('dia', c[4]), pero5T = at('pero', c[4]), termT = at('terminan', c[4]);
 const premT = at('premio', c[5]), centT = at('centavo', c[5]), pruT = at('prueba', c[5]), entT = at('entregar', c[5]), cola6T = at('cola', entT);
@@ -25,7 +25,7 @@ const cortT = at('cortan', c[7]), suelT = at('sueltan', c[7]), sigT = at('siguen
 const afuT = at('afueras', c[8]), insT = at('inspectores', c[8]), granT = at('granjas', c[8]), cobT = at('cobrar', c[8]);
 const cancT = at('cancela', c[9]), rat10T = at('ratas', c[9]), pest10T = at('peste', c[9]);
 const ejT = at('ejemplo', c[10]), revT = at('reves', c[10]), efT = at('efecto', c[10]);
-const BATH0 = salT - 0.05, CITY2 = pero7T - 0.05, SNIP = cortT + 0.15;
+const BATH0 = c[1], CITY2 = pero7T - 0.05, SNIP = cortT + 0.15;
 
 // ---------- piezas propias ----------
 function cvTex(w, h, draw) {
@@ -406,7 +406,7 @@ const speed = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THR
 // ---------- posar ----------
 const head = { gob: V(0, 0, 0), h1: V(0, 0, 0), h2: V(0, 0, 0), h3: V(0, 0, 0), insp: V(0, 0, 0), insp2: V(0, 0, 0), bm: V(0, 0, 0), clerk: V(0, 0, 0), farmer: V(0, 0, 0), rat: V(0, 0, 0), held: V(0, 0, 0), toi: V(0, 0, 0), pile: V(0, 0, 0) };
 const TV = V(0, 0, 0), above = (v, dy = 0.4) => () => TV.copy(v).setY(v.y + dy), toCam = v => V(v.x, v.y, 2.6);
-const inCityA = t => t < BATH0 || (t >= c[3] && t < c[5]), inCityB = t => t >= CITY2 && t < c[8], inFin = t => t >= c[10];
+const inCityA = t => (t >= c[3] && t < c[5]), inCityB = t => t >= CITY2 && t < c[8], inFin = t => t >= c[10];
 const dance = (r, x, z, t, i, t0, base = 0) => r.pose({ x, z, y: base + 0.06 * Math.abs(Math.sin(t * 7 + i)), face: 0.45 * Math.sin(t * 2.2 + i * 1.7), rear: back(lin(t, t0, t0 + 0.3)), wave: 1, eye: 'happy', t, squash: breathe(t * 3, i), tail: true });
 const sweatAt = (on, hp, t) => sweat.forEach((m, i) => { const u = (t * 1.7 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return; m.position.set(hp.x + s * (0.3 + 0.25 * u), hp.y + 0.22 + 0.3 * u - 0.6 * u * u, hp.z + 0.3); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
 
@@ -436,10 +436,11 @@ function poseCity(t) {
     }
     P(gob, p, t, 0); gob.head.getWorldPosition(head.gob);
   } else hide(gob);
-  sweatAt((t > ganT + 0.1 && t < c[1]) || (F && t > c[10] + 0.4) || (t > pero5T && t < c[5]), t < c[1] || F ? head.gob : head.h1, t);
+  sweatAt((F && t > c[10] + 0.4) || (t > pero5T && t < c[5]), F ? head.gob : head.h1, t);
   // ---- ratas de la calle ----
   sr.forEach((r, i) => {
     const [bx, bz] = SR[i];
+    if (t < c[3]) { r.root.visible = false; return; }
     if (t < c[1]) {
       if (i < 3) {
         if (t < ganT - 0.05) r.pose({ x: bx, z: bz, face: -0.55 + 0.25 * Math.sin(t * 1.8 + i), eye: t > guerT + 0.3 ? 'sly' : 'round', t, nod: 0.1 * Math.sin(t * 9 + i) * (t < guerT ? 1 : 0), squash: breathe(t * 3, i), y: hop(t, guerT + 0.25 + i * 0.08, 0.06) });
@@ -461,7 +462,7 @@ function poseCity(t) {
     else r.root.visible = false;
   });
   // ---- tapa de la alcantarilla ----
-  const lidUp = t < c[1] ? win(t, yT, c[1] + 0.3, 0.12) : (t >= c[3] && t < c[5]) ? win(t, c[4] - 0.1, c[4] + 1.6, 0.12) : F ? 1 : 0;
+  const lidUp = t < c[3] ? 0 : (t >= c[3] && t < c[5]) ? win(t, c[4] - 0.1, c[4] + 1.6, 0.12) : F ? 1 : 0;
   lid.position.set(MH.x + 0.55 * lidUp, 0.02 + 0.25 * Math.sin(PI * Math.min(lidUp, 1)) * (lidUp < 1 ? 1 : 0), MH.z + 0.2 * lidUp); lid.rotation.z = -0.25 * lidUp;
   // ---- cazadores en la calle ----
   if (t >= cazT - 0.55 && t < c[4] + 1.0) {
@@ -493,11 +494,11 @@ function poseSewer(t) {
   drips.forEach((m, i) => { const u = (t * 0.8 + i * 0.37) % 1; m.position.set(CX + [-3.2, 1.9, 3.6][i], -0.5 - 1.75 * u * u, 0.6); m.visible = u < 0.98; });
   lanterns.forEach((l, i) => { l.scale.setScalar(1 + 0.05 * Math.sin(t * 9 + i * 2)); });
   // ---- ratas que inundan la cloaca (f3) y que no se terminan (f5) ----
-  const f3 = t >= c[2] - 0.2 && t < BATH0 + 0.1, f5 = t >= c[4] + 0.4 && t < c[5], fin = inFin(t);
+  const f0 = t < c[1], f3 = t >= c[2] - 0.2 && t < c[3] + 0.1, f5 = (t >= c[4] + 0.4 && t < c[5]) || f0, fin = inFin(t);
   wr.forEach((r, i) => {
     if (fin) { const x = -3.4 + i * 0.85, z = -0.3 + (i % 2) * 0.25; dance(r, CX + x, z, t, i, c[10] + 0.1 + i * 0.07, WK); return; }
     if (!(f3 || f5)) { r.root.visible = false; return; }
-    const per = t >= termT ? 1.6 : 2.4, t0 = f3 ? c[2] - 0.2 + i * 0.2 : c[4] + 0.4 + ((i * per / wr.length) % per), u = f3 ? t - t0 : ((t - t0) % per + per) % per;
+    const per = t >= termT ? 1.6 : 2.4, t0 = f3 ? c[2] - 0.2 + i * per / wr.length : f0 ? (i * per / wr.length) : c[4] + 0.4 + ((i * per / wr.length) % per), u = ((t - t0) % per + per) % per;
     if (f3 && u < 0) { r.root.visible = false; return; }
     const swim = i % 3 === 2, z = swim ? 0.55 + 0.12 * (i % 2) : -0.05 + 0.06 * (i % 3);
     if (u < 0.35) { const v = u / 0.35; r.pose({ x: PIPE.x - 0.3 * v, y: lerp(PIPE.y - 0.25, swim ? WK - 0.2 : WK, v) + 0.35 * 4 * v * (1 - v), z: lerp(PIPE.z + 0.25, z, v), face: -0.6, run: 1, phase: t * 3, t, eye: 'happy' }); return; }
@@ -690,19 +691,18 @@ function poseFarm(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [0.1, 2.3, 9.6], look: [0.1, 1.5, -2] },
-  { t: hanT - 0.15, pos: [-0.6, 1.55, 3.7], look: [-0.6, 1.4, 0.1] },
-  { t: guerT + 0.35, pos: [0.8, 0.85, 3.7], look: [0.8, 0.45, 0.4] },
-  { t: yT - 0.05, pos: [0.4, 1.3, 5.6], look: [0.4, 0.85, -0.2] },
-  { t: c[1], pos: [2.4, 2.4, 3.4], look: [2.4, 2.5, -3.4] },
-  { t: vietT - 0.15, pos: [-0.6, 1.7, 5.6], look: [-0.6, 1.4, -3] },
-  { t: cloT - 0.1, pos: [-0.2, -0.7, 7.6], look: [-0.2, -1.1, -0.5] },
-  { t: barT - 0.1, pos: [0, 1.0, 10.8], look: [0, 0.0, -1] , glide: true },
-  { t: c[2], pos: [0.9, WK + 0.95, 4.6], look: [0.9, WK + 0.55, -0.5] },
-  { t: llenT + 0.05, pos: [2.2, WK + 0.85, 2.7], look: [2.4, WK + 0.55, -0.6] },
+  { t: 0, pos: [1.9, WK + 0.95, 4.3], look: [1.85, WK + 0.7, -0.4] },
+  { t: guerT - 0.1, pos: [0.7, WK + 0.9, 3.3], look: [0.6, WK + 0.6, -0.3] },
+  { t: yT - 0.05, pos: [0.9, WK + 0.95, 5.0], look: [0.9, WK + 0.7, -0.4] },
+  { t: ganT - 0.1, pos: [0.8, WK + 0.8, 3.0], look: [0.7, WK + 0.5, -0.3] },
   { t: BATH0, pos: [BX + 0.1, 1.45, 4.6], look: [BX + 0.1, 1.15, -0.6], cut: true },
-  { t: inoT + 0.05, pos: [BX + 0.55, 0.95, 2.4], look: [BX + 0.55, 0.65, -0.8] },
-  { t: casT + 0.1, pos: [BX - 0.05, 1.45, 3.1], look: [BX + 0.1, 1.1, -0.6] },
+  { t: peorT - 0.15, pos: [BX + 0.45, 1.2, 3.2], look: [BX + 0.5, 0.9, -0.8] },
+  { t: inoT - 0.2, pos: [BX + 0.55, 0.95, 2.4], look: [BX + 0.55, 0.65, -0.8] },
+  { t: casT - 0.1, pos: [BX - 0.05, 1.45, 3.1], look: [BX + 0.1, 1.1, -0.6] },
+  { t: c[2], pos: [1.7, WK + 0.95, 4.4], look: [1.65, WK + 0.7, -0.4], cut: true },
+  { t: cloT + 0.45, pos: [1.2, WK + 0.9, 3.8], look: [1.1, WK + 0.65, -0.4] },
+  { t: llenT - 0.05, pos: [2.2, WK + 0.85, 2.7], look: [2.4, WK + 0.55, -0.6] },
+  { t: subT - 0.1, pos: [0.0, WK + 0.9, 4.4], look: [0.0, WK + 0.65, -0.4] },
   { t: c[3], pos: [-1.6, 2.0, 7.2], look: [-1.6, 1.6, -2] , cut: true },
   { t: pesT - 0.05, pos: [-3.7, 1.75, 0.9], look: [-3.8, 1.7, -3.6] },
   { t: asi4T, pos: [-0.5, 1.5, 3.6], look: [-0.5, 1.4, 0.1] },
@@ -744,14 +744,13 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'Hanói, 1902', big: true, off: BIG, from: 0.15, to: guerT - 0.05 });
-tag({ text: '¡Guerra a las ratas!', big: true, off: BIG, from: guerT, to: yT });
-tag({ text: '¡Ganaron las ratas!', big: true, off: BIG, from: ganT - 0.1, to: c[1] });
-tag({ text: 'Indochina francesa', at: () => tmp3.set(CX + 2.6, 2.6, -3.5), off: [-150, 260], from: franT, to: vietT - 0.15 });
-tag({ text: 'Cloacas nuevas', big: true, off: BIG, from: cloT, to: c[2] });
-tag({ text: 'Barrio francés', at: () => tmp3.set(CX + 2.5, 3.2, -3.7), off: [-120, -200], from: barT, to: c[2] });
-tag({ text: '¡Ratas!', big: true, off: BIG, from: llenT, to: BATH0 });
-tag({ text: '¡Por el inodoro!', big: true, off: BIG, from: inoT, to: c[3] });
+tag({ text: 'Hanói, 1902', big: true, off: BIG, from: 0.0, to: guerT - 0.1 });
+tag({ text: '1 centavo por rata', big: true, off: BIG, from: guerT - 0.05, to: yT - 0.05 });
+tag({ text: '¡Más ratas que antes!', big: true, off: BIG, from: yT, to: c[1] - 0.1 });
+tag({ text: '¡Algo peor!', big: true, off: BIG, from: c[1] + 0.05, to: inoT - 0.1 });
+tag({ text: '¡Por el inodoro!', big: true, off: BIG, from: inoT - 0.05, to: c[2] - 0.1 });
+tag({ text: 'Cloacas nuevas', big: true, off: BIG, from: c[2] + 0.1, to: llenT - 0.1 });
+tag({ text: '¡Llenas de ratas!', big: true, off: BIG, from: llenT - 0.05, to: c[3] - 0.1 });
 tag({ text: 'Peste bubónica', big: true, off: BIG, from: pesT, to: asi4T });
 tag({ text: 'Cazadores de ratas', at: above(head.h1), off: [160, -320], from: cazT + 0.2, to: c[4] + 0.1 });
 tag({ text: '+20.000', big: true, off: [540, 330], from: veinT, to: pero5T });
@@ -777,23 +776,23 @@ tag({ text: 'El efecto rata', big: true, off: BIG, from: efT, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
-sfx(guerT, 'thud', 0.6);
-sfx(ganT - 0.1, 'riser_to', 1); sfx(ganT - 0.1, 'boom', 0.45);
-sfx(yT + 0.1, 'clang', 0.5);
-sfx(llenT, 'splash', 0.55);
+sfx(guerT, 'tap', 0.6);
+sfx(ganT, 'thud', 0.5);
 sfx(inoT - 0.05, 'clang', 0.5);
+sfx(llenT, 'splash', 0.55);
+sfx(cortT, 'riser_to', 1); sfx(cortT, 'boom', 0.45);
 sfx(c[4] + 0.15, 'clang', 0.5); sfx(c[4] + 0.85, 'thud', 0.6);
-sfx(veinT, 'riser_to', 1); sfx(veinT, 'boom', 0.45);
+sfx(veinT, 'boom', 0.45);
 sfx(cola6T, 'thud', 0.6); sfx(cola6T + 0.4, 'tap', 0.7);
-sfx(montT, 'riser_to', 1); sfx(montT, 'boom', 0.4);
+sfx(montT, 'boom', 0.4);
 sfx(SNIP, 'tap', 0.9);
 sfx(suelT + 0.25, 'thud', 0.4);
-sfx(granT, 'riser_to', 1); sfx(granT, 'boom', 0.45);
+sfx(granT, 'boom', 0.45);
 sfx(cancT + 0.05, 'thud', 0.8);
 sfx(efT, 'riser_to', 1); sfx(efT, 'boom', 0.5);
 
 // ---------- cuadro ----------
-k.follow(t => t < BATH0 ? head.gob : t < c[3] ? head.bm : t < c[4] + 0.6 ? head.gob : t < c[5] ? head.h1 : t < CITY2 ? head.clerk : t < c[7] ? head.insp : t < c[8] ? head.h1 : t < c[9] ? head.insp2 : t < c[10] ? head.clerk : head.gob);
+k.follow(t => t < c[3] ? head.bm : t < c[4] + 0.6 ? head.gob : t < c[5] ? head.h1 : t < CITY2 ? head.clerk : t < c[7] ? head.insp : t < c[8] ? head.h1 : t < c[9] ? head.insp2 : t < c[10] ? head.clerk : head.gob);
 k.run(t => {
   poseCity(t); poseSewer(t); poseBath(t); poseOffice(t); poseFarm(t);
   S(poster, t < c[3] ? 0 : back(lin(t, pesT - 0.1, pesT + 0.2)));
@@ -807,10 +806,10 @@ k.run(t => {
     const on = (t > t0 && t < t0 + 2.2) && ((t < c[7] && t >= c[5]) || (t >= c[7] && t < c[9]));
     k.glyphAt(m, hp, (i - 1) * 0.25, 0.45 + 0.4 * u, on ? back(u * 4) * (1 - prog(u, 0.7, 1)) : 0, 0.3 * Math.sin(t * 4 + i));
   });
-  notes.forEach((m, i) => { const u = (t * 0.8 + i / 3) % 1, src = sr[i * 2] ? sr[i * 2].root.position : tmp; k.glyphAt(m, tmp2.set(src.x, 0.7, src.z), 0.2 * Math.sin(u * 6 + i), 0.2 + 0.5 * u, ((t > ganT && t < c[1]) || inFin(t)) ? (1 - u) * 0.9 : 0, 0.3 * Math.sin(t * 3 + i)); });
+  notes.forEach((m, i) => { const u = (t * 0.8 + i / 3) % 1, src = sr[i * 2] ? sr[i * 2].root.position : tmp; k.glyphAt(m, tmp2.set(src.x, 0.7, src.z), 0.2 * Math.sin(u * 6 + i), 0.2 + 0.5 * u, inFin(t) ? (1 - u) * 0.9 : 0, 0.3 * Math.sin(t * 3 + i)); });
   sparks.forEach((m, i) => {
     let s = 0, p = tmp2;
-    if (t >= cloT && t < c[2]) { p.set(CX - 3.6 + i * 1.7, -0.9 + 0.3 * Math.sin(i * 2.1), -0.4); s = (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) * back(lin(t, cloT + i * 0.1, cloT + 0.3 + i * 0.1)); }
+    if (t >= cloT && t < llenT) { p.set(CX - 3.6 + i * 1.7, -0.9 + 0.3 * Math.sin(i * 2.1), -0.4); s = (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) * back(lin(t, cloT + i * 0.1, cloT + 0.3 + i * 0.1)); }
     else if (t >= SNIP && t < SNIP + 0.6) { p.set(CX - 0.15, WK + 0.6, 0.1); const a = i * 1.26; p.x += 0.25 * Math.cos(a) * prog(t, SNIP, SNIP + 0.5); p.y += 0.25 * Math.sin(a) * prog(t, SNIP, SNIP + 0.5); s = 0.45 * (1 - prog(t, SNIP + 0.3, SNIP + 0.6)); }
     else if (t >= criT - 0.3 && t < c[8]) { p.set(CX + 1.15 + [-0.5, 0.5, 0.7, -0.3, 0.1][i], WK + 0.5 + 0.15 * Math.sin(t * 3 + i), -0.2); s = 0.55 + 0.4 * Math.sin(t * 9 + i * 1.6); }
     else if (t >= cola6T && t < cola6T + 0.6) { p.set(OX - 0.5, 0.95, -0.4); const a = i * 1.26; p.x += 0.25 * Math.cos(a) * prog(t, cola6T, cola6T + 0.5); p.y += 0.2 * Math.sin(a) * prog(t, cola6T, cola6T + 0.5); s = 1 - prog(t, cola6T + 0.3, cola6T + 0.6); }

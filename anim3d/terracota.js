@@ -16,20 +16,22 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 const rnd = (() => { let s = 7; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })();
 
 // ---------- tiempos (palabras) ----------
-const campT = at('campesinos', 0), cavT = at('cavaban', 0), pozoT = at('pozo', 0), encT = at('encontraron', 0), ejT = at('ejercito', 0);
-const yangT = at('yang', c[1]), cavanT = at('cavan', c[1]), saleT = at('sale', c[1]), cabT = at('cabeza', c[1]);
-const llamT = at('llaman', c[2]), arqT = at('arqueologos', c[2]), noT = at('no', c[2]), solT = at('soldados', c[2]);
+const campT = at('campesinos', 0), cavT = at('cavaban', 0), pozoT = at('pozo', 0), encT = at('salio', 0), ejT = at('ejercito', 0);
+const yangT = 0.5, cavanT = 0.9, saleT = at('salio', 0), cabT = at('cabeza', 0);
+const voz2T = at('pero', c[1]), debT = at('debajo', c[1]), entT = at('entero', c[1]), alguT = at('alguien', c[2]), propT = at('proposito', c[2]);
+const BARRO = at('barro', 0) + 0.35;
+const llamT = 99, arqT = 99, solT = at('soldados', c[4]);          // (los arqueólogos ya no entran en el campo)
 const realT = at('real', c[3]), carasT = at('caras', c[3]);
 const ochoT = at('ocho', c[4]), cientoT = at('ciento', c[4]), cabaT = at('seiscientos', c[4]);
 const dosT = at('dos', c[5]), custT = at('custodiar', c[5]), primT = at('primer', c[5]), qinT = at('qin', c[5]);
-const pintT = at('pintados', c[6]), rosT = at('rosadas', c[6]), rojaT = at('roja', c[6]), verdeT = at('verde', c[6]), violT = at('violeta', c[6]);
-const aireT = at('aire', c[7]), enrT = at('enrosca', c[7]), quinceT = at('quince', c[7]), cuatroT = at('cuatro', c[7]), caeT = at('cae', c[7]);
+const raroT = at('raro', c[6]), pintT = at('pintados', c[6]), rosT = at('rosadas', c[6]), rojaT = at('roja', c[6]), verdeT = at('verde', c[6]), violT = at('violeta', c[6]);
+const voz8T = at('pero', c[7]), aireT = at('aire', c[7]), enrT = at('enrosca', c[7]), quinceT = at('quince', c[7]), cuatroT = at('cuatro', c[7]), caeT = at('cae', c[7]);
 const excT = at('excavan', c[8]), pincT = at('pinceles', c[8]), rocT = at('rocian', c[8]), colT = at('colores', c[8]);
 const colinaT = at('colina', c[9]), kmT = at('kilometro', c[9]), nuncaT = at('nunca', c[9]);
 const cronT = at('cronica', c[10]), riosT = at('rios', c[10]), tierraT = at('tierra', c[10]), merc2T = at('mercurio', tierraT);
 const dejanT = at('dejan', c[11]), cerrT = at('cerrada', c[11]), cuidT = at('cuidar', c[11]);
 const dos2T = at('dos', c[12]), empT = at('emperador', c[12]), sinT = at('sin', c[12]);
-const CUT_F = noT - 0.12;                                  // corte del campo a la fosa
+const CUT_F = entT - 0.1;                                  // corte del campo a la fosa (en "entero")
 const inCampo = t => t < CUT_F, inFosa = t => (t >= CUT_F && t < c[5]) || (t >= c[6] && t < c[9]);
 const inTumba = t => (t >= c[5] && t < c[6]) || (t >= c[9] && t < c[12]), inCamara = t => t >= c[12];
 
@@ -470,7 +472,7 @@ function poseCampo(t) {
   const on = inCampo(t);
   [yang, bro1, bro2].forEach(x => { x.root.visible = on; });
   sh.yang.visible = sh.bro1.visible = bucket.visible = rope.visible = on;
-  buriedMat.forEach(m => { m.opacity = on ? win(t, encT - 0.15, c[1] + 0.2, 0.35) : 0; });
+  buriedMat.forEach(m => { m.opacity = on ? 0.42 + 0.58 * prog(t, debT - 0.1, debT + 0.35) : 0; });
   if (!on) { clods.forEach(m => { m.visible = false; }); clayHead.tn.root.visible = false; return; }
   if (t < llamT - 0.2) hide(arqA);
   // Yang adentro del pozo: cava hasta que sale la cabeza
@@ -524,12 +526,12 @@ function poseCampo(t) {
     m.visible = active && u < 0.85; if (!m.visible) return;
     const v = u / 0.85; m.position.set(lerp(0.0, -2.2, v), -1.8 + 3.2 * v - 1.4 * v * v + 0.1 * i % 0.3, lerp(0.55, 0.1, v)); m.rotation.set(t * 5 + i, t * 3, 0);
   });
-  k.glyphAt(bang, head.yang, 0.05, 0.62, popIn(t, cabT, c[2] - 0.1), 0.12 * Math.sin(t * 9));
-  k.glyphAt(qMark, head.b2, 0.0, 0.62, popIn(t, cabT + 0.2, llamT), 0.15 * Math.sin(t * 6));
+  k.glyphAt(bang, head.yang, 0.05, 0.62, popIn(t, cabT, debT - 0.1), 0.12 * Math.sin(t * 9));
+  k.glyphAt(qMark, head.b2, 0.0, 0.62, popIn(t, cabT + 0.2, debT), 0.15 * Math.sin(t * 6));
   sparks.forEach((m, i) => {
-    const s1 = t < c[1] ? popIn(t, ejT, c[1]) : popIn(t, cabT, llamT);
-    const ctr = t < c[1] ? tmp.set(-1.6 + i * 0.8, -2.6, FZ) : head.clay;
-    const r = t < c[1] ? 0.4 : 0.55; k.glyphAt(m, ctr, r * Math.cos(t * 3 + i * 1.3), (t < c[1] ? 0.3 : 0.1) + r * 0.6 * Math.sin(t * 3 + i * 1.3), s1 * (0.6 + 0.4 * Math.sin(t * 9 + i)), t * 2 + i);
+    const army = t >= debT - 0.1, s1 = army ? popIn(t, debT, CUT_F) : popIn(t, cabT, debT - 0.1);
+    const ctr = army ? tmp.set(-1.6 + i * 0.8, -2.6, FZ) : head.clay;
+    const r = army ? 0.4 : 0.55; k.glyphAt(m, ctr, r * Math.cos(t * 3 + i * 1.3), (army ? 0.3 : 0.1) + r * 0.6 * Math.sin(t * 3 + i * 1.3), s1 * (0.6 + 0.4 * Math.sin(t * 9 + i)), t * 2 + i);
   });
   // arqueólogo que llega corriendo por la superficie
   if (t >= llamT - 0.2) {
@@ -596,7 +598,7 @@ function poseFosas(t) {
     rod.visible = t >= c[3] && t < c[4]; rod.position.set(ax - 0.5, 0, az - 0.2); rod.rotation.z = 0.02 * Math.sin(t * 3);
     rod.scale.y = t < c[3] ? 1 : back(lin(t, c[3] + 0.05, c[3] + 0.35)) * 0.85;
     // B camina al fondo entre las filas
-    const u = (t * 0.22) % 2, bx = FX - 4.5 + 9 * (u < 1 ? u : 2 - u);
+    const u = (t * 0.22 + 1.136) % 2, bx = FX - 4.5 + 9 * (u < 1 ? u : 2 - u);
     P(arqB, { x: bx, z: -2.2 + 0.58, face: u < 1 ? PI / 2 : -PI / 2, walk: 1, phase: t * 0.22 * 9 / 0.92, look: V(bx + (u < 1 ? 1 : -1), 1.2, 2), mood: 'happy' }, t, 8);
     return;
   }
@@ -722,21 +724,15 @@ function poseCamara(t) {
 // ---------- cámara ----------
 const L = (x, y, z) => [x, y, z];
 k.shots([
-  { t: 0, pos: L(0.2, 1.0, 9.8), look: L(0, -0.7, 0) },
-  { t: campT - 0.15, pos: L(-0.9, 1.45, 6.4), look: L(-0.9, 1.15, 0.4) },
-  { t: cavT - 0.05, pos: L(0.0, -0.7, 4.3), look: L(-0.05, -1.15, 0.5) },
-  { t: pozoT + 0.1, pos: L(0.9, 1.0, 7.4), look: L(0.6, 0.5, 0.4) },
-  { t: encT - 0.1, pos: L(0.0, -0.6, 9.8), look: L(0.0, -1.7, 0.6) },
-  { t: ejT, pos: L(-1.6, -1.9, 6.2), look: L(-2.0, -2.6, 1.0) },
-  { t: c[1], pos: L(0.0, -0.95, 4.4), look: L(-0.1, -1.2, 0.5) },
-  { t: cavanT - 0.1, pos: L(-0.2, -0.95, 4.7), look: L(-0.25, -1.15, 0.5) },
-  { t: saleT - 0.05, pos: L(0.25, -1.55, 2.7), look: L(0.2, -1.75, 0.45) },
-  { t: cabT + 0.3, pos: L(-0.3, -0.6, 6.4), look: L(-0.25, -1.3, 0.4) },
-  { t: c[2], pos: L(1.4, 1.5, 6.2), look: L(1.5, 0.75, 0.2) },
-  { t: arqT, pos: L(2.3, 1.55, 4.0), look: L(2.45, 1.2, 0.3) },
+  { t: 0, pos: L(0.1, 0.8, 10.5), look: L(0, -0.4, 0.3) },
+  { t: 1.15, pos: L(0.0, -0.45, 4.4), look: L(-0.1, -0.65, 0.5) },
+  { t: saleT - 0.1, pos: L(0.35, -1.5, 3.8), look: L(0.3, -1.65, 0.45) },
+  { t: BARRO, pos: L(0.0, 0.5, 11.0), look: L(0.0, -1.0, 0.6) },
+  { t: debT - 0.05, pos: L(-1.6, -1.9, 6.2), look: L(-2.0, -2.6, 1.0) },
   { t: CUT_F, pos: L(FX, 3.6, 9.8), look: L(FX, 0.5, -3), cut: true },
-  { t: solT - 0.05, pos: L(FX, 6.4, 12.5), look: L(FX, 0, -6.5) },
-  { t: c[3], pos: L(FX - 0.1, 1.4, 4.7), look: L(FX - 0.25, 1.1, 0.5) },
+  { t: alguT, pos: L(FX, 6.4, 12.5), look: L(FX, 0, -6.5) },
+  { t: propT - 0.35, pos: L(FX, 1.9, 5.6), look: L(FX + 0.1, 1.5, 0.5) },
+  { t: c[3], pos: L(FX, 1.9, 5.2), look: L(FX + 0.1, 1.5, 0.5) },
   { t: carasT - 0.6, pos: L(FX - 3.6, 1.5, 3.3), look: L(FX - 3.6, 1.35, 0.3) },
   { t: c[4] - 0.05, pos: L(FX + 2.4, 1.5, 3.3), look: L(FX + 2.4, 1.35, 0.3), glide: true },
   { t: c[4] + 0.05, pos: L(FX, 5.4, 10.5), look: L(FX, 0, -4.5) },
@@ -748,16 +744,16 @@ k.shots([
   { t: custT - 0.1, pos: L(TX, 1.9, 7.2), look: L(TX, 1.0, -0.6) },
   { t: primT - 0.1, pos: L(TX + 0.05, 1.7, 3.3), look: L(TX + 0.05, 1.6, 0.6) },
   { t: c[6] - 0.05, pos: L(TX - 0.5, 2.1, 5.6), look: L(TX, 1.5, 0), glide: true },
-  { t: c[6], pos: L(SPX + 0.4, 1.5, 4.4), look: L(SPX + 0.45, 1.1, 0.3), cut: true },
+  { t: c[6], pos: L(SPX + 0.45, 1.5, 5.6), look: L(SPX + 0.5, 1.1, 0.3), cut: true },
   { t: rosT - 0.15, pos: L(SPX, 1.6, 2.5), look: L(SPX, 1.42, 0.3) },
   { t: rojaT - 0.15, pos: L(SPX + 0.05, 1.1, 3.6), look: L(SPX + 0.05, 0.8, 0.5) },
   { t: violT - 0.2, pos: L(SPX + 0.5, 1.45, 4.6), look: L(SPX + 0.5, 1.0, 0.4) },
   { t: c[7], pos: L(SPX + 0.45, 1.6, 4.8), look: L(SPX + 0.45, 1.15, 0.3) },
-  { t: enrT - 0.1, pos: L(SPX - 0.05, 1.45, 2.6), look: L(SPX - 0.05, 1.25, 0.3) },
+  { t: enrT - 0.1, pos: L(SPX - 0.05, 1.2, 2.6), look: L(SPX - 0.05, 1.0, 0.3) },
   { t: cuatroT - 0.1, pos: L(SPX + 0.9, 1.5, 4.5), look: L(SPX + 0.95, 1.15, 0.4) },
-  { t: c[8], pos: L(SP2X + 0.1, 1.35, 4.6), look: L(SP2X + 0.1, 0.85, 0.4) },
+  { t: c[8], pos: L(SP2X + 0.1, 1.35, 5.4), look: L(SP2X + 0.1, 0.85, 0.4) },
   { t: pincT - 0.1, pos: L(SP2X - 0.45, 1.05, 3.3), look: L(SP2X - 0.45, 0.65, 0.5) },
-  { t: rocT - 0.15, pos: L(SP2X + 0.55, 1.45, 3.5), look: L(SP2X + 0.5, 1.15, 0.4) },
+  { t: rocT - 0.15, pos: L(SP2X + 0.3, 1.45, 4.8), look: L(SP2X + 0.3, 1.15, 0.4) },
   { t: colT + 0.1, pos: L(SP2X + 0.1, 1.6, 2.9), look: L(SP2X + 0.05, 1.4, 0.3) },
   { t: c[9], pos: L(TX + 0.4, 2.4, 10.2), look: L(TX, 1.5, -3), cut: true },
   { t: colinaT - 0.3, pos: L(TX, 4.6, 12.5), look: L(TX, 2.2, -6) },
@@ -766,7 +762,7 @@ k.shots([
   { t: c[10], pos: L(TX - 1.6, 1.5, 4.4), look: L(TX - 1.65, 1.2, 0.4) },
   { t: riosT - 0.1, pos: L(TX - 1.6, 1.35, 4.1), look: L(TX - 1.65, 1.15, 0.6) },
   { t: tierraT - 0.1, pos: L(TX + 1.7, 1.25, 4.2), look: L(TX + 1.75, 0.8, 0.4) },
-  { t: merc2T - 0.1, pos: L(TX + 1.6, 1.05, 2.7), look: L(TX + 1.6, 0.8, 0.6) },
+  { t: merc2T - 0.1, pos: L(TX + 1.8, 1.1, 3.4), look: L(TX + 1.8, 0.85, 0.6) },
   { t: c[11], pos: L(TX, 1.7, 7.0), look: L(TX, 1.0, -1.0) },
   { t: cuidT - 0.2, pos: L(TX + 0.3, 1.3, 4.3), look: L(TX + 0.3, 1.0, -1.0) },
   { t: c[12], pos: L(CX, 1.6, 5.6), look: L(CX, 1.15, -0.6), cut: true },
@@ -776,14 +772,12 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: '1974', big: true, off: BIG, from: 0.15, to: encT - 0.1 });
-tag({ text: 'China', big: true, off: [540, 500], from: campT, to: encT - 0.1 });
-tag({ text: 'Pozo de agua', at: () => tmp3.set(AX, -0.6, FZ), off: [220, -160], from: pozoT, to: encT - 0.05 });
-tag({ text: '¡Un ejército!', big: true, off: BIG, from: ejT - 0.05, to: c[1] });
-tag({ text: 'Yang Zhifa', at: above(head.yang), off: [200, -170], from: yangT, to: saleT - 0.1 });
-tag({ text: '¡Una cabeza!', big: true, off: BIG, from: cabT, to: c[2] });
-tag({ text: 'Arqueólogos', at: above(head.a), off: [-250, -40], from: arqT + 0.2, to: CUT_F });
-tag({ text: '¡Y más soldados!', big: true, off: BIG, from: solT, to: c[3] });
+tag({ text: '1974', big: true, off: [540, 270], from: -0.4, to: 1.15 });
+tag({ text: 'China', big: true, off: [540, 380], from: -0.3, to: 1.15 });
+tag({ text: 'Pozo de agua', at: () => tmp3.set(AX, -0.6, FZ), off: [220, -160], from: pozoT, to: saleT - 0.05 });
+tag({ text: '¡Una cabeza!', big: true, off: BIG, from: cabT, to: BARRO });
+tag({ text: '¡Un ejército!', big: true, off: BIG, from: ejT - 0.05, to: c[2] });
+tag({ text: '¿A propósito?', big: true, off: BIG, from: alguT, to: c[3] - 0.05 });
 tag({ text: 'Tamaño real', big: true, off: BIG, from: realT - 0.3, to: carasT - 0.6 });
 tag({ text: '1,75 a 2 m', at: () => tmp3.set(FX - 0.5, 1.75, 0.95), off: [-220, -150], from: realT, to: carasT - 0.6 });
 tag({ text: 'Ninguna cara igual', big: true, off: BIG, from: carasT - 0.1, to: c[4] });
@@ -793,6 +787,7 @@ tag({ text: '+600 caballos', big: true, off: BIG, from: cabaT, to: c[5] });
 tag({ text: 'Hace +2.000 años', big: true, off: BIG, from: dosT - 0.05, to: custT });
 tag({ text: 'Primer emperador', big: true, off: BIG, from: primT, to: qinT - 0.05 });
 tag({ text: 'Qin Shi Huang', at: above(head.emp), off: [180, -230], from: qinT - 0.1, to: c[6] });
+tag({ text: '¡Lo más raro!', big: true, off: BIG, from: raroT - 0.1, to: pintT - 0.05 });
 tag({ text: '¡Pintados!', big: true, off: BIG, from: pintT, to: rosT - 0.1 });
 tag({ text: '15 segundos', big: true, off: BIG, from: quinceT, to: cuatroT - 0.1 });
 tag({ text: '4 minutos', big: true, off: BIG, from: cuatroT, to: c[8] });
@@ -812,12 +807,12 @@ tag({ text: 'Sin visitas', big: true, off: BIG, from: sinT, to: END + 1 });
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
 sfx(cavT, 'thud', 0.4);
-sfx(ejT, 'riser_to', 1); sfx(ejT, 'boom', 0.5);
+sfx(voz2T, 'riser_to', 1); sfx(ejT, 'boom', 0.5);
 sfx(cabT, 'boom', 0.55);
-sfx(solT, 'riser_to', 1); sfx(solT, 'boom', 0.45);
+sfx(CUT_F + 0.05, 'thud', 0.5);
 sfx(cientoT, 'roll', 0.5); sfx(cabaT + 0.15, 'thud', 0.6);
 sfx(qinT, 'boom', 0.45);
-sfx(pintT, 'riser_to', 1);
+sfx(voz8T, 'riser_to', 1); sfx(enrT, 'boom', 0.4);
 sfx(aireT, 'hiss', 0.4);
 sfx(caeT, 'puff', 0.6);
 sfx(rocT, 'hiss', 0.5);

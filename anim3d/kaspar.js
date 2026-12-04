@@ -10,23 +10,27 @@ import { tex, draw, surface, picture, painting, windowPic, lamp } from '/lib/dec
 import { rng } from '/lib/kit.js';
 
 const k = await setup('kaspar', { sky: [[0, '#0e1233'], [0.45, '#2c2a5e'], [0.8, '#6a3f72'], [1, '#c2687a']], light: { ambient: 1.5, sun: 1.5 } });
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, c: c0, at, END, sfx, tag, BIG } = k;
+// frases: 0 chico · 1 celda (cameo) · 2 cartas · 3 la otra carta · 4 policía · 5 celda · 6 rumor · 7 herido · 8 parque · 9 bolsita · 10 ADN · 11 final
+// C conserva los índices de la versión anterior (sin la frase 1 nueva)
+const C = [c0[0], c0[2], c0[3], c0[4], c0[5], c0[6], c0[7], c0[8], c0[9], c0[10], c0[11], c0[11]];
 k.light.sun.color.set(0xe4dcff);
 const PX = 0, OX = 40, CX = 80, RX = 120, SX = 160, AX = 200, GX = 206, LX = 240;
 
 // ---------------- tiempos ----------------
 const T = {
-  nurem: at('nuremberg'), chico: at('chico'), casi: at('casi'), nadie: at('nadie'),
-  cartas: at('cartas', c[1]), una: at('una', c[1]), paso: at('paso', c[1]), casa: at('casa', c[1]),
-  supu: at('supuestamente', c[2]), madre: at('madre', c[2]), kaspar2: at('kaspar', c[2]), pero: at('pero', c[2]), misma: at('misma', c[2]), mano: at('mano', c[2]),
-  escribir: at('escribir', c[3]), nombre: at('nombre', c[3]), hauser: at('hauser', c[3]),
-  celda: at('celda', c[4]), pan: at('pan', c[4]), caballitos: at('caballitos', c[4]), juguete: at('juguete', c[4]),
-  rumor: at('rumor', c[5]), principe: at('principe', c[5]), baden: at('baden', c[5]), cambiado: at('cambiado', c[5]), escondido: at('escondido', c[5]),
-  herido: at('herido', c[6]), dice: at('dice', c[6]), hombre: at('hombre', c[6]),
-  parque: at('parque', c[7]), atacan: at('atacan', c[7]), muere: at('muere', c[7]), tres: at('tres', c[7] + 1.5),
-  bolsita: at('bolsita', c[8]), nota: at('nota', c[8]), reves: at('reves', c[8]), espejo: at('espejo', c[8]),
-  sospechan: at('sospechan', c[9]), adn: at('adn', c[9]), principe9: at('principe', c[9]),
-  doscientos: at('doscientos', c[10]), nadie10: at('nadie', c[10]), kaspar10: at('kaspar', c[10]),
+  nurem: at('aparece'), chico: at('chico'), casi: at('casi'), vivio: at('vivio', c0[1]), toda: at('toda', c0[1]), celda1: at('celda', c0[1]), nadie: at('nadie', c0[1]),
+  ahi: at('ahi', c0[6]), anos: at('anos', c0[8]),
+  cartas: at('cartas', C[1]), una: at('una', C[1]), paso: at('paso', C[1]), casa: at('casa', C[1]),
+  supu: at('supuestamente', C[2]), madre: at('madre', C[2]), kaspar2: at('nombre', C[2]), pero: at('pero', C[2]), misma: at('misma', C[2]), mano: at('mano', C[2]),
+  escribir: at('escribir', C[3]), nombre: at('nombre', C[3]), hauser: at('hauser', C[3]),
+  celda: at('celda', C[4]), pan: at('pan', C[4]), caballitos: at('caballitos', C[4]), juguete: at('jugaba', C[4]),
+  rumor: at('rumor', C[5]), principe: at('principe', C[5]), baden: at('baden', C[5]), cambiado: at('cambiado', C[5]), escondido: at('nacer', C[5]) + 0.5,
+  herido: at('herido', C[6]), dice: at('dice', C[6]), hombre: at('hombre', C[6]),
+  parque: at('parque', C[7]), atacan: at('atacan', C[7]), muere: at('muere', C[7]), tres: at('tres', C[7] + 1.5),
+  bolsita: at('bolsita', C[8]), nota: at('nota', C[8]), reves: at('reves', C[8]), espejo: at('espejo', C[8]),
+  sospechan: at('sospechan', C[9]), adn: at('adn', C[9]), principe9: at('principe', C[9]),
+  doscientos: at('doscientos', C[10]), nadie10: at('nadie', C[10]), kaspar10: at('chico', C[10]),
 };
 
 // ---------------- utilidades ----------------
@@ -214,7 +218,7 @@ const fountain = new THREE.Group(); fountain.position.set(PX - 0.1, 0, -4.9); sc
   const col = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 1.2, 12), flat(0x9a96b0)), 0.014); col.position.y = 0.9; fountain.add(col);
   const top = outlined(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.6, 8), flat(0xd9a441)), 0.014); top.position.y = 1.75; fountain.add(top); }
 const drops = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), basic(0xbfe0ff)); m.userData.a = i * PI / 4; fountain.add(m); return m; });
-lampGlow(PX - 3.1, -1.6); lampGlow(PX + 3.2, -1.7);
+lampGlow(PX - 5.6, -1.6); lampGlow(PX + 3.2, -1.7);
 // cartel de taberna que se mece
 const tavern = new THREE.Group(); tavern.position.set(PX + 2.75, 2.75, -5.6); scene.add(tavern);
 block(scene, 0x2b2f3a, PX + 2.4, PX + 3.1, 2.78, 2.83, -5.58, -5.66, 0.008);
@@ -477,63 +481,67 @@ const labCrown = new THREE.Group(); labCrown.position.set(LX + 1.75, 1.6, -0.5);
 // =====================================================================================
 const head = { k: V(0, 0, 0), v: V(0, 0, 0), o: V(0, 0, 0), s: V(0, 0, 0), h: V(0, 0, 0) };
 const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), hv = V(0, 0, 0);
-const KX0 = PX - 0.6, ARRIVE = Math.min(T.chico + 0.6, T.casi - 0.2);
+const KX0 = PX - 0.6, ARRIVE = T.casi + 0.2;
 const VX = PX + 0.85;
 const KPX = OX - 0.82, KCX = CX - 0.05, KRX = RX - 0.9, KSX = SX + 0.05, KAX = AX - 0.45;
-const strX = t => t < T.parque + 0.2 ? lerp(AX + 2.6, AX + 0.45, prog(t, c[7] + 0.6, T.parque + 0.2)) : t < T.atacan + 0.15 ? lerp(AX + 0.45, AX + 0.1, prog(t, T.atacan - 0.1, T.atacan + 0.15)) : lerp(AX + 0.1, AX + 6.5, prog(t, T.atacan + 0.35, T.atacan + 1.6));
+const strX = t => t < T.parque + 0.2 ? lerp(AX + 2.6, AX + 0.45, prog(t, C[7] + 0.6, T.parque + 0.2)) : t < T.atacan + 0.15 ? lerp(AX + 0.45, AX + 0.1, prog(t, T.atacan - 0.1, T.atacan + 0.15)) : lerp(AX + 0.1, AX + 6.5, prog(t, T.atacan + 0.35, T.atacan + 1.6));
 
 function poseKaspar(t) {
   let p = null; cape.visible = ermine.visible = crown.visible = false; bandage.visible = false;
   const chest = (x, z = 0) => V(x + 0.06, 0.98, z + 0.24);
-  if (t < c[3]) {                                           // plaza: llega tambaleando, con las cartas
-    if (t < ARRIVE) {
+  if (t < C[3]) {                                           // plaza: llega tambaleando, con las cartas
+    if (t >= T.vivio - 0.1 && t < T.nadie - 0.12) {         // cameo: la celda que cuenta (corte de 2 s al decorado de la celda)
+      p = { x: KCX, z: -0.3, face: 0.25, crouch: 1.0, y: -0.06, squash: breathe(t),
+        look: t < T.celda1 - 0.2 ? V(winX, winY, -1.3) : V(KCX + 0.2, 1.2, 9),
+        handR: V(CX + 0.4, 0.5, 0.12), wR: 0.3, handL: V(KCX - 0.25, 0.75, 0.05), wL: 0.7, ...moodAt(t, [[0, 'worried']]) };
+    } else if (t < ARRIVE) {
       p = { ...go(t, 0.2, ARRIVE, PX - 4.4, KX0, 0.3), mood: 'worried' };
       p.lean += 0.16; p.tilt = 0.14 * Math.sin(t * 5.3); p.handL = V(p.x + 0.12, 0.95, 0.3); p.wL = 0.6; p.handR = V(p.x + 0.16, 0.92, -0.05); p.wR = 0.5;
     } else {
-      const give = win(t, T.cartas + 0.2, c[2] - 0.1, 0.3);
+      const give = win(t, T.cartas + 0.2, C[2] - 0.1, 0.3);
       p = { x: KX0, face: 0.55, squash: settle(t, ARRIVE, 0.12) * breathe(t), y: hop(t, T.nadie, 0.1),
-        look: t < T.casi ? V(VX, 1.45, 0.5) : t < T.nadie ? V(KX0 + 0.3, 1.5, 9) : t < c[1] ? V(VX, 1.45, 1) : t < c[2] ? V(PX + 0.1, 0.85, 0.8) : t < T.mano ? V(PX + 0.3, 0.85, 0.8) : V(KX0 + 0.2, 1.4, 9),
-        handL: chest(KX0 - 0.1), wL: t < c[2] ? 1 : 0.4, handR: give > 0 ? V(lerp(KX0 + 0.3, VX - 0.38, give), 1.02, 0.35) : chest(KX0 + 0.05), wR: 1,
-        ...moodAt(t, [[0, 'worried'], [T.casi, 'surprised'], [T.nadie + 0.3, 'worried'], [c[2], 'neutral'], [T.misma, 'worried']]) };
+        look: t < T.casi ? V(VX, 1.45, 0.5) : t < T.nadie ? V(KX0 + 0.3, 1.5, 9) : t < C[1] ? V(VX, 1.45, 1) : t < C[2] ? V(PX + 0.1, 0.85, 0.8) : t < T.mano ? V(PX + 0.3, 0.85, 0.8) : V(KX0 + 0.2, 1.4, 9),
+        handL: chest(KX0 - 0.1), wL: t < C[2] ? 1 : 0.4, handR: give > 0 ? V(lerp(KX0 + 0.3, VX - 0.38, give), 1.02, 0.35) : chest(KX0 + 0.05), wR: 1,
+        ...moodAt(t, [[0, 'worried'], [T.casi, 'surprised'], [T.nadie + 0.3, 'worried'], [C[2], 'neutral'], [T.misma, 'worried']]) };
       p.tilt = 0.08 * Math.sin(t * 1.9);
     }
-  } else if (t < c[4]) {                                    // policía: escribe su nombre
+  } else if (t < C[4]) {                                    // policía: escribe su nombre
     const w0 = T.escribir - 0.1, w1 = T.hauser - 0.05, writing = t > w0 && t < w1;
     tmp.set(OX - 0.2 + (ledTip.x / 512 - 0.5) * 0.5, 0.86 + 0.015 * Math.sin(t * 22), 0.15 + 0.03);
-    p = { x: KPX, z: 0.45, face: writing ? 1.0 : 0.45, crouch: 0.15, lean: 0.22, squash: breathe(t), look: writing ? V(OX - 0.2, 0.82, 0.15) : t < c[3] + 0.7 ? V(KPX + 0.2, 1.45, 9) : V(OX + 0.7, 1.45, -0.6),
+    p = { x: KPX, z: 0.45, face: writing ? 1.0 : 0.45, crouch: 0.15, lean: 0.22, squash: breathe(t), look: writing ? V(OX - 0.2, 0.82, 0.15) : t < C[3] + 0.7 ? V(KPX + 0.2, 1.45, 9) : V(OX + 0.7, 1.45, -0.6),
       handR: writing ? tmp : V(KPX + 0.32, 0.78, 0.7), wR: 1, handL: V(KPX + 0.2, 0.86, 0.6), wL: 0.7,
       ...moodAt(t, [[0, 'neutral'], [w0, 'effort'], [w1, 'happy']]) };
     if (t > w1) { p.look = V(KPX + 0.4, 1.5, 9); p.y = hop(t, w1, 0.12); }
-  } else if (t < c[5]) {                                    // celda: sentado en la paja, empuja el caballito
-    const hx = CX + 0.5 + 0.1 * Math.sin((t - c[4]) * 2.4);
+  } else if (t < C[5]) {                                    // celda: sentado en la paja, empuja el caballito
+    const hx = CX + 0.5 + 0.1 * Math.sin((t - C[4]) * 2.4);
     p = { x: KCX, z: -0.3, face: 0.25, crouch: 1.0, y: -0.06, squash: breathe(t),
-      look: t < c[4] + 0.7 ? V(KCX + 0.2, 1.2, 9) : t < T.pan - 0.1 ? V(winX, winY, -1.3) : t < T.caballitos ? V(CX - 0.9, 0.1, 0.3) : t < T.juguete ? V(hx, 0.4, 0.4) : V(KCX + 0.2, 1.3, 9),
+      look: t < C[4] + 0.7 ? V(KCX + 0.2, 1.2, 9) : t < T.pan - 0.1 ? V(winX, winY, -1.3) : t < T.caballitos ? V(CX - 0.9, 0.1, 0.3) : t < T.juguete ? V(hx, 0.4, 0.4) : V(KCX + 0.2, 1.3, 9),
       handR: V(hx - 0.14, 0.5, 0.12), wR: t > T.caballitos - 0.6 ? 1 : 0.2, handL: t < T.caballitos - 0.6 ? V(KCX - 0.25, 0.75, 0.05) : V(KCX - 0.3, 0.6, 0.0), wL: 0.7,
       ...moodAt(t, [[0, 'worried'], [T.celda, 'neutral'], [T.caballitos, 'happy']]) };
     horse1.position.set(hx, 0, 0.12);
-  } else if (t < c[6]) {                                    // palacio: ¿un príncipe?
+  } else if (t < C[6]) {                                    // palacio: ¿un príncipe?
     const royal = t > T.principe - 0.1; cape.visible = ermine.visible = crown.visible = royal;
     const s = back(lin(t, T.principe - 0.1, T.principe + 0.25)); crown.scale.setScalar(Math.max(s, 0.001)); cape.scale.set(Math.max(s, 0.001), 1, Math.max(s, 0.001));
     p = { x: KRX, z: 0.1, face: 0.3, squash: settle(t, T.principe + 0.05, 0.14) * breathe(t), y: hop(t, T.principe - 0.1, 0.18),
       look: t < T.cambiado - 0.2 || t > T.escondido - 0.1 ? V(KRX + 0.3, 1.5, 9) : V(RX + 1.0, 0.6, 0.1), handL: talk(t, KRX, 0.1, -1), wL: 0.7,
       ...moodAt(t, [[0, 'worried'], [T.principe - 0.05, 'surprised'], [T.baden, 'happy'], [T.cambiado, 'surprised']]) };
-  } else if (t < c[7]) {                                    // sótano, 1829
+  } else if (t < C[7]) {                                    // sótano, 1829
     const fall = T.herido - 0.25;
-    if (t < fall) p = { x: KSX, z: 0, face: 0.2, squash: breathe(t), look: t < c[6] + 0.6 ? V(KSX + 0.2, 1.45, 9) : V(SX - 0.7, 1.6, -1.5),
-      handL: V(KSX - 0.15, 1.0, 0.3), wL: 0.6, ...moodAt(t, [[0, 'neutral'], [c[6] + 0.7, 'worried']]) };
+    if (t < fall) p = { x: KSX, z: 0, face: 0.2, squash: breathe(t), look: t < C[6] + 0.6 ? V(KSX + 0.2, 1.45, 9) : V(SX - 0.7, 1.6, -1.5),
+      handL: V(KSX - 0.15, 1.0, 0.3), wL: 0.6, ...moodAt(t, [[0, 'neutral'], [C[6] + 0.7, 'worried']]) };
     else { bandage.visible = true;
-      p = { x: KSX, z: 0, face: t < T.hombre || t > c[7] - 0.75 ? 0.2 : -0.5, crouch: 1.0 * back(lin(t, fall, fall + 0.3)), y: -0.06 * prog(t, fall, fall + 0.3), squash: settle(t, fall + 0.3, 0.15) * breathe(t),
-        look: t < T.hombre || t > c[7] - 0.75 ? V(KSX + 0.2, 1.3, 9) : V(SX - 0.7, 1.7, -1.5),
+      p = { x: KSX, z: 0, face: t < T.hombre || t > C[7] - 0.75 ? 0.2 : -0.5, crouch: 1.0 * back(lin(t, fall, fall + 0.3)), y: -0.06 * prog(t, fall, fall + 0.3), squash: settle(t, fall + 0.3, 0.15) * breathe(t),
+        look: t < T.hombre || t > C[7] - 0.75 ? V(KSX + 0.2, 1.3, 9) : V(SX - 0.7, 1.7, -1.5),
         handL: V(KSX - 0.12, 1.55, 0.25), wL: 1 - prog(t, T.hombre - 0.2, T.hombre + 0.1) * 0.6, handR: V(KSX + 0.35, 0.3, 0.2), wR: 0.8,
         ...moodAt(t, [[0, 'surprised'], [fall + 0.5, 'worried'], [T.hombre, 'surprised']]) };
     }
-  } else if (t < c[8]) {                                    // parque de Ansbach
+  } else if (t < C[8]) {                                    // parque de Ansbach
     {
       const hit = T.atacan, kneel = T.muere - 0.1, sx = strX(t);
       const x = t < hit ? KAX : lerp(KAX, KAX - 0.3, back(lin(t, hit, hit + 0.3)));
       p = { x, z: 0, face: t < hit ? 0.9 : 0.4, squash: settle(t, hit + 0.3, 0.14) * breathe(t), y: hop(t, hit, 0.14),
         crouch: 0.9 * prog(t, kneel, kneel + 0.5), lean: 0.2 * prog(t, kneel, kneel + 0.5),
-        look: t < c[7] + 0.8 ? V(KAX + 0.2, 1.45, 9) : t < hit ? V(sx, 1.4, 0.3) : t < kneel ? V(sx, 1.3, 1) : V(x + 0.2, 1.0, 9),
+        look: t < C[7] + 0.8 ? V(KAX + 0.2, 1.45, 9) : t < hit ? V(sx, 1.4, 0.3) : t < kneel ? V(sx, 1.3, 1) : V(x + 0.2, 1.0, 9),
         handR: t < hit ? V(x + 0.35, 1.05, 0.25) : chest(x), wR: t < hit ? win(t, T.parque + 0.3, hit, 0.2) : 1,
         handL: chest(x - 0.12), wL: prog(t, hit + 0.1, hit + 0.3),
         ...moodAt(t, [[0, 'neutral'], [T.parque + 0.3, 'surprised'], [hit, 'surprised'], [hit + 0.4, 'worried']]) };
@@ -541,23 +549,23 @@ function poseKaspar(t) {
   } else { kaspar.root.visible = false; return; }
   kaspar.root.visible = true;
   kaspar.pose(alive({ blink: blinkAt(t, 0), ...p }, t, 0)); kaspar.head.getWorldPosition(head.k);
-  quill.visible = t >= c[3] && t < c[4];
+  quill.visible = t >= C[3] && t < C[4];
   if (quill.visible) { kaspar.hand(1, hv); quill.position.copy(hv); quill.rotation.set(0, 0, -0.5 + 0.08 * Math.sin(t * 22) * (t > T.escribir && t < T.hauser + 0.4 ? 1 : 0)); }
 }
 
 function poseVecino(t) {
-  vecino.root.visible = t < c[3]; gawker.root.visible = t < c[3]; if (t >= c[3]) { letA.visible = letB.visible = false; return; }
+  vecino.root.visible = t < C[3]; gawker.root.visible = t < C[3]; if (t >= C[3]) { letA.visible = letB.visible = false; return; }
   const take = T.cartas + 0.55, reading = t > take;
   vecino.pose(alive({ x: VX, z: 0.1, face: t < T.casi - 0.6 ? -0.2 + 0.3 * Math.sin(t * 0.8) : lerp(-0.2, -0.75, prog(t, T.casi - 0.6, T.casi - 0.2)),
     squash: breathe(t, 1), y: hop(t, T.casi - 0.3, 0.12) + hop(t, T.paso, 0.08),
-    look: t < T.casi - 0.6 ? V(VX - 1.5, 1.3, 2) : t < c[1] ? head.k : t < c[2] ? V(PX + 0.1, 0.85, 0.8) : t < T.misma ? V(PX + 0.5, 0.85, 0.8) : V(VX - 0.2, 1.45, 9),
+    look: t < T.casi - 0.6 ? V(VX - 1.5, 1.3, 2) : t < C[1] ? head.k : t < C[2] ? V(PX + 0.1, 0.85, 0.8) : t < T.misma ? V(PX + 0.5, 0.85, 0.8) : V(VX - 0.2, 1.45, 9),
     handL: reading ? V(VX - 0.3, 0.98, 0.42) : talk(t, VX, 0.1, -1, 2), wL: reading ? 1 : 0.6,
     handR: t > T.mano ? V(VX + 0.12, 1.25, 0.3) : V(VX + 0.25, 0.98, 0.35), wR: t > T.mano ? 1 : 0.6,
-    blink: blinkAt(t, 0.7), ...moodAt(t, [[0, 'neutral'], [T.casi - 0.3, 'surprised'], [c[1] + 0.4, 'neutral'], [T.paso, 'surprised'], [T.misma, 'sly']]) }, t, 2));
+    blink: blinkAt(t, 0.7), ...moodAt(t, [[0, 'neutral'], [T.casi - 0.3, 'surprised'], [C[1] + 0.4, 'neutral'], [T.paso, 'surprised'], [T.misma, 'sly']]) }, t, 2));
   vecino.head.getWorldPosition(head.v);
   // curioso de fondo que se queda mirando
-  gawker.pose(alive({ x: PX + 2.0, z: -1.2, face: -0.6, squash: breathe(t, 3), look: head.k, handL: V(PX + 1.85, 1.33, -0.95), wL: win(t, T.casi, c[2], 0.3), blink: blinkAt(t, 1.3),
-    ...moodAt(t, [[0, 'neutral'], [T.casi, 'surprised'], [c[1] + 1, 'neutral']]) }, t, 4));
+  gawker.pose(alive({ x: PX + 2.0, z: -1.2, face: -0.6, squash: breathe(t, 3), look: head.k, handL: V(PX + 1.85, 1.33, -0.95), wL: win(t, T.casi, C[2], 0.3), blink: blinkAt(t, 1.3),
+    ...moodAt(t, [[0, 'neutral'], [T.casi, 'surprised'], [C[1] + 1, 'neutral']]) }, t, 4));
   // cartas
   kaspar.hand(0, hv); letA.position.copy(hv).add(tmp2.set(0.02, 0.05, 0.05)); letA.rotation.set(-0.2, 0.4, 0.15);
   if (reading) { vecino.hand(0, hv); letB.position.copy(hv).add(tmp2.set(0.05, 0.05, 0.05)); letB.rotation.set(-0.3, -0.5, -0.1); }
@@ -567,30 +575,30 @@ function poseVecino(t) {
 
 function poseOfficer(t) {
   let p;
-  if (t >= c[3] && t < c[4]) {
+  if (t >= C[3] && t < C[4]) {
     const xo = OX + 0.85;
     p = { x: xo, z: -0.65, face: -0.35, squash: breathe(t, 2), y: hop(t, T.nombre + 0.1, 0.12),
       look: t < T.escribir ? head.k : t < T.hauser + 0.3 ? V(OX + 0.05, 0.85, 0.22) : V(xo, 1.5, 9),
-      handL: t < T.escribir ? talk(t, xo, -0.65, -1, 1) : V(xo - 0.1, 1.33, -0.35), wL: t < T.escribir ? 0.7 : win(t, T.escribir, c[4], 0.25),
+      handL: t < T.escribir ? talk(t, xo, -0.65, -1, 1) : V(xo - 0.1, 1.33, -0.35), wL: t < T.escribir ? 0.7 : win(t, T.escribir, C[4], 0.25),
       handR: V(xo + 0.25, 0.9, -0.4), wR: 0.5, ...moodAt(t, [[0, 'neutral'], [T.escribir, 'sly'], [T.nombre + 0.05, 'surprised']]) };
-  } else if (t >= c[8] && t < T.adn - 0.15) {
-    const stop = c[8] + 1.2, pick = T.bolsita + 0.1;
-    if (t < stop) p = { ...go(t, c[8], stop, AX - 2.6, AX - 0.25, 0.42) };
+  } else if (t >= C[8] && t < T.adn - 0.15) {
+    const stop = C[8] + 1.2, pick = T.bolsita + 0.1;
+    if (t < stop) p = { ...go(t, C[8], stop, AX - 2.6, AX - 0.25, 0.42) };
     else {
       const bend = win(t, pick - 0.35, pick + 0.4, 0.25), holding = t > pick;
-      p = { x: AX - 0.25, z: 0, face: t < c[9] ? 0.35 : 0.15, crouch: 0.9 * bend, lean: 0.35 * bend, squash: breathe(t, 2),
-        look: t < pick + 0.3 ? V(AX + 0.1, 0.1, 0.4) : t < c[9] ? V(AX + 0.45, 1.0, 0.7) : V(AX - 0.1, 1.5, 9),
+      p = { x: AX - 0.25, z: 0, face: t < C[9] ? 0.35 : 0.15, crouch: 0.9 * bend, lean: 0.35 * bend, squash: breathe(t, 2),
+        look: t < pick + 0.3 ? V(AX + 0.1, 0.1, 0.4) : t < C[9] ? V(AX + 0.45, 1.0, 0.7) : V(AX - 0.1, 1.5, 9),
         handR: t < pick ? V(AX + 0.1, 0.12, 0.38) : V(AX + 0.05, 1.0, 0.45), wR: Math.max(bend, holding ? 1 : 0),
-        handL: t > c[9] ? V(AX - 0.32, 1.25, 0.3) : V(AX - 0.4, 0.95, 0.3), wL: t > c[9] ? 1 : 0.4,
-        tilt: t > c[9] ? 0.18 : 0,
-        ...moodAt(t, [[0, 'neutral'], [pick + 0.3, 'surprised'], [T.reves, 'surprised'], [c[9], 'worried'], [T.sospechan + 0.6, 'sly']]) };
+        handL: t > C[9] ? V(AX - 0.32, 1.25, 0.3) : V(AX - 0.4, 0.95, 0.3), wL: t > C[9] ? 1 : 0.4,
+        tilt: t > C[9] ? 0.18 : 0,
+        ...moodAt(t, [[0, 'neutral'], [pick + 0.3, 'surprised'], [T.reves, 'surprised'], [C[9], 'worried'], [T.sospechan + 0.6, 'sly']]) };
     }
   } else { officer.root.visible = false; return; }
   officer.root.visible = true; officer.pose(alive({ blink: blinkAt(t, 1.1), mood: 'neutral', ...p }, t, 5)); officer.head.getWorldPosition(head.o);
 }
 
 function poseScientist(t) {
-  scientist.root.visible = t >= T.adn - 0.15 && t < c[10]; if (!scientist.root.visible) return;
+  scientist.root.visible = t >= T.adn - 0.15 && t < C[10]; if (!scientist.root.visible) return;
   const x = LX + 0.32;
   scientist.pose(alive({ x, z: 0.25, face: 0.3, squash: breathe(t, 4), y: hop(t, T.principe9, 0.12),
     look: t < T.adn + 0.4 || t >= T.principe9 - 0.2 ? V(x + 0.3, 1.5, 9) : V(LX + 1.15, 1.4, -0.5),
@@ -601,7 +609,7 @@ function poseScientist(t) {
 }
 
 function poseHooded(t) {
-  const on = t >= c[7] + 0.5 && t < T.atacan + 1.6; hooded.g.visible = on; if (!on) return;
+  const on = t >= C[7] + 0.5 && t < T.atacan + 1.6; hooded.g.visible = on; if (!on) return;
   const x = strX(t), fleeing = t > T.atacan + 0.35;
   hooded.g.position.set(x, 0.03 * Math.abs(Math.sin(t * (fleeing ? 14 : 6))), -0.05);
   hooded.g.rotation.y = fleeing ? PI / 2 : -0.9; hooded.g.rotation.z = fleeing ? -0.15 : 0.03 * Math.sin(t * 2);
@@ -616,7 +624,7 @@ function poseHooded(t) {
 const snowPos = snow.geometry.attributes.position, motePos = motes.geometry.attributes.position;
 function frame(t) {
   poseKaspar(t); poseVecino(t); poseOfficer(t); poseScientist(t); poseHooded(t);
-  if (t < c[3]) poseKaspar(t);
+  if (t < C[3]) poseKaspar(t);
   // luces que titilan
   flames.forEach(f => { const fl = 0.86 + 0.1 * Math.sin(t * 17 + f.k) + 0.06 * Math.sin(t * 29 + f.k * 2);
     if (f.fo) { f.fo.scale.set(1, fl, 1); f.fi.scale.set(1, 0.9 + 0.2 * Math.sin(t * 23 + f.k), 1); f.g.rotation.z = 0.06 * Math.sin(t * 7 + f.k); }
@@ -627,26 +635,26 @@ function frame(t) {
   tavern.rotation.z = 0.08 * Math.sin(t * 1.6);
   pigeons.forEach(p => { const d = p.userData, flyT = 0.2 + (d.x0 - (PX - 4.4)) / ((KX0 - (PX - 4.4)) / (ARRIVE - 0.2)) - 0.6, u = Math.max(0, t - flyT);
     const flying = d.i < 4 && t > flyT && t < flyT + 3;
-    p.visible = t < c[3] && !(d.i < 4 && t > flyT + 3);
+    p.visible = t < C[3] && !(d.i < 4 && t > flyT + 3);
     if (!p.visible) return;
     if (flying) { p.position.set(d.x0 - 0.8 * u - 0.2 * d.i * u, 0.2 + 1.6 * u + 0.3 * u * u, d.z0 - 0.6 * u); p.rotation.y = PI * 0.85; d.wings.forEach((w, j) => { w.rotation.x = (j ? 1 : -1) * (0.4 + 0.9 * Math.sin(t * 30 + d.i)); w.position.y = 0.14; }); d.hd.position.y = 0.15; }
     else { const peck = Math.max(0, Math.sin(t * 4 + d.i * 1.7)) ** 6; p.position.set(d.x0 + 0.05 * Math.sin(t * 0.7 + d.i), 0, d.z0); p.rotation.y = d.i % 2 ? 0.4 : PI - 0.4; d.hd.position.set(0.085 + 0.03 * peck, 0.15 - 0.09 * peck, 0); d.wings.forEach(w => { w.rotation.x = 0; }); }
   });
   // cartas grandes
-  const sA = t >= c[1] ? popIn(t, T.una - 0.1, c[3] - 0.05) : 0, sB = t >= c[2] ? popIn(t, T.madre - 0.35, c[3] - 0.05) : 0;
+  const sA = t >= C[1] ? popIn(t, T.una - 0.1, C[3] - 0.05) : 0, sB = t >= C[2] ? popIn(t, T.madre - 0.35, C[3] - 0.05) : 0;
   bigA.visible = sA > 0.01; bigB.visible = sB > 0.01;
   bigA.scale.setScalar(Math.max(sA, 0.001)); bigB.scale.setScalar(Math.max(sB, 0.001));
-  const split = prog(t, c[2], c[2] + 0.4);
+  const split = prog(t, C[2], C[2] + 0.4);
   bigA.position.set(lerp(PX + 0.15, PX - 0.22, split), 0.62 + 0.02 * Math.sin(t * 2.2), 1.0); bigA.rotation.set(-0.5, 0, -0.04 + 0.02 * Math.sin(t * 1.7));
   bigB.position.set(PX + 0.52, 0.64 + 0.02 * Math.sin(t * 2.0 + 1), 1.05); bigB.rotation.set(-0.5, 0, 0.05 + 0.02 * Math.sin(t * 1.5));
-  const lk = t >= c[2] ? popIn(t, T.misma - 0.25, c[3] - 0.05) : 0; lens.visible = lk > 0.01; lens.scale.setScalar(Math.max(lk, 0.001));
+  const lk = t >= C[2] ? popIn(t, T.misma - 0.25, C[3] - 0.05) : 0; lens.visible = lk > 0.01; lens.scale.setScalar(Math.max(lk, 0.001));
   lens.position.set(lerp(PX - 0.3, PX + 0.6, 0.5 + 0.5 * Math.sin((t - T.misma) * 3.2)), 0.66 + 0.06 * Math.sin((t - T.misma) * 6.4), 1.25);
-  k.glyphAt(eqMark, tmp.set(PX + 0.15, 0.66, 0.85), 0, 0, t >= c[2] && t < c[3] ? popIn(t, T.mano - 0.15, c[3]) : 0, 0);
+  k.glyphAt(eqMark, tmp.set(PX + 0.15, 0.66, 0.85), 0, 0, t >= C[2] && t < C[3] ? popIn(t, T.mano - 0.15, C[3]) : 0, 0);
   // policía
-  drawLedger(t >= c[3] && t < c[4] ? prog(t, T.escribir, T.hauser - 0.1) : 0);
+  drawLedger(t >= C[3] && t < C[4] ? prog(t, T.escribir, T.hauser - 0.1) : 0);
   pendulum.rotation.z = 0.3 * Math.sin(t * 3.4); clockHand.rotation.z = -t * 0.5;
   // celda
-  if (!(t >= c[4] && t < c[5])) horse1.position.set(CX + 0.5, 0, 0.12);
+  if (!(t >= C[4] && t < C[5])) horse1.position.set(CX + 0.5, 0, 0.12);
   horse1.userData.wheels.forEach(w => { w.rotation.y = -(horse1.position.x - CX) / 0.06; });
   horse2.position.set(CX + 0.95, 0, -0.05); horse2.rotation.z = 0; horse2.rotation.y = 0.6 + 0.05 * Math.sin(t * 1.3);
   horse1.visible = horse2.visible = true;
@@ -655,7 +663,7 @@ function frame(t) {
   for (let i = 0; i < 60; i++) { const [a, b, cc, d] = moteSeed[i], u = (t * 0.06 * (0.5 + d) + a) % 1;
     motePos.setXYZ(i, CX + 0.35 + (b - 0.5) * 0.5 + 0.35 * (u - 0.5) + 0.05 * Math.sin(t * (1 + cc) + i), 0.2 + 2.2 * ((cc + u * 0.3) % 1), -0.75 + 0.6 * (d - 0.5) + 0.65 * (u - 0.5)); }
   motePos.needsUpdate = true;
-  { const u = ((t - c[4]) * 0.45) % 4; cellRat.position.set(CX + 2.0 - 1.1 * Math.min(u, 2) + 1.1 * Math.max(0, u - 2), 0.02 * Math.abs(Math.sin(t * 20)), -1.15); cellRat.rotation.y = u < 2 ? 0 : PI; }
+  { const u = ((t - C[4]) * 0.45) % 4; cellRat.position.set(CX + 2.0 - 1.1 * Math.min(u, 2) + 1.1 * Math.max(0, u - 2), 0.02 * Math.abs(Math.sin(t * 20)), -1.15); cellRat.rotation.y = u < 2 ? 0 : PI; }
   // palacio: cunas que se cambian
   const sw = prog(t, T.cambiado + 0.05, T.cambiado + 0.9), A0 = RX + 0.55, B0 = RX + 1.6;
   cradleA.position.set(lerp(A0, B0, sw), 0, 0.15 + 0.45 * Math.sin(PI * sw)); cradleB.position.set(lerp(B0, A0, sw), 0, 0.15 - 0.45 * Math.sin(PI * sw));
@@ -663,17 +671,17 @@ function frame(t) {
   cradleA.userData.crown.position.y = 0.75 + 0.04 * Math.sin(t * 3); cradleA.userData.crown.rotation.z = 0.15 * Math.sin(t * 2);
   chandelier.rotation.y = 0.15 * Math.sin(t * 0.6);
   // sótano: la sombra
-  const sh1 = t >= c[6] && t < T.herido ? back(lin(t, c[6] + 0.6, c[6] + 1.2)) : 0, sh2 = t >= T.hombre - 0.15 && t < c[7] ? back(lin(t, T.hombre - 0.15, T.hombre + 0.25)) : 0;
+  const sh1 = t >= C[6] && t < T.herido ? back(lin(t, C[6] + 0.6, C[6] + 1.2)) : 0, sh2 = t >= T.hombre - 0.15 && t < C[7] ? back(lin(t, T.hombre - 0.15, T.hombre + 0.25)) : 0;
   const shk = Math.max(sh1, sh2); shadowFig.visible = shk > 0.01; shadowFig.scale.set(0.9 + 0.3 * shk, Math.max(shk, 0.001) * (1 + 0.15 * sh1), 1); shadowFig.position.x = SX - 0.7 + 0.25 * sh1 + 0.04 * Math.sin(t * 2.1);
   cellarLamp.rotation.z = 0.1 * Math.sin(t * 1.8);
   // parque: bolsita, nota y espejo
-  if (t >= c[7] && t < T.atacan + 0.05) { hooded.hd.getWorldPosition(purse.position); purse.position.y -= 0.08; purse.visible = hooded.g.visible; }
+  if (t >= C[7] && t < T.atacan + 0.05) { hooded.hd.getWorldPosition(purse.position); purse.position.y -= 0.08; purse.visible = hooded.g.visible; }
   else if (t >= T.atacan && t < T.bolsita + 0.1) { const u = prog(t, T.atacan + 0.05, T.atacan + 0.35); purse.visible = true; purse.position.set(AX + 0.1, lerp(1.0, 0.07, u * u), 0.38); purse.rotation.z = 1.2 * u; }
   else if (t >= T.bolsita + 0.1 && t < T.adn - 0.15) { officer.hand(1, purse.position); purse.position.y -= 0.05; purse.visible = true; purse.rotation.z = 0; }
   else purse.visible = false;
-  const nk = t >= c[8] && t < T.adn - 0.15 ? popIn(t, T.nota - 0.15, T.adn - 0.15) : 0;
+  const nk = t >= C[8] && t < T.adn - 0.15 ? popIn(t, T.nota - 0.15, T.adn - 0.15) : 0;
   note.visible = nk > 0.01; note.scale.setScalar(Math.max(nk, 0.001)); note.position.set(AX + 0.6, 0.85 + 0.02 * Math.sin(t * 2.1), 0.65); note.rotation.set(-0.35, 0, 0.03 * Math.sin(t * 1.4));
-  const mk = t >= c[8] && t < c[9] + 0.6 ? popIn(t, T.espejo - 0.15, c[9] + 0.6) : 0;
+  const mk = t >= C[8] && t < C[9] + 0.6 ? popIn(t, T.espejo - 0.15, C[9] + 0.6) : 0;
   mirror.visible = mk > 0.01; mirror.scale.setScalar(Math.max(mk, 0.001)); mirror.position.set(AX + 1.12, 0.88, 0.65); mirror.rotation.set(-0.3, -0.3 + 0.05 * Math.sin(t * 1.6), 0);
   // nieve
   for (let i = 0; i < SN; i++) { const [a, b, cc, d] = snowSeed[i], fall = 0.35 + 0.35 * d, y = 6.5 - ((t * fall + a * 6.5) % 6.5);
@@ -683,17 +691,17 @@ function frame(t) {
   // laboratorio
   helix.rotation.y = t * 1.4; scanLine.position.y = 2.4 + 0.33 * Math.sin(t * 2.2);
   tubes.forEach(b => { const u = (t * 0.8 + b.k) % 1; b.bub.position.set(b.x, 0.06 + 0.12 * u, 0.0); b.bub.scale.setScalar(1 - u * 0.6); });
-  const ck = t >= T.adn - 0.15 && t < c[10] ? popIn(t, T.adn + 0.1, c[10] + 0.2) : 0; labCrown.visible = ck > 0.01; labCrown.scale.setScalar(Math.max(ck, 0.001)); labCrown.rotation.y = t * 0.9;
+  const ck = t >= T.adn - 0.15 && t < C[10] ? popIn(t, T.adn + 0.1, C[10] + 0.2) : 0; labCrown.visible = ck > 0.01; labCrown.scale.setScalar(Math.max(ck, 0.001)); labCrown.rotation.y = t * 0.9;
   labCrown.position.y = 1.6 + 0.05 * Math.sin(t * 2.4);
 
   // signos
-  k.glyphAt(bang, t < c[7] ? head.k : head.k, 0.05, 0.62, (t >= c[6] && t < c[7] ? popIn(t, T.herido - 0.3, T.herido + 0.6) : 0) + (t >= c[7] && t < c[8] ? popIn(t, T.atacan, T.atacan + 0.9) : 0), 0.1 * Math.sin(t * 8));
-  const qAt = t < c[1] ? head.k : t < c[10] ? head.o : tmp2.set(GX, 1.55, -0.5);
-  const qOn = (t < c[1] ? popIn(t, T.nadie + 0.1, c[1]) : 0) + (t >= c[9] && t < T.adn - 0.2 ? popIn(t, c[9] + 0.15, T.adn - 0.2) : 0) + (t >= c[10] ? popIn(t, T.nadie10 - 0.1, END + 2) : 0);
-  qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i] * (t >= c[10] ? 1.3 : 1), (t >= c[10] ? 0.25 : t >= c[9] ? 0.36 : 0.5) + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0) * (t >= c[10] ? 1.2 : 1), 0.15 * Math.sin(t * 4 + i)));
-  k.glyphAt(xMark, labCrown.position, 0, 0, t >= T.adn && t < c[10] ? popIn(t, T.principe9 - 0.1, c[10]) : 0, -0.1);
-  sparks.forEach((m, i) => { const on = t >= c[5] && t < c[6] ? popIn(t, T.principe, T.cambiado) : 0; k.glyphAt(m, head.k, [-0.45, 0.45, -0.38, 0.4, 0][i], [0.4, 0.42, -0.1, -0.15, 0.62][i], on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
-  noteMarks.forEach((m, i) => { const on = t >= c[4] && t < c[5] ? popIn(t, T.caballitos + 0.2, c[5]) : 0, u = (t * 0.7 + i / 3) % 1; k.glyphAt(m, head.k, 0.3 + 0.2 * u, 0.25 + 0.5 * u, on * Math.sin(PI * u), 0.3 * Math.sin(t * 3 + i)); });
+  k.glyphAt(bang, head.k, 0.05, 0.5, (t >= C[6] && t < C[7] ? popIn(t, T.herido - 0.3, T.herido + 0.6) : 0) + (t >= C[7] && t < C[8] ? popIn(t, T.atacan, T.atacan + 0.9) : 0), 0.1 * Math.sin(t * 8));
+  const qAt = t < C[1] ? head.k : t < C[10] ? head.o : tmp2.set(GX, 1.55, -0.5);
+  const qOn = 0;
+  qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i] * (t >= C[10] ? 1.3 : t >= C[9] ? 1.15 : 1), (t >= C[10] ? 0.25 : t >= C[9] ? 0.12 : 0.5) + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0) * (t >= C[10] ? 1.2 : 1), 0.15 * Math.sin(t * 4 + i)));
+  k.glyphAt(xMark, labCrown.position, 0, 0, t >= T.adn && t < C[10] ? popIn(t, T.principe9 - 0.1, C[10]) : 0, -0.1);
+  sparks.forEach((m, i) => { const on = t >= C[5] && t < C[6] ? popIn(t, T.principe, T.cambiado) : 0; k.glyphAt(m, head.k, [-0.45, 0.45, -0.38, 0.4, 0][i], [0.4, 0.42, -0.1, -0.15, 0.62][i], on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
+  noteMarks.forEach((m, i) => { const on = t >= C[4] && t < C[5] ? popIn(t, T.caballitos + 0.2, C[5]) : 0, u = (t * 0.7 + i / 3) % 1; k.glyphAt(m, head.k, 0.3 + 0.2 * u, 0.25 + 0.5 * u, on * Math.sin(PI * u), 0.3 * Math.sin(t * 3 + i)); });
   puffA(t, ARRIVE - 0.05, KX0, 0.1, 1); puffB(t, T.atacan + 0.35, AX + 0.2, 0, 1); puffC(t, T.herido - 0.25, KSX, 0.1, -1);
 }
 
@@ -717,100 +725,102 @@ const mirror = new THREE.Group(); scene.add(mirror);
 // CÁMARA
 // =====================================================================================
 k.shots([
-  { t: 0, pos: [PX - 0.8, 2.8, 11.5], look: [PX - 0.8, 2.4, -2] },
-  { t: T.nurem + 0.3, pos: [PX - 1.6, 1.7, 6.6], look: [PX - 1.6, 1.25, 0], glide: true },
-  { t: T.chico - 0.1, pos: [PX - 0.9, 1.5, 4.4], look: [PX - 0.9, 1.25, 0] },
+  { t: 0, pos: [PX - 4.0, 1.5, 4.2], look: [PX - 4.0, 1.2, 0] },
+  { t: T.casi - 0.2, pos: [KX0 - 0.5, 1.5, 3.6], look: [KX0 - 0.5, 1.3, 0], glide: true },
   { t: T.casi - 0.15, pos: [KX0 + 0.05, 1.5, 2.7], look: [KX0 + 0.05, 1.4, 0] },
-  { t: T.nadie - 0.15, pos: [PX + 0.2, 1.75, 6.0], look: [PX + 0.2, 1.45, 0] },
-  { t: c[1], pos: [PX + 0.1, 1.5, 4.0], look: [PX + 0.1, 1.25, 0] },
+  { t: T.vivio - 0.1, pos: [CX - 0.55, 1.5, 5.2], look: [CX - 0.55, 1.15, -0.3], cut: true },
+  { t: T.celda1 - 0.25, pos: [KCX, 1.12, 1.7], look: [KCX, 1.08, -0.3] },
+  { t: T.nadie - 0.12, pos: [KX0, 1.44, 2.6], look: [KX0, 1.4, 0], cut: true },
+  { t: C[1], pos: [PX + 0.1, 1.7, 7.0], look: [PX + 0.1, 1.4, 0] },
   { t: T.una - 0.15, pos: [PX + 0.15, 1.5, 2.4], look: [PX + 0.15, 0.62, 1.0] },
-  { t: T.paso - 0.15, pos: [PX + 0.45, 1.6, 3.5], look: [PX + 0.45, 1.05, 0.4] },
-  { t: c[2], pos: [PX + 0.15, 1.6, 3.0], look: [PX + 0.15, 0.68, 1.0] },
+  { t: T.paso - 0.15, pos: [PX + 0.7, 1.6, 3.5], look: [PX + 0.7, 1.05, 0.4] },
+  { t: C[2], pos: [PX + 0.1, 1.7, 6.8], look: [PX + 0.1, 1.4, 0.2] },
   { t: T.madre - 0.2, pos: [PX + 0.52, 1.5, 2.3], look: [PX + 0.52, 0.64, 1.05] },
-  { t: T.misma - 0.2, pos: [PX + 0.15, 1.75, 3.9], look: [PX + 0.15, 0.85, 0.6] },
+  { t: T.pero - 0.1, pos: [PX + 0.1, 1.7, 6.8], look: [PX + 0.1, 1.4, 0.2] },
+  { t: T.misma - 0.2, pos: [PX + 0.15, 1.8, 6.6], look: [PX + 0.15, 1.0, 0.4] },
   // los cambios de lugar empalman cara con cara (mismo encuadre de Kaspar a los dos lados del corte): así el
   // corte no "salta" y después la toma abre de un tirón al decorado nuevo
   { t: T.mano + 0.15, pos: [KX0, 1.44, 2.0], look: [KX0, 1.4, 0] },
-  { t: c[3], pos: [KPX + 0.1, 1.38, 2.65], look: [KPX + 0.1, 1.34, 0.6], cut: true },
-  { t: c[3] + 0.75, pos: [OX - 0.05, 1.6, 4.7], look: [OX - 0.05, 1.25, 0] },
+  { t: C[3], pos: [KPX + 0.1, 1.38, 2.65], look: [KPX + 0.1, 1.34, 0.6], cut: true },
+  { t: C[3] + 0.75, pos: [OX + 0.0, 1.7, 7.2], look: [OX + 0.0, 1.3, 0] },
   { t: T.escribir - 0.2, pos: [OX + 0.3, 1.75, 1.3], look: [OX - 0.2, 0.86, 0.12] },
   { t: T.hauser - 0.1, pos: [KPX + 0.1, 1.38, 2.65], look: [KPX + 0.1, 1.34, 0.6] },
-  { t: c[4], pos: [KCX, 1.12, 1.7], look: [KCX, 1.08, -0.3], cut: true },
-  { t: c[4] + 0.75, pos: [CX + 0.35, 1.65, 3.7], look: [CX + 0.35, 1.4, -0.9] },
+  { t: C[4], pos: [KCX, 1.12, 1.7], look: [KCX, 1.08, -0.3], cut: true },
+  { t: C[4] + 0.75, pos: [CX + 0.35, 1.65, 3.7], look: [CX + 0.35, 1.4, -0.9] },
   { t: T.pan - 0.2, pos: [CX - 0.95, 0.85, 2.0], look: [CX - 0.95, 0.35, 0] },
   { t: T.caballitos - 0.2, pos: [CX + 0.2, 1.0, 2.6], look: [CX + 0.2, 0.74, 0] },
-  { t: T.juguete, pos: [KCX, 1.12, 1.7], look: [KCX, 1.08, -0.3] },
-  { t: c[5], pos: [KRX, 1.44, 2.1], look: [KRX, 1.4, 0.1], cut: true },
-  { t: c[5] + 0.75, pos: [RX + 0.1, 1.8, 6.6], look: [RX + 0.1, 1.45, 0] },
+  { t: T.caballitos + 0.7, pos: [KCX, 1.12, 1.7], look: [KCX, 1.08, -0.3] },
+  { t: C[5], pos: [KRX, 1.44, 2.1], look: [KRX, 1.4, 0.1], cut: true },
+  { t: C[5] + 0.75, pos: [RX + 0.1, 1.8, 7.8], look: [RX + 0.1, 1.45, 0] },
   { t: T.principe - 0.2, pos: [KRX, 1.75, 3.0], look: [KRX, 1.62, 0] },
   { t: T.cambiado - 0.2, pos: [RX + 1.05, 1.3, 3.2], look: [RX + 1.05, 0.6, 0] },
-  { t: T.escondido, pos: [KRX, 1.5, 2.1], look: [KRX, 1.46, 0.1] },
-  { t: c[6], pos: [KSX, 1.44, 2.0], look: [KSX, 1.4, 0], cut: true },
-  { t: c[6] + 0.6, pos: [SX - 0.1, 1.7, 4.8], look: [SX - 0.1, 1.4, -0.6] },
+  { t: C[6], pos: [KSX, 1.44, 2.0], look: [KSX, 1.4, 0], cut: true },
+  { t: C[6] + 0.6, pos: [SX - 0.1, 1.7, 4.8], look: [SX - 0.1, 1.4, -0.6] },
   { t: T.herido - 0.2, pos: [KSX + 0.05, 1.15, 2.5], look: [KSX + 0.05, 1.0, 0] },
-  { t: T.hombre - 0.2, pos: [SX - 0.35, 1.5, 3.6], look: [SX - 0.35, 1.3, -1.0] },
-  { t: c[7] - 0.6, pos: [KSX, 1.12, 2.0], look: [KSX, 1.08, 0] },
-  { t: c[7], pos: [KAX, 1.44, 2.0], look: [KAX, 1.4, 0], cut: true },
-  { t: c[7] + 0.8, pos: [AX - 0.4, 2.3, 7.5], look: [AX - 0.4, 1.8, -1] },
-  { t: T.parque - 0.15, pos: [AX - 0.2, 1.6, 4.8], look: [AX - 0.2, 1.3, 0] },
-  { t: T.atacan - 0.2, pos: [KAX + 0.05, 1.5, 3.2], look: [KAX + 0.05, 1.35, 0] },
+  { t: T.hombre - 0.2, pos: [SX - 0.1, 1.5, 4.6], look: [SX - 0.1, 1.3, -1.0] },
+  { t: C[7] - 0.6, pos: [KSX, 1.12, 2.0], look: [KSX, 1.08, 0] },
+  { t: C[7], pos: [KAX, 1.44, 2.0], look: [KAX, 1.4, 0], cut: true },
+  { t: C[7] + 0.8, pos: [AX - 0.4, 2.3, 7.5], look: [AX - 0.4, 1.8, -1] },
+  { t: T.parque - 0.15, pos: [AX + 0.0, 1.6, 5.4], look: [AX + 0.0, 1.3, 0] },
+  { t: T.atacan - 0.2, pos: [AX - 0.2, 1.5, 5.2], look: [AX - 0.2, 1.3, 0] },
   { t: T.muere - 0.2, pos: [AX - 0.4, 2.3, 5.6], look: [AX - 0.4, 1.5, 0] },
-  { t: c[8], pos: [AX - 0.7, 1.6, 4.8], look: [AX - 0.7, 1.15, 0] },
+  { t: C[8], pos: [AX - 0.7, 1.6, 4.8], look: [AX - 0.7, 1.15, 0] },
   { t: T.nota - 0.2, pos: [AX + 0.6, 1.45, 2.2], look: [AX + 0.6, 0.85, 0.65] },
   { t: T.espejo - 0.2, pos: [AX + 0.88, 1.45, 2.5], look: [AX + 0.88, 0.85, 0.65] },
-  { t: c[9], pos: [AX - 0.2, 1.55, 3.0], look: [AX - 0.2, 1.4, 0] },
+  { t: C[9], pos: [AX - 0.2, 1.55, 3.0], look: [AX - 0.2, 1.4, 0] },
   { t: T.sospechan + 0.6, pos: [AX - 0.25, 1.44, 2.0], look: [AX - 0.25, 1.4, 0] },
   { t: T.adn - 0.15, pos: [LX + 0.32, 1.44, 2.25], look: [LX + 0.32, 1.4, 0.25], cut: true },
   { t: T.adn + 0.45, pos: [LX + 0.7, 1.65, 4.5], look: [LX + 0.7, 1.35, -0.2] },
   { t: T.principe9 - 0.2, pos: [LX + 1.45, 1.6, 2.9], look: [LX + 1.45, 1.45, -0.5] },
-  { t: c[10], pos: [GX + 0.1, 1.7, 4.8], look: [GX + 0.1, 1.05, -0.5], cut: true },
+  { t: C[10], pos: [GX + 0.1, 1.7, 4.8], look: [GX + 0.1, 1.05, -0.5], cut: true },
   { t: T.nadie10 - 0.15, pos: [GX + 0.1, 1.5, 3.4], look: [GX + 0.1, 1.1, -0.5] },
 ]);
-k.follow(t => t < c[8] ? head.k : t < T.adn - 0.15 ? head.o : t < c[10] ? head.s : tmp.set(GX, 1.0, -0.5));
+k.follow(t => t < C[8] ? head.k : t < T.adn - 0.15 ? head.o : t < C[10] ? head.s : tmp.set(GX, 1.0, -0.5));
 
 // =====================================================================================
 // CARTELES
 // =====================================================================================
 const at3 = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Núremberg, 1828', big: true, off: BIG, from: 0.15, to: T.chico - 0.1 });
-tag({ text: 'Unos 16 años', at: at3(head.k, 0.4), off: [-60, -230], from: T.chico + 0.4, to: T.nadie - 0.2 });
-tag({ text: '¿De dónde salió?', big: true, off: BIG, from: T.nadie, to: c[1] });
+tag({ text: 'Núremberg, 1828', big: true, off: BIG, from: -0.4, to: T.casi - 0.2 });
+tag({ text: 'Unos 16 años', at: at3(head.k, 0.4), off: [-60, -230], from: T.casi, to: T.vivio - 0.15 });
+tag({ text: 'Toda su vida', big: true, off: BIG, from: T.vivio - 0.05, to: T.celda1 - 0.1 });
+tag({ text: 'Celda oscura', big: true, off: BIG, from: T.celda1 - 0.05, to: T.nadie - 0.2 });
+tag({ text: '¿De dónde salió?', big: true, off: BIG, from: T.nadie, to: C[1] });
 tag({ text: '2 cartas', big: true, off: BIG, from: T.cartas - 0.1, to: T.una - 0.1 });
-tag({ text: 'Carta 1', at: () => tmp2.copy(bigA.position).setY(bigA.position.y + 0.25), off: [0, -150], from: T.una + 0.2, to: c[2] });
+tag({ text: 'Carta 1', at: () => tmp2.copy(bigA.position).setY(bigA.position.y + 0.25), off: [0, -150], from: T.una + 0.2, to: C[2] });
 tag({ text: '¿De su madre?', big: true, off: BIG, from: T.supu, to: T.misma - 0.25 });
-tag({ text: '¿La misma letra?', big: true, off: BIG, from: T.misma - 0.1, to: c[3] });
-tag({ text: 'Policía', at: at3(head.o, 0.42), off: [120, -170], from: c[3] + 0.85, to: T.escribir - 0.2 });
-tag({ text: 'Solo sabía su nombre', big: true, off: [540, 360], from: T.nombre - 0.1, to: c[4] });
-tag({ text: 'Celda oscura', big: true, off: BIG, from: T.celda - 0.05, to: T.pan - 0.2 });
+tag({ text: '¿La misma letra?', big: true, off: BIG, from: T.misma - 0.1, to: C[3] });
+tag({ text: 'Policía', at: at3(head.o, 0.42), off: [120, -170], from: C[3] + 0.85, to: T.escribir - 0.2 });
+tag({ text: 'Solo sabía su nombre', big: true, off: [540, 360], from: T.nombre - 0.1, to: C[4] });
+tag({ text: '¿Encerrado?', big: true, off: BIG, from: T.celda - 0.05, to: T.pan - 0.2 });
 tag({ text: 'Pan y agua', at: () => tmp2.set(CX - 1.05, 0.3, 0.2), off: [120, -300], from: T.pan, to: T.caballitos - 0.2 });
-tag({ text: 'Caballitos de madera', at: () => tmp2.copy(horse1.position).setY(0.55), off: [-60, -330], from: T.caballitos, to: c[5] });
+tag({ text: 'Caballitos de madera', at: () => tmp2.copy(horse1.position).setY(0.55), off: [-230, -330], from: T.caballitos, to: C[5] });
 tag({ text: '¿Un príncipe?', big: true, off: BIG, from: T.principe - 0.1, to: T.cambiado - 0.2 });
 tag({ text: 'Heredero de Baden', at: at3(head.k, 0.5), off: [150, -200], from: T.baden - 0.1, to: T.cambiado - 0.2 });
-tag({ text: '¿Cambiado al nacer?', big: true, off: BIG, from: T.cambiado - 0.1, to: c[6] });
-tag({ text: '1829', big: true, off: BIG, from: c[6] + 0.1, to: T.dice - 0.1 });
-tag({ text: 'Hombre encapuchado', at: () => tmp2.set(shadowFig.position.x, 1.95, -1.5), off: [160, -240], from: T.hombre, to: c[7] });
-tag({ text: 'Ansbach, 1833', big: true, off: BIG, from: c[7] + 0.1, to: T.atacan - 0.2 });
+tag({ text: '¿Cambiado al nacer?', big: true, off: BIG, from: T.cambiado - 0.1, to: C[6] });
+tag({ text: '1829', big: true, off: BIG, from: C[6] + 0.1, to: T.dice - 0.1 });
+tag({ text: 'Hombre encapuchado', at: () => tmp2.set(shadowFig.position.x, 1.95, -1.5), off: [160, -240], from: T.hombre, to: C[7] });
+tag({ text: 'Ansbach, 1833', big: true, off: BIG, from: C[7] + 0.1, to: T.atacan - 0.2 });
 tag({ text: '¡Otra vez!', big: true, off: BIG, from: T.atacan, to: T.muere - 0.2 });
-tag({ text: 'Murió 3 días después', big: true, off: BIG, from: T.muere, to: c[8] });
+tag({ text: 'Murió 3 días después', big: true, off: BIG, from: T.muere, to: C[8] });
 tag({ text: 'Bolsita violeta', at: () => purse.position, off: [180, -220], from: T.bolsita + 0.1, to: T.nota - 0.2 });
-tag({ text: 'Escritura de espejo', big: true, off: BIG, from: T.reves, to: c[9] });
-tag({ text: '¿Se hirió solo?', big: true, off: BIG, from: c[9] + 0.1, to: T.adn - 0.2 });
-tag({ text: 'ADN: no era príncipe', big: true, off: [540, 360], from: T.adn, to: c[10] });
-tag({ text: '“Enigma de su tiempo”', at: () => tmp2.set(GX, 1.5, -0.5), off: [0, -360], from: c[10] + 0.3, to: T.nadie10 - 0.2 });
+tag({ text: 'Escritura de espejo', big: true, off: BIG, from: T.reves, to: C[9] });
+tag({ text: '¿Se hirió solo?', big: true, off: BIG, from: C[9] + 0.1, to: T.adn - 0.2 });
+tag({ text: 'ADN: no era príncipe', big: true, off: [540, 360], from: T.adn, to: C[10] });
+tag({ text: '“Enigma de su tiempo”', at: () => tmp2.set(GX, 1.5, -0.5), off: [0, -360], from: C[10] + 0.3, to: T.nadie10 - 0.2 });
 tag({ text: '¿Quién era?', big: true, off: BIG, from: T.nadie10, to: END + 1 });
 
 // =====================================================================================
 // SONIDOS
 // =====================================================================================
 sfx(0, 'boom', 0.5);
-sfx(T.nadie - 0.1, 'riser_to', 0.9); sfx(T.nadie - 0.1, 'boom', 0.45);
 sfx(T.cartas + 0.55, 'tap', 0.6); sfx(T.mano - 0.1, 'pop', 0.6);
 for (let i = 0; i < 4; i++) sfx(T.escribir + 0.1 + i * 0.35, 'tap', 0.4);
 sfx(T.caballitos, 'roll', 0.45);
-sfx(T.principe - 0.15, 'riser_to', 0.9); sfx(T.principe - 0.15, 'boom', 0.45);
+sfx(T.ahi, 'riser_to', 0.9); sfx(T.ahi, 'boom', 0.45); sfx(T.principe - 0.1, 'pop', 0.5);
 sfx(T.cambiado + 0.1, 'whoosh', 0.6);
 sfx(T.herido - 0.3, 'riser_to', 1); sfx(T.herido - 0.25, 'thud', 0.8);
-sfx(T.atacan, 'riser_to', 1); sfx(T.atacan, 'boom', 0.55); sfx(T.atacan + 0.35, 'whoosh', 0.9);
+sfx(T.anos, 'riser_to', 1); sfx(T.anos, 'boom', 0.5); sfx(T.atacan, 'boom', 0.55); sfx(T.atacan + 0.35, 'whoosh', 0.9);
 sfx(T.muere, 'thud', 0.45);
 sfx(T.bolsita + 0.1, 'tap', 0.6); sfx(T.espejo - 0.15, 'pop', 0.7);
 sfx(T.adn - 0.15, 'riser_to', 0.9); sfx(T.principe9 - 0.1, 'boom', 0.5);

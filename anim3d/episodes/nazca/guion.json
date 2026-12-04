@@ -18,18 +18,20 @@
     "La escoba de María Reiche sale de una anécdota en La República; la cinta métrica, de su museo (no leído directo)",
     "Las 303 figuras nuevas (2024, Universidad de Yamagata + IBM) se sumaron a unas 430 conocidas"
   ],
+  "tonos": ["tension", "intriga", "tension", "normal", "normal", "normal", "tension", "normal", "impacto", "intriga", "normal", "impacto", "remate"],
   "frases": [
-    "En un desierto de Perú hay un colibrí de casi cien metros. Y solo se entiende desde el cielo.",
-    "En los años treinta, los aviones empiezan a sobrevolar Nazca. Y desde arriba aparecen dibujos gigantes.",
-    "Un colibrí, un mono con la cola en espiral, una araña. Y cientos de líneas rectas, larguísimas.",
+    "En un desierto hay un colibrí de casi cien metros. Y solo se entiende desde el cielo.",
+    "Y no está solo: hay un mono, una araña y líneas rectas larguísimas.",
+    "¿Quién los dibujó? ¿Y cómo, si nadie podía verlos desde arriba?",
+    "En los años treinta, los aviones sobrevuelan Nazca. Y desde arriba aparecen dibujos gigantes.",
     "Los hizo el pueblo nazca, hace unos dos mil años.",
-    "¿Cómo? Con estacas y cuerdas marcan el dibujo, y sacan las piedras oscuras de arriba para dejar ver el suelo claro.",
-    "Como casi no llueve ni hay viento, siguen ahí.",
-    "Una alemana, María Reiche, dedica su vida a medirlas. Barre el desierto con una escoba y las cuida más de cincuenta años.",
+    "¿Cómo? Con estacas y cuerdas marcan el dibujo, y sacan las piedras oscuras para dejar ver el suelo claro.",
+    "Casi no llueve ni hay viento, así que siguen ahí. Pero lo más raro falta.",
+    "María Reiche las mide, las barre con una escoba y las cuida más de cincuenta años.",
     "Pero, ¿para qué las hicieron? Nadie lo sabe seguro.",
-    "Unos dicen que es un calendario del cielo. Otros, rituales para pedir agua, o caminos ceremoniales.",
+    "Un calendario del cielo, rituales para pedir agua, o caminos ceremoniales.",
     "¿Extraterrestres? No. Un grupo chico con herramientas simples puede hacerlas.",
-    "Y en dos mil veinticuatro, con drones e inteligencia artificial, aparecen trescientas tres figuras nuevas.",
-    "Y nadie sabe cuántas más siguen escondidas en la arena."
+    "En dos mil veinticuatro, con drones e inteligencia artificial, aparecen trescientas tres figuras nuevas.",
+    "Y nadie sabe cuántas más, como ese colibrí, siguen escondidas."
   ]
 }

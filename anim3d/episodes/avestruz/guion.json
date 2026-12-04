@@ -1,0 +1,32 @@
+{
+  "canal": "faceless",
+  "orden": 34,
+  "titulo": "El avestruz: ojo más grande que el cerebro",
+  "resumen": "el ojo del avestruz es más grande que su cerebro y no esconde la cabeza en la arena: la agacha para dar vuelta los huevos",
+  "pregunta": "¿Cuál de los dos datos del avestruz no te lo esperabas?",
+  "fuente": "https://en.wikipedia.org/wiki/Common_ostrich ; https://es.wikipedia.org/wiki/Struthio_camelus ; https://www.guinnessworldrecords.com/world-records/516760-largest-eyes-for-a-land-animal ; https://www.mcgill.ca/oss/article/did-you-know/ostriches-their-heads-sand (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El AVESTRUZ tiene un ojo más grande que el cerebro… y nunca entierra la cabeza",
+    "resumen": "Cada ojo del avestruz mide 5 cm, el más grande de cualquier animal terrestre, y el cerebro no es más grande que una nuez. Y no esconde la cabeza en la arena: su nido es un pozo y ahí adentro da vuelta los huevos con el pico."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes leídas: Wikipedia en inglés y en español, Guinness World Records (ojo de 50 mm, mayor que el cerebro, 'no más grande que una nuez') y McGill (nido en un pozo, giran los huevos con el pico, se agachan al piso).",
+    "Velocidad: Wikipedia en inglés dice ráfagas de hasta unos 70 km/h; la en español dice más de 70 durante media hora, que me pareció dudoso, así que usé 'hasta'. Dejé afuera el resto de datos de velocidad.",
+    "'Animal terrestre': Guinness dice 'land animal'; Wikipedia dice 'land vertebrate'."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "intriga", "impacto", "normal", "remate"],
+  "frases": [
+    "Un avestruz tiene un ojo más grande que su propio cerebro.",
+    "Y lo que todos creen que hace con la cabeza, es mentira.",
+    "Cada ojo mide cinco centímetros, el más grande de cualquier animal terrestre. El cerebro no pasa de una nuez.",
+    "Con esos ojos ve el peligro de lejos, y corre hasta setenta kilómetros por hora.",
+    "Pero entonces, ¿por qué dicen que esconde la cabeza en la arena?",
+    "Porque su nido es un pozo en la tierra, y ahí adentro agacha la cabeza para dar vuelta los huevos con el pico.",
+    "Y si hay peligro, se tira al piso con el cuello estirado, así que de lejos parece que enterró la cabeza.",
+    "Un ojo más grande que el cerebro, pero la cabeza nunca estuvo enterrada."
+  ]
+}

@@ -17,15 +17,16 @@ const Yax = new THREE.Vector3(0, 1, 0), Zax = new THREE.Vector3(0, 0, 1);
 
 // ---------- tiempos ----------
 const saca1 = at('saca'), cab1 = at('cabeza'), tambT = at('tambien'), cor1 = at('corazon');
-const impT = at('importante', c[1]), adelT = at('adelante', c[1]), cefT = at('cefalotorax', c[1]), cab2 = at('cabeza', c[1]);
-const lateT = at('late', c[2]), corT = at('corazon', c[2]), arrT = at('arriba', c[2]), capT = at('caparazon', c[2]);
-const estT = at('estomago', c[3]), glaT = at('glandula', c[3]), braT = at('branquias', c[3]);
-const cerT = at('cerebro', c[4]), nudT = at('nudito', c[4]), entreT = at('entre', c[4]), ojosT = at('ojos', c[4]);
-const colaT = at('cola', c[5]), comeT = at('come', c[5]), musT = at('musculo', c[5]), escT = at('escapar', c[5]);
-const pezT = at('pez', c[6]), doblaT = at('dobla', c[6]), golpeT = at('golpe', c[6]), dosT = at('dos', c[6]), saleT = at('sale', c[6]), atrasT = at('atras', c[6]);
-const sangT = at('sangre', c[7]), rojaT = at('roja', c[7]), cobreT = at('cobre', c[7]), oxiT = at('oxigeno', c[7]), azulT = at('azulada', c[7]);
-const tiraT = at('tira', c[8]), todoT = at('todo', c[8]), come2T = at('come', c[8]), motorT = at('motor', c[8]), huirT = at('huir', c[8]);
-const PULL = saca1 + 0.3;                  // el cocinero tira de la cabeza
+const impT = at('importante', c[1]), adelT = at('adelante', c[1]), cab2 = at('cabeza', c[2]), tiranT = at('tiran', c[2]);
+const cefT = at('cefalotorax', c[3]), lateT = at('late', c[3]), corT = at('corazon', c[3]);
+const estT = at('estomago', c[4]), braT = at('branquias', c[4]), glaT = braT - 0.01;
+const cerT = at('cerebro', c[5]), nudT = at('nudito', c[5]), entreT = at('entre', c[5]), ojosT = at('ojos', c[5]);
+const colaT = at('cola', c[6]), comeT = at('come', c[6]), musT = at('musculo', c[6]), escT = at('escapar', c[6]);
+const pezT = at('pez', c[7]), doblaT = at('dobla', c[7]), golpeT = at('golpe', c[7]), dosT = at('dos', c[7]), saleT = at('sale', c[7]), atrasT = at('atras', c[7]);
+const sangT = at('sangre', c[8]), rojaT = at('roja', c[8]), cobreT = at('cobre', c[8]), oxiT = at('oxigeno', c[8]), azulT = at('azulada', c[8]);
+const tiraT = at('tira', c[9]), todoT = at('todo', c[9]), come2T = at('come', c[9]), motorT = at('motor', c[9]), huirT = motorT + 0.3;
+const siT = at('si', c[7]);                // arranca la voz de la frase de impacto (el silencio previo va antes)
+const PULL = -0.25;                        // ya está tirando de la cabeza en el cuadro 0
 const F1 = golpeT, F2 = saleT;             // los dos coletazos
 const JOIN = huirT - 0.05;                 // le vuelve a poner la cabeza
 
@@ -347,7 +348,7 @@ const SH0 = V(0.0, 0.86, 0.42);             // camarón de la cocina en las mano
 const P0 = V(SX, 1.2, 0);                   // camarón del mar
 
 function poseKitchen(t) {
-  const on = t < c[1] + 0.1 || t >= c[8] - 0.1, end = t >= c[8] - 0.1;
+  const on = t < c[1] + 0.1 || t >= c[9] - 0.1, end = t >= c[9] - 0.1;
   cook.root.visible = on; shrK.root.visible = on; heartHalo.visible = false; steam.forEach(m => { m.visible = on; });
   if (!on) return;
   const split = end ? 1 - back(lin(t, JOIN, JOIN + 0.35)) : back(lin(t, PULL, PULL + 0.35));
@@ -371,7 +372,7 @@ function poseKitchen(t) {
 function segs2World(out) { return shrK.segs[3].localToWorld(out.set(-0.08, -0.18, 0.12)); }
 
 function poseSea(t) {
-  const on = t >= c[1] - 0.1 && t < c[8] + 0.1;
+  const on = t >= c[1] - 0.1 && t < c[9] + 0.1;
   shr.root.visible = fish.visible = on; [scanG, watch, arrow, drop, cuTile].forEach(o => { o.visible = false; });
   speedL.forEach(m => { m.visible = false; }); trailBub.forEach(m => { m.visible = false; }); bloodDots.forEach(m => { m.visible = false; }); nervePulse.forEach(m => { m.visible = false; });
   [cephHalo, organHalo, brainHalo, blueHalo].forEach(h => { h.visible = false; }); fork.visible = false;
@@ -388,26 +389,26 @@ function poseSea(t) {
   const flexK = win(t, musT, escT, 0.2);
   const xC = prog(t, impT - 0.05, impT + 0.5), xT = Math.max(0.45 * xC * (1 - prog(t, pezT, pezT + 0.4)), prog(t, colaT, colaT + 0.5) * (1 - prog(t, pezT, pezT + 0.4)), prog(t, sangT - 0.2, sangT + 0.3));
   const xCC = xC * (1 - 0.85 * win(t, pezT, sangT - 0.1, 0.3));
-  const mood = t < c[2] ? (t < cefT ? 'neutral' : 'surprised') : t < c[4] ? 'happy' : t < cerT + 0.4 ? 'surprised' : t < entreT ? 'neutral' : t < c[5] ? 'cross' : t < comeT - 0.1 ? 'neutral' : t < musT ? 'worried' : t < escT ? 'effort' : t < pezT ? 'neutral' : t < F1 ? 'surprised' : t < F1 + 0.5 || (t > F2 && t < F2 + 0.5) ? 'effort' : t < c[7] ? 'happy' : t < rojaT ? 'neutral' : t < azulT ? 'surprised' : 'happy';
-  const lookP = t > pezT && t < c[7] ? fish.position.clone() : t > comeT - 0.3 && t < musT ? V(SX - 0.7, 3, 0.5) : null;
+  const mood = t < c[2] ? 'neutral' : t < c[3] ? 'surprised' : t < c[5] ? 'happy' : t < cerT + 0.4 ? 'surprised' : t < entreT ? 'neutral' : t < c[6] ? 'cross' : t < comeT - 0.1 ? 'neutral' : t < musT ? 'worried' : t < escT ? 'effort' : t < pezT ? 'neutral' : t < F1 ? 'surprised' : t < F1 + 0.5 || (t > F2 && t < F2 + 0.5) ? 'effort' : t < c[8] ? 'happy' : t < rojaT ? 'neutral' : t < azulT ? 'surprised' : 'happy';
+  const lookP = t > pezT && t < c[8] ? fish.position.clone() : t > comeT - 0.3 && t < musT ? V(SX - 0.7, 3, 0.5) : null;
   shr.pose({ t, x, y: P0.y + 0.05 * Math.sin(t * 1.7) + hop(t, corT, 0.06), z: 0, rz: 0.04 * Math.sin(t * 1.3) + (t > F1 && t < F1 + 0.5 ? 0.12 * Math.sin(PI * f1) : 0), swim, curl, flex: flexK,
     xC: xCC, xT, mood, look: lookP, beat: 1, kk: 1.1, nervous: t > comeT - 0.2 && t < musT ? 1 : 0,
-    hl: { heart: popIn(t, corT - 0.1, c[3]) * 0.6, stomach: popIn(t, estT - 0.1, glaT), gland: popIn(t, glaT - 0.1, braT), gills: popIn(t, braT - 0.1, c[4]) + popIn(t, oxiT, azulT + 0.4) * 0.5, brain: popIn(t, cerT - 0.1, c[5]), muscle: win(t, musT - 0.1, escT + 0.4, 0.2) } });
+    hl: { heart: popIn(t, corT - 0.1, c[4]) * 0.6, stomach: popIn(t, estT - 0.1, glaT), gland: popIn(t, glaT - 0.1, braT), gills: popIn(t, braT - 0.1, c[5]) + popIn(t, oxiT, azulT + 0.4) * 0.5, brain: popIn(t, cerT - 0.1, c[6]), muscle: win(t, musT - 0.1, escT + 0.4, 0.2) } });
   // escáneres
   if (t > impT - 0.4 && t < impT + 0.9) { scanG.visible = true; scanG.position.set(lerp(SX + 1.4, SX - 0.4, lin(t, impT - 0.4, impT + 0.9)), P0.y + 0.1, 0.5); }
   if (t > colaT - 0.2 && t < colaT + 0.9) { scanG.visible = true; scanG.position.set(lerp(SX + 0.1, SX - 1.8, lin(t, colaT - 0.2, colaT + 0.9)), P0.y, 0.5); }
-  shr.cephPos(T.hC); haloAt(cephHalo, T.hC, t, popIn(t, cefT - 0.1, c[2] - 0.2));
-  const organT = t < c[3] ? null : t < glaT ? shr.stomachPos(T.a) : t < braT ? shr.glandPos(T.a) : t < c[4] ? shr.gillsPos(T.a) : null;
+  shr.cephPos(T.hC); haloAt(cephHalo, T.hC, t, popIn(t, cefT - 0.1, lateT - 0.1));
+  const organT = t < c[4] ? null : t < glaT ? shr.stomachPos(T.a) : t < braT ? shr.glandPos(T.a) : t < c[5] ? shr.gillsPos(T.a) : null;
   if (organT) haloAt(organHalo, organT, t, 1);
-  if (t > corT - 0.1 && t < c[3]) haloAt(organHalo, shr.heartPos(T.a), t, popIn(t, corT - 0.1, c[3]));
-  haloAt(brainHalo, shr.brainPos(T.b), t, popIn(t, cerT - 0.1, c[5] - 0.2));
+  if (t > corT - 0.1 && t < c[4]) haloAt(organHalo, shr.heartPos(T.a), t, popIn(t, corT - 0.1, c[4]));
+  haloAt(brainHalo, shr.brainPos(T.b), t, popIn(t, cerT - 0.1, c[6] - 0.2));
   // pulso por el nervio (al decir "nervios")
-  if (t > nudT - 0.2 && t < c[5]) { shr.nerve(T.path); nervePulse.forEach((m, i) => { const u = ((t - nudT) * 0.7 + i / 3) % 1; m.visible = true; pathLerp(m.position, T.path, u); }); }
+  if (t > nudT - 0.2 && t < c[6]) { shr.nerve(T.path); nervePulse.forEach((m, i) => { const u = ((t - nudT) * 0.7 + i / 3) % 1; m.visible = true; pathLerp(m.position, T.path, u); }); }
   // el tenedor... no: la cola "que se come" la señala un tenedor que baja y se va
   fork.visible = t > comeT - 0.6 && t < musT + 0.2;
   if (fork.visible) { const d = back(lin(t, comeT - 0.6, comeT - 0.1)) * (1 - prog(t, musT - 0.3, musT + 0.2)); shr.tailPos(T.tl); fork.position.set(T.tl.x + 0.1, lerp(4.2, T.tl.y + 0.3, d) + 0.04 * Math.sin(t * 9), 0.15); fork.rotation.z = 0.25 + 0.1 * Math.sin(t * 5); }
   // pez
-  const fx = t < pezT - 0.9 ? SX + 6 : t < F1 ? lerp(SX + 3.3, SX + 1.85, prog(t, pezT - 0.9, F1 - 0.2)) : t < F2 + 0.6 ? SX + 1.85 - 0.35 * prog(t, F1, F1 + 0.3) : lerp(SX + 1.75, SX + 6, prog(t, F2 + 0.6, c[7] + 0.8));
+  const fx = t < pezT - 0.9 ? SX + 6 : t < F1 ? lerp(SX + 3.3, SX + 1.85, prog(t, pezT - 0.9, F1 - 0.2)) : t < F2 + 0.6 ? SX + 1.85 - 0.35 * prog(t, F1, F1 + 0.3) : lerp(SX + 1.75, SX + 6, prog(t, F2 + 0.6, c[8] + 0.8));
   fish.position.set(fx, P0.y + 0.15 + 0.06 * Math.sin(t * 2.3), -0.1); fish.rotation.z = 0.05 * Math.sin(t * 1.9) + (t > F2 + 0.6 ? 0 : 0); fish.rotation.y = t > F2 + 0.6 ? lerp(0, PI, prog(t, F2 + 0.5, F2 + 0.9)) : 0;
   fishTail.rotation.y = 0.5 * Math.sin(t * (t > pezT - 0.6 && t < F1 ? 14 : 6)); fish.userData.sfin.rotation.x = 0.4 * Math.sin(t * 8);
   const chomp = t < F1 - 0.3 ? 0.6 + 0.2 * Math.sin(t * 6) : t < F1 + 0.15 ? 1 : t < F1 + 0.35 ? 0.05 : 0.25 + 0.1 * Math.sin(t * 5);
@@ -424,20 +425,20 @@ function poseSea(t) {
   const w = popIn(t, dosT - 0.15, saleT + 0.1);
   watch.visible = w > 0.01; watch.scale.setScalar(Math.max(w, 0.001) * 0.8); watch.position.set(SX - 2.0, 2.35 + 0.04 * Math.sin(t * 3), 0.4); watch.rotation.z = 0.06 * Math.sin(t * 4);
   watchHand.rotation.z = -lin(t, dosT, dosT + 0.6) * PI * 2 * 1.5;
-  const ar = popIn(t, atrasT - 0.4, c[7] + 0.2); arrow.visible = ar > 0.01; arrow.scale.setScalar(Math.max(ar, 0.001) * 0.9); arrow.position.set(SX - 5.95 - 0.15 * Math.sin(t * 8), P0.y + 0.85, 0.4);
+  const ar = popIn(t, atrasT - 0.4, c[8] + 0.2); arrow.visible = ar > 0.01; arrow.scale.setScalar(Math.max(ar, 0.001) * 0.9); arrow.position.set(SX - 5.95 - 0.15 * Math.sin(t * 8), P0.y + 0.85, 0.4);
   // sangre: partículas por las arterias, primero casi transparentes, después azules
-  if (t > sangT - 0.3 && t < c[8]) {
+  if (t > sangT - 0.3 && t < c[9]) {
     shr.artery(T.path); shr.aorta(T.path2);
     const blue = prog(t, oxiT, azulT + 0.1), col = new THREE.Color(0xdfe6ea).lerp(new THREE.Color(0x2f7fff), blue);
     bloodDots.forEach((m, i) => { m.visible = true; const u = ((t * 0.45 + i / 22) % 1); pathLerp(m.position, i % 4 === 3 ? T.path2 : T.path, u); m.position.z += 0.05; m.material.color.copy(col); m.scale.setScalar(0.85 + 0.4 * blue); });
-    haloAt(blueHalo, shr.heartPos(T.a), t, popIn(t, azulT - 0.1, c[8]));
+    haloAt(blueHalo, shr.heartPos(T.a), t, popIn(t, azulT - 0.1, c[9]));
   }
   const dr = popIn(t, rojaT - 0.25, cobreT - 0.05); drop.visible = dr > 0.01; drop.scale.setScalar(Math.max(dr, 0.001)); drop.position.set(x + 0.15, P0.y + 0.85 + 0.04 * Math.sin(t * 3), 0.4); drop.scale.multiplyScalar(0.7); drop.rotation.z = 0.1 * Math.sin(t * 4);
   k.glyphAt(xDrop, drop.position, 0, 0.0, popIn(t, rojaT + 0.1, cobreT - 0.05), 0.1);
   const cu = popIn(t, cobreT - 0.15, oxiT + 0.3); cuTile.visible = cu > 0.01; cuTile.scale.setScalar(Math.max(cu, 0.001) * 0.85); cuTile.position.set(x + 0.15, P0.y + 1.0 + 0.04 * Math.sin(t * 2.5), 0.4); cuTile.rotation.z = 0.06 * Math.sin(t * 2);
   shr.gillsPos(T.b);
   o2.forEach((m, i) => { const u = ((t - oxiT) * 0.8 + i / 4) % 1; k.glyphAt(m, T.c.set(T.b.x - 0.75 + 0.7 * u + 0.12 * i, T.b.y - 0.15 - 0.12 * i + 0.1 * u, T.b.z), 0, 0, win(t, oxiT - 0.2, azulT + 0.5, 0.2) * Math.sin(PI * u), 0); });
-  seaSparks.forEach((m, i) => { const kk = popIn(t, azulT, c[8] + 0.2) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, shr.heartPos(T.c), [-0.45, 0.5, -0.35, 0.45][i], [0.3, 0.35, -0.2, -0.25][i], Math.max(kk, 0), t * 1.5 + i); });
+  seaSparks.forEach((m, i) => { const kk = popIn(t, azulT, c[9] + 0.2) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, shr.heartPos(T.c), [-0.45, 0.5, -0.35, 0.45][i], [0.3, 0.35, -0.2, -0.25][i], Math.max(kk, 0), t * 1.5 + i); });
 }
 function seaLife(t) {
   const fast = Math.max(win(t, F1, F1 + 0.6, 0.1), win(t, F2, F2 + 0.6, 0.1));
@@ -455,74 +456,71 @@ const fork = new THREE.Group(); scene.add(fork);
 // ---------- cámara ----------
 const H0 = V(SX + 0.38, 1.22, 0);
 k.shots([
-  { t: 0, pos: [0.05, 1.35, 4.6], look: [0.05, 1.2, 0] },
-  { t: PULL - 0.05, pos: [0.02, 1.22, 3.9], look: [0.02, 1.1, 0.3] },
-  { t: tambT - 0.1, pos: [0.42, 1.12, 2.0], look: [0.42, 1.05, 0.4] },
-  { t: c[1], pos: [SX - 1.0, 1.7, 9.0], look: [SX - 1.0, 1.3, 0], cut: true },
-  { t: impT - 0.35, pos: [SX - 0.1, 1.35, 6.2], look: [SX - 0.1, 1.2, 0] },
-  { t: cefT - 0.1, pos: [SX + 0.4, 1.3, 3.6], look: [SX + 0.4, 1.22, 0] },
-  { t: cab2 - 0.15, pos: [SX + 0.55, 1.4, 3.0], look: [SX + 0.5, 1.3, 0] },
-  { t: c[2], pos: [SX + 0.24, 1.38, 2.2], look: [SX + 0.24, 1.33, 0] },
-  { t: arrT - 0.1, pos: [SX + 0.3, 1.55, 3.0], look: [SX + 0.3, 1.4, 0] },
-  { t: capT - 0.15, pos: [SX + 0.35, 1.3, 4.0], look: [SX + 0.4, 1.25, 0] },
-  { t: estT - 0.15, pos: [SX + 0.6, 1.28, 2.3], look: [SX + 0.6, 1.25, 0] },
-  { t: glaT - 0.1, pos: [SX + 0.35, 1.2, 2.6], look: [SX + 0.35, 1.18, 0], glide: true },
+  { t: 0, pos: [0.12, 1.15, 4.7], look: [0.12, 1.05, 0.4] },
+  { t: 1.2, pos: [0.15, 1.2, 3.9], look: [0.15, 1.1, 0.4] },
+  { t: tambT - 0.1, pos: [0.3, 1.12, 3.2], look: [0.3, 1.05, 0.4] },
+  { t: c[1], pos: [SX - 0.5, 1.7, 9.0], look: [SX - 0.5, 1.3, 0], cut: true },
+  { t: impT - 0.35, pos: [SX + 0.2, 1.35, 6.6], look: [SX + 0.2, 1.2, 0] },
+  { t: adelT - 0.2, pos: [SX + 0.8, 1.4, 3.6], look: [SX + 0.8, 1.3, 0] },
+  { t: c[2] - 0.05, pos: [SX - 0.3, 1.15, 5.2], look: [SX - 0.1, 1.2, 0] },
+  { t: tiranT - 0.3, pos: [SX + 0.8, 1.38, 2.6], look: [SX + 0.8, 1.3, 0] },
+  { t: cefT - 0.1, pos: [SX + 0.7, 1.3, 3.8], look: [SX + 0.7, 1.22, 0] },
+  { t: lateT - 0.1, pos: [SX + 0.24, 1.38, 2.2], look: [SX + 0.24, 1.33, 0] },
+  { t: estT - 0.15, pos: [SX + 0.6, 1.28, 2.9], look: [SX + 0.6, 1.25, 0] },
   { t: braT - 0.15, pos: [SX + 0.3, 1.02, 2.3], look: [SX + 0.3, 1.04, 0] },
-  { t: c[4], pos: [SX + 0.78, 1.42, 2.1], look: [SX + 0.75, 1.38, 0] },
+  { t: c[5], pos: [SX + 0.78, 1.42, 2.1], look: [SX + 0.75, 1.38, 0] },
   { t: nudT - 0.1, pos: [SX + 0.75, 1.5, 2.8], look: [SX + 0.75, 1.5, 0] },
   { t: entreT - 0.15, pos: [SX + 0.85, 1.5, 2.5], look: [SX + 0.82, 1.45, 0] },
-  { t: c[5] - 0.05, pos: [SX + 0.85, 1.5, 2.5], look: [SX + 0.82, 1.45, 0] },
+  { t: c[6] - 0.05, pos: [SX + 0.55, 1.5, 3.6], look: [SX + 0.52, 1.4, 0] },
   { t: comeT - 0.2, pos: [SX - 0.6, 1.7, 4.4], look: [SX - 0.6, 1.5, 0], glide: true },
   { t: musT - 0.1, pos: [SX - 0.65, 1.2, 3.0], look: [SX - 0.65, 1.15, 0] },
   { t: escT - 0.2, pos: [SX - 0.1, 1.4, 4.6], look: [SX - 0.1, 1.3, 0] },
-  { t: c[6], pos: [SX + 1.0, 1.6, 8.6], look: [SX + 1.0, 1.35, 0] },
+  { t: c[7], pos: [SX + 1.0, 1.6, 8.6], look: [SX + 1.0, 1.35, 0] },
   { t: doblaT - 0.1, pos: [SX - 0.55, 1.2, 3.6], look: [SX - 0.55, 1.15, 0] },
   { t: F1 - 0.05, pos: [SX + 0.55, 1.55, 9.0], look: [SX + 0.55, 1.3, 0] },
   { t: F1 + 0.5, pos: [SX - 1.7, 1.5, 7.0], look: [SX - 1.7, 1.3, 0], glide: true },
   { t: dosT - 0.2, pos: [SX - 2.3, 1.7, 5.0], look: [SX - 2.3, 1.6, 0] },
   { t: F2 - 0.05, pos: [SX - 3.4, 1.55, 7.6], look: [SX - 3.4, 1.35, 0] },
   { t: atrasT - 0.4, pos: [SX - 4.7, 1.55, 5.4], look: [SX - 4.7, 1.45, 0], glide: true },
-  { t: c[7], pos: [SX - 4.55, 1.45, 3.0], look: [SX - 4.55, 1.35, 0] },
+  { t: c[8], pos: [SX - 4.55, 1.45, 3.0], look: [SX - 4.55, 1.35, 0] },
   { t: rojaT - 0.3, pos: [SX - 4.5, 1.75, 4.4], look: [SX - 4.5, 1.65, 0] },
   { t: cobreT - 0.2, pos: [SX - 4.6, 1.6, 3.6], look: [SX - 4.6, 1.55, 0] },
   { t: oxiT - 0.15, pos: [SX - 4.5, 1.15, 2.6], look: [SX - 4.5, 1.12, 0] },
   { t: azulT - 0.15, pos: [SX - 4.65, 1.4, 4.9], look: [SX - 4.65, 1.3, 0] },
-  { t: c[8], pos: [0.05, 1.35, 4.4], look: [0.05, 1.2, 0], cut: true },
-  { t: tiraT - 0.2, pos: [0.5, 1.05, 2.3], look: [0.5, 0.98, 0.4] },
-  { t: come2T - 0.25, pos: [-0.35, 1.05, 2.4], look: [-0.35, 1.0, 0.4] },
+  { t: c[9], pos: [0.05, 1.35, 4.4], look: [0.05, 1.2, 0], cut: true },
+  { t: tiraT - 0.2, pos: [0.1, 1.05, 3.0], look: [0.1, 0.98, 0.4] },
+  { t: come2T - 0.25, pos: [-0.05, 1.05, 3.0], look: [-0.05, 1.0, 0.4] },
   { t: huirT - 0.3, pos: [0.0, 1.3, 3.7], look: [0.0, 1.15, 0] },
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'Cabeza', at: () => shrK.cephPos(V(0, 0, 0)), off: [150, 200], from: cab1 + 0.1, to: tambT - 0.1 });
+tag({ text: '¡SIN CABEZA!', big: true, off: BIG, from: -0.5, to: cor1 - 0.15 });
 tag({ text: '¡Y el CORAZÓN!', big: true, off: BIG, from: cor1 - 0.1, to: c[1] });
 tag({ text: 'Casi todo, ADELANTE', big: true, off: BIG, from: adelT - 0.2, to: cefT - 0.1 });
-tag({ text: 'CEFALOTÓRAX', big: true, off: BIG, from: cefT - 0.05, to: c[2] - 0.05 });
-tag({ text: 'La "cabeza"', at: () => shr.cephPos(V(0, 0, 0)), off: [-170, 330], from: cab2 - 0.1, to: c[2] });
-tag({ text: 'Corazón', at: () => shr.heartPos(V(0, 0, 0)), off: [-200, -300], from: corT - 0.1, to: c[3] });
-tag({ text: 'Caparazón', at: () => shr.ceph.localToWorld(V(0.4, 0.31, 0.1)), off: [190, -260], from: capT - 0.1, to: c[3] });
-tag({ text: 'Estómago', at: () => shr.stomachPos(V(0, 0, 0)), off: [120, 300], from: estT - 0.05, to: glaT + 0.7 });
-tag({ text: 'Glándula digestiva', at: () => shr.glandPos(V(0, 0, 0)), off: [-120, -330], from: glaT - 0.05, to: c[4] });
-tag({ text: 'Branquias', at: () => shr.gillsPos(V(0, 0, 0)), off: [-170, 320], from: braT - 0.05, to: c[4] });
-tag({ text: 'Cerebro', at: () => shr.brainPos(V(0, 0, 0)), off: [-250, 300], from: cerT - 0.05, to: c[5] - 0.1 });
+tag({ text: 'CEFALOTÓRAX', big: true, off: BIG, from: cefT - 0.05, to: lateT - 0.1 });
+tag({ text: 'La "cabeza"', at: () => shr.cephPos(V(0, 0, 0)), off: [-170, 330], from: cab2 - 0.1, to: c[3] });
+tag({ text: 'Corazón', at: () => shr.heartPos(V(0, 0, 0)), off: [-200, -300], from: corT - 0.1, to: c[4] });
+tag({ text: 'Estómago', at: () => shr.stomachPos(V(0, 0, 0)), off: [120, 300], from: estT - 0.05, to: braT - 0.1 });
+tag({ text: 'Branquias', at: () => shr.gillsPos(V(0, 0, 0)), off: [-170, 320], from: braT - 0.05, to: c[5] });
+tag({ text: 'Cerebro', at: () => shr.brainPos(V(0, 0, 0)), off: [-250, 300], from: cerT - 0.05, to: c[6] - 0.1 });
 tag({ text: 'Un nudito de nervios', big: true, off: BIG, from: nudT - 0.1, to: entreT });
 tag({ text: 'Cola', at: () => shr.tailPos(V(0, 0, 0)), off: [-120, 300], from: colaT, to: musT - 0.1 });
-tag({ text: 'MÚSCULO', big: true, off: BIG, from: musT - 0.1, to: c[6] });
+tag({ text: 'MÚSCULO', big: true, off: BIG, from: musT - 0.1, to: c[7] });
 tag({ text: '¡PEZ!', big: true, off: BIG, from: pezT - 0.1, to: doblaT });
 tag({ text: '¡Coletazo!', big: true, off: BIG, from: F1 - 0.05, to: dosT - 0.2 });
 tag({ text: '0,02 segundos', big: true, off: BIG, from: dosT - 0.1, to: atrasT - 0.4 });
-tag({ text: 'Hacia ATRÁS', big: true, off: BIG, from: atrasT - 0.35, to: c[7] });
+tag({ text: 'Hacia ATRÁS', big: true, off: BIG, from: atrasT - 0.35, to: c[8] });
 tag({ text: '¿Roja? NO', big: true, off: BIG, from: rojaT - 0.2, to: cobreT - 0.1 });
 tag({ text: 'Tiene COBRE', big: true, off: BIG, from: cobreT - 0.05, to: oxiT - 0.1 });
 tag({ text: 'Oxígeno', at: () => shr.gillsPos(V(0, 0, 0)), off: [170, 330], from: oxiT - 0.05, to: azulT - 0.1 });
-tag({ text: '¡AZULADA!', big: true, off: BIG, from: azulT - 0.1, to: c[8] });
+tag({ text: '¡AZULADA!', big: true, off: BIG, from: azulT - 0.1, to: c[9] });
 tag({ text: 'Se tira', at: () => shrK.cephPos(V(0, 0, 0)), off: [170, 260], from: tiraT - 0.1, to: come2T - 0.2 });
 tag({ text: 'Casi TODO el camarón', big: true, off: BIG, from: todoT - 0.2, to: come2T - 0.2 });
 tag({ text: 'Se come', at: () => shrK.tailPos(V(0, 0, 0)), off: [-150, 280], from: come2T - 0.1, to: END });
 tag({ text: 'Su MOTOR para huir', big: true, off: BIG, from: motorT - 0.2, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(PULL, 'pop', 0.9); sfx(PULL + 0.05, 'thud', 0.4);
+sfx(0.05, 'pop', 0.9); sfx(0.1, 'thud', 0.4);
 sfx(cor1 - 0.1, 'riser_to', 0.9); sfx(cor1 - 0.1, 'boom', 0.45);
 sfx(impT - 0.4, 'riser', 0.5);
 sfx(cefT - 0.05, 'riser_to', 0.8); sfx(cefT - 0.05, 'boom', 0.4);
@@ -530,10 +528,10 @@ for (let i = 0; i < 3; i++) sfx(lateT + 0.15 + i * 0.67, 'tap', 0.5);
 sfx(colaT - 0.2, 'riser', 0.4); sfx(comeT - 0.1, 'clang', 0.4);
 sfx(musT - 0.1, 'boom', 0.45);
 sfx(F1, 'splash', 0.8); sfx(F1 + 0.02, 'thud', 0.6); sfx(F1 + 0.18, 'clang', 0.35);
-sfx(dosT - 0.1, 'riser_to', 0.8); sfx(F2, 'splash', 0.7);
+sfx(siT - 0.03, 'riser_to', 0.9); sfx(siT, 'boom', 0.4); sfx(dosT - 0.1, 'riser_to', 0.8); sfx(F2, 'splash', 0.7);
 sfx(rojaT - 0.2, 'tap', 0.6); sfx(cobreT - 0.05, 'clang', 0.35);
 sfx(azulT - 0.1, 'riser_to', 0.9); sfx(azulT - 0.1, 'boom', 0.45);
 sfx(JOIN + 0.1, 'pop', 0.9); sfx(motorT - 0.2, 'boom', 0.4);
 
-k.follow(t => t < c[1] ? SH0 : t < c[8] ? V(SX, 1.2, 0) : SH0);
+k.follow(t => t < c[1] ? SH0 : t < c[9] ? V(SX, 1.2, 0) : SH0);
 k.run(t => { poseKitchen(t); poseSea(t); });

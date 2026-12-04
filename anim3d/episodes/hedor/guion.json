@@ -1,0 +1,52 @@
+{
+  "canal": "historia",
+  "orden": 25,
+  "titulo": "El Gran Hedor de Londres",
+  "resumen": "cómo el olor del Támesis en el verano de mil ochocientos cincuenta y ocho obligó al Parlamento a aprobar las cloacas de Bazalgette",
+  "pregunta": "¿Vos hubieras aguantado ese olor?",
+  "publicar": {
+    "titulo": "El HEDOR de un río hizo que el Parlamento aprobara las cloacas… y salvó a toda una ciudad",
+    "resumen": "En el verano de 1858, el Támesis olía tan mal que los diputados no podían trabajar. El Parlamento aprobó en semanas las cloacas del ingeniero Joseph Bazalgette, que siguen funcionando hoy."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Great_Stink ; https://en.wikipedia.org/wiki/Joseph_Bazalgette ; https://londonmuseum.org.uk/collections/london-stories/great-stink-of-1858 ; https://www.historic-uk.com/HistoryUK/HistoryofBritain/Londons-Great-Stink/ (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dato discutido: en cuánto tiempo se aprobó la ley. Londres Museum e Historic UK dicen 18 días; Wikipedia cuenta unos 48 desde que se presentó el proyecto. El guion dice 'en semanas'.",
+    "Las cortinas con cal: Wikipedia y Historic UK las ubican en el Parlamento; el guion no dice que 'empeoró', solo que 'nada funcionó'.",
+    "El cólera: las cloacas lo frenaron aunque la teoría del olor (miasma) era falsa; Britannica dice 'casi eliminó'. El último brote en Londres fue en 1866, por agua contaminada.",
+    "Dibujo caricaturesco: el olor son líneas onduladas verdes, sin nada explícito."
+  ],
+  "frases": [
+    "El río olía tan mal, que los diputados no podían trabajar.",
+    "Probaron de todo, hasta colgar cortinas empapadas en cal. Y nada funcionó.",
+    "La ciudad usaba el río como cloaca, y todo lo que salía de las casas terminaba ahí.",
+    "Ese verano hizo muchísimo calor, el agua bajó, y los desechos quedaron al aire, bajo el sol.",
+    "Pero el Parlamento está pegado al río. Y hasta hablaron de mudarse a otra ciudad.",
+    "Pero entonces pasó algo raro. Un plan de cloacas que ya existía, se aprobó en semanas.",
+    "Un ingeniero armó una red de túneles, que llevaba todo río abajo, lejos de la ciudad.",
+    "Casi todos creían que el olor enfermaba a la gente. Y se equivocaban.",
+    "Lo que enfermaba era el agua sucia. Y esas cloacas terminaron con el cólera en la ciudad.",
+    "Un médico ya lo había dicho: el culpable era el agua. Pero casi nadie le hizo caso.",
+    "Y esa red de hace más de ciento cincuenta años, todavía se usa hoy.",
+    "El olor que echó a los diputados del río, terminó salvando a Londres."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "normal",
+    "remate"
+  ]
+}

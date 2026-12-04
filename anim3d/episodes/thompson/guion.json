@@ -21,16 +21,19 @@
     "Visual: la persona 'agente de la OSS' (sombrero) es Jim joven, con otra ropa; el mapa de Malasia es un dibujo esquemático, no exacto."
   ],
   "frases": [
-    "En mil novecientos sesenta y siete, el rey de la seda tailandesa sale a dar un paseo por la selva. Y nunca vuelve.",
-    "Se llama Jim Thompson. En la Segunda Guerra fue agente de inteligencia de Estados Unidos.",
-    "Después se queda en Bangkok y, con los tejedores de un barrio junto al canal, hace famosa en todo el mundo la seda tailandesa.",
+    "Un hombre sale solo a caminar por la selva. Y nunca vuelve.",
+    "Lo buscan cientos de soldados y policías, con perros y helicópteros. Y no encuentran nada.",
+    "Y no era cualquiera: Jim Thompson fue agente de inteligencia en la Segunda Guerra.",
+    "Después se queda en Bangkok y, con los tejedores de un barrio, hace famosa en todo el mundo la seda tailandesa.",
     "Sus telas de colores brillantes llegan hasta Broadway: visten el musical El rey y yo.",
-    "Para Semana Santa se va de vacaciones a una casa de campo en las Tierras Altas de Cameron, en Malasia.",
-    "El domingo de Pascua, después de almorzar, sale solo a caminar. Tiene sesenta y un años.",
-    "Pero no vuelve a cenar, así que sus amigos llaman a la policía.",
-    "Unos trescientos soldados y policías lo buscan con perros rastreadores, y los helicópteros sobrevuelan la selva.",
-    "Se suman rastreadores de la zona. Pero no encuentran ni un solo rastro.",
-    "¿Se perdió? ¿Lo atacó un animal? ¿Lo secuestraron por su pasado en la inteligencia? Son solo teorías.",
-    "Casi sesenta años después, nadie sabe qué le pasó a Jim Thompson."
-  ]
+    "Para Semana Santa se va a una casa de campo en las Tierras Altas de Cameron, en Malasia.",
+    "Pero lo más raro pasa el domingo de Pascua.",
+    "Después de almorzar, sale solo a caminar. Tiene sesenta y un años.",
+    "No vuelve a cenar, así que sus amigos llaman a la policía.",
+    "Se arma una búsqueda enorme, con soldados, perros, helicópteros y rastreadores de la zona.",
+    "Pero no encuentran ni un solo rastro.",
+    "¿Se perdió? ¿Lo atacó un animal? ¿Lo secuestraron? Son solo teorías.",
+    "Casi sesenta años después, sigue sin volver. Nadie sabe qué le pasó."
+  ],
+  "tonos": ["tension", "intriga", "normal", "normal", "normal", "normal", "tension", "normal", "intriga", "normal", "impacto", "intriga", "remate"]
 }

@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 25,
+  "titulo": "Tunguska, el bosque caído sin cráter",
+  "resumen": "la explosión en el aire sobre Siberia en mil novecientos ocho, que derribó millones de árboles y no dejó cráter",
+  "pregunta": "¿Qué creés que fue?",
+  "fuente": "https://en.wikipedia.org/wiki/Tunguska_event ; https://www.nasa.gov/solar-system/115-years-ago-the-tunguska-asteroid-impact-event/ ; resultados de búsqueda de NASA Earth Observatory (leídos el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Una explosión derribó un BOSQUE entero en Siberia… y no dejó ni un cráter",
+    "resumen": "El 30 de junio de 1908, algo estalló en el aire sobre Siberia y derribó millones de árboles en más de 2.000 km². Los científicos llegaron casi veinte años después y no encontraron cráter: la explicación más aceptada es una roca del espacio, pero todavía se discute."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera por dudosos: los 80 millones de árboles (cifra que Wikipedia marca como errónea, hoy se dice 'millones'), la energía exacta (de 3 a 30 megatones según el estudio) y la teoría de la nave o el antimateria (sin pruebas).",
+    "Área de más de 2.000 km² = 2.150 km² (Wikipedia, y 830 millas² de NASA). Asteroide vs cometa sigue en debate; la NASA favorece el asteroide. 'Un pastor' representa a los pastores evenkis que cuentan la bola de fuego (NASA).",
+    "Los científicos llegaron en 1927 (Kulik); hubo un intento en 1921 que no llegó al centro, por eso en la voz dice 'casi veinte años'.",
+    "Ritmo medido (4º render, tomas rehechas con primeros planos): movimiento 15,2, un cambio cada 0,8 s, 0 % quieto, 9 cortes fuertes en 54 s (6 son cambios de decorado; los otros 3 son zooms grandes).",
+    "Defectos menores: en Europa (~15-18 s) pasan transeúntes por el fondo que entran y salen por los bordes; en los zooms de 0,28 s algún cuadro intermedio muestra a un vecino a medio entrar."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Un pastor ve una bola de fuego cruzar el cielo. Y el bosque entero se viene abajo.",
+    "Pero lo más raro no es lo que cayó. Es lo que nunca apareció.",
+    "La onda tumba millones de árboles en más de dos mil kilómetros cuadrados. Y se siente a cientos de kilómetros.",
+    "Durante varias noches, a miles de kilómetros, el cielo de Europa sigue brillando sin sol.",
+    "Y nadie va a mirar qué pasó hasta casi veinte años después.",
+    "Pero ahí aparece lo más raro. Un científico llega buscando el cráter del impacto.",
+    "Y no hay cráter. Tampoco aparece ni un pedazo de lo que cayó.",
+    "Lo que sí hay es un abanico de árboles caídos. Y en el centro, otros siguen parados, pelados, sin ramas.",
+    "La explicación más aceptada: una roca del espacio estalló en el aire, a varios kilómetros del suelo.",
+    "Pero todavía se discute si era un asteroide o un cometa. Y las teorías más locas no tienen ni una prueba.",
+    "Hasta hoy, nadie cerró del todo qué fue la bola de fuego que vio ese pastor."
+  ]
+}

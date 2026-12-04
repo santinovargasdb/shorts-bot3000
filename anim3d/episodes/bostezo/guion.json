@@ -1,0 +1,34 @@
+{
+  "canal": "faceless",
+  "orden": 28,
+  "titulo": "El bostezo se contagia",
+  "resumen": "el bostezo se contagia con verlo, oírlo o leerlo, pasa entre animales, los más chicos no se contagian y nadie sabe bien por qué bostezamos",
+  "pregunta": "¿Bostezaste con este video?",
+  "fuente": "https://en.wikipedia.org/wiki/Yawn ; https://www.lunduniversity.lu.se/article/chimpanzees-and-yawn-contagion ; https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/ ; https://pubmed.ncbi.nlm.nih.gov/24146848/ ; https://karger.com/books/book/2691/chapter-split/5762974/Developmental-and-Comparative-Perspectives-of (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El BOSTEZO se contagia… y nadie sabe bien por qué",
+    "resumen": "Ver, oír o leer sobre un bostezo puede hacer bostezar; también pasa en chimpancés y, según un estudio, en perros. Los más chicos no se contagian. Por qué bostezamos no está claro: la idea del oxígeno no se sostuvo y la del cerebro enfriándose es solo una hipótesis."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Perros: Wikipedia cita 21 de 29 perros que bostezaron ante una persona desconocida; Scientific American dice que otras réplicas dieron resultados mixtos. En la voz lo dejo como 'en un estudio'.",
+    "Edad: no digo cifra; las fuentes varían (chimpancés mayores de unos 5 años; Wikipedia: poco fiable en niños menores de 6).",
+    "Enfriar el cerebro está marcado como hipótesis (Gallup 2007: con compresas frías en la frente se contagió menos). Dejé afuera la duración del bostezo y otras hipótesis por no estar cerradas."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "intriga", "impacto", "normal", "remate"],
+  "frases": [
+    "Alguien bosteza en un colectivo, y en segundos bosteza todo el pasaje.",
+    "Y lo raro: ni hace falta verlo.",
+    "Alcanza con oírlo, con pensarlo o con leer sobre bostezos.",
+    "También pasa entre animales: unos chimpancés bostezaron al ver videos de otros bostezando.",
+    "Y en un estudio, veintiuno de veintinueve perros bostezaron al ver bostezar a una persona.",
+    "Pero hay un detalle raro: los más chicos no se contagian, ni niños pequeños ni crías de chimpancé.",
+    "Y nadie sabe bien por qué bostezamos.",
+    "Se creía que era por falta de oxígeno, pero con más oxígeno en el aire, bostezaban igual.",
+    "Otra hipótesis dice que enfría el cerebro: con una compresa fría en la frente, el contagio bajó.",
+    "Así que si bostezaste mientras mirabas esto, ya viajás en ese colectivo."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "canal": "historia",
+  "orden": 30,
+  "titulo": "Apolo 13 y el adaptador de cartón",
+  "resumen": "cómo tres astronautas del apolo trece usaron el módulo lunar como bote salvavidas y arreglaron el aire con cinta, bolsas y cartón en mil novecientos setenta",
+  "pregunta": "¿Vos hubieras confiado en ese aparato?",
+  "publicar": {
+    "titulo": "Tres astronautas se quedaron sin AIRE a 330.000 km de casa… y lo arreglaron con cartón y cinta",
+    "resumen": "En abril de 1970 explotó un tanque de oxígeno del Apolo 13 camino a la Luna. Los tres astronautas usaron el módulo lunar como bote salvavidas y, con ayuda de los ingenieros de Houston, armaron con cartón, bolsas, cinta y una manguera un adaptador para limpiar el aire. Volvieron vivos."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Apollo_13 ; https://es.wikipedia.org/wiki/Apolo_13 ; https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-13-4.html (capítulo \"A Square Peg in a Round Hole\") ; https://www.nasa.gov/image-article/putting-square-peg-round-hole (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dudoso y dejado afuera: la cantidad exacta de CO2 (ppm), la hora exacta en que se armó el aparato y quién lo construyó (las fuentes dicen que Swigert y Haise o Lovell y Swigert), la lista de materiales varía entre fuentes (tapas de manuales, bolsas, cartón, cinta, manguera de un traje: se usó la de NASA SP-350).",
+    "La frase: Swigert dijo primero \"Houston, we've had a problem\" y Lovell lo repitió; la película la cambió a \"we have a problem\". Por eso la voz dice que lo real fue \"tuvimos\".",
+    "Visual: la cápsula y el módulo lunar están dibujados de forma simplificada, y los ingenieros de Houston son personajes genéricos (no son personas reales).",
+    "Medición: movimiento 14,2; cambio cada 0,9 s; 7 cortes fuertes en 56 s; quieto 0 %. Detalles menores: personajes vecinos se ocultan cuando un primer plano los cortaría contra el borde (aparecen/desaparecen en el empuje de cámara)."
+  ],
+  "frases": [
+    "Tres astronautas oyen un estruendo a trescientos treinta mil kilómetros de casa, y su nave pierde oxígeno.",
+    "Pero lo peor no es la explosión: es el aire que les queda.",
+    "Su salvación: meterse en el módulo lunar, hecho para posarse en la Luna, y usarlo de bote salvavidas.",
+    "Pero adentro hace tres grados, y los filtros del aire no alcanzan para tres.",
+    "Día y medio después, suena una alarma: demasiado dióxido de carbono.",
+    "Pero ahí aparece lo más raro: los filtros de la cápsula son cuadrados, y el agujero es redondo.",
+    "Así que en tierra, los ingenieros inventan un adaptador con lo que hay a bordo, y lo explican por radio.",
+    "Cartón, bolsas de plástico, cinta y la manguera de un traje espacial.",
+    "Es feo. Pero funciona, y el aire se limpia.",
+    "Unos días después, la cápsula cae en el Pacífico, con los tres vivos.",
+    "La frase famosa dice: Houston, tenemos un problema. La real fue: Houston, tuvimos un problema.",
+    "Una explosión, una nave sin aire. Y volvieron los tres."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ]
+}

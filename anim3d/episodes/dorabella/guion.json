@@ -1,0 +1,52 @@
+{
+  "canal": "misterios",
+  "orden": 36,
+  "titulo": "El cifrado Dorabella, la carta que nadie pudo leer",
+  "resumen": "el cifrado Dorabella, una carta de ochenta y siete símbolos que el compositor Edward Elgar mandó en mil ochocientos noventa y siete y que nadie logró descifrar",
+  "pregunta": "¿Qué creés que decía?",
+  "fuente": "https://en.wikipedia.org/wiki/Dorabella_Cipher ; https://es.wikipedia.org/wiki/Cifrado_Dorabella ; https://en.wikipedia.org/wiki/Dora_Penny ; https://ciphermysteries.com/other-ciphers/the-dorabella-cipher ; https://nautil.us/the-artist-of-the-unbreakable-code-234588 (leídas el 4-dic-2026)",
+  "rate": "+20%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un compositor le mandó una carta en CÓDIGO… y nadie la pudo leer en más de un siglo",
+    "resumen": "En 1897, el compositor Edward Elgar le envió a su amiga Dora Penny una nota de 87 símbolos con forma de semicírculos. Ella nunca la leyó, la publicó en 1937 y hasta hoy no hay una solución aceptada."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes: Wikipedia (en/es), Cipher Mysteries y Nautilus. Nota fechada el 14-jul-1897, 87 símbolos en 3 renglones, publicada en las memorias de Dora Penny en 1937, original perdido, concurso de la Elgar Society en 2007 sin ganador: todo sale de ahí.",
+    "Discutido: las soluciones propuestas (mensaje, melodía, dibujo, broma privada) son hipótesis, ninguna aceptada. Lo del código de la revista Pall Mall que Elgar resolvió viene de Wikipedia y Nautilus, con el año solo en carteles.",
+    "Dejé afuera por dudosos: la edad de Dora (las fuentes dicen 20, 22 o 23), si la nota llegó por Elgar o por su esposa, el monto exacto del premio y cualquier 'solución' reciente.",
+    "Los símbolos del cuadro son ILUSTRATIVOS: tienen la forma (semicírculos girados, 87 en 3 renglones) pero no son los del original.",
+    "Ritmo medido: movimiento 8,58 (bajo el objetivo de 10), un cambio de imagen cada 3,6 s, 0 % quieto y 4 cortes fuertes en 47 s. Se renderizó tres veces; la medición no subió más.",
+    "Defectos menores: en algunos zooms intermedios (p. ej. 25 s, 28-29 s) una cara o un descifrador roza el borde izquierdo; la revista PALL MALL queda recortada por el borde derecho a los 26 s."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Una joven abre una carta, y adentro no hay palabras: solo garabatos con forma de semicírculos.",
+    "Y más de cien años después, nadie en el mundo sabe qué dice.",
+    "La escribió un compositor famoso, que adoraba los acertijos y los códigos.",
+    "Ochenta y siete símbolos, en tres renglones, hechos solo de semicírculos girados.",
+    "Ella nunca pudo leerla. La nota quedó en un cajón unos cuarenta años, hasta que ella la publicó en un libro.",
+    "Pero ahí aparece lo más raro. Ese compositor ya había resuelto un código que decían imposible.",
+    "Así que muchos probaron con el suyo. Y cada uno encontró un mensaje distinto.",
+    "Hasta hubo un concurso con premio. Y nadie lo ganó.",
+    "Unos creen que es un mensaje. Otros, una melodía. Otros, apenas un dibujo.",
+    "Hasta podría ser una broma privada entre los dos.",
+    "Y ahí sigue esa carta: un mensaje que nadie logró abrir."
+  ]
+}

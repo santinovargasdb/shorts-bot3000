@@ -1,0 +1,45 @@
+{
+ "canal": "misterios",
+ "orden": 19,
+ "titulo": "La colonia perdida de Roanoke",
+ "resumen": "los ciento quince colonos ingleses que desaparecieron de la isla de Roanoke entre mil quinientos ochenta y siete y mil quinientos noventa, y la palabra que dejaron tallada",
+ "pregunta": "¿Qué creés que les pasó?",
+ "fuente": "https://en.wikipedia.org/wiki/Roanoke_Colony ; https://es.wikipedia.org/wiki/Colonia_de_Roanoke ; https://www.nps.gov/fora/learn/historyculture/the-lost-colony.htm ; https://www.nationalgeographic.com/history/article/newfound-survivor-camp-may-explain-lost-colony-roanoke (leídas el 2-dic-2026)",
+ "rate": "+22%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "publicar": {
+  "titulo": "115 colonos DESAPARECIERON de América… y solo dejaron una palabra tallada",
+  "resumen": "En 1587, unos 115 colonos ingleses se instalaron en la isla de Roanoke. Cuando su gobernador volvió, en 1590, la colonia estaba vacía y solo quedaba la palabra CROATOAN. Nunca se supo qué pasó."
+ },
+ "lote": "lote-3",
+ "notas": "Rehecho 2-dic (opus): arranque nuevo sin fechas/nombres en la voz, re-gancho al 40%, loop, tonos. Render 14:27: 55,3 s, movimiento 9,67, cambio cada 2,8 s, quieto 0. Quedan: carteles tallados cortados en el borde en primeros planos (~9, ~18, ~53 s); caminantes que cruzan el borde (~11 s); 0,4 s de colonia vacía (~2 s).",
+ "frases": [
+  "Más de cien personas desaparecen de una isla. Y solo dejan una palabra tallada en un poste.",
+  "No queda nadie. Ni una explicación. Solo esa palabra, como un mensaje.",
+  "Todo empieza cuando ciento quince colonos ingleses llegan a la isla con su gobernador.",
+  "Pero faltan provisiones, así que el gobernador cruza el océano. Y la guerra con España lo demora tres años.",
+  "Cuando por fin regresa, la isla está en silencio. Pero lo más raro todavía no aparece.",
+  "La empalizada sigue en pie. Las casas están desarmadas, sin señales de lucha.",
+  "Hasta que ve una palabra tallada en un poste: Croatoan. Y en un árbol, las letras Cro.",
+  "Croatoan es una isla vecina. Él cree que se mudaron allí, pero nunca los encuentra.",
+  "Una teoría dice que se mudaron con pueblos nativos. Otra, que los atacaron. Otra, que se perdieron en el mar.",
+  "Hoy, arqueólogos hallaron cerámica inglesa tierra adentro. Pero podría ser de comerciantes posteriores.",
+  "Y aquella palabra tallada sigue sin respuesta. Nadie sabe qué pasó en Roanoke."
+ ],
+ "tonos": [
+  "tension",
+  "intriga",
+  "normal",
+  "tension",
+  "intriga",
+  "normal",
+  "impacto",
+  "normal",
+  "tension",
+  "normal",
+  "remate"
+ ]
+}

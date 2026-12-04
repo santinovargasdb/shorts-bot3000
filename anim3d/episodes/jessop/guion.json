@@ -1,0 +1,51 @@
+{
+  "canal": "historia",
+  "orden": 34,
+  "titulo": "Violet Jessop, la señorita insumergible",
+  "resumen": "la camarera violet jessop sobrevivió al choque del olympic, al hundimiento del titanic y al del britannic",
+  "pregunta": "¿Vos te hubieras vuelto a subir?",
+  "publicar": {
+    "titulo": "Sobrevivió a TRES desastres en barco… y siguió trabajando en el mar",
+    "resumen": "Violet Jessop trabajaba en el Olympic cuando chocó con un buque de guerra (1911), en el Titanic cuando se hundió (1912) y en el Britannic cuando se hundió (1916). Sobrevivió a los tres y después siguió navegando."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Violet_Jessop ; https://es.wikipedia.org/wiki/Violet_Jessop ; https://www.mentalfloss.com/article/61663/unsinkable-violet-jessop (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dejado afuera por dudoso: el nombre del oficial que le dio el bebé (Moody, solo en una fuente), la edad al morir (Mental Floss dice 84; por las fechas, 2-oct-1887 a 5-may-1971, son 83) y quién la sacó del agua en el Britannic.",
+    "El bebé, el bote 16 y la mujer que se lo saca vienen de sus memorias (voz: 'según contó ella'). El golpe con la quilla lo cuentan Mental Floss y otras fuentes, no Wikipedia; el choque del Olympic con el Hawke (1911) no deja muertos.",
+    "Medición: movimiento 15,0; cambio cada 1,6 s; 13 cortes fuertes en 57,6 s (arriba de 8/min por los zooms de un tirón). Defectos: pasajeros que cruzan cortados contra el borde en seg 20-22; el choque del Olympic se ve desde una cubierta ilustrativa; el bote de noche (seg 30-34) queda oscuro."
+  ],
+  "frases": [
+    "Una camarera flota tranquila mientras un barco se hunde detrás. Y es la tercera vez que le pasa.",
+    "Pero lo más raro no es que sobreviva. Es lo que hace después.",
+    "Primero, el barco donde trabaja choca contra un buque de guerra. Y no muere nadie.",
+    "Un año después, empieza en otro barco gigante, que todos creían insumergible. Y a los cuatro días, se hunde.",
+    "Ella guía a los pasajeros hasta la cubierta, y la mandan a un bote salvavidas.",
+    "Pero ahí pasa algo raro: antes de bajar, un oficial le pone un bebé en los brazos, según contó ella.",
+    "Cuando llega el rescate, una mujer se lo saca, sin darle las gracias.",
+    "Cuatro años después, vuelve a embarcarse, ahora en un barco hospital.",
+    "Pero una mina estalla debajo, y el barco empieza a hundirse.",
+    "Su bote se acerca a las hélices, así que salta. Y se golpea la cabeza con la quilla.",
+    "Pero sobrevive, y sigue trabajando en barcos hasta mil novecientos cincuenta.",
+    "Murió a los ochenta y tres años, en tierra firme. Los barcos se hundieron. Ella, no."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "remate"
+  ]
+}

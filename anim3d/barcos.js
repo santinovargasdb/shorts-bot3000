@@ -9,13 +9,15 @@ import { tex, surface, picture, windowPic, lamp, hills } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('barcos');
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, at, END, sfx, tag, BIG } = k;
+const c = [k.c[0], ...k.c.slice(2)];                // la frase 1 (el agujero) es del arranque: el resto conserva sus índices de siempre
 const LX = 40, AX = 80, CX = 120;
 const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide });
 const v3 = () => new THREE.Vector3();
 const STEEL = 0x9aa3ae;
 
 // ---------- tiempos ----------
+const agujeroT = at('aplastado', k.c[1]), hundeAT = at('hunde', agujeroT), clavoAT = at('clavo', agujeroT);   // agujeroT = "Aplastado"
 const hundeT = at('hunde'), portaT = at('portaaviones'), cienT = at('cien'), tambienT = at('tambien'), flotaT = at('flota');
 const secretoT = c[1], formaT = at('forma', c[1]);
 const ochoT = at('ocho', c[2]), asiT = at('asi', c[2]), bolaT = at('bola', c[2]), hunde2T = at('hunde', c[2]);
@@ -24,6 +26,7 @@ const empuja2T = at('empuja', c[4]), arribaT = at('arriba', c[4]), fuerzaT = at(
 const arquiT = at('arquimedes', c[5]), leyendaT = at('leyenda', c[5]), subirT = at('subir', c[5]), gritoT = at('grito', c[5]), eurekaT = at('eureka', c[5]);
 const cascaraT = at('cascara', c[6]), aireT = at('aire', c[6]), bajaT = at('baja', c[6]), correT = at('corre', c[6]), mismoT = at('mismo', c[6]);
 const entraT = at('entra', c[7]), cascoT = at('casco', c[7]), pesaT = at('pesa', c[7]), hunde3T = at('hunde', c[7]);
+const vozImpT = at('un', c[6]);
 const clavoT = at('clavo', c[8]), macizoT = at('macizo', c[8]), barcoT = at('barco', c[8]), hueco = at('hueco', c[8]);
 
 // ---------- piezas ----------
@@ -196,9 +199,13 @@ const tug = new THREE.Group(); tug.position.set(12.2, 0, -2.6); scene.add(tug);
 const smoke = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 8), new THREE.MeshLambertMaterial({ color: 0xe4e4ea, transparent: true })); scene.add(m); return m; });
 const nail1 = new THREE.Group(), nail2 = new THREE.Group();
 for (const n of [nail1, nail2]) { scene.add(n); rod(n, V(0, -0.16, 0), V(0, 0.14, 0), 0.022, 0xb3bac3, 0.014); const hd = rod(n, V(0, 0.14, 0), V(0, 0.17, 0), 0.06, 0x9aa3ae, 0.012);
-  const tip = outlined(new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.07, 10), flat(0xb3bac3)), 0.012); tip.rotation.z = PI; tip.position.y = -0.195; n.add(tip); n.scale.setScalar(1.35); }
+  const tip = outlined(new THREE.Mesh(new THREE.ConeGeometry(0.022, 0.07, 10), flat(0xb3bac3)), 0.012); tip.rotation.z = PI; tip.position.y = -0.195; n.add(tip); n.scale.setScalar(1.8); }
 const nailBub = bubbles(8), nailBub2 = bubbles(8);
 const splN1 = splashF(), splN2 = splashF();
+const BALL_R = 0.3, ballC = ell(scene, STEEL, BALL_R, BALL_R, BALL_R, 0, 0, 0, 0.03); ballC.visible = false;                // el portaaviones aplastado en una bola de acero
+disc(ballC, 0.3, 0xffffff, -0.4, 0.45, 1.0).material = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
+const ballCub = bubbles(8), splBallC = splashF();
+
 const carrierSparks = [0, 1, 2, 3, 4].map(() => k.glyph('✦', '#fff1a8', 0.5));
 
 // =====================================================================================
@@ -395,9 +402,9 @@ const xNail = k.glyph('X', '#e0302a', 0.4);
 // posar todo en el instante t
 // =====================================================================================
 const T = { a: v3(), b: v3(), c: v3(), hK: v3(), hS: v3(), hA: v3(), n1: v3(), n2: v3(), ball: v3(), bowl: v3(), model: v3(), ghost: v3() };
-const NAIL_HOLD = 0.92, NAIL_IN = 1.25, NAIL_BOT = 2.45;
+const NAIL_HOLD = -0.6, NAIL_IN = 0.55, NAIL_BOT = 1.75;      // el clavo ya va cayendo en el cuadro 0
 const N2_HOLD = c[8] + 0.25, N2_IN = c[8] + 0.6, N2_BOT = macizoT + 0.15;
-const ENTRY1 = V(0.2, 0, 1.45), ENTRY2 = V(0.45, 0, 1.6);
+const ENTRY1 = V(0.2, 0, 1.7), ENTRY2 = V(0.45, 0, 1.6);
 function poseNail(n, t, tHold, tIn, tBot, entry, rest, bub, spl, from) {
   if (t < tHold) { kid.hand(1, n.position); n.rotation.set(0, 0, 0.5 + 0.2 * Math.sin(t * 3)); n.visible = t > from; return; }
   n.visible = true;
@@ -409,7 +416,7 @@ function poseNail(n, t, tHold, tIn, tBot, entry, rest, bub, spl, from) {
   spl(t, tIn, entry.x, 0, entry.z, 1);
   bub.forEach((m, i) => { const uu = ((t - tIn) * 1.2 + i / bub.length) % 1; m.visible = t > tIn && t < tBot + 1.2; if (!m.visible) return; m.position.set(n.position.x + 0.08 * Math.sin(i * 2 + t * 4), Math.min(n.position.y + 0.2 + 2.2 * uu, -0.03), n.position.z); });
 }
-const N1REST = V(0.25, SEA_BOT + 0.05, 1.15), N2REST = V(0.6, SEA_BOT + 0.05, 1.3);
+const N1REST = V(0.25, SEA_BOT + 0.05, 2.0), N2REST = V(0.6, SEA_BOT + 0.05, 1.3);
 function posePort(t) {
   const on = t < c[2] + 0.1 || t >= c[8] - 0.1;
   kid.root.visible = on; nail1.visible = nail2.visible = on && false; carrier.g.visible = tug.visible = on; smoke.forEach(m => { m.visible = on; });
@@ -440,7 +447,20 @@ function posePort(t) {
   nail1.visible = true; poseNail(nail1, t, NAIL_HOLD, NAIL_IN, NAIL_BOT, ENTRY1, N1REST, nailBub, splN1, -1);
   if (end) { nail2.visible = true; poseNail(nail2, t, N2_HOLD, N2_IN, N2_BOT, ENTRY2, N2REST, nailBub2, splN2, -1); } else nail2.visible = false;
   // portaaviones
-  const cy = 0.02 * Math.sin(t * 0.9); carrier.g.position.set(CARRIER.x, cy, CARRIER.z); carrier.g.rotation.z = 0.006 * Math.sin(t * 0.7); carrier.radar.rotation.y = t * 2.2; carrier.flagG.rotation.y = 0.25 * Math.sin(t * 3);
+  const SQ0 = agujeroT, FLY0 = agujeroT + 0.95, WIN = hundeAT - 0.3, WBOT = WIN + 0.95, BACK0 = c[1] - 0.15;
+  const sq = lin(t, SQ0, FLY0 - 0.05), restore = back(lin(t, BACK0, BACK0 + 0.55));
+  const cf = t < FLY0 ? 1 - 0.985 * sq * sq * (3 - 2 * sq) : t < BACK0 ? 0.015 : 0.015 + 0.985 * restore;      // el gigante se aplasta hasta casi nada y vuelve
+  carrier.g.position.set(CARRIER.x, 0.02 * Math.sin(t * 0.9) + (1 - cf) * 0.7, CARRIER.z); carrier.g.rotation.z = 0.006 * Math.sin(t * 0.7); carrier.g.scale.set(CS * Math.max(cf, 0.001) * (1 + 0.35 * sq * (1 - sq) * 4), CS * Math.max(cf, 0.001) * (1 - 0.3 * sq * (1 - sq) * 4), CS * Math.max(cf, 0.001));
+  const BREST = V(0.95, SEA_BOT + BALL_R, 2.0), BIN = V(0.95, 0, 1.9), BSRC = V(CARRIER.x - 0.3, 0.9, CARRIER.z + 0.6);
+  ballC.visible = t > SQ0 + 0.35 && t < c[1] + 2;
+  if (ballC.visible) {
+    if (t < FLY0) { const u = lin(t, SQ0 + 0.35, FLY0); ballC.position.set(BSRC.x, BSRC.y + 0.2, BSRC.z); ballC.scale.setScalar(BALL_R * back(u)); }
+    else if (t < WIN) { const u = lin(t, FLY0, WIN); ballC.scale.setScalar(BALL_R); ballC.position.lerpVectors(BSRC, BIN, u); ballC.position.y += 2.3 * 4 * u * (1 - u); ballC.rotation.z = u * 6; }
+    else { const u = lin(t, WIN, WBOT), e = u * u * (3 - 2 * u); ballC.scale.setScalar(BALL_R); ballC.position.set(BIN.x, lerp(BIN.y, BREST.y, e), lerp(BIN.z, BREST.z, e)); }
+  }
+  splBallC(t, WIN, BIN.x, 0, BIN.z, 1.4);
+  ballCub.forEach((m, i) => { const uu = ((t - WIN) * 1.3 + i / 8) % 1; m.visible = t > WIN && t < WBOT + 1.0; if (!m.visible) return; m.position.set(ballC.position.x + 0.2 * Math.sin(i * 2 + t * 4), Math.min(ballC.position.y + 0.6 + 1.6 * uu, -0.03), ballC.position.z); });
+  carrier.radar.rotation.y = t * 2.2; carrier.flagG.rotation.y = 0.25 * Math.sin(t * 3);
   tug.position.y = 0.04 * Math.sin(t * 1.6); tug.rotation.z = 0.04 * Math.sin(t * 1.3); tug.position.x = 12.2 - 0.15 * t;
   smoke.forEach((m, i) => { const u = (t * 0.45 + i / smoke.length) % 1; m.position.set(tug.position.x - 0.2 - 0.9 * u, 1.35 + 1.6 * u, -2.6); m.scale.setScalar(0.5 + 1.6 * u); m.material.opacity = 0.85 * (1 - u); });
   sail.position.set(-3 + 0.12 * t, 0.02 * Math.sin(t * 1.4), -12.5); sail.rotation.z = 0.04 * Math.sin(t * 1.2);
@@ -449,7 +469,7 @@ function posePort(t) {
   k.glyphAt(qKid, T.hK, 0.1, 0.5, popIn(t, secretoT + 0.1, formaT - 0.05), 0.15 * Math.sin(t * 6));
   k.glyphAt(bangKid, T.hK, 0.25, 0.45, popIn(t, cienT - 0.05, flotaT) + popIn(t, formaT, c[2] + 0.2), 0.1 * Math.sin(t * 7));
   k.glyphAt(okKid, T.hK, 0.2, 0.5, end ? popIn(t, hueco - 0.1, END + 2) : 0, 0.1 * Math.sin(t * 6));
-  k.glyphAt(xNail, T.n1.set(end ? N2REST.x : N1REST.x, SEA_BOT + 0.4, 1.3), 0.0, 0.0, end ? popIn(t, N2_BOT, barcoT) : popIn(t, NAIL_BOT - 0.05, portaT + 0.2), 0.1 * Math.sin(t * 8));
+  k.glyphAt(xNail, T.n1.set(end ? N2REST.x : N1REST.x, SEA_BOT + 0.4, end ? 1.3 : 2.1), 0.0, 0.0, end ? popIn(t, N2_BOT, barcoT) : popIn(t, hundeAT + 0.6, c[1] + 0.2), 0.1 * Math.sin(t * 8));
 }
 
 function poseLab(t) {
@@ -617,28 +637,33 @@ function poseSection(t) {
 // ---------- cámara ----------
 const KX = -1.15;
 k.shots([
-  { t: 0, pos: [-0.8, 1.7, 5.6], look: [-0.8, 1.2, 1.0] },
-  { t: NAIL_HOLD + 0.05, pos: [-0.35, 0.9, 6.4], look: [-0.15, 0.2, 1.2], glide: true },
-  { t: NAIL_IN + 0.25, pos: [0.25, -0.6, 6.6], look: [0.25, -1.25, 1.2], glide: true },
-  { t: portaT - 0.05, pos: [0.25, -0.5, 6.4], look: [0.25, -1.35, 1.2], glide: true },
-  { t: portaT + 0.1, pos: [4.2, 2.4, 27], look: [4.2, 1.0, -6] },
-  { t: cienT + 0.2, pos: [5.0, 2.6, 13.5], look: [5.0, 1.6, -6] },
-  { t: tambienT, pos: [2.2, 0.6, 14.5], look: [2.2, -0.4, -2.5] },
-  { t: flotaT - 0.05, pos: [3.4, 0.6, 6.0], look: [3.4, 0.15, -6] },
+  { t: 0, pos: [0.0, 1.1, 6.6], look: [0.8, 0.9, -6] },                                      // el clavo cayendo con el gigante atrás
+  { t: NAIL_IN + 0.05, pos: [0.9, -0.6, 6.6], look: [0.7, -1.25, 1.2] },                      // bajo el agua, primer plano
+  { t: NAIL_IN + 0.75, pos: [0.9, -1.5, 6.2], look: [0.5, -2.15, 1.5], glide: true },         // lo sigue hasta el fondo
+  { t: portaT - 0.1, pos: [4.3, 0.3, 3.6], look: [6.0, 2.0, -6] },                            // contrapicado: el casco enorme
+  { t: cienT + 0.1, pos: [4.8, 2.2, 10.5], look: [4.8, 1.6, -6] },                            // general
+  { t: tambienT - 0.1, pos: [1.0, 3.4, 0.5], look: [1.8, 1.6, -6.2] },                        // detalle: la cubierta, aviones de acero
+  { t: flotaT - 0.1, pos: [3.4, 0.6, 6.0], look: [3.4, 0.15, -6] },                           // a ras del agua: flota
+  { t: agujeroT - 0.1, pos: [6.6, 1.0, 7.5], look: [5.2, 0.9, -6] },                           // el gigante empieza a aplastarse
+  { t: agujeroT + 0.85, pos: [1.8, 1.4, 7.4], look: [1.4, 0.8, 0.5] },                         // la bola vuela y cae junto al clavo
+  { t: hundeAT + 0.1, pos: [1.0, -0.9, 6.4], look: [0.8, -1.5, 1.9] },                        // bajo el agua: se hunde la bola
+  { t: clavoAT - 0.25, pos: [0.6, -1.9, 6.8], look: [0.6, -2.2, 2.0] },                     // el clavo del fondo, con la X
   { t: secretoT, pos: [-1.05, 1.62, 3.9], look: [-1.05, 1.42, 1.0] },
   { t: formaT - 0.3, pos: [-0.75, 1.5, 6.2], look: [-0.75, 1.15, 1.0] },
-  { t: c[2], pos: [BX + 0.5, 1.4, 5.0], look: [BX + 0.5, 1.25, 0], cut: true },
+  { t: c[2], pos: [BX + 0.9, 1.4, 5.0], look: [BX + 0.9, 1.25, 0], cut: true },
   { t: ochoT + 0.1, pos: [BX + 1.15, 1.4, 3.9], look: [BX + 1.15, 1.35, 0] },
   { t: asiT - 0.2, pos: [BX + 1.2, 1.5, 5.4], look: [BX + 1.2, 1.2, 0] },
-  { t: bolaT, pos: [TX - 0.5, 1.35, 5.0], look: [TX - 0.5, 1.1, 0], glide: true },
+  { t: bolaT, pos: [PRX + 1.1, 1.35, 5.2], look: [PRX + 1.1, 1.1, 0], glide: true },
   { t: hunde2T - 0.15, pos: [TX - 0.4, 0.95, 2.6], look: [TX - 0.4, 0.95, 0] },
   { t: c[3] + 0.05, pos: [PRX + 0.5, 1.25, 3.8], look: [PRX + 0.5, 1.1, 0] },
   { t: boteT - 0.25, pos: [PRX + 0.5, 1.05, 3.4], look: [PRX + 0.5, 0.95, 0] },
   { t: boteT + 0.15, pos: [TX - 0.6, 1.4, 4.6], look: [TX - 0.6, 1.15, 0] },
   { t: empujaT - 0.15, pos: [TX + 0.25, 1.2, 2.7], look: [TX + 0.25, 1.1, 0] },
+  { t: c[4] + 0.05, pos: [TX + 0.2, 1.3, 3.8], look: [TX + 0.2, 1.1, 0] },
+  { t: c[4] + 1.5, pos: [JX - 0.6, 1.25, 3.9], look: [JX - 0.6, 1.0, 0] },
   { t: empuja2T, pos: [TX + 0.2, 0.95, 2.4], look: [TX + 0.2, 1.05, 0] },
   { t: arribaT, pos: [TX + 0.2, 0.75, 2.9], look: [TX + 0.2, 1.15, 0], glide: true },
-  { t: fuerzaT - 0.05, pos: [JX - 0.6, 1.35, 3.6], look: [JX - 0.6, 1.0, 0] },
+  { t: fuerzaT - 0.05, pos: [JX - 0.2, 1.35, 3.8], look: [JX - 0.2, 1.0, 0] },
   { t: corrioT - 0.3, pos: [TX + 0.9, 1.35, 4.9], look: [TX + 0.9, 1.1, 0] },
   { t: c[5], pos: [AX, 1.55, 7.2], look: [AX, 1.2, 0], cut: true },
   { t: leyendaT - 0.3, pos: [AX - 0.15, 1.2, 4.0], look: [AX - 0.15, 1.05, 0] },
@@ -655,7 +680,7 @@ k.shots([
   { t: cascoT - 0.2, pos: [TX + 0.25, 1.15, 2.4], look: [TX + 0.25, 1.1, 0] },
   { t: pesaT - 0.1, pos: [TX - 0.3, 1.3, 4.3], look: [TX - 0.3, 1.1, 0] },
   { t: hunde3T - 0.15, pos: [TX + 0.1, 0.95, 2.7], look: [TX + 0.1, 0.95, 0] },
-  { t: c[8], pos: [-0.35, 1.0, 7.0], look: [-0.25, 0.4, 1.0], cut: true },
+  { t: c[8], pos: [-0.5, 1.0, 7.0], look: [-0.45, 0.5, 1.0], cut: true },
   { t: N2_IN + 0.1, pos: [0.45, -0.7, 6.6], look: [0.5, -1.35, 1.2], glide: true },
   { t: macizoT + 0.2, pos: [0.5, -0.8, 6.0], look: [0.5, -1.45, 1.2], glide: true },
   { t: barcoT - 0.1, pos: [3.6, 1.8, 19], look: [3.6, 0.8, -5] },
@@ -663,16 +688,17 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'Clavo de acero', at: () => nail1.position, off: [150, -170], from: 0.15, to: NAIL_HOLD + 0.2 });
-tag({ text: '¡Se hunde!', big: true, off: BIG, from: hundeT + 0.1, to: portaT });
+tag({ text: '¡SE HUNDE!', big: true, off: BIG, from: -0.4, to: NAIL_IN + 0.25 });                    // ya legible en el cuadro 0
 tag({ text: '100.000 TONELADAS', big: true, off: BIG, from: cienT, to: tambienT - 0.05 });
 tag({ text: 'También de acero', at: () => T.c.set(CARRIER.x - 2.5, 0.7, CARRIER.z + 1.0), off: [-60, -330], from: tambienT, to: flotaT });
-tag({ text: '¡FLOTA!', big: true, off: BIG, from: flotaT, to: c[1] });
-tag({ text: '¿Por qué?', big: true, off: BIG, from: secretoT + 0.1, to: formaT - 0.1 });
-tag({ text: 'LA FORMA', big: true, off: BIG, from: formaT, to: c[2] });
+tag({ text: '¡FLOTA!', big: true, off: BIG, from: flotaT - 0.05, to: agujeroT - 0.2 });
+tag({ text: '¡APLASTADO!', big: true, off: BIG, from: agujeroT - 0.05, to: hundeAT - 0.1 });
+tag({ text: '¡SE HUNDE!', big: true, off: BIG, from: hundeAT, to: c[1] });
+tag({ text: '¿Por qué?', big: true, off: [540, 230], from: secretoT + 0.1, to: formaT - 0.1 });
+tag({ text: 'LA FORMA', big: true, off: [540, 230], from: formaT, to: c[2] });
 tag({ text: 'Acero', at: () => steelCube.position, off: [-110, -170], from: c[2] + 0.2, to: asiT - 0.2 });
 tag({ text: 'Agua', at: () => pans[1].position, off: [130, -290], from: ochoT - 0.5, to: asiT - 0.2 });
-tag({ text: '8 VECES MÁS PESADO', big: true, off: BIG, from: ochoT + 0.4, to: bolaT - 0.2 });
+tag({ text: '8 VECES MÁS PESADO', big: true, off: [540, 560], from: ochoT + 0.4, to: bolaT - 0.2 });
 tag({ text: 'Bola maciza', at: () => ballT.position, off: [-150, -200], from: bolaT - 0.1, to: hunde2T });
 tag({ text: '¡AL FONDO!', big: true, off: BIG, from: hunde2T, to: c[3] });
 tag({ text: 'Bola igual', at: () => ballP.position, off: [-130, -230], from: c[3] + 0.1, to: aplastaT + 0.3 });
@@ -686,7 +712,7 @@ tag({ text: 'Según la leyenda…', off: [540, 330], from: leyendaT - 0.2, to: g
 tag({ text: 'El agua sube', at: () => tubWater.position, off: [200, 150], from: subirT, to: gritoT });
 tag({ text: '¡EUREKA!', big: true, off: BIG, from: eurekaT - 0.05, to: c[6] });
 tag({ text: 'Casco de acero', at: () => T.a.set(CX - 1.2, ship.position.y + 0.2, 0.1), off: [90, -380], from: c[6] + 0.25, to: aireT - 0.1 });
-tag({ text: 'LLENA DE AIRE', big: true, off: BIG, from: aireT - 0.1, to: bajaT + 0.3 });
+tag({ text: 'LLENA DE AIRE', big: true, off: [540, 230], from: aireT - 0.1, to: bajaT + 0.3 });
 tag({ text: 'Agua que corre', at: () => ghost.position, off: [-90, 260], from: correT, to: mismoT - 0.3 });
 tag({ text: 'MISMO PESO', big: true, off: BIG, from: mismoT - 0.1, to: c[7] });
 tag({ text: 'Maqueta', at: () => model.g.position, off: [-140, -230], from: c[7] + 0.15, to: cascoT });
@@ -696,7 +722,7 @@ tag({ text: 'MACIZO = SE HUNDE', big: true, off: BIG, from: macizoT - 0.3, to: b
 tag({ text: 'HUECO = FLOTA', big: true, off: BIG, from: barcoT, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(NAIL_IN, 'splash', 0.6); sfx(NAIL_BOT - 0.05, 'thud', 0.4);
+sfx(NAIL_IN, 'splash', 0.6); sfx(vozImpT, 'riser_to', 0.9); sfx(vozImpT, 'boom', 0.4); sfx(hundeAT + 0.3, 'thud', 0.5); sfx(NAIL_BOT - 0.05, 'thud', 0.4);
 sfx(cienT - 0.05, 'riser_to', 1); sfx(cienT - 0.05, 'boom', 0.5);
 sfx(formaT, 'tap', 0.7);
 sfx(bolaT + 0.37, 'splash', 0.45); sfx(hunde2T, 'thud', 0.7);

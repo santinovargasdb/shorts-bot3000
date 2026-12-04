@@ -15,16 +15,26 @@ const v3 = () => new THREE.Vector3();
 const easeIn = u => clamp01(u) ** 2;
 
 // ---------- tiempos ----------
-const T1 = c[1], TL = 24.5, LAND0 = 2.95;        // fin del primer tramo, aterrizaje del estudio, aterrizaje del living
-const espT = at('espaldas'), pieT = at('pie'), suerteT = at('suerte');
-const oidoT = at('oido', c[1]), suelT = at('suelo', c[1]);
-const cabT = at('cabeza', c[2]), encT = at('encogidas', c[2]);
-const estT = at('estira', c[3]), atrasT = at('atras', c[3]);
-const colT = at('columna', c[4]), flexT = at('flexible', c[4]), clavT = at('clavicula', c[4]);
-const arqT = at('arquea', c[5]), amoT = at('amortiguan', c[5]), resT = at('resortes', c[5]);
-const gatT = at('gatitos', c[6]), tresT = at('tres', c[6]), sieteT = at('siete', c[6]);
-const lastT = at('lastimarse', c[7]), probT = at('probarlo', c[7]);
-const giroT = at('giro', c[8]), mitT = at('mitades', c[8]);
+// El arranque se reescribió (3 frases nuevas, 2-dic) y la animación del resto sigue en "tiempo viejo": todo lo que está
+// abajo (poses, objetos) usa el reloj viejo `t`; W() pasa de viejo a real y Iw() de real a viejo (tramos lineales entre frases).
+const AO = [1.3, 1.6, 2.95, 4.552, 7.64, 12.144, 16.336, 20.888, 25.824, 29.872, 33.536, 36.744];
+const AN = [0, 0.45, 2.8, 3.2, 9.74, 14.94, 19.13, 24.55, 29.48, 33.53, 37.58, 41.424];
+const pw = (X, Y, x) => { if (x <= X[0]) return Y[0] + (x - X[0]); const n = X.length; if (x >= X[n - 1]) return Y[n - 1] + (x - X[n - 1]);
+  let i = 0; while (X[i + 1] < x) i++; return Y[i] + (Y[i + 1] - Y[i]) * (x - X[i]) / (X[i + 1] - X[i]); };
+const W = x => pw(AO, AN, x), Iw = x => pw(AN, AO, x);
+const oc = [0, 4.552, 7.64, 12.144, 16.336, 20.888, 25.824, 29.872, 33.536];   // inicio de cada frase en tiempo viejo
+const ato = (w, from) => Iw(at(w, W(from)));                                  // palabra -> tiempo viejo
+const ENDo = 36.744;
+const T1 = oc[1], TL = 24.5, LAND0 = 2.95;       // fin del primer tramo, aterrizaje del estudio, aterrizaje del living
+const espT = at('espaldas'), pieT = at('pie');   // reales
+const oidoT = Iw(at('escondido')), suelT = Iw(at('suelo', 5.86));
+const cabT = ato('cabeza', oc[2]), encT = ato('encogidas', oc[2]);
+const estT = ato('estira', oc[3]), atrasT = ato('atras', oc[3]);
+const colT = ato('columna', oc[4]), flexT = ato('flexible', oc[4]), clavT = ato('clavicula', oc[4]);
+const arqT = ato('arquea', oc[5]), amoT = ato('amortiguan', oc[5]), resT = ato('resortes', oc[5]);
+const gatT = ato('gatitos', oc[6]), tresT = ato('tres', oc[6]), sieteT = ato('siete', oc[6]);
+const lastT = ato('lastimarse', oc[7]), probT = ato('probarlo', oc[7]);
+const giroT = ato('giro', oc[8]), mitT = ato('mitades', oc[8]);
 
 // ---------- piezas ----------
 function ell(parent, color, a, b, cc, x, y, z, w = 0.016) {
@@ -215,6 +225,7 @@ gradPlane(30, 16, SX, 3.5, -5, [[0, '#2a4f8f'], [0.55, '#4f86c6'], [1, '#9cc9ee'
 surface(scene, tex.tiles({ base: '#e9f0f8', line: '#b9cbe0', n: 4 }, 16, 10), 34, 24, SX, 0.001, 0, true);
 const spot = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), new THREE.MeshBasicMaterial({ map: canvasTex(256, 256, (g, W, H) => { const gr = g.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, W / 2); gr.addColorStop(0, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }), transparent: true, depthWrite: false }));
 spot.position.set(SX, 3, -3.5); scene.add(spot);
+surface(scene, tex.stripes({ a: '#3d70b5', b: '#4d84c8', dot: '#7aa9de', n: 14 }, 6, 1), 30, 14, SX, 4, -4.5);   // fondo con textura: da paralaje cuando la cámara se corre de costado
 rod(scene, V(SX - 1.55, 0, -0.6), V(SX - 1.55, 5.2, -0.6), 0.03, 0xdfe7f0, 0.014);
 for (let i = 0; i <= 10; i++) k.plane(scene, INK, i % 2 ? 0.16 : 0.3, 0.025, SX - 1.55 + (i % 2 ? 0.1 : 0.17), i * 0.5, -0.57);
 const cushionS = pillow(SX, 0);
@@ -292,7 +303,7 @@ function poseCat(t) {
       arch: 0.9 * prog(t, 2.6, 2.9) * (1 - prog(t, 3.0, 3.5)), squash: settle(t, LAND0, 0.28), flail: spl > 0.05 ? 0.8 : 0,
       wiggle: 0.14 * Math.sin(t * 26) * win(t, 0.7, 1.25, 0.15), tailAmp: t > 1.5 && t < LAND0 ? 0.7 : 0.35,
       mood: moodOf(t, [[0, 'neutral'], [1.0, 'surprised'], [1.5, 'worried'], [2.1, 'neutral'], [2.95, 'surprised'], [3.5, 'happy']]), eyeY: t < 1.45 ? -1 : 0 };
-  } else if (t < c[6]) {                                           // 2) repetición en cámara lenta (estudio)
+  } else if (t < oc[6]) {                                           // 2) repetición en cámara lenta (estudio)
     const spl = Math.max(prog(t, 7.9, 8.3) * (1 - prog(t, 13.6, 14.0)));
     const landSq = settle(t, TL, 0.28);
     p = { x: SX + 0.05 * Math.sin(t * 0.6), y: yStage(t) + (t < 20.9 ? 0.04 * Math.sin(t * 1.4) : 0), z: 0.1, yaw: -0.55 + 0.12 * Math.sin(t * 0.45),
@@ -307,12 +318,12 @@ function poseCat(t) {
     p = { x: 0.5, y: yCush + hop(t, 34.4, 0.16, 0.4) + hop(t, giroT, 0.16, 0.4), z: 0.05, yaw: -1.0 + 0.1 * Math.sin(t * 0.8), sc: back(lin(t, 29.87, 30.25)),
       squash: t < 33.54 ? 0.94 + 0.03 * Math.sin(t * 9) * win(t, 29.9, 30.8, 0.2) + 0.02 * Math.sin(t * 2) : settle(t, 33.54, 0.1) * 1.0, mood, wiggle: 0.12 * Math.sin(t * 30) * win(t, 30.0, 30.6, 0.15),
       splayF: 0.15, splayR: 0.15, tail: t < 33.54 ? 0.04 : 0.16, tailAmp: t < 33.54 ? 0.1 : 0.5, bandage: t > 30.5, nod: t < 33.54 ? 0.25 : 0,
-      arrowF: popIn(t, giroT - 0.4, END + 2), arrowR: popIn(t, giroT - 0.4, END + 2), spinF: t * 2.2, spinR: -t * 2.2, kk: 0.3 };
+      arrowF: popIn(t, giroT - 0.4, ENDo + 2), arrowR: popIn(t, giroT - 0.4, ENDo + 2), spinF: t * 2.2, spinR: -t * 2.2, kk: 0.3 };
     if (t < 29.87) p.sc = 0;
   }
   cat.pose({ t, kk: 0.3, ...p });
   cat.headPos(T.head); cat.ear(T.ear); cat.chestPos(T.chest); cat.pawPos(T.paw);
-  const st = t >= T1 && t < c[6];
+  const st = t >= T1 && t < oc[6];
   // flechas de giro en el estudio
   if (st) {
     const aF = win(t, 7.9, 10.6, 0.3), aR = win(t, 13.9, 16.4, 0.3);
@@ -323,7 +334,7 @@ function poseCat(t) {
 
 // ---------- gatitos ----------
 function poseKittens(t) {
-  const on = t >= c[6] - 0.1 && t < 29.9;
+  const on = t >= oc[6] - 0.1 && t < 29.9;
   kitA.root.visible = kitB.root.visible = on;
   const pop = back(lin(t, 25.85, 26.15)) * (1 - prog(t, 29.5, 29.85));
   if (!on) { kitA.pose({ vis: false }); kitB.pose({ vis: false }); return; }
@@ -350,9 +361,9 @@ function poseKittens(t) {
 }
 
 // ---------- update por cuadro ----------
-const kLiving = t => t < T1 || t >= c[6];
-const update = t => {
-  const stage = t >= T1 && t < c[6];
+const kLiving = t => t < T1 || t >= oc[6];
+const update0 = t => {
+  const stage = t >= T1 && t < oc[6];
   poseCat(t); poseKittens(t);
   // --- living: bola, plantas, sol, almohadón, banquitos ---
   const live = kLiving(t);
@@ -361,14 +372,14 @@ const update = t => {
     if (t < 1.15) ball.position.set(-0.62 + 0.17 * roll, BCTOP + 0.1 + 0.0, -1.45);
     else if (t < 1.7) { const u = (t - 1.15) / 0.55; ball.position.set(-0.45 + 0.2 * u, BCTOP + 0.1 - (BCTOP + 0.1 - 0.1) * u * u, -1.45 + 0.35 * u); }
     else { const u = prog(t, 1.7, 4.2); ball.position.set(-0.25 + 1.9 * u, 0.1 + Math.max(0, 0.12 * Math.sin(Math.min((t - 1.7) * 6, 9))) * Math.exp(-(t - 1.7)), -1.1 + 1.55 * u); }
-    if (t >= c[6]) ball.position.set(1.45, 0.1, 0.95);
+    if (t >= oc[6]) ball.position.set(1.45, 0.1, 0.95);
     ball.rotation.z = -t * 5; ball.visible = live;
   }
   leaves.forEach((g, i) => { g.rotation.x = 0.1 * Math.sin(t * 1.4 + i); }); bigLeaves.forEach((g, i) => { g.rotation.x = (i % 2 - 0.5) * 0.4 + 0.07 * Math.sin(t * 1.2 + i * 1.3); });
   sun.position.set(1.0 + 0.15 * Math.sin(t * 0.4), 0.006, -1.2 + 0.1 * Math.cos(t * 0.3)); sun.visible = live;
   const dip = Math.min(settle(t, LAND0, 0.1), settle(t, 27.05, 0.08), settle(t, 28.95, 0.08)); cushionL.scale.y = dip;
   cushionS.scale.y = settle(t, TL, 0.12);
-  const sA = popIn(t, c[6] - 0.15, 29.85); stoolA.scale.setScalar(Math.max(sA, 0.001)); stoolB.scale.setScalar(Math.max(sA, 0.001)); stoolA.visible = stoolB.visible = sA > 0.01;
+  const sA = popIn(t, oc[6] - 0.15, 29.85); stoolA.scale.setScalar(Math.max(sA, 0.001)); stoolB.scale.setScalar(Math.max(sA, 0.001)); stoolA.visible = stoolB.visible = sA > 0.01;
   motes.forEach(m => { const d = m.userData, u = ((d.y0 + t * d.sp) % 5 + 5) % 5; m.position.set(d.base + d.x0 + 0.2 * Math.sin(t * 0.5 + d.y0), u, d.z); m.visible = d.base ? stage : live; m.material.opacity = 0.5 * Math.sin(PI * u / 5); });
   spot.position.set(SX, yStage(Math.min(Math.max(t, T1), TL)) + 0.2, -3.5);
   // --- gafas de estudio: nivel de burbuja, anillos, flecha abajo ---
@@ -379,11 +390,11 @@ const update = t => {
     bubble.position.x = off + (roll > 0.05 ? 0.02 * Math.sin(t * 9) : 0);
     const ok = roll < 0.12; bubbleCol.color.set(ok ? 0x59c36a : 0xff6a5a); levelGlow.material.opacity = ok ? 0.28 + 0.1 * Math.sin(t * 8) : 0;
     rings.forEach((m, i) => { const age = ((t - oidoT + 0.1) - i * 0.5) % 1.5; const on = stage && t > oidoT - 0.1 && t < 7.7 && age > 0 && age < 1.2; m.visible = on; if (on) { m.position.copy(T.ear); m.position.z += 0.25; m.scale.setScalar(0.12 + 0.55 * age); m.material.opacity = 0.9 * (1 - age / 1.2); } });
-    const da = popIn(t, suelT - 0.7, 7.75); downArrow.visible = da > 0.01 && stage; downArrow.scale.setScalar(Math.max(da, 0.001) * 0.7); downArrow.position.set(SX + 0.55, T.head.y - 0.95 + 0.07 * Math.sin(t * 6), 0.6);
+    const da = popIn(t, suelT - 0.7, 7.75); downArrow.visible = false && da > 0.01 && stage; downArrow.scale.setScalar(Math.max(da, 0.001) * 0.7); downArrow.position.set(SX + 1.0, T.head.y - 0.95 + 0.07 * Math.sin(t * 6), 0.6);
   }
   { const cs = popIn(t, colT - 0.1, clavT - 0.1), cb = popIn(t, clavT - 0.1, 21.0);
-    cardS.visible = cs > 0.01 && stage; cardS.scale.setScalar(Math.max(cs, 0.001) * 0.85); cardS.position.set(T.chest.x + 0.1, T.chest.y + 0.95, 0.7); cardS.rotation.z = 0.03 * Math.sin(t * 2);
-    cardB.visible = cb > 0.01 && stage; cardB.scale.setScalar(Math.max(cb, 0.001) * 0.85); cardB.position.set(T.chest.x + 0.1, T.chest.y + 0.95, 0.7); cardB.rotation.z = 0.03 * Math.sin(t * 2.2);
+    cardS.visible = cs > 0.01 && stage; cardS.scale.setScalar(Math.max(cs, 0.001) * 0.78); cardS.position.set(SX + 0.22, T.chest.y + 0.95, 0.7); cardS.rotation.z = 0.03 * Math.sin(t * 2);
+    cardB.visible = cb > 0.01 && stage; cardB.scale.setScalar(Math.max(cb, 0.001) * 0.78); cardB.position.set(SX + 0.3, T.chest.y + 0.95, 0.7); cardB.rotation.z = 0.03 * Math.sin(t * 2.2);
     const wob = Math.exp(-0.4 * Math.max(0, t - colT)) * Math.sin((t - colT) * 7), sp = 0.115 * (1 + 0.5 * wob);
     rings9.forEach((r, i) => { r.position.x = (i - 4.5) * sp; r.rotation.y = PI / 2 - 1.0; }); springG.rotation.z = 0.12 * wob;
     cardB.children[1].rotation.z = 0.12 * Math.sin(t * 3.2);
@@ -392,17 +403,17 @@ const update = t => {
   // --- carteles de golpe ---
   { const x0 = cat.root.position.x;
     const pl = popIn(t, LAND0 + 0.03, LAND0 + 0.75); pofL.visible = pl > 0.01; pofL.scale.setScalar(Math.max(pl, 0.001) * 0.65); pofL.position.set(1.1, 1.0, 0.6); pofL.rotation.z = 0.1;
-    const ps = popIn(t, TL + 0.05, TL + 0.95); pofS.visible = ps > 0.01; pofS.scale.setScalar(Math.max(ps, 0.001) * 0.6); pofS.position.set(SX + 1.0, 0.8, 0.6); pofS.rotation.z = -0.1;
+    const ps = popIn(t, TL + 0.05, TL + 0.95); pofS.visible = ps > 0.01; pofS.scale.setScalar(Math.max(ps, 0.001) * 0.6); pofS.position.set(SX + 0.2, 1.65, 0.6); pofS.rotation.z = -0.1;
     const pa = popIn(t, 27.08, 27.85); pofA.visible = pa > 0.01; pofA.scale.setScalar(Math.max(pa, 0.001) * 0.5); pofA.position.set(0.0, 1.35, 0.7); pofA.rotation.z = -0.08;
     const pb = popIn(t, 28.97, 29.7); pofB.visible = pb > 0.01; pofB.scale.setScalar(Math.max(pb, 0.001) * 0.5); pofB.position.set(1.45, 1.3, 0.7); pofB.rotation.z = 0.08;
-    const ns = popIn(t, 31.7, 33.55); noSign.visible = ns > 0.01; noSign.scale.setScalar(Math.max(ns, 0.001) * 1.1); noSign.position.set(1.45, 1.55 + 0.04 * Math.sin(t * 3), 0.5); noSign.rotation.z = 0.05 * Math.sin(t * 2);
+    const ns = popIn(t, 31.7, 33.55); noSign.visible = ns > 0.01; noSign.scale.setScalar(Math.max(ns, 0.001) * 0.8); noSign.position.set(1.3, 1.7 + 0.04 * Math.sin(t * 3), 0.5); noSign.rotation.z = 0.05 * Math.sin(t * 2);
   }
   puffL1(t, LAND0, 0.2, 0.2, -1, 0.5); puffL2(t, LAND0, 0.85, 0.2, 1, 0.5);
   puffS1(t, TL, SX - 0.35, 0.3, -1, 0.46); puffS2(t, TL, SX + 0.4, 0.3, 1, 0.46);
   puffA1(t, 27.05, 0.2, 0.3, -1, 0.5); puffB1(t, 28.95, 0.6, 0.3, -1, 0.5); puffB2(t, 28.95, 1.3, 0.3, 1, 0.5);
   // --- chispas, signos, sudor ---
   const lands = [[LAND0 + 0.1, 0.5, 1.5, 3.8], [TL + 0.1, SX + 0.1, 1.6, 26.0], [28.97, 1.0, 1.2, 29.7]];
-  sparks.forEach((m, i) => { const [t0, x0, y0, t1] = lands[i % 3], a = i * 1.1 + t * 2, kk = i < 3 ? popIn(t, t0, t1) : (i === 3 ? popIn(t, giroT, END + 2) : popIn(t, mitT - 0.1, END + 2));
+  sparks.forEach((m, i) => { const [t0, x0, y0, t1] = lands[i % 3], a = i * 1.1 + t * 2, kk = i < 3 ? popIn(t, t0, t1) : (i === 3 ? popIn(t, giroT, ENDo + 2) : popIn(t, mitT - 0.1, ENDo + 2));
     if (i < 3) k.glyphAt(m, T.tmp.set(x0, y0 + 0.3, 0.3), Math.cos(a) * 0.5 * (i === 0 ? 1 : -1), Math.sin(a) * 0.12, kk, t * 3);
     else k.glyphAt(m, T.tmp.set(0.5, 1.7, 0.3), [-0.9, 0.9, 0.0][i - 3] * 1.0, [0.3, 0.2, 0.75][i - 3], kk * 0.8, t * 2 + i); });
   k.glyphAt(dizzy, T.kA, 0.1, 0.55, popIn(t, 27.15, 27.9), 0.2 * Math.sin(t * 8));
@@ -411,75 +422,102 @@ const update = t => {
 };
 
 // ---------- cámara ----------
+// Tomas en tiempo REAL. Arranque (0-9,7 s) hecho a medida; del seg 9,74 en adelante son las de siempre pasadas por W().
+const old = (t, o) => ({ ...o, t: W(t) });
+// Generador de tomas: alterna general / cara / patas / contrapicado / costado, una nueva cada ~1,7 s.
+function gen(t0, t1) {
+  const out = []; let i = 0;
+  for (let t = t0; t < t1 - 0.5; t += 1.7, i++) {
+    const cx = SX + 0.05, cy = yStage(Math.min(Math.max(Iw(t + 0.85), T1), TL)), sd = i % 2 ? 1 : -1;
+    const v = [
+      { pos: [cx + 0.9 * sd, cy + 0.2, 7.0], look: [cx, cy, 0] },                 // general
+      { pos: [cx + 0.7, cy + 0.1, 2.7], look: [cx + 0.4, cy + 0.05, 0] },         // cara
+      { pos: [cx - 0.3 * sd, cy - 1.4, 4.6], look: [cx, cy + 0.25, 0] },          // contrapicado
+      { pos: [cx + 0.1, cy - 0.45, 2.9], look: [cx + 0.05, cy - 0.3, 0] },        // patas / columna
+      { pos: [cx + 1.7 * sd, cy + 0.4, 5.8], look: [cx, cy, 0] },                 // costado
+    ][i % 5];
+    out.push({ t, ...v });
+  }
+  return out;
+}
+function genL(t0, t1) {
+  const out = []; let i = 0;
+  for (let t = t0; t < t1 - 0.5; t += 1.7, i++) {
+    const sd = i % 2 ? 1 : -1;
+    const v = [
+      { pos: [0.5 + 0.4 * sd, 1.3, 6.0], look: [0.5, 1.25, 0] },
+      { pos: [0.85, 1.4, 2.5], look: [0.75, 1.4, 0] },
+      { pos: [0.3, 0.2, 4.4], look: [0.5, 1.4, 0] },
+      { pos: [0.55, 0.65, 2.9], look: [0.5, 0.6, 0] },
+      { pos: [0.5 + 1.5 * sd, 1.5, 5.2], look: [0.5, 1.2, 0] },
+    ][i % 5];
+    out.push({ t, ...v });
+  }
+  return out;
+}
 k.shots([
-  { t: 0, pos: [-0.1, 2.4, 8.6], look: [-0.1, 1.9, 0] },
-  { t: 1.2, pos: [-0.7, 2.5, 4.4], look: [-0.7, 2.5, 0] },
-  { t: 1.62, pos: [0.0, 1.45, 6.6], look: [0.0, 1.45, 0] },
-  { t: 2.85, pos: [0.4, 1.05, 4.5], look: [0.4, 0.95, 0] },
+  // living: el gato en el borde de la biblioteca, cae
+  { t: 0, pos: [-0.75, 2.85, 4.4], look: [-0.9, 2.7, 0] },                 // cuadro 0: el gato se tira del borde, el ovillo rueda
+  { t: 0.45, pos: [-0.2, 2.1, 7.0], look: [-0.2, 2.1, 0] },                // plano general: cae de espaldas
+  { t: 1.4, pos: [0.5, 0.35, 5.4], look: [0.35, 1.8, 0] },                 // contrapicado desde el piso
+  { t: 2.1, pos: [0.6, 1.15, 5.6], look: [0.6, 1.0, 0] },                 // detalle del aterrizaje
   // estudio de cámara lenta
-  { t: T1, pos: [SX + 0.1, 3.5, 6.2], look: [SX + 0.1, 3.4, 0], cut: true },
-  { t: 5.3, pos: [SX + 0.45, 3.6, 3.9], look: [SX + 0.45, 3.5, 0] },
-  { t: 7.62, pos: [SX + 0.4, 3.25, 3.7], look: [SX + 0.4, 3.2, 0] },
-  { t: 9.5, pos: [SX + 0.1, 3.1, 6.2], look: [SX + 0.1, 3.1, 0] },
-  { t: 11.0, pos: [SX + 0.45, 3.0, 3.0], look: [SX + 0.45, 2.95, 0] },
-  { t: 12.14, pos: [SX - 0.1, 2.95, 6.4], look: [SX - 0.1, 2.95, 0] },
-  { t: 13.7, pos: [SX - 0.4, 2.9, 3.4], look: [SX - 0.4, 2.85, 0] },
-  { t: 15.1, pos: [SX, 2.85, 6.3], look: [SX, 2.85, 0] },
-  { t: 16.34, pos: [SX + 0.2, 3.0, 6.9], look: [SX + 0.2, 3.1, 0] },
-  { t: 17.9, pos: [SX + 0.15, 3.1, 4.8], look: [SX + 0.15, 3.2, 0] },
-  { t: 19.55, pos: [SX + 0.35, 3.05, 4.6], look: [SX + 0.35, 3.1, 0] },
-  { t: 20.9, pos: [SX + 0.1, 2.5, 6.2], look: [SX + 0.1, 2.5, 0] },
-  { t: 21.9, pos: [SX + 0.1, 2.4, 5.6], look: [SX + 0.1, 2.3, 0] },
-  { t: 23.0, pos: [SX + 0.1, 1.7, 5.0], look: [SX + 0.1, 1.6, 0], glide: true },
-  { t: 24.0, pos: [SX + 0.2, 1.1, 4.0], look: [SX + 0.2, 1.0, 0], glide: true },
-  { t: 24.55, pos: [SX + 0.3, 1.0, 4.4], look: [SX + 0.3, 0.9, 0] },
+  { t: 3.2, pos: [SX + 0.1, 3.5, 6.2], look: [SX + 0.1, 3.4, 0], cut: true },
+  { t: 4.4, pos: [SX + 0.2, 3.6, 5.8], look: [SX + 0.2, 3.5, 0] },
+  { t: 5.9, pos: [SX - 1.0, 3.3, 6.0], look: [SX + 0.1, 3.3, 0] },
+  { t: 7.1, pos: [SX + 0.7, 3.75, 5.4], look: [SX + 0.1, 3.6, 0] },
+  { t: 8.4, pos: [SX - 0.9, 3.0, 5.6], look: [SX + 0.2, 3.0, 0] },
+  ...gen(9.74, W(17.9)),                                                           // estudio: giro adelante y atrás (cada ~1,7 s, ángulos que cambian de verdad)
+  old(17.9, { pos: [SX + 0.1, 3.1, 5.0], look: [SX + 0.1, 3.2, 0] }),           // cartas del resorte y la clavícula
+  old(19.55, { pos: [SX + 0.1, 3.05, 5.0], look: [SX + 0.1, 3.1, 0] }),
+  ...gen(W(20.9), 29.48),                                                    // se arquea y estira
   // living: gatitos
-  { t: c[6], pos: [0.55, 1.3, 7.4], look: [0.55, 1.0, 0], cut: true },
-  { t: 26.3, pos: [-0.3, 1.45, 3.6], look: [-0.3, 1.2, 0] },
-  { t: 26.95, pos: [0.15, 0.85, 3.6], look: [0.15, 0.75, 0] },
-  { t: 27.9, pos: [0.55, 1.3, 7.2], look: [0.55, 1.0, 0] },
-  { t: 28.2, pos: [1.3, 1.4, 3.6], look: [1.3, 1.1, 0] },
-  { t: 29.1, pos: [0.7, 0.95, 4.6], look: [0.7, 0.8, 0] },
-  // living: el gato grande
-  { t: 29.87, pos: [0.55, 1.15, 3.9], look: [0.55, 1.0, 0] },
-  { t: 31.3, pos: [0.7, 1.15, 6.0], look: [0.7, 1.15, 0] },
-  { t: 33.54, pos: [0.5, 1.1, 4.4], look: [0.5, 1.0, 0] },
-  { t: 35.0, pos: [0.5, 1.15, 5.6], look: [0.5, 1.1, 0] },
+  old(oc[6], { pos: [0.55, 1.3, 7.4], look: [0.55, 1.0, 0], cut: true }),
+  old(26.3, { pos: [-0.3, 1.45, 3.6], look: [-0.3, 1.2, 0] }),
+  old(26.95, { pos: [0.15, 0.85, 3.6], look: [0.15, 0.75, 0] }),
+  old(27.9, { pos: [0.55, 1.3, 7.2], look: [0.55, 1.0, 0] }),
+  old(28.2, { pos: [1.3, 1.4, 3.6], look: [1.3, 1.1, 0] }),
+  old(29.1, { pos: [0.7, 0.95, 4.6], look: [0.7, 0.8, 0] }),
+  // living: el gato grande (herido, festejo)
+  ...genL(33.53, 41.3),
 ]);
-
-// ---------- carteles ----------
-tag({ text: '¡DE ESPALDAS!', big: true, off: BIG, from: espT - 0.1, to: pieT - 0.05 });
-tag({ text: '¡DE PIE!', big: true, off: BIG, from: pieT, to: 3.42 });
-tag({ text: '¡NO ES SUERTE!', big: true, off: BIG, from: 3.45, to: T1 - 0.05 });
-tag({ text: 'CÁMARA LENTA', big: true, off: BIG, from: T1 + 0.1, to: 5.6 });
-tag({ text: 'Oído interno', at: () => T.ear, off: [-140, -200], from: oidoT, to: 7.5 });
-tag({ text: '¿DÓNDE ES ABAJO?', big: true, off: [540, 1250], from: 6.2, to: 7.62 });
-tag({ text: '1. ADELANTE', big: true, off: [540, 1250], from: 7.9, to: 10.4 });
-tag({ text: 'Patas encogidas', at: () => T.paw, off: [30, 260], from: 10.45, to: 12.1 });
-tag({ text: 'Patas estiradas', at: () => T.paw, off: [30, 260], from: 12.5, to: 13.8 });
-tag({ text: '2. ATRÁS', big: true, off: BIG, from: 13.9, to: 16.3 });
-tag({ text: 'SE RETUERCE', big: true, off: BIG, from: 16.45, to: 17.9 });
-tag({ text: 'Columna flexible', at: () => T.cs, off: [0, 260], from: 17.7, to: 19.4 });
-tag({ text: 'Clavícula suelta', at: () => T.cb, off: [0, 260], from: 19.6, to: 20.9 });
-tag({ text: 'ARQUEA Y ESTIRA', big: true, off: BIG, from: 21.55, to: 23.7 });
-tag({ text: '¡AMORTIGUA!', big: true, off: BIG, from: 23.8, to: 25.6 });
-tag({ text: '¡GATITOS!', big: true, off: BIG, from: 25.9, to: 27.3 });
-tag({ text: '3 SEMANAS', big: true, off: BIG, from: tresT - 0.05, to: 28.35 });
-tag({ text: '7 SEMANAS', big: true, off: BIG, from: 28.45, to: 29.82 });
-tag({ text: 'Puede lastimarse', at: () => T.head, off: [0, -430], from: 30.3, to: 32.0 });
-tag({ text: '¡NO PROBAR!', big: true, off: BIG, from: 32.1, to: 33.5 });
-tag({ text: 'GIRO EN 2 MITADES', big: true, off: BIG, from: giroT - 0.4, to: END + 1 });
+// ---------- carteles (tiempo real; los de más allá del seg 9,7 con W()) ----------
+const tg = (o, a, b) => tag({ ...o, from: W(a), to: W(b) });
+const pill = o => { Object.assign(o.el.style, { fontSize: '100px', background: 'rgba(30,20,40,0.86)', padding: '6px 34px 10px', borderRadius: '30px' }); return o; };
+pill(tag({ text: '¡DE ESPALDAS!', big: true, off: [540, 330], from: -0.3, to: pieT - 0.05 }));      // visible desde el cuadro 0, sobre fondo oscuro
+pill(tag({ text: '¡DE PIE!', big: true, off: [540, 330], from: pieT, to: 3.15 }));
+tag({ text: 'CÁMARA LENTA', big: true, off: BIG, from: 3.3, to: 5.8 });
+tag({ text: 'Oído interno', at: () => T.ear, off: [-140, -200], from: 7.35, to: 9.0 });
+tag({ text: '¿DÓNDE ES ABAJO?', big: true, off: [540, 1400], from: 8.7, to: 9.7 });
+tg({ text: '1. ADELANTE', big: true, off: [540, 1250] }, 7.9, 10.4);
+tg({ text: 'Patas encogidas', at: () => T.paw, off: [30, 260] }, 10.45, 12.1);
+tg({ text: 'Patas estiradas', at: () => T.paw, off: [30, 260] }, 12.5, 13.8);
+tg({ text: '2. ATRÁS', big: true, off: BIG }, 13.9, 16.3);
+tg({ text: 'SE RETUERCE', big: true, off: BIG }, 16.45, 17.9);
+tg({ text: 'Columna flexible', at: () => T.cs, off: [0, 260] }, 17.7, 19.4);
+tg({ text: 'Clavícula suelta', at: () => T.cb, off: [0, 260] }, 19.6, 20.9);
+tg({ text: 'ARQUEA Y ESTIRA', big: true, off: BIG }, 21.55, 23.7);
+tg({ text: '¡AMORTIGUA!', big: true, off: BIG }, 23.8, 25.6);
+tg({ text: '¡GATITOS!', big: true, off: BIG }, 25.9, 27.3);
+tag({ text: '3 SEMANAS', big: true, off: BIG, from: W(tresT) - 0.05, to: W(28.35) });
+tg({ text: '7 SEMANAS', big: true, off: BIG }, 28.45, 29.82);
+tg({ text: 'Puede lastimarse', at: () => T.head, off: [0, -430] }, 30.3, 32.0);
+tg({ text: '¡NO PROBAR!', big: true, off: BIG }, 32.1, 33.5);
+tag({ text: 'GIRO EN 2 MITADES', big: true, off: BIG, from: W(giroT) - 0.4, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(1.0, 'tap', 0.5); sfx(1.45, 'whoosh', 0.5); sfx(LAND0, 'thud', 0.8); sfx(LAND0 + 0.02, 'puff', 0.6);
-sfx(T1 - 0.1, 'riser_to', 0.8); sfx(T1, 'boom', 0.4);
-for (let i = 0; i < 3; i++) sfx(oidoT + i * 0.5, 'tap', 0.4);
-sfx(8.1, 'tap', 0.6); sfx(14.0, 'tap', 0.6);
-sfx(colT, 'tap', 0.6);
-sfx(TL - 0.05, 'riser_to', 0.8); sfx(TL, 'thud', 0.9); sfx(TL + 0.02, 'puff', 0.6);
-sfx(27.05, 'thud', 0.6); sfx(28.95, 'thud', 0.6); sfx(28.97, 'pop', 0.5);
-sfx(giroT, 'boom', 0.4);
+const sf = (t, n, v) => sfx(W(t), n, v);
+sf(1.0, 'tap', 0.5); sf(1.45, 'whoosh', 0.5); sf(LAND0, 'thud', 0.8); sf(LAND0 + 0.02, 'puff', 0.6);
+sfx(3.2, 'boom', 0.4);
+sfx(10.23, 'riser_to', 0.8);                                                  // arranca la voz del impacto (frase 4)
+for (let i = 0; i < 3; i++) sfx(6.8 + i * 0.7, 'tap', 0.4);
+sf(8.1, 'tap', 0.6); sf(14.0, 'tap', 0.6);
+sf(colT, 'tap', 0.6);
+sf(TL - 0.05, 'riser_to', 0.8); sf(TL, 'thud', 0.9); sf(TL + 0.02, 'puff', 0.6);
+sf(27.05, 'thud', 0.6); sf(28.95, 'thud', 0.6); sf(28.97, 'pop', 0.5);
+sf(giroT, 'boom', 0.4);
 
 k.follow(t => T.head);
 
+const update = tr => update0(Iw(tr));
 k.run(update);

@@ -1,0 +1,35 @@
+{
+  "canal": "faceless",
+  "orden": 25,
+  "titulo": "Por qué la manzana cortada se pone marrón",
+  "resumen": "por qué una manzana cortada se pone marrón: una enzima, el oxígeno y una manzana que no se oxida",
+  "pregunta": "¿Con qué frenás vos que se ponga marrón?",
+  "fuente": "https://en.wikipedia.org/wiki/Enzymatic_browning ; https://en.wikipedia.org/wiki/Arctic_apple ; https://www.scientificamerican.com/article/experts-why-cut-apples-turn-brown/ ; https://www.britannica.com/story/why-do-sliced-apples-turn-brown ; https://news.wisc.edu/curiosities-why-do-apple-slices-turn-brown (leídas el 3-dic-2026)",
+  "rate": "+20%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Por qué la MANZANA se pone marrón… y no, no se pudre",
+    "resumen": "Al cortar una manzana se rompen sus células y una enzima (polifenol oxidasa) se junta con el oxígeno y los fenoles: forma pigmentos marrones. El limón la frena porque es ácido y tiene vitamina C. La manzana Arctic tiene menos del 10% de esa enzima."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Simplificado: la enzima convierte los fenoles en quinonas y estas se unen o reaccionan con aminoácidos para dar los pigmentos marrones (melanina, según Wikipedia). No lo desarmé en el guion.",
+    "Del limón digo solo lo que las fuentes dicen: acidez (menos actividad de la enzima) y vitamina C como antioxidante; no está aislado cuál pesa más.",
+    "Dejé afuera tiempos exactos de oxidación y trucos con sal o azúcar: no los verifiqué."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "impacto", "intriga", "normal", "tension", "impacto", "remate"],
+  "frases": [
+    "Una manzana cortada se pone marrón en pocos minutos. Pero no se está pudriendo.",
+    "Lo que la oscurece estaba escondido adentro, esperando el cuchillo.",
+    "Adentro de cada célula hay una enzima y unos compuestos llamados fenoles, bien separados.",
+    "Pero el cuchillo rompe las células, así que la enzima se junta con los fenoles.",
+    "Y con el oxígeno del aire, la enzima los transforma en pigmentos marrones.",
+    "Pero hay una forma de frenarlo, y está en la cocina: el limón.",
+    "El jugo es ácido, y la enzima trabaja menos. Además trae vitamina C, antioxidante.",
+    "Y existe una manzana creada para no oscurecerse: la Arctic.",
+    "Apagaron el gen de esa enzima: le queda menos del diez por ciento.",
+    "Así que la manzana no se pudre: solo se oxida."
+  ]
+}
+

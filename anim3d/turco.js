@@ -15,13 +15,13 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 const smooth = u => u * u * (3 - 2 * u);
 
 // ---------- tiempos (palabras) ----------
-const setT = at('setenta', 0), maqT = at('maquina', 0), ganaT = at('gana', 0), todosT = at('todos', 0), peroT = at('pero', 0), trucoT = at('truco', 0);
-const kemT = at('kempelen', c[1]), palT = at('palacio', c[1]), empT = at('emperatriz', c[1]);
+const setT = 0.3, maqT = at('maquina', 0), ganaT = at('gana', 0), todosT = at('todos', 0), peroT = at('pero', 0), trucoT = at('truco', 0);
+const kemT = c[1] + 0.1, palT = c[1] + 0.9, empT = at('emperatriz', c[1]);   // Kempelen y el palacio van solo en el cartel (la voz no dice nombres)
 const munT = at('muneco', c[2]), vesT = at('vestido', c[2]), sentT = at('sentado', c[2]), gabT = at('gabinete', c[2]), engT = at('engranajes', c[2]);
 const abrenT = at('abren', c[3]), puerT = at('puertas', c[3]), mosT = at('mostrar', c[3]), noT = at('no', c[3]), nadieT = at('nadie', c[3]);
 const gana2T = at('gana', c[4]), trasT = at('tras', c[4]);
 const eurT = at('europa', c[5]), ameT = at('america', c[5]), ochT = at('ochenta', c[5]), hastaT = at('hasta', c[5]), frankT = at('franklin', c[5]), desT = at('desafia', c[5]);
-const nueveT = at('nueve', c[6]), napT = at('napoleon', c[6]), trampaT = at('trampa', c[6]), segunT = at('segun', c[6]), terT = at('tercera', c[6]), barreT = at('barre', c[6]);
+const napT = at('napoleon', c[6]), nueveT = napT - 0.15, elT = at('el', c[7]), trampaT = at('trampa', c[6]), segunT = at('segun', c[6]), terT = at('tercera', c[6]), barreT = at('barre', c[6]);
 const secT = at('secreto', c[7]), adenT = at('adentro', c[7]), escT = at('esconde', c[7]), maeT = at('maestro', c[7]);
 const abren2T = at('abren', c[8]), deslT = at('desliza', c[8]), asiT = at('asiento', c[8]), otroT = at('otro', c[8]);
 const luzT = at('luz', c[9]), velaT = at('vela', c[9]), sigueT = at('sigue', c[9]), imanT = at('imanes', c[9]), mueveT = at('mueve', c[9]), brazoT = at('brazo', c[9]);
@@ -274,7 +274,7 @@ const P_ = (au, i, j) => findP(au, i, j);
 // ---- partidas en el palacio ----
 const R_GAME1 = c[1], R_GAME2 = trasT - 0.55, R_FRANK = hastaT - 0.2, R_NAP = nueveT - 0.2;
 pal.resets = [0, R_GAME1, R_GAME2, R_FRANK, R_NAP];
-addEv(pal, 3, 0, { t0: maqT + 0.05, t1: maqT + 0.45, kind: 'move', to: [4, 6], by: 'turk' });
+addEv(pal, 3, 0, { t0: 0.0, t1: 0.42, kind: 'move', to: [4, 6], by: 'turk' });
 addEv(pal, 4, 7, { t0: ganaT + 0.1, t1: ganaT + 0.45, kind: 'tip' });
 addEv(pal, 3, 0, { t0: c[4] + 0.12, t1: c[4] + 0.5, kind: 'move', to: [7, 4], by: 'turk' });
 addEv(pal, 4, 7, { t0: gana2T, t1: gana2T + 0.3, kind: 'tip' });
@@ -712,24 +712,24 @@ function poseMapa(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [0.3, 1.95, 6.6], look: [0.2, 1.15, -0.3] },
-  { t: maqT - 0.2, pos: [0.5, 1.45, 2.7], look: [0.3, 1.05, 0.0] },
-  { t: ganaT + 0.05, pos: [1.05, 1.3, 2.5], look: [0.5, 1.0, 0.15] },
-  { t: todosT + 0.2, pos: [-0.2, 1.8, 5.6], look: [-0.2, 1.2, 0] },
+  { t: 0, pos: [0.45, 1.85, 5.2], look: [0.3, 1.6, 0.0] },
+  { t: ganaT + 0.2, pos: [0.8, 1.65, 4.2], look: [0.4, 1.45, 0.15] },
+  { t: todosT - 0.1, pos: [-0.2, 1.8, 5.6], look: [-0.2, 1.2, 0] },
   { t: peroT - 0.1, pos: [0.15, 1.85, 2.6], look: [0.05, 1.6, -0.5] },
-  { t: c[1], pos: [-0.85, 1.5, 3.1], look: [-1.0, 1.35, 0.5] },
-  { t: palT - 0.1, pos: [-0.8, 2.4, 8.6], look: [-0.8, 1.7, -1] },
-  { t: empT - 0.2, pos: [-2.85, 1.75, 2.2], look: [-3.1, 1.55, -0.7] },
-  { t: c[2], pos: [0.15, 1.85, 2.6], look: [0.05, 1.6, -0.5] },
+  { t: c[1], pos: [-0.6, 2.0, 7.8], look: [-0.6, 1.5, -0.3] },
+  { t: empT - 0.35, pos: [-2.85, 1.75, 2.2], look: [-3.1, 1.55, -0.7] },
+  { t: c[1] + 2.2, pos: [-0.85, 1.5, 3.1], look: [-1.0, 1.35, 0.5] },
+  { t: c[1] + 3.0, pos: [0.15, 1.85, 2.6], look: [0.05, 1.6, -0.5] },
+  { t: c[2], pos: [0.5, 1.5, 3.4], look: [0.1, 1.5, -0.4] },
   { t: vesT + 0.3, pos: [-0.5, 1.95, 2.4], look: [0, 1.7, -0.5], glide: true },
   { t: sentT - 0.1, pos: [0.3, 1.35, 3.5], look: [0, 0.95, 0] },
   { t: engT - 0.25, pos: [-0.3, 0.62, 1.35], look: [-0.37, 0.5, 0.1] },
   { t: c[3], pos: [0.2, 1.45, 4.4], look: [0.1, 0.85, 0] },
-  { t: abrenT, pos: [0.55, 1.15, 3.3], look: [0.25, 0.65, 0.2] },
+  { t: abrenT, pos: [0.55, 1.4, 4.0], look: [0.25, 1.0, 0.2] },
   { t: mosT - 0.1, pos: [0.25, 0.72, 1.55], look: [0.12, 0.48, 0.0] },
   { t: noT - 0.1, pos: [0.0, 1.75, 5.4], look: [0, 1.1, 0] },
-  { t: c[4], pos: [0.55, 1.4, 2.45], look: [0.3, 1.0, 0.0] },
-  { t: gana2T + 0.35, pos: [1.1, 1.6, 4.6], look: [1.1, 1.1, 0.2] },
+  { t: c[4], pos: [0.6, 1.55, 3.5], look: [0.35, 1.3, 0.0] },
+  { t: gana2T + 0.35, pos: [0.75, 1.6, 4.8], look: [0.75, 1.2, 0.2] },
   { t: R_GAME2 + 0.25, pos: [0.65, 1.28, 2.0], look: [0.4, 0.97, 0.1] },
   { t: c[5], pos: [MX + 1.5, 9.5, 4.2], look: [MX + 1.5, 0, -0.3], cut: true },
   { t: ameT + 0.3, pos: [MX - 0.9, 10.5, 4.8], look: [MX - 0.9, 0, 0.1], glide: true },
@@ -770,14 +770,13 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: '1770', big: true, off: BIG, from: 0.15, to: ganaT });
-tag({ text: 'El Turco', at: above(head.turk, 0.75), off: [-160, -260], from: setT + 0.2, to: ganaT - 0.1 });
-tag({ text: '¡Jaque mate!', big: true, off: BIG, from: ganaT + 0.15, to: peroT - 0.1 });
+tag({ text: '¡Le gana a todos!', big: true, off: BIG, from: -0.4, to: peroT - 0.1 });
+tag({ text: 'El Turco', at: above(head.turk, 0.75), off: [-160, -260], from: 1.0, to: peroT - 0.1 });
 tag({ text: '¿Truco?', big: true, off: BIG, from: trucoT, to: c[1] });
-tag({ text: 'Wolfgang von Kempelen', at: above(head.kemp), off: [120, -330], from: kemT - 0.1, to: palT - 0.15 });
-tag({ text: 'Palacio de Schönbrunn', big: true, off: [540, 330], from: palT, to: empT - 0.25 });
-tag({ text: 'Viena', big: true, off: [540, 425], from: palT + 0.4, to: empT - 0.25 });
-tag({ text: 'Emperatriz María Teresa', at: above(head.ter, 0.6), off: [140, -300], from: empT, to: c[2] });
+tag({ text: 'Wolfgang von Kempelen', at: above(head.kemp), off: [120, -330], from: kemT, to: empT - 0.1 });
+tag({ text: 'Schönbrunn', big: true, off: [540, 330], from: c[1] + 0.05, to: c[1] + 2.2 });
+tag({ text: 'Viena · 1770', big: true, off: [540, 425], from: c[1] + 0.3, to: c[1] + 2.2 });
+tag({ text: 'Emperatriz María Teresa', at: above(head.ter, 0.6), off: [140, -300], from: empT, to: c[1] + 2.2 });
 tag({ text: 'El muñeco', at: above(head.turk, 0.75), off: [180, -240], from: munT, to: sentT - 0.15 });
 tag({ text: 'Gabinete', at: () => tmp3.set(PX + 0.4, 0.5, 0.3), off: [180, -220], from: gabT - 0.1, to: engT - 0.3 });
 tag({ text: 'Engranajes', big: true, off: BIG, from: engT, to: c[3] });
@@ -814,7 +813,7 @@ tag({ text: 'muy apretado', big: true, off: [540, 425], from: aprT - 0.05, to: E
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
-sfx(maqT + 0.45, 'tap', 0.7); sfx(ganaT + 0.45, 'thud', 0.6);
+sfx(0.45, 'tap', 0.7); sfx(ganaT + 0.45, 'thud', 0.6);
 sfx(trucoT, 'riser_to', 1); sfx(trucoT, 'boom', 0.45);
 sfx(engT - 0.15, 'clang', 0.35);
 sfx(nadieT, 'riser_to', 1); sfx(nadieT, 'boom', 0.45);
@@ -823,7 +822,7 @@ sfx(ROUTE_T[4] + 0.15, 'splash', 0.4);
 sfx(desT + 0.35, 'tap', 0.6);
 sfx(ILL1 + 0.45, 'tap', 0.6); sfx(RET1 + 0.45, 'tap', 0.6); sfx(REM2 + 0.6, 'thud', 0.5); sfx(ILL3 + 0.45, 'tap', 0.6);
 sfx(SWEEP + 0.1, 'boom', 0.6); sfx(SWEEP + 0.7, 'roll', 0.5);
-sfx(secT, 'riser_to', 1); sfx(secT, 'boom', 0.45);
+sfx(elT, 'riser_to', 1); sfx(elT, 'boom', 0.5);
 sfx(deslT, 'roll', 0.6); sfx(otroT - 0.25, 'roll', 0.5);
 sfx(luzT - 0.1, 'puff', 0.5); sfx(imanT, 'tap', 0.5); sfx(mueveT + 0.75, 'tap', 0.6);
 sfx(c[10] + 0.05, 'hiss', 0.5); sfx(filT + 0.0, 'splash', 0.6);

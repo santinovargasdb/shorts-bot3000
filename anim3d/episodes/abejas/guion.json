@@ -18,14 +18,16 @@
     "Simplificado: no todas las que siguen el baile usan el dato (estudios dicen que muchas lo ignoran); el guion dice que la siguen y vuelan hacia allá.",
     "Nobel 1973 compartido con Lorenz y Tinbergen (no se menciona)."
   ],
+  "tonos": ["tension", "intriga", "normal", "normal", "normal", "tension", "impacto", "normal", "remate"],
   "frases": [
-    "Las abejas se pasan la dirección de las flores... bailando.",
-    "Una exploradora encuentra un campo lleno de flores, y vuelve a la colmena.",
-    "Ahí, sobre el panal, hace la danza del meneo: una carrera recta sacudiendo el cuerpo, y una vuelta, en forma de ocho.",
-    "El ángulo de esa carrera, respecto de la vertical, es el ángulo de las flores respecto del Sol.",
+    "Una abeja vuelve a la colmena y baila. Y las demás salen volando derecho a las flores.",
+    "Pero no baila por diversión. Cada movimiento esconde un dato.",
+    "Y un científico tardó años en descifrarlo.",
+    "Ella es una exploradora: encontró flores, y ahora lo cuenta con la danza del meneo.",
+    "Una carrera recta sacudiendo el cuerpo, y una vuelta, en forma de ocho.",
+    "Pero lo más raro es el ángulo: el de esa carrera, respecto de la vertical, es el de las flores respecto del Sol.",
     "Y cuanto más dura el meneo, más lejos están: casi un segundo por cada kilómetro.",
-    "Las otras abejas la siguen de cerca, salen de la colmena y vuelan derecho a las flores.",
-    "Lo descubrió Karl von Frisch, y en mil novecientos setenta y tres ganó el Premio Nobel.",
+    "Ese científico fue Karl von Frisch, y en mil novecientos setenta y tres ganó el Premio Nobel.",
     "Un mapa entero... hecho con un baile."
   ]
 }

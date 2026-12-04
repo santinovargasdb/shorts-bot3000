@@ -14,8 +14,9 @@ const { scene, c, at, END, sfx, tag, BIG } = k;
 const GX = 0, TX = 40, CX = 80;
 
 // ---------- tiempos (palabras de la voz) ----------
-const goringT = at('goring'), ver0T = at('vermeer'), falsoT = at('falso'), salvT = at('salvarse'), testT = at('testigos');
-const hanT = at('han', c[1]), imitaT = at('imita', c[1]), verT = at('vermeer', c[1]), sigloT = at('siglo', c[1]);
+const ver0T = at('vermeer'), falsoT = at('falso'), hnumT = at('numero'), hitT = at('hitler'), salvT = at('salvarse'), testT = at('testigos');
+const goringT = hitT;
+const verT = at('secreto', c[1]), hornoT = at('horno', c[1]), meterT = at('meter', c[1]);
 const oleoT = at('oleo', c[2]), decT = at('decadas', c[2]), mezT = at('mezcla', c[2]), baqT = at('baquelita', c[2]), hornT = at('hornea', c[2]), cienT = at('cien', c[2]), gradT = at('grados', c[2]);
 const rodT = Math.max(at('rodillo', c[3]), c[3] + 1.0), tintaT = at('tinta', c[3]), pareceT = at('parece', c[3]), tresT = at('trescientos', c[3]);
 const gor2T = at('goring', c[4]), numT = at('numero', c[4]), cien2T = at('cien', c[4]), robT = at('robados', c[4]);
@@ -365,7 +366,8 @@ function poseHan(t) {
       p = { x: HX, face: 0.75, squash: breathe(t), look: V(SLOT.x, SLOT.y, SLOT.z + 0.3), mood: 'neutral' };
       if (painting2(t)) { brush.visible = paletteM.visible = true; p.handR = strokeAt(t); p.wR = 1; p.handL = V(HX - 0.3, 1.05, 0.25); p.wL = 1; p.mood = 'happy'; }
       if (t >= c[1] + 0.36 && t < hornT - 0.1) {
-        if (t < oleoT) { p.look = t < verT ? V(HX + 0.3, 1.5, 4) : V(SLOT.x, SLOT.y, SLOT.z + 0.3); }
+        if (t < oleoT) { p.look = t < verT ? V(HX + 0.3, 1.5, 4) : V(SLOT.x, SLOT.y, SLOT.z + 0.3);
+          if (t >= meterT - 0.1) { p.look = V(OVC.x, 0.9, 0.5); p.mood = 'sly'; p.handL = V(HX + 0.55, 1.15, 0.3); p.wL = back(lin(t, meterT - 0.1, meterT + 0.25)); } }
         else if (t < mezT) { const touch = win(t, oleoT + 0.1, decT + 0.6, 0.2); p.handR = V(SLOT.x - 0.05, SLOT.y - 0.05, SLOT.z + 0.08); p.wR = touch; p.handL = talk(t, HX, 0, -1); p.wL = 0.6;
           Object.assign(p, moodAt(t, [[0, 'neutral'], [oleoT + 0.3, 'surprised'], [decT + 0.4, 'worried']])); p.look = t < decT + 0.6 ? V(SLOT.x, SLOT.y, SLOT.z + 0.3) : V(HX, 1.4, 4); }
         else { paletteM.visible = true; jar.visible = t > baqT - 0.4; p.handL = V(HX - 0.12, 0.84, 0.36); p.wL = 1; p.handR = V(HX + 0.3, 0.86, 0.42); p.wR = back(lin(t, baqT - 0.45, baqT - 0.15));
@@ -451,9 +453,10 @@ const COPA = V(TX - 1.2, 0, -0.65), COPB = V(TX + 1.7, 0, -0.15);
 const PHOTO = V(TX - 1.9, 0, 0.6), EXPERT = V(TX + 0.7, 0, 0.75);
 function poseWitnesses(t) {
   const copsOn = inHook(t) || (t >= acuT - 1.3 && t < c[9]);
-  copA.root.visible = copB.root.visible = copsOn;
+  const early = t < ver0T - 0.3;                                   // en el cuadro 0 quedan afuera los que se cortarían contra el borde
+  copA.root.visible = copsOn && !early; copB.root.visible = copsOn;
   const sideOn = inHook(t) || (t >= c[7] && t < c[9]);
-  photo.root.visible = expert.root.visible = sideOn;
+  photo.root.visible = sideOn; expert.root.visible = sideOn && !early;
   camBox.visible = photo.root.visible; magnifier.visible = expert.root.visible && t > expT - 0.3 && !inHook(t);
   if (copsOn) {
     [[copA, COPA, 0, head.copA], [copB, COPB, 1, head.copB]].forEach(([cp, P, i, hd]) => {
@@ -522,15 +525,14 @@ function poseCourt(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [TX - 0.1, 1.95, 9.8], look: [TX - 0.1, 1.95, 0] },
-  { t: goringT - 0.15, pos: [TX + 0.6, 2.2, 5.6], look: [TX + 0.6, 2.2, 0] },
-  { t: ver0T - 0.1, pos: [TX - 0.5, 2.2, 5.4], look: [TX - 0.5, 2.2, 0] },
-  { t: falsoT - 0.1, pos: [TX - 0.55, 2.25, 4.2], look: [TX - 0.55, 2.25, 0] },
-  { t: salvT, pos: [TX - 0.1, 1.7, 9.4], look: [TX - 0.1, 1.55, 0] },
-  { t: testT - 0.15, pos: [TX - 0.1, 1.6, 8.4], look: [TX - 0.1, 1.45, 0] },
-  { t: c[1], pos: [TX - 0.35, 1.45, 4.4], look: [TX - 0.35, 1.38, 0] },
+  { t: 0, pos: [TX + 0.05, 2.0, 5.8], look: [TX + 0.05, 2.0, 0] },
+  { t: ver0T - 0.25, pos: [TX - 0.5, 2.7, 3.1], look: [TX - 0.5, 2.7, 0.6] },
+  { t: hnumT - 0.1, pos: [TX + 0.55, 2.7, 3.1], look: [TX + 0.55, 2.7, 0.6] },
+  { t: salvT - 0.25, pos: [TX - 0.05, 1.7, 12.8], look: [TX - 0.05, 1.5, 0] },
+  { t: testT - 0.3, pos: [TX - 0.35, 1.0, 4.3], look: [TX - 0.35, 0.95, 0] },
   { t: verT - 0.1, pos: [TX + 0.12, 1.4, 2.7], look: [TX + 0.12, 1.36, 0] },
-  { t: sigloT - 0.1, pos: [TX - 0.15, 1.5, 4.6], look: [TX - 0.15, 1.42, 0] },
+  { t: meterT - 0.15, pos: [TX - 0.1, 1.35, 4.0], look: [TX - 0.1, 1.3, 0] },
+  { t: hornoT - 0.4, pos: [TX + 0.95, 1.15, 3.4], look: [TX + 0.95, 1.1, -0.2] },
   { t: oleoT, pos: [TX - 0.05, 1.4, 3.2], look: [TX - 0.05, 1.33, 0] },
   { t: decT + 0.4, pos: [TX - 0.25, 1.75, 4.4], look: [TX - 0.25, 1.9, -1] },
   { t: mezT - 0.1, pos: [TX - 0.35, 1.2, 3.5], look: [TX - 0.35, 1.08, 0] },
@@ -570,13 +572,12 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'Hermann Göring', at: () => gorPortrait.position, off: [-60, -260], from: 0.45, to: ver0T + 0.2 });
-tag({ text: '“Vermeer”', at: () => ghost.position, off: [120, 340], from: ver0T, to: falsoT - 0.1 });
-tag({ text: '¡Falso!', big: true, off: BIG, from: falsoT, to: salvT });
-tag({ text: 'Ante testigos', big: true, off: BIG, from: testT - 0.15, to: c[1] });
-tag({ text: 'Han van Meegeren', at: () => head.han, off: [180, -300], from: hanT + 0.2, to: verT - 0.1 });
-tag({ text: 'Estilo Vermeer', at: () => tmp2.set(SLOT.x + 0.2, SLOT.y + 0.3, SLOT.z), off: [40, -330], from: verT + 0.2, to: sigloT - 0.1 });
-tag({ text: 'Siglo XVII', big: true, off: BIG, from: sigloT, to: c[2] });
+tag({ text: '¡Vermeer falso!', big: true, off: BIG, from: -0.6, to: salvT - 0.05 });
+tag({ text: 'Hermann Göring', at: () => gorPortrait.position, off: [-60, -380], from: hnumT, to: salvT - 0.1 });
+tag({ text: '¡Pintó otro!', big: true, off: BIG, from: salvT, to: testT - 0.1 });
+tag({ text: 'Ante testigos', big: true, off: BIG, from: testT - 0.05, to: c[1] + 0.3 });
+tag({ text: 'Han van Meegeren', at: () => head.han, off: [180, -300], from: c[1] + 0.45, to: meterT - 0.1 });
+tag({ text: '¡Al horno!', big: true, off: BIG, from: hornoT - 0.1, to: at('decadas', c[2]) - 0.1 });
 tag({ text: '¡Décadas!', big: true, off: BIG, from: decT, to: mezT - 0.1 });
 tag({ text: 'Baquelita', at: () => jar.position, off: [230, 160], from: baqT, to: hornT - 0.1 });
 tag({ text: '+100 °C', big: true, off: BIG, from: cienT, to: c[3] });
@@ -607,7 +608,7 @@ tag({ text: '¿Héroe o estafador?', big: true, off: BIG, from: estT, to: END + 
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
-for (const hit of [falsoT, cienT, traiT, pintoT, falso2T, anoT]) sfx(hit, 'riser_to', 1);
+for (const hit of [falsoT, hornoT, cienT, traiT, anoT, at('asi', c[6]), at('los', c[8])]) sfx(hit, 'riser_to', 1);   // los de c[6] y c[8] son las frases `impacto`: terminan justo cuando arranca la voz
 sfx(falsoT, 'thud', 0.8); sfx(cienT, 'boom', 0.4); sfx(traiT, 'boom', 0.45); sfx(pintoT, 'boom', 0.4); sfx(falso2T, 'pop', 0.8);
 sfx(hornT + 0.5, 'clang', 0.5); sfx(hornT + 1.25, 'clang', 0.6); sfx(cienT + 0.2, 'hiss', 0.5); sfx(c[3] + 0.05, 'clang', 0.5);
 sfx(condT, 'thud', 0.9); sfx(anoT, 'thud', 0.9); sfx(cien2T + 0.1, 'thud', 0.4);
@@ -630,8 +631,8 @@ k.run(t => {
   }
   stamp.visible = false;
   const st = popIn(t, falsoT, salvT + 0.2); ghostStamp.visible = t < salvT && st > 0.01; ghostStamp.scale.setScalar(Math.max(st, 0.001));
-  const pk = popIn(t, 0.2, salvT + 0.1); gorPortrait.visible = pk > 0.01;
-  if (gorPortrait.visible) { gorPortrait.position.set(TX + 0.65, 2.4 + 0.05 * Math.sin(t * 3 + 1), 0.6); gorPortrait.scale.setScalar(Math.max(pk, 0.001)); gorPortrait.rotation.z = -0.06 * Math.sin(t * 2); }
+  const pk = popIn(t, -1, salvT + 0.1); gorPortrait.visible = pk > 0.01;
+  if (gorPortrait.visible) { gorPortrait.position.set(TX + 0.55, 2.4 + 0.05 * Math.sin(t * 3 + 1), 0.6); gorPortrait.scale.setScalar(Math.max(pk, 0.001)); gorPortrait.rotation.z = -0.06 * Math.sin(t * 2); }
   loot.forEach((f, i) => {
     const t0 = cien2T - 0.1 + i * 0.13, u = prog(t, t0, t0 + 0.45);
     f.visible = t >= c[4] && t < c[5] && t > t0;
@@ -664,9 +665,9 @@ k.run(t => {
   // reloj: "décadas" = las agujas vuelan
   const spinF = win(t, decT - 0.2, mezT, 0.2); minH.rotation.z = -(t * 0.4 + 60 * prog(t, decT - 0.2, mezT)); hourH.rotation.z = -(t * 0.03 + 5 * prog(t, decT - 0.2, mezT)); clock.scale.setScalar(1 + 0.15 * spinF);
   // horno: puerta, brillo, aguja, humo, ondas de calor
-  const open = Math.max(win(t, hornT + 0.45, hornT + 1.3, 0.15), win(t, c[3] - 0.05, c[3] + 0.5, 0.12));
+  const open = Math.max(win(t, hornoT - 0.35, c[2] + 0.4, 0.12), win(t, hornT + 0.45, hornT + 1.3, 0.15), win(t, c[3] - 0.05, c[3] + 0.5, 0.12));
   door.rotation.y = -1.6 * open; door.position.z = OV.z1 + 0.03 + 0.25 * open * 0;
-  const heat = win(t, hornT + 1.2, c[3] + 0.3, 0.3);
+  const heat = Math.max(win(t, hornT + 1.2, c[3] + 0.3, 0.3), win(t, hornoT - 0.4, c[2] + 0.5, 0.2));
   mouthGlow.material.color.setHSL(0.07, 1, 0.45 + 0.15 * heat + 0.05 * Math.sin(t * 13));
   doorWin.material.color.setHSL(0.08, 1, 0.4 + 0.3 * heat + 0.06 * Math.sin(t * 11));
   needle.rotation.z = 2.2 - 3.0 * prog(t, hornT + 1.2, gradT + 0.4) + 0.04 * Math.sin(t * 17) * heat - (t > c[4] ? -3.0 * 0 : 0);
@@ -682,12 +683,12 @@ k.run(t => {
   k.glyphAt(qB, head.copB, 0.05, 0.6, popIn(t, pintoT + 0.35, c[7]), 0.12 * Math.sin(t * 6 + 1));
   k.glyphAt(bang, head.han, 0, 0.62, popIn(t, traiT - 0.1, confT));
   k.glyphAt(okMark, head.exp, 0.05, 0.62, popIn(t, falso2T + 0.1, c[9]));
-  const hookG = t < c[1], gk = hookG ? popIn(t, ver0T - 0.25, salvT + 0.1) : popIn(t, noT - 0.2, pintoT + 0.6); ghost.visible = gk > 0.01 && (hookG || (t >= c[6] && t < c[7]));
-  if (ghost.visible) { ghost.position.set(hookG ? TX - 0.6 : TX - 0.9, 2.35 + 0.05 * Math.sin(t * 3), hookG ? 0.6 : 0.3); ghost.scale.setScalar(Math.max(gk, 0.001)); ghost.rotation.z = 0.08 * Math.sin(t * 2); }
+  const hookG = t < c[1], gk = hookG ? popIn(t, -1, salvT + 0.1) : popIn(t, noT - 0.2, pintoT + 0.6); ghost.visible = gk > 0.01 && (hookG || (t >= c[6] && t < c[7]));
+  if (ghost.visible) { ghost.position.set(hookG ? TX - 0.5 : TX - 0.9, 2.35 + 0.05 * Math.sin(t * 3), hookG ? 0.6 : 0.3); ghost.scale.setScalar(Math.max(gk, 0.001)); ghost.rotation.z = 0.08 * Math.sin(t * 2); }
   k.glyphAt(xMark, tmp.set(TX - 0.9, 2.35, 0.3), 0, 0, popIn(t, noT + 0.25, pintoT + 0.6), 0);
   sparks.forEach((m, i) => {
     let kk = 0, pos = tmp2;
-    if (t < salvT) { kk = popIn(t, falsoT, salvT); pos.copy(ghost.position); }
+    if (t < salvT) { kk = popIn(t, -1, salvT); pos.copy(ghost.position); }
     else if (t >= c[4] && t < c[5]) { kk = popIn(t, c[4] + 1.6, numT); pos.copy(GSLOT); }
     else if (t >= tresT - 0.3 && t < c[4]) { kk = popIn(t, tresT - 0.3, c[4] + 0.1); pos.copy(SLOT); }
     else if (t >= c[3] + 0.1 && t < c[3] + 0.9) { kk = 1; pos.copy(cvWoman.position); }

@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Emperor_Norton ; https://www.kqed.org/news/11652705/americas-emperor-san-franciscos-treasure-who-was-emperor-norton ; https://sfist.com/2017/01/06/the_story_of_emperor_norton_on_the.php ; https://emperornortontrust.org/blog/2023/5/22/emperor-norton-funeral-cortege-not-two-miles-long ; https://www.libertarian-labyrinth.org/emperor-norton-project/emperor-nortons-proclamations-for-1872/ ; https://emperornortontrust.org/blog/tag/cut (leídas el 27-nov-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-2",
   "notas": [
@@ -19,17 +21,31 @@
     "Los billetes con su retrato existen desde 1871; el dibujo del billete es una caricatura, no copia de uno real."
   ],
   "frases": [
-    "En mil ochocientos cincuenta y nueve, un hombre se proclama Emperador de los Estados Unidos. Y la ciudad le sigue el juego.",
-    "Joshua Norton es un comerciante que perdió su fortuna con un negocio de arroz.",
+    "Un hombre se proclama Emperador de los Estados Unidos. Y la ciudad le sigue el juego.",
+    "Hasta la policía lo saluda. Pero todo empieza con un comerciante que perdió su fortuna en un negocio de arroz.",
     "Así que entra a un diario con una carta: se declara emperador. Y el diario la publica.",
-    "Desde entonces pasea con uniforme azul, charreteras doradas, sombrero con plumas y sable.",
+    "Pasea con uniforme azul, charreteras doradas, sombrero con plumas y sable.",
     "Decreta disolver el Congreso. Nadie le hace caso, pero sigue firmando decretos.",
     "Imprime sus propios billetes, con su cara. Y algunos restaurantes se los aceptan.",
-    "En mil ochocientos sesenta y siete, un policía lo arresta. Pero la gente se indigna, y el jefe de policía lo suelta y pide perdón.",
+    "Pero lo más raro llega después: un policía lo arresta. Y la gente se indigna, y el jefe lo suelta y pide perdón.",
     "Desde ese día, los policías lo saludan.",
-    "En mil ochocientos setenta y dos ordena un puente de Oakland a San Francisco, pasando por una isla.",
+    "Ordena un puente de Oakland a San Francisco, pasando por una isla.",
     "Nadie lo construye. Hasta que en mil novecientos treinta y seis se abre un puente por esa misma isla.",
-    "Cuando muere, en mil ochocientos ochenta, unas diez mil personas van a despedirlo.",
-    "Un emperador sin imperio. Pero con toda una ciudad de su lado."
+    "Cuando muere, unas diez mil personas van a despedirlo.",
+    "Un emperador sin imperio. Pero con toda una ciudad que le sigue el juego."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "impacto",
+    "normal",
+    "impacto",
+    "normal",
+    "remate"
   ]
 }

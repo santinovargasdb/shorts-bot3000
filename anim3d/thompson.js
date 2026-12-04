@@ -17,18 +17,28 @@ const SUN0 = new THREE.Color(0xffe2c0), SUNN = new THREE.Color(0x9fb0ff);
 
 // ---------------- tiempos ----------------
 const T = {
-  paseo: at('paseo'), selva: at('selva'), nunca: at('nunca'),
-  jim: at('jim', c[1]), guerra: at('guerra', c[1]), agente: at('agente', c[1]), intel: at('inteligencia', c[1]), estados: at('estados', c[1]),
-  bangkok: at('bangkok', c[2]), tejedores: at('tejedores', c[2]), canal: at('canal', c[2]), famosa: at('famosa', c[2]), mundo: at('mundo', c[2]), seda: at('seda', c[2]),
-  telas: at('telas', c[3]), colores: at('colores', c[3]), broadway: at('broadway', c[3]), visten: at('visten', c[3]), rey: at('rey', c[3]),
-  semana: at('semana', c[4]), vacaciones: at('vacaciones', c[4]), casa: at('casa', c[4]), tierras: at('tierras', c[4]), malasia: at('malasia', c[4]),
-  domingo: at('domingo', c[5]), almorzar: at('almorzar', c[5]), sale: at('sale', c[5]), caminar: at('caminar', c[5]), sesenta: at('sesenta', c[5]),
-  cenar: at('cenar', c[6]), amigos: at('amigos', c[6]), policia: at('policia', c[6]),
-  trescientos: at('trescientos', c[7]), perros: at('perros', c[7]), helis: at('helicopteros', c[7]), selva7: at('selva', c[7]),
-  suman: at('suman', c[8]), rastreadores: at('rastreadores', c[8]), encuentran: at('encuentran', c[8]), rastro: at('rastro', c[8]),
-  perdio: at('perdio', c[9]), animal: at('animal', c[9]), secuestraron: at('secuestraron', c[9]), teorias: at('teorias', c[9]),
-  casi: at('casi', c[10]), nadie: at('nadie', c[10]), jim10: at('jim', c[10]),
+  caminar0: at('caminar'), selva: at('selva'), nunca: at('nunca'),
+  // frase 1: la búsqueda (gancho, de noche en la selva)
+  sold1: at('soldados', c[1]), perros1: at('perros', c[1]), helis1: at('helicopteros', c[1]), nada1: at('encuentran', c[1]),
+  jim: at('jim', c[2]), guerra: at('segunda', c[2]), agente: at('agente', c[2]), intel: at('inteligencia', c[2]), estados: at('guerra', c[2]),
+  bangkok: at('bangkok', c[3]), tejedores: at('tejedores', c[3]), barrio: at('barrio', c[3]), famosa: at('famosa', c[3]), mundo: at('mundo', c[3]), seda: at('seda', c[3]),
+  telas: at('telas', c[4]), colores: at('colores', c[4]), broadway: at('broadway', c[4]), visten: at('visten', c[4]), rey: at('rey', c[4]),
+  semana: at('semana', c[5]), casa: at('casa', c[5]), tierras: at('tierras', c[5]), malasia: at('malasia', c[5]),
+  domingo: at('domingo', c[6]), pascua: at('pascua', c[6]),
+  almorzar: at('almorzar', c[7]), sale: at('sale', c[7]), caminar: at('caminar', c[7]), sesenta: at('sesenta', c[7]),
+  cenar: at('cenar', c[8]), amigos: at('amigos', c[8]), policia: at('policia', c[8]),
+  // frase 9: la búsqueda (con rastreadores); frase 10: ni un rastro (impacto)
+  sold2: at('soldados', c[9]), perros2: at('perros', c[9]), helis2: at('helicopteros', c[9]), rastreadores: at('rastreadores', c[9]),
+  encuentran: at('encuentran', c[10]), rastro: at('rastro', c[10]),
+  perdio: at('perdio', c[11]), animal: at('animal', c[11]), secuestraron: at('secuestraron', c[11]), teorias: at('teorias', c[11]),
+  casi: at('casi', c[12]), sigue: at('sigue', c[12]), nadie: at('nadie', c[12]),
 };
+/** Ventanas de la búsqueda en la selva de noche: S0 inicio, S1 llegan los rastreadores (1e3 = nunca), S2 fin. */
+function swFor(t) {
+  if (t >= c[1] && t < c[2]) return { w: 1, S0: c[1], S1: 1e3, S2: c[2], sold: T.sold1, perros: T.perros1, helis: T.helis1, lookEnd: T.nada1, worry: T.nada1 };
+  if (t >= c[9] && t < c[11]) return { w: 2, S0: c[9], S1: T.rastreadores - 0.1, S2: c[11], sold: T.sold2, perros: T.perros2, helis: T.helis2, lookEnd: T.rastreadores - 0.1, worry: T.encuentran };
+  return null;
+}
 
 // ---------------- utilidades ----------------
 function canvasTex(w, h, paint) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
@@ -575,17 +585,17 @@ function poseJim(t) {
   let p = null; suitcase.visible = false; teacup.visible = false;
   if (t < c[1]) {                                             // selva al atardecer: camina y se pierde en la niebla
     const walkEnd = T.selva + 0.1, away = T.nunca + 0.05;
-    if (t < away) {                                           // pasea hacia la cámara, se frena y saluda (siempre de frente)
+    if (t < away) {                                           // camina hacia la cámara, se frena y saluda (siempre de frente)
       const w = path(t, 0.0, walkEnd, JX - 0.95, 0.85, JX - 0.15, 0.6, 0.42);
       p = { ...w, face: lerp(w.face, 0.3, prog(t, walkEnd - 0.5, walkEnd + 0.2)), look: toCam(w.x, 1.45), mood: 'happy' };
-      if (t > T.paseo - 0.5) { p.handL = V(p.x - 0.32, 1.55 + 0.1 * Math.sin(t * 9), p.z + 0.2); p.wL = win(t, T.paseo - 0.5, T.paseo - 0.2, 0.3); p.squash = (p.squash || 0) + 0.02 * Math.sin(t * 5); }
+      if (t > 0.2) { p.handL = V(p.x - 0.32, 1.55 + 0.1 * Math.sin(t * 9), p.z + 0.2); p.wL = win(t, 0.2, 0.5, 0.3); p.squash = (p.squash || 0) + 0.02 * Math.sin(t * 5); }
       Object.assign(p, moodAt(t, [[0, 'happy'], [T.nunca - 0.1, 'neutral']]));
-    } else { p = { ...path(t, away, c[1] + 0.4, JX - 0.15, 0.6, JX + 2.6, -0.4, 0.4), mood: 'neutral' }; p.look = toCam(p.x, 1.45); }
+    } else { p = { ...path(t, away, c[1] + 0.1, JX - 0.15, 0.6, JX + 1.7, -0.3, 0.4), mood: 'neutral' }; p.look = toCam(p.x, 1.45); }
     jim.root.visible = p.z > -5.8;
-  } else if (t < c[2]) { jim.root.visible = false; return; }
-  else if (t < c[3]) {                                        // Bangkok
-    const arrive = c[2] + 1.0;
-    if (t < arrive) p = { ...go(t, c[2] - 0.2, arrive, BX + 0.9, J_BX, 0.42), mood: 'happy' };
+  } else if (t < c[3]) { jim.root.visible = false; return; }
+  else if (t < c[4]) {                                        // Bangkok
+    const arrive = c[3] + 1.0;
+    if (t < arrive) p = { ...go(t, c[3] - 0.2, arrive, BX + 0.9, J_BX, 0.42), mood: 'happy' };
     else { const lookLoom = t > T.tejedores - 0.2 && t < T.famosa - 0.1;
       p = { x: J_BX, z: 0.45, face: lookLoom ? -0.5 : 0.25, squash: settle(t, arrive, 0.12) * breathe(t), y: hop(t, T.famosa, 0.14) + hop(t, T.seda, 0.1),
         look: lookLoom ? V(LOOMX, 1.0, LOOMZ) : t < T.famosa + 0.3 ? toCam(J_BX) : t < T.seda ? V(J_BX, 2.3, 0.4) : toCam(J_BX),
@@ -593,18 +603,19 @@ function poseJim(t) {
         handR: t > T.famosa ? V(J_BX + 0.4, 1.35 + 0.05 * Math.sin(t * 6), 0.6) : V(J_BX + 0.3, 0.95, 0.55), wR: t > T.famosa ? 1 : 0.5,
         ...moodAt(t, [[0, 'happy'], [T.tejedores, 'neutral'], [T.famosa, 'happy']]) };
     }
-  } else if (t < c[4]) {                                      // en la platea: aplaude
+  } else if (t < c[5]) {                                      // en la platea: aplaude
     const clap = t > T.visten - 0.1, cl = 0.06 * Math.abs(Math.sin(t * 11));
     p = { x: J_SX, z: 1.05, face: t < T.colores ? 0.3 : t < T.rey - 0.2 ? 0.55 : 0.3, squash: breathe(t), y: hop(t, T.rey, 0.1),
       look: toCam(J_SX),
       handL: clap ? V(J_SX + 0.15 - cl, 1.12, 1.4) : V(J_SX - 0.3, 1.0, 1.35), handR: clap ? V(J_SX + 0.25 + cl, 1.12, 1.4) : V(J_SX + 0.3, 0.95, 1.3), wL: clap ? 1 : 0.4, wR: clap ? 1 : 0.4,
       ...moodAt(t, [[0, 'neutral'], [T.colores, 'surprised'], [T.broadway + 0.3, 'happy']]) };
-  } else if (t < c[6]) {                                      // casa de campo: llega con la valija, almuerza y sale a caminar
-    if (t < c[5]) {
+  } else if (t < c[8]) {                                      // casa de campo: llega con la valija, almuerza y sale a caminar
+    if (t < c[7]) {
       const stop = T.casa + 0.4;
-      if (t < stop) { p = { ...go(t, c[4], stop, CX - 2.9, J_CX - 0.6, 0.42), mood: 'happy' }; p.handR = V(p.x + 0.3, 0.6, 0.1); p.wR = 0.0; }
-      else p = { x: J_CX - 0.6, z: 0, face: 0.45, squash: settle(t, stop, 0.12) * breathe(t), look: t < T.tierras ? V(HX, 2.0, HZ) : toCam(J_CX - 0.6),
-        handL: t > T.tierras - 0.1 ? talk(t, J_CX - 0.6, 0, -1) : V(J_CX - 0.6, 1.4, 0.2), wL: t > T.tierras - 0.1 ? 0.7 : win(t, stop, T.tierras, 0.2), ...moodAt(t, [[0, 'happy'], [T.malasia, 'happy']]) };
+      if (t < stop) { p = { ...go(t, c[5], stop, CX - 2.9, J_CX - 0.6, 0.42), mood: 'happy' }; p.handR = V(p.x + 0.3, 0.6, 0.1); p.wR = 0.0; }
+      else { const wk = win(t, T.pascua - 0.1, c[7] - 0.05, 0.2), jx = lerp(J_CX - 0.6, J_CX, prog(t, T.pascua - 0.1, c[7] - 0.1));   // en "lo más raro" camina hacia la mesa
+        p = { x: jx, z: 0, face: lerp(0.45, 1.3, wk), walk: wk, phase: jx / 0.84, stride: 0.42, squash: settle(t, stop, 0.12) * breathe(t), look: t < T.tierras ? V(HX, 2.0, HZ) : toCam(jx),
+        handL: t > T.tierras - 0.1 ? talk(t, jx, 0, -1) : V(jx, 1.4, 0.2), wL: t > T.tierras - 0.1 ? 0.7 : win(t, stop, T.tierras, 0.2), ...moodAt(t, [[0, 'happy'], [T.malasia, 'happy']]) }; }
       jim.pose(alive({ blink: blinkAt(t, 0), ...p }, t, 0)); jim.hand(1, hv); suitcase.visible = true; suitcase.position.copy(hv).add(tmp.set(0, -0.02, 0.02)); suitcase.rotation.y = p.face || 0;
       jim.root.visible = true; jim.head.getWorldPosition(head.j); return;
     }
@@ -614,29 +625,29 @@ function poseJim(t) {
       jim.pose(alive({ blink: blinkAt(t, 0), ...p }, t, 0)); jim.hand(1, hv); teacup.visible = t < T.sale - 0.2; teacup.position.copy(hv).add(tmp.set(0, 0.04, 0.02));
       jim.root.visible = true; jim.head.getWorldPosition(head.j); return;
     }
-    p = { ...go(t, LEAVE, c[6] - 0.3, J_CX, CX - 3.9, 0.44), mood: 'happy' };
+    p = { ...go(t, LEAVE, c[8] - 0.3, J_CX, CX - 3.9, 0.44), mood: 'happy' };
     p.look = toCam(p.x, 1.45);
     p.handR = t < LEAVE + 1.0 ? V(p.x + 0.05, 1.75 + 0.08 * Math.sin(t * 14), 0.25) : null; p.wR = t < LEAVE + 1.0 ? 1 : 0;
   } else { jim.root.visible = false; return; }
-  jim.root.visible = t < c[1] ? p.z > -5.8 : t >= c[5] ? p.x > CX - 3.8 : true;
+  jim.root.visible = t < c[1] ? p.z > -5.8 : t >= c[7] ? p.x > CX - 3.8 : true;
   jim.pose(alive({ blink: blinkAt(t, 0), ...p }, t, 0)); jim.head.getWorldPosition(head.j);
 }
 
 function poseSpy(t) {
-  spy.root.visible = t >= c[1] && t < c[2]; dossier.visible = stamp.visible = false; if (!spy.root.visible) return;
+  spy.root.visible = t >= c[2] && t < c[3]; dossier.visible = stamp.visible = false; if (!spy.root.visible) return;
   const x = OX - 0.4, shh = t > T.agente - 0.1 && t < T.estados + 0.2;
-  spy.pose(alive({ x, z: 0.35, face: 0.3, squash: breathe(t), y: hop(t, c[1] + 0.05, 0.12),
+  spy.pose(alive({ x, z: 0.35, face: 0.3, squash: breathe(t), y: hop(t, c[2] + 0.05, 0.12),
     look: t < T.intel + 0.2 ? toCam(x) : t < T.estados ? V(OX + 0.35, 1.25, 0.6) : toCam(x),
     handL: shh ? V(x - 0.02, 1.24, 0.68) : talk(t, x, 0.35, -1), wL: shh ? 1 : 0.6,
     handR: t > T.intel - 0.2 ? V(OX + 0.08, 1.15, 0.62) : V(x + 0.32, 0.95, 0.5), wR: t > T.intel - 0.2 ? 1 : 0.5,
     blink: blinkAt(t, 0.4), ...moodAt(t, [[0, 'happy'], [T.guerra, 'neutral'], [T.agente - 0.1, 'sly']]) }, t, 1));
   spy.head.getWorldPosition(head.s);
-  const dk = popIn(t, T.intel - 0.2, c[2] + 0.2); S(dossier, dk); dossier.position.set(OX + 0.32, 1.22 + 0.02 * Math.sin(t * 2), 0.62); dossier.rotation.set(-0.15, -0.25, 0.04 * Math.sin(t * 1.7));
+  const dk = popIn(t, T.intel - 0.2, c[3] + 0.2); S(dossier, dk); dossier.position.set(OX + 0.32, 1.22 + 0.02 * Math.sin(t * 2), 0.62); dossier.rotation.set(-0.15, -0.25, 0.04 * Math.sin(t * 1.7));
   const st = t > T.estados - 0.15 ? 1 + 1.6 * (1 - prog(t, T.estados - 0.15, T.estados + 0.1)) : 0; S(stamp, st); stamp.position.set(OX + 0.36, 1.12, 0.66); stamp.rotation.set(-0.15, -0.25, -0.2);
 }
 
 function poseWeaver(t) {
-  const on = t >= c[2] && t < c[3]; weaver.root.visible = on; if (!on) return;
+  const on = t >= c[3] && t < c[4]; weaver.root.visible = on; if (!on) return;
   const sh = Math.sin(t * 4.2), x = LOOMX - 0.3, z = LOOMZ - 0.15, hey = t > T.tejedores - 0.1 && t < T.famosa;
   weaver.pose(alive({ x, z, face: hey ? PI / 2 - 0.9 : PI / 2 - 0.35, crouch: 1.0, y: -0.04 + hop(t, T.tejedores, 0.08), squash: breathe(t, 2),
     look: hey ? V(x + 0.3, 1.3, 9) : V(LOOMX + 0.2, 0.85, z + sh * 0.3),
@@ -644,18 +655,18 @@ function poseWeaver(t) {
     ...moodAt(t, [[0, 'neutral'], [T.tejedores, 'happy']]) }, t, 3));
   weaver.head.getWorldPosition(head.w);
   shuttle.position.set(0.34 * sh, 0.86, -0.05); beater.rotation.x = 0.25 * Math.max(0, Math.sin(t * 8.4));
-  loomCloth.scale.set(1, 0.25 + 0.2 * prog(t, c[2], c[3]), 1);
+  loomCloth.scale.set(1, 0.25 + 0.2 * prog(t, c[3], c[4]), 1);
 }
 
 function poseHosts(t) {
-  const on = t >= c[4] && t < c[7]; helen.root.visible = connie.root.visible = on; receiver.visible = cord.visible = false; if (!on) return;
+  const on = t >= c[5] && t < c[9]; helen.root.visible = connie.root.visible = on; receiver.visible = cord.visible = false; if (!on) return;
   const HZv = HZ + 0.55, porchY = 0.15;
   let ph, pc;
-  if (t < c[5]) {                                             // en la galería, saludan
-    const wave = t > T.casa - 0.3, w = 0.1 * Math.sin(t * 13);
+  if (t < c[7]) {                                             // en la galería, saludan
+    const wave = t > T.casa - 0.3 && t < T.pascua, w = 0.1 * Math.sin(t * 13);
     ph = { x: HX - 0.25, z: HZv, y: porchY + hop(t, T.casa, 0.1), face: -0.3, look: head.j, handR: wave ? V(HX - 0.1 + w, 1.95, HZv + 0.25) : null, wR: wave ? 1 : 0, ...moodAt(t, [[0, 'neutral'], [T.casa - 0.3, 'happy']]) };
     pc = { x: HX + 0.75, z: HZv, y: porchY + hop(t, T.casa + 0.15, 0.1), face: -0.4, look: head.j, handL: wave ? V(HX + 0.55 - w, 1.95, HZv + 0.25) : null, wL: wave ? 1 : 0, ...moodAt(t, [[0, 'neutral'], [T.casa, 'happy']]) };
-  } else if (t < c[6]) {                                      // almuerzo en el jardín
+  } else if (t < c[8]) {                                      // almuerzo en el jardín
     const bye = t > LEAVE - 0.1 && t < LEAVE + 1.4, w = 0.1 * Math.sin(t * 13);
     ph = { x: TBX + 0.6, z: TBZ + 0.15, face: -0.55, squash: breathe(t, 1), look: t < LEAVE ? head.j : t < LEAVE + 1.4 ? head.j : toCam(TBX + 0.6),
       handL: bye ? V(TBX + 0.4 - w, 1.8, TBZ + 0.4) : talk(t, TBX + 0.6, TBZ + 0.15, -1, 1), wL: bye ? 1 : 0.5, ...moodAt(t, [[0, 'happy'], [T.sesenta, 'neutral']]) };
@@ -671,11 +682,11 @@ function poseHosts(t) {
   }
   helen.pose(alive({ blink: blinkAt(t, 0.7), ...ph }, t, 2)); connie.pose(alive({ blink: blinkAt(t, 1.5), ...pc }, t, 4));
   helen.head.getWorldPosition(head.h); connie.head.getWorldPosition(head.c);
-  if (t >= c[6] && t > T.policia - 0.35) { helen.hand(1, hv); receiver.visible = cord.visible = true;  /* teléfono */ receiver.position.copy(hv).add(tmp.set(-0.02, 0.06, 0)); receiver.rotation.set(0, 0, 0.5); placeStick(cord, tmp2.copy(phone.position).add(tmp3.set(0, 0.06, 0)), receiver.position); }
+  if (t >= c[8] && t > T.policia - 0.35) { helen.hand(1, hv); receiver.visible = cord.visible = true;  /* teléfono */ receiver.position.copy(hv).add(tmp.set(-0.02, 0.06, 0)); receiver.rotation.set(0, 0, 0.5); placeStick(cord, tmp2.copy(phone.position).add(tmp3.set(0, 0.06, 0)), receiver.position); }
 }
 
 function poseStage(t) {
-  const on = t >= c[3] && t < c[4]; king.root.visible = anna.root.visible = on; if (!on) return;
+  const on = t >= c[4] && t < c[5]; king.root.visible = anna.root.visible = on; if (!on) return;
   const open = prog(t, T.colores - 0.35, T.colores + 0.55), dance = t > T.colores;
   const sp = dance ? (t - T.colores) * 3.2 : 0;
   const kx = SX - 0.1 + 0.1 * Math.sin(t * 2.4) * (dance ? 1 : 0), ax = SX + 0.85 - 0.1 * Math.sin(t * 2.4) * (dance ? 1 : 0);
@@ -692,19 +703,19 @@ function poseStage(t) {
 }
 
 function poseSearch(t) {
-  const on = t >= c[7] && t < c[9]; searchers.forEach(s => { s.t.root.visible = s.fl.visible = s.pool.visible = on; });
-  dogs.forEach(d => { d.visible = on; }); leashes.forEach(l => { l.visible = on; }); trackers.forEach(tr => { tr.root.visible = t >= c[8] - 0.6 && t < c[9]; }); lens2.visible = false;
+  const S = swFor(t), on = !!S; searchers.forEach(s => { s.t.root.visible = s.fl.visible = s.pool.visible = on; });
+  dogs.forEach(d => { d.visible = on; }); leashes.forEach(l => { l.visible = on; }); trackers.forEach(tr => { tr.root.visible = on && t >= S.S1 - 0.6; }); lens2.visible = false;
   heli.visible = heliBeam.visible = heliSpot.visible = on; heliLight.intensity = on ? 30 : 0; searchLight.intensity = on ? 6 : 0;
   if (!on) return;
-  const adv = prog(t, c[7], c[9]) * 0.6, leave = prog(t, c[8] - 0.7, c[8] + 0.9);       // a mitad de la búsqueda se abren hacia los costados
+  const adv = prog(t, S.S0, S.S2) * 0.6, leave = prog(t, S.S1 - 0.7, S.S1 + 0.9);       // a mitad de la búsqueda se abren hacia los costados
   const sxOf = (s) => JX + s.x + 0.1 * Math.sin(t * 0.7 + s.k) + Math.sign(s.x || 1) * leave * 3.4;
   searchers.forEach((s, i) => {
     const x = sxOf(s), z = s.z - 1.6 + 1.0 * adv, sweep = 0.6 * Math.sin(t * 1.3 + s.k);
     const tgt = V(x + Math.sin(sweep) * 1.4, 0, z + 1.3 + 0.3 * Math.cos(t + s.k));
-    const lookCam = (t > T.trescientos - 0.1 && t < T.perros) || (t > T.helis && t < c[8]);
+    const lookCam = (t > S.sold - 0.1 && t < S.perros) || (t > S.helis && t < S.lookEnd);
     s.t.pose(alive({ x, z, face: (lookCam ? 0.12 * (1.5 - i) : sweep * 0.5) + Math.sign(s.x || 1) * leave * 1.3, walk: 0.6, phase: (t * 0.9 + s.k) % 1 * 0.5 + adv * 2, stride: 0.3,
       look: lookCam ? toCam(x) : tgt.clone().setY(0.4), handR: V(x + 0.25, 1.15, z + 0.35), wR: 1, handL: lookCam ? talk(t, x, z, -1, s.k) : null, wL: lookCam ? 0.5 : 0, blink: blinkAt(t, s.k),
-      ...moodAt(t, [[0, 'neutral'], [T.encuentran, 'worried']]) }, t, 8 + i));
+      ...moodAt(t, [[0, 'neutral'], [S.worry, 'worried']]) }, t, 8 + i));
     s.t.head.getWorldPosition(head.r[i]);
     s.t.hand(1, hv); s.fl.position.copy(hv); s.fl.lookAt(tgt);
     s.pool.position.set(tgt.x, 0.02, tgt.z);
@@ -718,23 +729,23 @@ function poseSearch(t) {
   // la mano libre lleva la correa
   // helicóptero que cruza y vuelve con el reflector
   const hx = heliX(t), hy = 6.0 + 0.12 * Math.sin(t * 1.7), hz = -3.2;
-  heli.position.set(hx, hy, hz); heli.rotation.set(0.05 * Math.sin(t * 1.3), Math.cos((t - c[7]) * 0.32 - 0.6) > 0 ? 0.25 : PI - 0.25, 0.08 * Math.cos((t - c[7]) * 0.32 - 0.6));
-  rotor.rotation.y = t * 38; tailRotor.rotation.z = t * 50;
+  heli.position.set(hx, hy, hz); heli.rotation.set(0.05 * Math.sin(t * 1.3), Math.cos((t - S.S0) * 0.32 - 0.6) > 0 ? 0.25 : PI - 0.25, 0.08 * Math.cos((t - S.S0) * 0.32 - 0.6));
+  rotor.rotation.y = t * 38; tailRotor.rotation.z = t * 50; const hc = (t - S.S0);
   const gx = hx + 0.6 * Math.sin(t * 0.9), gz = hz + 1.4 + 0.6 * Math.cos(t * 0.7);
   heliBeam.position.set(hx, hy - 0.4, hz); tmp.set(gx - hx, 0 - (hy - 0.4), gz - hz); const L = tmp.length(); heliBeam.scale.set(1, L / 4.5, 1); heliBeam.quaternion.setFromUnitVectors(V(0, -1, 0), tmp.normalize());
   heliSpot.position.set(gx, 0.03, gz); heliLight.position.set(hx, hy - 0.4, hz); heliLight.target.position.set(gx, 0, gz); heliLight.target.updateMatrixWorld();
   searchLight.position.set(JX, 1.8, 1.6);
   // rastreadores locales: agachados mirando el piso
-  if (t >= c[8] - 0.6) trackers.forEach((tr, i) => { const arr = prog(t, c[8] - 0.6, c[8] + 0.5), fx = JX + (i ? 0.42 : -0.42), x = lerp(JX + (i ? 3.0 : -3.0), fx, arr), z = 1.0 + (i ? -0.15 : 0.05), up = t > T.rastro - 0.2;
-    const down = prog(t, c[8] + 0.5, c[8] + 0.9);
-    tr.pose(alive({ x, z, face: lerp(i ? -1.4 : 1.4, i ? -0.3 : 0.3, arr), walk: win(t, c[8] - 0.62, c[8] + 0.55, 0.15) * (1 - down), phase: x * 1.2, stride: 0.4, crouch: (up ? 0.3 : 0.95) * down, y: hop(t, T.suman + i * 0.15, 0.1), squash: breathe(t, i), look: up || down < 1 ? toCam(x) : V(x + (i ? -0.3 : 0.3), 0, z + 0.4),
+  if (t >= S.S1 - 0.6) trackers.forEach((tr, i) => { const arr = prog(t, S.S1 - 0.6, S.S1 + 0.5), fx = JX + (i ? 0.42 : -0.42), x = lerp(JX + (i ? 3.0 : -3.0), fx, arr), z = 1.0 + (i ? -0.15 : 0.05), up = t > T.rastro - 0.2;
+    const down = prog(t, S.S1 + 0.5, S.S1 + 0.9);
+    tr.pose(alive({ x, z, face: lerp(i ? -1.4 : 1.4, i ? -0.3 : 0.3, arr), walk: win(t, S.S1 - 0.62, S.S1 + 0.55, 0.15) * (1 - down), phase: x * 1.2, stride: 0.4, crouch: (up ? 0.3 : 0.95) * down, y: hop(t, T.rastreadores + i * 0.15, 0.1), squash: breathe(t, i), look: up || down < 1 ? toCam(x) : V(x + (i ? -0.3 : 0.3), 0, z + 0.4),
       handR: up ? V(x + 0.32, 1.15, z + 0.3) : V(x + 0.2, 0.35, z + 0.35), wR: 1, handL: up ? V(x - 0.32, 1.15, z + 0.3) : null, wL: up ? 1 : 0, blink: blinkAt(t, 2 + i),
       ...moodAt(t, [[0, 'neutral'], [T.rastreadores, 'neutral'], [T.rastro - 0.2, 'worried']]) }, t, 12 + i));
     if (i === 0) { tr.hand(1, hv); lens2.visible = t < T.rastro - 0.2; lens2.position.copy(hv).add(tmp.set(0.05, 0.08, 0.05)); lens2.rotation.set(-0.8, 0, 0); } });
 }
 
 function poseInspector(t) {
-  const on = t >= c[9]; inspector.root.visible = on; if (!on) return;
+  const on = t >= c[11]; inspector.root.visible = on; if (!on) return;
   const x = MX - 0.55, point = t < T.perdio - 0.1 || (t > T.casi && t < T.nadie);
   inspector.pose(alive({ x, z: 0.4, face: point ? 0.35 : 0.2, squash: breathe(t), y: hop(t, T.teorias, 0.12) + hop(t, T.nadie, 0.14),
     look: toCam(x),
@@ -751,8 +762,9 @@ function poseInspector(t) {
 const ffPos = fireflies.geometry.attributes.position;
 function nightAt(t) {
   if (t < c[1]) return 0.3;                                   // gancho: atardecer
-  if (t >= c[6] && t < c[7]) return prog(t, c[6] - 0.1, c[6] + 1.2);
-  if (t >= c[7] && t < c[9]) return 1;
+  if (t < c[2]) return 0.3 + 0.7 * prog(t, c[1] - 0.4, c[1] + 0.5);   // búsqueda del gancho: cae la noche
+  if (t >= c[8] && t < c[9]) return prog(t, c[8] - 0.1, c[8] + 1.2);
+  if (t >= c[9] && t < c[11]) return 1;
   return 0;
 }
 const skyDay = new THREE.Color(1, 1, 1), skyNight = new THREE.Color(0.28, 0.32, 0.55);
@@ -760,14 +772,14 @@ function frame(t) {
   poseJim(t); poseSpy(t); poseWeaver(t); poseHosts(t); poseStage(t); poseSearch(t); poseInspector(t);
   const N = nightAt(t);
   amb.intensity = lerp(1.55, 1.05, N); k.light.sun.intensity = lerp(1.5, 0.45, N); k.light.sun.color.copy(SUN0).lerp(SUNN, N);
-  jSkyMat.color.copy(skyDay).lerp(skyNight, t >= c[7] ? 1 : 0); cottSky.color.copy(skyDay).lerp(skyNight, N);
+  jSkyMat.color.copy(skyDay).lerp(skyNight, t < c[2] ? Math.max(0, (N - 0.3) / 0.7) : t >= c[9] ? 1 : 0); cottSky.color.copy(skyDay).lerp(skyNight, N);
   jHills.forEach(h => { h.material.color.setScalar(1); });
-  sunDisc.visible = sunGlow.visible = t < c[7]; jFogWall.visible = t < c[2];
+  sunDisc.visible = sunGlow.visible = t < c[1] + 0.6; jFogWall.visible = t < c[1];
   winGlow.forEach((g, i) => { g.material.opacity = (0.2 + 0.5 * N) * (0.85 + 0.15 * Math.sin(t * 3 + i)); });
   porchLamp.material.opacity = 0.7 * N; porchLight.intensity = 6 * N;
   // vida del decorado
   sways.forEach((g, i) => { g.rotation.z = 0.04 * Math.sin(t * 1.4 + i * 1.3); });
-  mists.forEach(m => { m.t.offset.x = t * m.speed; m.m.material.opacity = m.op * (t >= c[7] && t < c[9] ? 0.55 : 1); });
+  mists.forEach(m => { m.t.offset.x = t * m.speed; m.m.material.opacity = m.op * (swFor(t) ? 0.55 : 1); });
   waterTex.offset.set(t * 0.03, t * 0.02);
   lineCloth.forEach((cl, i) => { cl.rotation.x = 0.15 * Math.sin(t * 2 + i); cl.rotation.y = 0.2 * Math.sin(t * 1.3 + i * 0.7); });
   { const u = ((t * 0.55 + 4.3) % 16) - 8; /* el bote cruza por detrás a la derecha, sin tapar a nadie */ boat.position.set(BX + u, 0, -2.3); boat.rotation.z = 0.03 * Math.sin(t * 2.2); rower.pose({ x: -0.55, y: 0.2, face: PI / 2, look: V(BX + u + 2, 1.4, 1), handL: V(BX + u - 0.8, 1.2 + 0.1 * Math.sin(t * 2), -2.2), handR: V(BX + u - 0.75, 0.95 + 0.1 * Math.sin(t * 2), -2.2), wL: 1, wR: 1, blink: blinkAt(t, 2), bob: 0.01 * Math.sin(t * 3) });
@@ -780,133 +792,153 @@ function frame(t) {
   spotCone.material.opacity = 0.1 + 0.03 * Math.sin(t * 3);
   for (let i = 0; i < smoke.length; i++) { const u = (t * 0.25 + i / smoke.length) % 1; smoke[i].position.set(HX + 1.2 + 0.4 * u + 0.08 * Math.sin(t * 2 + i), 4.6 + 1.5 * u, HZ - 0.8); smoke[i].scale.setScalar(0.6 + 1.4 * u); smoke[i].material.opacity = 0.7 * (1 - u); }
   for (let i = 0; i < FF; i++) { const [a, b, cc, d] = ffSeed[i]; ffPos.setXYZ(i, JX + (a - 0.5) * 9 + 0.3 * Math.sin(t * (0.6 + d) + i), 0.3 + 2.0 * b + 0.25 * Math.sin(t * (0.9 + cc) + i * 2), -1 - 6 * cc + 0.3 * Math.cos(t * 0.5 + i)); }
-  ffPos.needsUpdate = true; fireflies.material.opacity = 0.35 + 0.6 * (t >= c[7] && t < c[9] ? 1 : 0.4) * (0.6 + 0.4 * Math.sin(t * 5));
+  ffPos.needsUpdate = true; fireflies.material.opacity = 0.35 + 0.6 * (swFor(t) ? 1 : 0.4) * (0.6 + 0.4 * Math.sin(t * 5));
   bigLeaves.forEach((l, i) => { l.rotation.y = 0.12 * Math.sin(t * 1.1 + i); });
 
   // seda de Bangkok: cuatro rollos suben en ondas
   bkRibbons.forEach((r, i) => {
-    if (!(t >= c[2] && t < c[3])) { r.hide(); return; }
+    if (!(t >= c[3] && t < c[4])) { r.hide(); return; }
     const t0 = T.famosa - 0.1 + i * 0.18, u = back(lin(t, t0, t0 + 1.1)), len = 1.7 * u, x0 = STANDX - 0.375 + i * 0.25, dir = -0.2 + 0.3 * i;
     if (t < t0) { r.set(() => [x0, 0.72, STANDZ, 1, 0, 0], 0.001, 0); r.roll.position.set(x0, 0.76, STANDZ); r.roll.quaternion.identity(); r.roll.visible = true; return; }
     r.set(s => [x0 + dir * (0.25 * s + 0.05 * s * s) + 0.07 * Math.sin(s * 3.5 - t * 4 + i), 0.72 + 0.95 * s, STANDZ + 0.18 * Math.sin(s * 2.4 - t * 3 + i), 1, 0, 0], len, -len / 0.075);
   });
-  S(globe, t >= c[2] && t < c[3] ? popIn(t, T.mundo - 0.15, c[3] + 0.2) : 0);
+  S(globe, t >= c[3] && t < c[4] ? popIn(t, T.mundo - 0.15, c[4] + 0.2) : 0);
   globe.position.set(J_BX - 0.25, 2.4 + 0.05 * Math.sin(t * 2.4), 0.3); globe.userData.sp.rotation.y = t * 1.5; globe.rotation.z = 0.1 * Math.sin(t * 1.3);
   // seda del escenario: seis cintas bajan desde arriba
   stRibbons.forEach((r, i) => {
-    if (!(t >= c[3] && t < c[4])) { r.hide(); return; }
+    if (!(t >= c[4] && t < c[5])) { r.hide(); return; }
     const t0 = T.colores - 0.1 + i * 0.12, u = back(lin(t, t0, t0 + 0.9)), x0 = SX - 1.7 + i * 0.68, len = (2.7 + 0.3 * (i % 2)) * u;
     r.set(s => [x0 + 0.08 * Math.sin(s * 3 - t * 3 + i), 4.15 - s, -0.95 + 0.12 * Math.sin(s * 2.2 - t * 2.5 + i * 1.7), 1, 0, 0], Math.max(len, 0.001), len / 0.075);
   });
   // mapa
-  drawMap(t >= c[9] ? prog(t, c[9] + 0.1, T.perdio - 0.1) : 0);
-  const ck = t >= c[9] ? back(lin(t, T.perdio - 0.3, T.perdio + 0.1)) : 0; circle.visible = ck > 0.01; circle.scale.setScalar(Math.max(ck, 0.001) * 0.7 * (1 + 0.08 * Math.sin(t * 6)));
+  drawMap(t >= c[11] ? prog(t, c[11] + 0.1, T.perdio - 0.1) : 0);
+  const ck = t >= c[11] ? back(lin(t, T.perdio - 0.3, T.perdio + 0.1)) : 0; circle.visible = ck > 0.01; circle.scale.setScalar(Math.max(ck, 0.001) * 0.7 * (1 + 0.08 * Math.sin(t * 6)));
   pin.position.copy(mapPt(CAM, -1.72)); pin.position.z += 0.25 * (1 - back(lin(t, T.perdio - 0.1, T.perdio + 0.2))); pin.visible = t >= T.perdio - 0.1;
   [[cardLost, T.perdio + 0.1, MX + 1.2, 2.95], [cardAnimal, T.animal - 0.1, MX + 1.2, 2.25], [cardKidnap, T.secuestraron - 0.1, MX + 1.2, 1.55]].forEach(([cd, t0, x, y], i) => {
-    const s = t >= c[9] ? popIn(t, t0, c[10] + 0.2) : 0; S(cd, s); cd.position.set(x, y + 0.03 * Math.sin(t * 2 + i), -0.9); cd.rotation.set(0, -0.25 + 0.06 * Math.sin(t * 1.4 + i), 0.08 * Math.sin(t * 1.7 + i * 2) + (i - 1) * 0.06); });
+    const s = t >= c[11] ? popIn(t, t0, c[12] + 0.2) : 0; S(cd, s); cd.position.set(x, y + 0.03 * Math.sin(t * 2 + i), -0.9); cd.rotation.set(0, -0.25 + 0.06 * Math.sin(t * 1.4 + i), 0.08 * Math.sin(t * 1.7 + i * 2) + (i - 1) * 0.06); });
   // signos
-  k.glyphAt(bigQ, tmp.set(MX + 1.0, 2.3, -0.6), 0, 0.06 * Math.sin(t * 2.2), t >= c[10] ? popIn(t, T.casi + 0.1, END + 2, 0.4) * 0.5 * (1 + 0.04 * Math.sin(t * 5)) : 0, 0.08 * Math.sin(t * 1.6));
+  k.glyphAt(bigQ, tmp.set(MX + 1.0, 2.3, -0.6), 0, 0.06 * Math.sin(t * 2.2), t >= c[12] ? popIn(t, T.casi + 0.1, END + 2, 0.4) * 0.5 * (1 + 0.04 * Math.sin(t * 5)) : 0, 0.08 * Math.sin(t * 1.6));
   const qOn = t < c[1] ? popIn(t, T.nunca + 0.2, c[1] + 0.3) : 0;
   qMarks.forEach((m, i) => k.glyphAt(m, tmp2.set(JX + 0.3, 1.9, -4.6), [-0.5, 0, 0.5][i], [0, 0.25, 0][i] + 0.05 * Math.sin(t * 5 + i), qOn * 1.5, 0.15 * Math.sin(t * 4 + i)));
-  k.glyphAt(bang, head.h, 0.0, 0.62, t >= c[6] && t < c[7] ? popIn(t, T.policia - 0.1, c[7] + 0.2) : 0, 0.1 * Math.sin(t * 8));
-  k.glyphAt(xMark, tmp3.set(JX, 0.35, 1.6), 0, 0, t >= c[8] && t < c[9] ? popIn(t, T.rastro - 0.1, c[9] + 0.2) * 0.7 : 0, -0.1);
-  sparks.forEach((m, i) => { const on = t >= c[2] && t < c[3] ? popIn(t, T.seda - 0.2, c[3]) : t >= c[3] && t < c[4] ? popIn(t, T.visten - 0.1, c[4]) : 0;
-    const base = t < c[3] ? globe.position : tmp.set(SX + 0.36, 1.6, -0.3); k.glyphAt(m, base, [-0.55, 0.55, -0.45, 0.5, 0, 0.1][i], [0.3, 0.35, -0.3, -0.25, 0.6, -0.55][i], on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
-  sweatDrops.forEach((d, i) => { const on = t >= c[6] && t < c[7] && t > T.cenar; d.visible = on; if (!on) return; const u = ((t * 1.2) + i * 0.5) % 1; d.position.set(head.c.x + 0.27 + i * 0.03, head.c.y + 0.15 - 0.25 * u, head.c.z + 0.2); d.scale.set(0.8, 1.2, 0.8).multiplyScalar(1 - 0.5 * u); });
+  k.glyphAt(bang, head.h, 0.0, 0.62, t >= c[8] && t < c[9] ? popIn(t, T.policia - 0.1, c[9] + 0.2) : 0, 0.1 * Math.sin(t * 8));
+  k.glyphAt(xMark, tmp3.set(JX, 0.35, 1.6), 0, 0, t >= c[10] && t < c[11] ? popIn(t, T.rastro - 0.1, c[11] + 0.2) * 0.7 : 0, -0.1);
+  sparks.forEach((m, i) => { const on = t >= c[3] && t < c[4] ? popIn(t, T.seda - 0.2, c[4]) : t >= c[4] && t < c[5] ? popIn(t, T.visten - 0.1, c[5]) : 0;
+    const base = t < c[4] ? globe.position : tmp.set(SX + 0.36, 1.6, -0.3); k.glyphAt(m, base, [-0.55, 0.55, -0.45, 0.5, 0, 0.1][i], [0.3, 0.35, -0.3, -0.25, 0.6, -0.55][i], on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
+  sweatDrops.forEach((d, i) => { const on = t >= c[8] && t < c[9] && t > T.cenar; d.visible = on; if (!on) return; const u = ((t * 1.2) + i * 0.5) % 1; d.position.set(head.c.x + 0.27 + i * 0.03, head.c.y + 0.15 - 0.25 * u, head.c.z + 0.2); d.scale.set(0.8, 1.2, 0.8).multiplyScalar(1 - 0.5 * u); });
   puffA(t, T.selva + 0.2, JX - 0.15, 0.6, 1); puffB(t, LEAVE, J_CX, 0.05, 1); puffC(t, T.casa + 0.4, J_CX - 0.6, 0, -1);
 }
 
 // =====================================================================================
 // CÁMARA
 // =====================================================================================
-const heliX = tt => JX + 2.8 * Math.sin((tt - c[7]) * 0.32 - 0.6);
+const heliX = tt => JX + 2.8 * Math.sin((tt - (swFor(tt) || { S0: c[9] }).S0) * 0.32 - 0.6);
 k.shots([
-  { t: 0, pos: [JX - 0.65, 1.65, 5.2], look: [JX - 0.65, 1.35, 0.4] },
-  { t: 1.4, pos: [JX - 0.3, 1.7, 5.0], look: [JX - 0.3, 1.35, 0.4], glide: true },
-  { t: T.selva - 0.1, pos: [JX - 0.1, 2.0, 5.6], look: [JX - 0.1, 1.5, -1.5] },
-  { t: T.nunca - 0.2, pos: [JX + 0.1, 1.9, 4.3], look: [JX + 0.15, 1.5, -3.0] },
-  { t: c[1], pos: [OX - 0.4, 1.45, 2.4], look: [OX - 0.4, 1.4, 0.35], cut: true },
-  { t: c[1] + 0.8, pos: [OX + 0.1, 1.85, 5.4], look: [OX + 0.1, 1.55, -0.5] },
-  { t: T.agente - 0.2, pos: [OX - 0.3, 1.5, 3.6], look: [OX - 0.3, 1.4, 0.4] },
-  { t: T.estados - 0.25, pos: [OX - 0.05, 1.4, 4.0], look: [OX - 0.05, 1.25, 0.5] },
-  { t: c[2], pos: [BX - 1.15, 1.7, 6.4], look: [BX - 1.15, 1.4, -1.0], cut: true },
+  // ---- GANCHO (0-9,2 s): Jim camina hacia la cámara, "nunca vuelve" y corte a la búsqueda de noche ----
+  { t: 0, pos: [JX - 0.7, 1.7, 5.0], look: [JX - 0.7, 1.4, 0.4] },
+  { t: 1.0, pos: [JX - 0.25, 1.55, 3.1], look: [JX - 0.25, 1.45, 0.5] },                     // primer plano de la cara
+  { t: 1.75, pos: [JX - 0.15, 0.5, 3.6], look: [JX - 0.15, 1.7, 0.5] },                     // contrapicado entre los árboles
+  { t: 2.31, pos: [JX + 0.2, 1.7, 5.4], look: [JX + 0.2, 1.4, 0.4] },                       // "nunca vuelve": se aleja de costado
+  { t: 3.3, pos: [JX + 1.5, 1.75, 5.6], look: [JX + 1.5, 1.4, 0.2], glide: true },          // la cámara lo acompaña
+  { t: c[1], pos: [JX, 2.0, 5.2], look: [JX, 1.5, -1.0], cut: true },                       // búsqueda: plano general
+  { t: T.sold1 - 0.3, pos: [JX - 0.6, 1.5, 3.9], look: [JX - 0.6, 1.45, -1.6] },            // soldados de cerca
+  { t: T.perros1 - 0.15, pos: [JX - 0.45, 0.9, 3.8], look: [JX - 0.45, 1.0, -0.8] },         // perros, a ras del suelo
+  { t: T.helis1 - 0.2, pos: [JX + 0.5, 1.4, 9.6], look: [JX + 0.5, 3.3, -3.2], glide: true },
+  { t: T.nada1 - 0.3, pos: [JX - 0.5, 1.5, 4.0], look: [JX - 0.5, 1.4, -1.4] },
+  // ---- OSS (guerra) ----
+  { t: c[2], pos: [OX - 0.4, 1.5, 3.4], look: [OX - 0.4, 1.45, 0.35], cut: true },
+  { t: c[2] + 0.8, pos: [OX + 0.1, 1.85, 5.4], look: [OX + 0.1, 1.55, -0.5] },
+  { t: T.agente - 0.2, pos: [OX - 0.3, 1.5, 4.4], look: [OX - 0.3, 1.4, 0.4] },
+  { t: T.estados - 0.25, pos: [OX - 0.02, 1.45, 4.8], look: [OX - 0.02, 1.35, 0.5] },
+  // ---- Bangkok ----
+  { t: c[3], pos: [BX - 1.15, 1.7, 6.4], look: [BX - 1.15, 1.4, -1.0], cut: true },
   { t: T.tejedores - 0.25, pos: [BX - 1.2, 1.6, 6.0], look: [BX - 1.2, 1.2, -0.1] },
-  { t: T.canal - 0.1, pos: [BX - 1.0, 2.1, 6.8], look: [BX - 1.0, 1.6, -2.5] },
+  { t: T.barrio - 0.1, pos: [BX - 1.0, 2.1, 6.8], look: [BX - 1.0, 1.6, -2.5] },
   { t: T.famosa - 0.2, pos: [BX + 0.0, 1.9, 4.9], look: [BX + 0.0, 1.6, 0.2] },
   { t: T.seda - 0.4, pos: [BX + 0.0, 2.1, 5.8], look: [BX + 0.0, 1.85, 0.2] },
-  { t: c[3], pos: [J_SX + 0.1, 1.45, 3.7], look: [J_SX + 0.1, 1.4, 1.05], cut: true },
+  // ---- Broadway ----
+  { t: c[4], pos: [J_SX + 0.1, 1.45, 3.7], look: [J_SX + 0.1, 1.4, 1.05], cut: true },
   { t: T.colores - 0.15, pos: [SX + 0.05, 2.3, 7.6], look: [SX + 0.05, 2.0, -0.6] },
   { t: T.broadway + 0.2, pos: [SX + 0.4, 1.8, 4.8], look: [SX + 0.4, 1.6, -0.4] },
-  { t: T.rey - 0.2, pos: [SX - 0.35, 1.7, 4.4], look: [SX - 0.35, 1.45, 0.3] },
-  { t: c[4], pos: [CX - 1.0, 1.8, 5.6], look: [CX - 1.0, 1.4, -0.6], cut: true },
-  { t: c[4] + 1.0, pos: [CX - 0.6, 1.9, 5.0], look: [CX - 0.4, 1.5, -0.8], glide: true },
+  { t: T.rey - 0.2, pos: [SX - 0.55, 1.7, 4.8], look: [SX - 0.55, 1.45, 0.3] },
+  // ---- casa de campo ----
+  { t: c[5], pos: [CX + 0.1, 1.8, 6.0], look: [CX + 0.1, 1.4, -0.6], cut: true },
+  { t: c[5] + 1.0, pos: [CX + 0.0, 1.9, 5.8], look: [CX + 0.1, 1.5, -0.8], glide: true },
   { t: T.tierras - 0.15, pos: [CX + 0.1, 3.2, 9.5], look: [CX + 0.1, 2.6, -5] },
   { t: T.malasia, pos: [J_CX - 0.6, 1.48, 2.3], look: [J_CX - 0.6, 1.4, 0] },
-  { t: c[5], pos: [CX + 0.7, 1.7, 6.2], look: [CX + 0.7, 1.3, -0.4] },
-  { t: T.almorzar + 0.1, pos: [J_CX + 0.05, 1.48, 2.8], look: [J_CX + 0.05, 1.4, 0.05] },
+  { t: c[6], pos: [CX - 0.45, 1.7, 5.2], look: [CX - 0.45, 1.4, 0] },                       // "lo más raro": Jim camina hacia la mesa
+  { t: c[7], pos: [J_CX + 0.05, 1.48, 2.8], look: [J_CX + 0.05, 1.4, 0.05] },
   { t: T.sale - 0.15, pos: [CX - 0.4, 1.9, 5.6], look: [CX - 0.4, 1.4, -0.4] },
   { t: T.caminar + 0.3, pos: [CX - 1.0, 1.8, 6.0], look: [CX - 1.2, 1.3, -0.4], glide: true },
-  { t: T.sesenta, pos: [CX - 2.6, 1.7, 4.2], look: [CX - 3.0, 1.3, -0.4], glide: true },
-  { t: c[6], pos: [TBX + 0.7, 1.7, 4.4], look: [TBX + 0.7, 1.35, -0.3] },
+  { t: T.sesenta, pos: [CX - 2.6, 1.7, 4.4], look: [CX - 2.9, 1.3, -0.4], glide: true },
+  { t: c[8] - 0.3, pos: [CX - 3.8, 1.7, 4.4], look: [CX - 4.0, 1.3, -0.4], glide: true },
+  // ---- noche: no vuelve, llaman a la policía ----
+  { t: c[8], pos: [TBX + 0.7, 1.7, 4.4], look: [TBX + 0.7, 1.35, -0.3] },
+  { t: T.cenar - 0.1, pos: [TBX + 0.25, 1.5, 2.9], look: [TBX + 0.25, 1.4, TBZ + 0.35] },
   { t: T.policia - 0.3, pos: [TBX + 0.3, 1.5, 3.1], look: [TBX + 0.3, 1.4, TBZ + 0.35] },
-  { t: c[7], pos: [JX, 2.2, 5.0], look: [JX, 1.65, -1.0], cut: true },
-  { t: T.perros - 0.15, pos: [JX - 0.4, 0.95, 3.6], look: [JX - 0.4, 0.5, -0.6] },
-  { t: T.helis - 0.2, pos: [heliX(T.helis) - 0.2, 2.0, 8.2], look: [heliX(T.helis) - 0.2, 3.7, -3.2], glide: true },
-  { t: c[8], pos: [JX, 1.5, 5.3], look: [JX, 1.0, 1.0] },
-  { t: T.rastreadores + 0.1, pos: [JX, 1.35, 4.8], look: [JX, 0.95, 1.0] },
-  { t: T.rastro - 0.3, pos: [JX, 1.6, 5.3], look: [JX, 1.2, 1.0] },
-  { t: c[9], pos: [MX + 0.3, 2.1, 7.0], look: [MX + 0.3, 2.0, -1.0], cut: true },
-  { t: T.perdio - 0.2, pos: [MX + 0.3, 2.3, 6.6], look: [MX + 0.3, 2.2, -1.0] },
-  { t: T.animal - 0.2, pos: [MX + 0.3, 2.0, 7.2], look: [MX + 0.3, 1.95, -1.0] },
-  { t: T.secuestraron - 0.2, pos: [MX + 0.3, 1.9, 6.9], look: [MX + 0.3, 1.9, -1.0] },
+  // ---- la búsqueda (con rastreadores) y "ni un solo rastro" ----
+  { t: c[9], pos: [JX, 2.2, 5.0], look: [JX, 1.65, -1.0], cut: true },
+  { t: T.sold2 - 0.3, pos: [JX + 0.6, 1.5, 3.9], look: [JX + 0.6, 1.45, -1.6] },
+  { t: T.perros2 - 0.15, pos: [JX - 0.45, 0.9, 3.8], look: [JX - 0.45, 1.0, -0.8] },
+  { t: T.helis2 - 0.2, pos: [JX + 0.5, 1.4, 9.6], look: [JX + 0.5, 3.3, -3.2], glide: true },
+  { t: T.rastreadores - 0.2, pos: [JX, 1.5, 5.3], look: [JX, 1.0, 1.0] },
+  { t: T.rastreadores + 0.1, pos: [JX, 1.4, 5.6], look: [JX, 0.95, 1.0] },
+  { t: c[10], pos: [JX, 1.6, 5.3], look: [JX, 1.2, 1.0] },
+  { t: T.encuentran + 0.45, pos: [JX, 0.8, 5.0], look: [JX, 1.25, 1.0] },
+  // ---- mapa: teorías ----
+  { t: c[11], pos: [MX + 0.2, 2.1, 7.0], look: [MX + 0.2, 2.0, -1.0], cut: true },
+  { t: T.perdio - 0.2, pos: [MX + 0.2, 2.3, 6.6], look: [MX + 0.2, 2.2, -1.0] },
+  { t: T.animal - 0.2, pos: [MX + 0.2, 2.0, 7.2], look: [MX + 0.2, 1.95, -1.0] },
+  { t: T.secuestraron - 0.2, pos: [MX + 0.2, 1.9, 6.9], look: [MX + 0.2, 1.9, -1.0] },
   { t: T.teorias - 0.2, pos: [MX - 0.45, 1.55, 3.6], look: [MX - 0.45, 1.5, 0.2] },
-  { t: c[10], pos: [MX + 0.3, 2.0, 7.2], look: [MX + 0.3, 1.95, -1.0] },
-  { t: T.nadie - 0.15, pos: [MX + 0.3, 2.2, 6.8], look: [MX + 0.3, 2.1, -1.0] },
+  { t: c[12], pos: [MX + 0.2, 2.0, 7.2], look: [MX + 0.2, 1.95, -1.0] },
+  { t: T.sigue - 0.1, pos: [MX - 0.45, 1.6, 3.4], look: [MX - 0.45, 1.5, 0.2] },
+  { t: T.nadie - 0.15, pos: [MX + 0.2, 2.2, 6.8], look: [MX + 0.2, 2.1, -1.0] },
 ]);
-k.follow(t => t < c[1] ? head.j : t < c[2] ? head.s : t < c[7] ? head.j : t < c[9] ? head.r[1] : head.i);
+k.follow(t => t < c[1] ? head.j : t < c[2] ? head.r[1] : t < c[3] ? head.s : t < c[9] ? head.j : t < c[11] ? head.r[1] : head.i);
 
 // =====================================================================================
 // CARTELES
 // =====================================================================================
 const at3 = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Malasia, 1967', big: true, off: BIG, from: 0.15, to: 2.5 });
-tag({ text: 'El rey de la seda', at: at3(head.j, 0.45), off: [60, -220], from: 2.6, to: T.nunca - 0.3 });
-tag({ text: '¿Dónde está?', big: true, off: BIG, from: T.nunca + 0.1, to: c[1] });
+const BUS = at('busqueda', c[9]), PERO = at('pero', c[10]);
+tag({ text: 'Malasia, 1967', big: true, off: BIG, from: -0.5, to: 2.3 });            // ya visible desde el cuadro 0
+tag({ text: '¿Dónde está?', big: true, off: BIG, from: T.nunca + 0.1, to: c[1] - 0.05 });
+tag({ text: 'Unos 300 buscando', big: true, off: [540, 330], from: c[1] + 0.2, to: T.perros1 - 0.1 });
+tag({ text: 'Perros rastreadores', at: () => tmp2.copy(dogs[0].position).setY(0.85), off: [40, 0], from: T.perros1, to: T.helis1 - 0.2 });
+tag({ text: 'Helicópteros', at: () => tmp2.copy(heli.position).setY(heli.position.y + 0.9), off: [0, -120], from: T.helis1, to: T.nada1 - 0.1 });
+tag({ text: 'No encuentran nada', big: true, off: BIG, from: T.nada1, to: c[2] });
 tag({ text: 'Jim Thompson', at: at3(head.s, 0.45), off: [150, -200], from: T.jim, to: T.agente - 0.2 });
-tag({ text: 'Agente de la OSS', big: true, off: BIG, from: T.agente, to: c[2] });
-tag({ text: 'Bangkok', big: true, off: BIG, from: c[2] + 0.1, to: T.tejedores - 0.2 });
+tag({ text: 'Agente de la OSS', big: true, off: BIG, from: T.agente, to: c[3] });
+tag({ text: 'Bangkok', big: true, off: BIG, from: c[3] + 0.1, to: T.tejedores - 0.2 });
 tag({ text: 'Tejedores', at: () => tmp2.copy(head.w).setY(head.w.y + 0.45), off: [0, -200], from: T.tejedores, to: T.famosa - 0.2 });
-tag({ text: 'Seda tailandesa', big: true, off: [540, 330], from: T.seda - 0.2, to: c[3] });
+tag({ text: 'Seda tailandesa', big: true, off: [540, 330], from: T.seda - 0.2, to: c[4] });
 tag({ text: 'Broadway', big: true, off: BIG, from: T.broadway - 0.1, to: T.visten - 0.1 });
-tag({ text: '«El rey y yo»', big: true, off: [540, 1480], from: T.visten, to: c[4] });
+tag({ text: '«El rey y yo»', big: true, off: [540, 1480], from: T.visten, to: c[5] });
 tag({ text: 'Cameron, Malasia', big: true, off: [540, 360], from: T.tierras - 0.1, to: T.malasia + 0.6 });
-tag({ text: 'Domingo de Pascua', big: true, off: BIG, from: c[5] + 0.05, to: T.almorzar + 0.6 });
-tag({ text: '26-3-1967', at: at3(head.j, 0.45), off: [120, -220], from: T.almorzar + 0.6, to: T.sale - 0.1 });
-tag({ text: '61 años', big: true, off: BIG, from: T.sesenta - 0.1, to: c[6] });
+tag({ text: 'Domingo de Pascua', big: true, off: BIG, from: c[6] + 0.05, to: T.almorzar - 0.2 });
+tag({ text: '26-3-1967', at: at3(head.j, 0.45), off: [120, -220], from: T.almorzar, to: T.sesenta - 0.2 });
+tag({ text: '61 años', big: true, off: BIG, from: T.sesenta - 0.1, to: c[8] });
 tag({ text: 'No vuelve', big: true, off: BIG, from: T.cenar - 0.1, to: T.policia - 0.3 });
-tag({ text: '¡Policía!', big: true, off: BIG, from: T.policia - 0.2, to: c[7] });
-tag({ text: 'Unos 300 buscando', big: true, off: [540, 330], from: T.trescientos - 0.1, to: T.perros - 0.1 });
-tag({ text: 'Perros rastreadores', at: () => tmp2.copy(dogs[0].position).setY(0.85), off: [40, 0], from: T.perros, to: T.helis - 0.2 });
-tag({ text: 'Helicópteros', at: () => tmp2.copy(heli.position).setY(heli.position.y + 0.9), off: [0, -120], from: T.helis, to: c[8] });
-tag({ text: 'Rastreadores locales', at: () => tmp2.set(JX, 1.7, 0.5), off: [0, -330], from: T.rastreadores, to: T.encuentran });
-tag({ text: 'Ni un rastro', big: true, off: BIG, from: T.rastro - 0.1, to: c[9] });
-tag({ text: 'Solo teorías', big: true, off: BIG, from: T.teorias - 0.1, to: c[10] });
-tag({ text: 'Casi 60 años', big: true, off: BIG, from: c[10] + 0.1, to: T.nadie - 0.1 });
+tag({ text: '¡Policía!', big: true, off: BIG, from: T.policia - 0.2, to: c[9] });
+tag({ text: 'Búsqueda enorme', big: true, off: BIG, from: BUS - 0.1, to: T.rastreadores - 0.15 });
+tag({ text: 'Rastreadores locales', at: () => tmp2.set(JX, 1.7, 0.5), off: [0, -330], from: T.rastreadores, to: T.encuentran + 0.3 });
+tag({ text: 'Ni un rastro', big: true, off: BIG, from: T.encuentran + 0.4, to: c[11] });
+tag({ text: 'Solo teorías', big: true, off: BIG, from: T.teorias - 0.1, to: c[12] });
+tag({ text: 'Casi 60 años', big: true, off: BIG, from: c[12] + 0.1, to: T.sigue - 0.15 });
 tag({ text: '¿Qué le pasó?', big: true, off: [540, 330], from: T.nadie, to: END + 1 });
 
 // =====================================================================================
-// SONIDOS
+// SONIDOS (el riser_to termina justo cuando arranca la voz de la frase de impacto)
 // =====================================================================================
 sfx(0, 'boom', 0.45);
-sfx(T.nunca - 0.1, 'riser_to', 0.9); sfx(T.nunca - 0.1, 'boom', 0.5);
+sfx(T.nunca - 0.05, 'boom', 0.45);
 sfx(T.estados - 0.1, 'thud', 0.8);
 sfx(T.famosa - 0.1, 'roll', 0.45);
 sfx(T.colores - 0.1, 'roll', 0.45); sfx(T.broadway - 0.3, 'whoosh', 0.6);
 sfx(T.casa + 0.4, 'thud', 0.35);
-sfx(T.policia - 0.3, 'riser_to', 0.9); sfx(T.policia - 0.3, 'boom', 0.45);
-sfx(T.helis - 0.2, 'whoosh', 0.7);
-sfx(T.rastro - 0.1, 'riser_to', 1); sfx(T.rastro - 0.1, 'boom', 0.55);
+sfx(T.policia - 0.3, 'boom', 0.45);
+sfx(PERO - 0.04, 'riser_to', 1); sfx(PERO, 'boom', 0.6);
 sfx(T.perdio - 0.3, 'pop', 0.5); sfx(T.animal - 0.1, 'pop', 0.5); sfx(T.secuestraron - 0.1, 'pop', 0.5);
-sfx(T.casi + 0.1, 'riser_to', 1); sfx(T.casi + 0.1, 'boom', 0.6);
+sfx(T.casi + 0.1, 'boom', 0.6);
 
 k.run(frame);

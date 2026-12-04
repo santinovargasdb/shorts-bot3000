@@ -1,0 +1,52 @@
+{
+  "canal": "historia",
+  "orden": 33,
+  "titulo": "El Gran Incendio de Chicago y la vaca inocente",
+  "resumen": "cómo se culpó a una vaca del gran incendio de chicago de mil ochocientos setenta y uno, hasta que la ciudad la declaró inocente en mil novecientos noventa y siete",
+  "pregunta": "¿Y vos, a quién culparías?",
+  "publicar": {
+    "titulo": "Culparon a una VACA por incendiar Chicago… y el que la acusó se lo inventó",
+    "resumen": "En 1871, el Gran Incendio de Chicago destruyó buena parte de la ciudad y todos culparon a la vaca de la familia O'Leary. El periodista que contó esa historia admitió después que era inventada, y en 1997 el concejo de la ciudad declaró inocente a Catherine O'Leary y a su vaca."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Great_Chicago_Fire ; https://es.wikipedia.org/wiki/Gran_incendio_de_Chicago ; https://en.wikipedia.org/wiki/Catherine_O%27Leary ; https://www.mentalfloss.com/article/12864/did-cow-really-cause-great-chicago-fire ; https://www.saturdayeveningpost.com/2021/10/considering-history-mrs-olearys-cow-didnt-start-the-great-chicago-fire-why-does-it-matter/ ; https://www.irishtimes.com/life-and-style/abroad/catherine-o-leary-the-irishwoman-blamed-for-starting-the-great-chicago-fire-1.2983646 (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Discutido: cuándo admitió Ahern que inventó la vaca (Wikipedia: 1893; Mental Floss: 1921; Saturday Evening Post: 1911). La voz no dice el año. Muertos (~300, solo 120 cuerpos hallados) y sin casa (90.000-100.000) son estimados: la voz dice 'unas'.",
+    "Dejado afuera: dónde exacto empezó (granero O'Leary es lo tradicional, causa nunca determinada), la acusación de 'Peg Leg' Sullivan, y si el concejo de 1997 votó resolución u ordenanza (las fuentes difieren; la voz dice 'declara inocente').",
+    "Ilustración: periodista, redacción, canillita y escenas del concejo son inventadas como dibujo; el cartel '126 años' es 1997-1871.",
+    "Medición: movimiento 12,8; cambio cada 1,4 s; 8 cortes fuertes en 52,4 s (apenas arriba de 8/min). Defectos menores: corredores que cruzan cortados por el borde (seg 19-21)."
+  ],
+  "frases": [
+    "Una ciudad entera arde, y todos señalan a una vaca.",
+    "Pero la vaca era inocente. Y la culpa le duró más de cien años.",
+    "Todo empieza una noche de domingo, en un granero. Nadie sabe cómo.",
+    "Pero la ciudad estaba lista para arder: casi no llovía desde julio, y más de dos tercios de los edificios eran de madera.",
+    "Así que las llamas saltan de casa en casa, empujadas por el viento.",
+    "Arde casi dos días. Mueren unas trescientas personas, y unas cien mil se quedan sin casa.",
+    "Pero ahí aparece lo más raro: alguien tenía que ser culpable.",
+    "Un diario cuenta que una vaca pateó un farol. Y la historia se hace famosa.",
+    "Pero la familia dice que dormía. Y la acusación cae sobre una inmigrante irlandesa.",
+    "Años después, el periodista que la escribió admite la verdad: se la inventó.",
+    "Pero la leyenda ya no se borra.",
+    "Hasta que el concejo de la ciudad declara inocente a la vaca. Y a su dueña. Más de un siglo después."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "remate"
+  ]
+}

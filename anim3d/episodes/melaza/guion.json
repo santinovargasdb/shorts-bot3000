@@ -19,12 +19,13 @@
     "El fallo lo dio un auditor del tribunal (Hugh Ogden) tras unos 3 años de audiencias (fallo en 1925); el guion dice 'tras años de juicio'.",
     "Visual: tanque y ola a escala de caricatura (no 15 m reales frente a la gente); el tribunal es una escena simplificada del juicio. Medición: movimiento 12,8, 0 % quieto, cambio cada 1,6 s, 9 cortes fuertes en 58 s (apenas sobre el tope: 7 cambios de lugar + zooms rápidos)."
   ],
+  "tonos": ["tension", "intriga", "tension", "normal", "intriga", "impacto", "tension", "normal", "impacto", "tension", "normal", "remate"],
   "frases": [
-    "En mil novecientos diecinueve, una ola gigante arrasa un barrio de Boston. Y no es de agua: es de melaza.",
-    "En el puerto hay un tanque de quince metros, con más de ocho millones de litros de melaza.",
-    "La empresa la convierte en alcohol industrial, que sirve para fabricar explosivos.",
-    "Pero el tanque pierde desde el primer día. Así que lo pintan de marrón, para disimular las manchas.",
-    "El quince de enero es un día templado. Y al mediodía, el tanque revienta.",
+    "Una ola gigante arrasa un barrio de Boston. Y no es de agua: es de melaza.",
+    "Todo sale de un tanque de quince metros, que hacía ruidos raros al llenarse.",
+    "Pero la empresa ignora las señales.",
+    "Con ocho millones de litros adentro, el tanque pierde desde el primer día. Así que lo pintan de marrón, para disimular las manchas.",
+    "Pero un día templado de enero, todo cambia: al mediodía, el tanque revienta.",
     "Sale una ola de melaza de casi ocho metros, a más de cincuenta kilómetros por hora.",
     "Tuerce las vías del tren elevado y arranca casas de sus cimientos.",
     "Al enfriarse, la melaza se pone espesa como pegamento, y atrapa a personas y caballos.",

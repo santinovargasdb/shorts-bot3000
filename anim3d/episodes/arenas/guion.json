@@ -1,0 +1,55 @@
+{
+ "canal": "faceless",
+ "orden": 21,
+ "serie": "si-te-pasa",
+ "titulo": "Si caés en arenas movedizas",
+ "resumen": "qué pasa de verdad si caés en arenas movedizas: no te tragan, flotás, lo peligroso es quedar atrapado y cómo salir",
+ "pregunta": "¿Alguna vez pisaste arena movediza?",
+ "fuente": "https://en.wikipedia.org/wiki/Quicksand ; https://www.nature.com/news/2005/050926/full/news050926-9.html (Nature News, sobre Khaldoun, Eiser, Wegdam y Bonn, Nature 437, 635, 2005) ; https://www.nationalgeographic.com/science/article/quicksand-science-why-it-traps-how-to-escape/ (leídas el 2-dic-2026)",
+ "rate": "+14%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "publicar": {
+  "titulo": "Si caés en ARENAS movedizas… no te tragan, pero hay algo peor",
+  "resumen": "La arena movediza es arena empapada, el doble de densa que tu cuerpo: flotás y te hundís como mucho hasta la cintura. Lo peligroso es quedar atrapado; lo que sirve es no forcejear, acostarte hacia atrás y mover las piernas despacio."
+ },
+ "lote": "lote-3",
+ "notas": [
+  "Segundo de la serie si-te-pasa (2ª persona). Datos de Wikipedia, Nature News (estudio de Bonn, 2005) y National Geographic.",
+  "Simplificado: 'como levantar un auto mediano' es la estimación del estudio para sacar un pie a 1 cm/s; el guion no dice la velocidad.",
+  "Dejé afuera: el mecanismo de succión/vacío y el 'x1 millón de velocidad con 1% más de estrés' por ser difíciles de explicar; tampoco puse tiempos de escape (ninguna fuente da uno).",
+  "Render 3-dic: 64,9 s, movimiento 14,6, quieto 0, cambio cada 1,5 s, 9 cortes fuertes. Quedan: planos de detalle (piernas/arena) cortan el torso a propósito; en el corte de la arena las piernas se ven finas a través del vidrio; al forcejear (~35 s) se hunde hasta el pecho, algo más que la 'cintura' de la voz."
+ ],
+ "frases": [
+  "Pisás arena movediza y de golpe te hundís hasta las rodillas.",
+  "Pero lo que viste en las películas es mentira.",
+  "Pasa en orillas de ríos y playas, donde la arena está empapada de agua, y creés que te va a tragar entero, así que empezás a patalear.",
+  "Pero la arena movediza es arena mojada, el doble de densa que tu cuerpo, así que flotás. Como mucho te hundís hasta la cintura.",
+  "Pero ahí aparece lo peligroso de verdad: querés sacar una pierna, y la arena no la suelta.",
+  "Unos físicos lo midieron en un laboratorio: sacar un solo pie cuesta tanta fuerza como levantar un auto mediano.",
+  "Así que cuanto más forcejeás, peor: la arena se afloja alrededor tuyo y te hundís más rápido.",
+  "Y si hay mar cerca, la marea sube. Y si te quedás al sol, te deshidratás.",
+  "Entonces, lo primero: no tires de la pierna, y no dejes que otros tiren fuerte, porque te pueden lastimar.",
+  "Tirate hacia atrás, boca arriba, para repartir el peso y flotar.",
+  "Después viene el truco: mové las piernas despacio, para que entre agua y la arena se afloje.",
+  "Y salís de a poco, con paciencia, hasta que llegás al borde.",
+  "Si caés en arenas movedizas, no pelees: flotá, movete despacio, y salí."
+ ],
+ "tonos": [
+  "tension",
+  "intriga",
+  "normal",
+  "normal",
+  "tension",
+  "impacto",
+  "normal",
+  "tension",
+  "normal",
+  "normal",
+  "impacto",
+  "normal",
+  "remate"
+ ]
+}

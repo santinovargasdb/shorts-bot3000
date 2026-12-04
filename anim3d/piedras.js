@@ -15,17 +15,18 @@ const CX = 40;                                             // campamento
 
 // ---------------- tiempos (palabras de la voz) ----------------
 const solasT = at('solas'), nadieT = at('nadie') - 0.15;
-const playaT = at('racetrack', c[1]) - 0.2, cincoT = at('cinco', c[1]) - 0.25, grietaT = at('agrietado', c[1]) - 0.3;
-const kilosT = at('trescientos', c[2]) - 0.25, surcosT = at('surcos', c[2]) - 0.3;
-const vientoT = at('viento', c[3]) - 0.3, chicaT = at('piedra', c[3]) - 0.2, huracanT = at('huracan', c[3]) - 0.35;
-const hieloT = at('hielo', c[4]) - 0.3, bromasT = at('bromas', c[4]) - 0.3, aliensT = at('extraterrestres', c[4]) - 0.35;
-const onceT = at('dos', c[5]) - 0.2, cientT = at('cientificos', c[5]) - 0.3, gpsT = at('gps', c[5]) - 0.3, quinceT = at('quince', c[5]) - 0.2, esperaT = at('espera', c[5]) - 0.3;
-const anosT = at('anos', c[6]) - 0.3;
-const dicT = at('diciembre', c[7]) - 0.2, lagoT = at('lago', c[7]) - 0.2, aguaT = at('agua', c[7]), nocheT = at('noche', c[7]) - 0.2, congelaT = at('congela', c[7]) - 0.3;
-const crujeT = at('cruje', c[8]) - 0.2, parteT = at('parte', c[8]) - 0.2, placasT = at('placas', c[8]) - 0.3, vidrioT = at('vidrio', c[8]) - 0.2;
-const brisaT = at('brisa', c[9]) - 0.2, empujanT = at('empujan', c[9]) - 0.3, metrosT = at('metros', c[9]) - 0.3;
-const sesentaT = at('sesenta', c[10]) - 0.3;
-const derriteT = at('derrite', c[11]) - 0.3, secaT = at('seca', c[11]) - 0.3, fsurcosT = at('surcos', c[11]) - 0.3;
+const kilosT = at('trescientos', c[0]) - 0.25;
+const arrasT = at('arrastrara', c[1]) - 0.2, surcosT = at('surcos', c[1]) - 0.3, ciT = at('cientos', c[1]) - 0.2, giveT = at('nadie', c[1]) - 0.2, explT = at('explicar', c[1]) - 0.2;
+const vientoT = at('viento', c[2]) - 0.3, chicaT = at('piedra', c[2]) - 0.2, huracanT = at('huracan', c[2]) - 0.35;
+const hieloT = at('hielo', c[3]) - 0.3, bromasT = at('bromas', c[3]) - 0.3, aliensT = at('extraterrestres', c[3]) - 0.35;
+const onceT = at('dos', c[4]) - 0.2, cientT = at('cientificos', c[4]) - 0.3, gpsT = at('gps', c[4]) - 0.3, quinceT = at('quince', c[4]) - 0.2, esperaT = at('espera', c[4]) - 0.3;
+const anosT = at('anos', c[5]) - 0.3, peroT = at('pero', c[5]) - 0.1;
+const dicT = at('diciembre', c[6]) - 0.2, lagoT = at('lago', c[6]) - 0.2, aguaT = at('agua', c[6]), nocheT = at('noche', c[6]) - 0.2, congelaT = at('congela', c[6]) - 0.3;
+const crujeT = at('cruje', c[7]) - 0.2, parteT = at('parte', c[7]) - 0.2, placasT = at('placas', c[7]) - 0.3, vidrioT = at('vidrio', c[7]) - 0.2;
+const brisaT = at('brisa', c[8]) - 0.2, empujanT = at('empujan', c[8]) - 0.3, metrosT = at('metros', c[8]) - 0.3;
+const impT = at('brisa', c[8]) - 0.05;                     // arranca la voz del impacto (la revelación)
+const sesentaT = at('sesenta', c[9]) - 0.3;
+const derriteT = at('derrite', c[10]) - 0.3, secaT = at('seca', c[10]) - 0.3, fsurcosT = at('surcos', c[10]) - 0.3, solasFinT = at('solas', c[10]) - 0.3;
 const tStop = derriteT + 0.5;                              // las placas frenan cuando empieza a derretirse
 
 // ---------------- cielo y luz según la hora ----------------
@@ -36,10 +37,10 @@ const PAL = {
   day:    { sky: ['#4f93d6', '#8cc4ec', '#cfe6f4', '#f6ead2'], amb: [1.72, '#e9e0ff'], sun: [2.05, '#fff0d6'], mtn: '#ffffff', star: 0, cloud: '#ffffff', ice: '#eefaff' },
   sunset: { sky: ['#2b2a62', '#a25a8a', '#f0905e', '#ffd08a'], amb: [1.5, '#ffd8cc'], sun: [1.65, '#ffb080'], mtn: '#dea4a8', star: 0.35, cloud: '#f8b8a8', ice: '#f0e8ff' },
 };
-const F7 = c[6];
-const SKYK = [[0, 'dusk'], [c[3] - 0.7, 'dusk'], [c[3] + 0.5, 'night'], [c[5] - 0.01, 'night'], [c[5], 'dawn'], [c[5] + 1.4, 'dawn'], [c[5] + 2.8, 'day'],
-  [F7, 'day'], [F7 + 0.7, 'night'], [F7 + 1.4, 'day'], [F7 + 2.1, 'night'], [c[7] - 0.01, 'night'], [c[7], 'night'],
-  [c[8] - 0.2, 'night'], [c[8] + 0.7, 'day'], [c[11] + 0.2, 'day'], [c[11] + 2.4, 'sunset']];
+const F7 = anosT - 0.3;
+const SKYK = [[0, 'dusk'], [c[2] - 0.7, 'dusk'], [c[2] + 0.5, 'night'], [c[4] - 0.01, 'night'], [c[4], 'dawn'], [c[4] + 1.4, 'dawn'], [c[4] + 2.8, 'day'],
+  [F7, 'day'], [F7 + 0.7, 'night'], [F7 + 1.4, 'day'], [F7 + 2.1, 'night'], [c[6] - 0.01, 'night'], [c[6], 'night'],
+  [c[7] - 0.2, 'night'], [c[7] + 0.7, 'day'], [c[10] + 0.2, 'day'], [c[10] + 2.4, 'sunset']];
 function palAt(t) {
   let i = 0; while (i < SKYK.length - 1 && SKYK[i + 1][0] <= t) i++;
   const a = SKYK[i], b = SKYK[Math.min(i + 1, SKYK.length - 1)];
@@ -246,7 +247,7 @@ function addRock({ x, z, r, A = 0.33, L = 3, curv = 0.02, gag = null, gps = fals
   R.sMax = sMax; R.newLip = ribbon(newPts, r * 1.9, LIP, 0.006); R.newGroove = ribbon(newPts, r * 1.35, GROOVE, 0.009);
   rocks.push(R); return R;
 }
-const hero = addRock({ x: 1.0, z: -0.6, r: 0.37, A: 0.36, L: 10, curv: 0.022, gag: [0.45, 2.7, 0.75], seed: 1 });
+const hero = addRock({ x: 1.0, z: -0.6, r: 0.37, A: 0.36, L: 10, curv: 0.022, gag: [-0.6, 2.8, 1.1], seed: 1 });
 const prank = addRock({ x: 3.0, z: -0.25, r: 0.26, A: 0.3, L: 2.5, curv: -0.03, gag: [bromasT, aliensT + 0.1, 0.5], seed: 2 });
 {
   const R = rng(31), keep = [[0.3, -0.45, 0.8], [-0.6, 0.25, 1.0], [0.15, 0.5, 0.7], [2.1, -0.2, 0.8], [-0.75, 0.35, 0.9], [1.0, -0.6, 1.1], [3.0, -0.25, 0.9]];
@@ -263,7 +264,7 @@ const smallRock = outlined(new THREE.Mesh(rockGeo(0.12, 99), flat(0x7d7068, { fl
 const oldPt = (R, s, out) => { const b = R.L - s; return out.set(R.x - Math.cos(R.A) * b - Math.sin(R.A) * R.curv * b * b, 0, R.z - Math.sin(R.A) * b + Math.cos(R.A) * R.curv * b * b); };
 /** Dónde está la piedra en t (antes del lago: sobre su surco viejo; después: llevada por su placa). */
 function rockAt(R, t, out) {
-  if (t < c[7]) { const g = R.gag ? R.gag[2] * (1 - prog(t, R.gag[0], R.gag[1])) : 0; return oldPt(R, R.L - g, out); }
+  if (t < c[6]) { const g = R.gag ? R.gag[2] * (1 - prog(t, R.gag[0], R.gag[1])) : 0; return oldPt(R, R.L - g, out); }
   return carry(R.P, R.x, R.z, sAt(R.P, t), out);
 }
 const heroAt = t => rockAt(hero, t, V(0, 0, 0));
@@ -400,7 +401,7 @@ const ripples = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(new T
 
 // ---------------- poses ----------------
 function poseTourist(t) {
-  const vis = t < c[3]; tourist.root.visible = vis; phone.visible = false; if (!vis) return;
+  const vis = t < c[2]; tourist.root.visible = vis; phone.visible = false; if (!vis) return;
   let p;
   if (t < c[1] + 0.3) {                                  // selfie: atrás la piedra se mueve; se da vuelta y ya está quieta
     const x = -0.6, z = 0.25, turned = prog(t, nadieT, nadieT + 0.3);
@@ -408,30 +409,30 @@ function poseTourist(t) {
       look: turned < 0.5 ? V(x + 0.3, 1.62, z + 0.8) : V(1.2, 0.9, 1.4),
       handR: V(x + 0.3, 1.5, z + 0.48), wR: 1 - turned * 0.9, handL: t > nadieT ? V(x - 0.2, 1.62, z + 0.3) : null, wL: prog(t, nadieT + 0.1, nadieT + 0.4),
       ...moodAt(t, [[0, 'happy'], [nadieT, 'surprised']]) };
-  } else if (t < c[2]) {                                 // camina hasta la piedra mirando el suelo
-    const t0 = c[1] + 0.3, t1 = c[1] + 2.2;
+  } else if (t < c[1] + 1.6) {                           // camina hasta la piedra mirando el suelo
+    const t0 = c[1] + 0.3, t1 = c[1] + 1.6;
     p = { ...go(t, t0, t1, -0.6, 0.3), z:lerp(0.25, -0.45, lin(t, t0, t1)), mood: 'neutral' };
     if (t > t1) { p.face = 0.5; p.look = V(-0.5, 0, 0.6); p.handL = talk(t, 0.3, -0.45, -1); p.wL = 0.7; }
   } else {                                               // la empuja: no se mueve ni un poco
-    const give = prog(t, surcosT, surcosT + 0.3), push = 1 - give;
-    p = { x: 0.3, z: -0.45, face: 1.15, lean: 0.32 * push, crouch: 0.38 * push, squash: (1 + 0.035 * Math.sin(t * 13) * push) * settle(t, surcosT + 0.3, 0.1),
+    const give = prog(t, giveT, giveT + 0.3), push = 1 - give;
+    p = { x: 0.3, z: -0.45, face: 1.15, lean: 0.32 * push, crouch: 0.38 * push, squash: (1 + 0.035 * Math.sin(t * 13) * push) * settle(t, giveT + 0.3, 0.1),
       handL: V(0.66, 0.46, -0.42), wL: push, handR: V(0.68, 0.32, -0.7), wR: push,
-      look: give > 0.5 ? V(-3, 0.4, -4) : V(0.7, 1.3, 4), ...moodAt(t, [[0, 'effort'], [surcosT, 'worried']]) };
+      look: give > 0.5 ? V(-3, 0.4, -4) : V(0.7, 1.3, 4), ...moodAt(t, [[0, 'effort'], [giveT, 'worried']]) };
   }
   tourist.pose(alive({ blink: blinkAt(t, 0.3), ...p }, t, 0)); tourist.head.getWorldPosition(H.t);
   if (t < nadieT + 0.3) { phone.visible = true; tourist.hand(1, phone.position); phone.rotation.set(0, 0.4, 0); }
 }
 function poseGeo(t) {
-  const vis = t >= c[3] - 0.1 && t < c[5]; geo.root.visible = vis; notebook.visible = vis; if (!vis) return;
-  const t1 = c[3] + 1.05, x1 = -0.75, z = 0.35;
+  const vis = t >= c[2] - 0.1 && t < c[4]; geo.root.visible = vis; notebook.visible = vis; if (!vis) return;
+  const t1 = c[2] + 1.05, x1 = -0.75, z = 0.35;
   let p;
-  if (t < t1 + 0.1) p = { ...go(t, c[3] - 0.1, t1, -2.7, x1), z, mood: 'neutral' };
+  if (t < t1 + 0.1) p = { ...go(t, c[2] - 0.1, t1, -2.2, x1), z, mood: 'neutral' };
   else {
-    const wind = win(t, c[3] + 0.6, c[4] + 0.6, 0.4), ufo1 = prog(t, aliensT + 0.4, aliensT + 0.7);
+    const wind = win(t, c[2] + 0.6, c[3] + 0.6, 0.4), ufo1 = prog(t, aliensT + 0.4, aliensT + 0.7);
     p = { x: x1, z, face: lerp(-0.55, 0.25, ufo1), lean: 0.2 * wind, squash: breathe(t) * settle(t, t1), y: hop(t, aliensT + 0.45, 0.2),
       look: ufo1 > 0.5 ? V(1.0, 3.6, -0.6) : t > hieloT && t < bromasT + 0.3 ? V(-0.1, 2.2, 0.4) : V(-0.4, 1.4, 4.5),
       handR: V(x1 - 0.02, 1.86, z + 0.06), wR: wind * (1 - ufo1),
-      ...moodAt(t, [[0, 'neutral'], [chicaT, 'worried'], [huracanT, 'effort'], [c[4], 'neutral'], [hieloT + 0.1, 'surprised'], [hieloT + 0.6, 'neutral'], [aliensT + 0.4, 'surprised']]) };
+      ...moodAt(t, [[0, 'neutral'], [chicaT, 'worried'], [huracanT, 'effort'], [c[3], 'neutral'], [hieloT + 0.1, 'surprised'], [hieloT + 0.6, 'neutral'], [aliensT + 0.4, 'surprised']]) };
     p.tilt = -0.12 * wind;
   }
   p.handL = V(p.x - 0.28, 1.0, z + 0.3); p.wL = 0.9;
@@ -439,7 +440,7 @@ function poseGeo(t) {
   geo.hand(0, notebook.position); notebook.rotation.set(-0.4, 0.3, 0.2);
 }
 function poseStudent(t) {
-  const vis = t >= bromasT - 0.5 && t < c[5]; student.root.visible = vis; if (!vis) return;
+  const vis = t >= bromasT - 0.5 && t < c[4]; student.root.visible = vis; if (!vis) return;
   const rx = 2.5 + 0.5 * prog(t, bromasT, aliensT + 0.1), x = rx - 0.62, z = -0.2, look = prog(t, aliensT + 0.35, aliensT + 0.6);
   const w = go(t, bromasT, aliensT + 0.1, 1.88, 2.38, 0.28);
   const p = { x, z, face: lerp(1.2, 0.1, look), walk: w.walk * (1 - look), phase: w.phase, stride: 0.28, lean: 0.34 * (1 - look), crouch: 0.32 * (1 - look),
@@ -449,25 +450,25 @@ function poseStudent(t) {
   student.pose(alive({ blink: blinkAt(t, 0.7), ...p }, t, 3)); student.head.getWorldPosition(H.s);
 }
 function poseScientists(t) {
-  const vis = t >= c[5]; rich.root.visible = jim.root.visible = vis; tablet.visible = false; if (!vis) return;
+  const vis = t >= c[4]; rich.root.visible = jim.root.visible = vis; tablet.visible = false; if (!vis) return;
   let pr, pj;
-  if (t < c[7]) {                                        // campamento
-    const sit = prog(t, esperaT, esperaT + 0.4), bored = t > c[6];
-    if (t < c[5] + 1.2) pr = { ...go(t, c[5], c[5] + 1.15, CX - 2.3, CX - 0.25), z: 0.6 };
+  if (t < c[6]) {                                        // campamento
+    const sit = prog(t, esperaT, esperaT + 0.4), bored = t > c[5];
+    if (t < c[4] + 1.2) pr = { ...go(t, c[4], c[4] + 1.15, CX - 1.9, CX - 0.25), z: 0.6 };
     else {
       const place = win(t, gpsT - 0.1, gpsT + 0.7, 0.2);
       pr = { x: CX - 0.25, z: 0.6, face: lerp(0.45, 0.35, sit), crouch: lerp(0.55, 1, sit), lean: 0.25 * (1 - sit),
         squash: breathe(t) * settle(t, gpsT + 0.45, 0.08), handR: V(CX + 0.1, 0.5, 1.2), wR: place,
         look: t < cientT ? V(CX + 0.2, 0.3, 1.3) : t < gpsT ? V(CX + 0.2, 1.3, 4.5) : t < quinceT ? V(CX + 0.2, 0.3, 1.3) : t < esperaT ? V(CX + 1.4, 1.2, 4.5) : V(CX + 0.4, 1.0, 4),
         tilt: bored ? 0.12 * Math.sin(t * 1.6) : 0,
-        ...moodAt(t, [[0, 'neutral'], [cientT, 'happy'], [gpsT, 'effort'], [gpsT + 0.6, 'happy'], [c[6], 'neutral'], [anosT, 'worried']]) };
+        ...moodAt(t, [[0, 'neutral'], [cientT, 'happy'], [gpsT, 'effort'], [gpsT + 0.6, 'happy'], [c[5], 'neutral'], [anosT, 'worried']]) };
       if (sit > 0.5) { pr.handL = V(CX - 0.42, 0.62, 0.85); pr.wL = 0.8; pr.handR = V(CX - 0.08, 0.62, 0.85); pr.wR = 0.8; }
     }
-    if (t < c[5] + 1.4) pj = { ...go(t, c[5] + 0.25, c[5] + 1.35, CX + 3.3, CX + 1.35), z: 0.6 };
+    if (t < c[4] + 1.4) pj = { ...go(t, c[4] + 0.25, c[4] + 1.35, CX + 3.3, CX + 1.35), z: 0.6 };
     else pj = { x: CX + 1.35, z: 0.6, face: lerp(-0.45, -0.35, sit), crouch: sit, squash: breathe(t, 1),
       look: t < quinceT ? V(CX + 0.2, 0.5, 1.3) : t < esperaT ? V(CX + 1.6, 1.2, 4.5) : bored ? V(CX + 0.55, 0.9, -0.3) : V(CX + 0.9, 1.0, 4),
       tilt: bored ? -0.1 * Math.sin(t * 1.3 + 1) : 0,
-      ...moodAt(t, [[0, 'neutral'], [quinceT, 'happy'], [c[6], 'neutral'], [anosT + 0.3, 'worried']]) };
+      ...moodAt(t, [[0, 'neutral'], [quinceT, 'happy'], [c[5], 'neutral'], [anosT + 0.3, 'worried']]) };
     if (!pj.walk) { pj.handL = V(CX + 1.22, 1.0, 0.92); pj.handR = V(CX + 1.5, 1.0, 0.92); pj.wL = pj.wR = 1 - 0.3 * sit; }
   } else {                                               // en la orilla del lago
     const RX = -4.4, RZ = 1.1, JX = -3.4, JZ = 1.6, walk1 = secaT + 0.1;
@@ -475,7 +476,7 @@ function poseScientists(t) {
     if (t < walk1) {
       pr = { x: RX, z: RZ, face: 0.55, y: hop(t, crujeT + 0.05, 0.2) + hop(t, sesentaT + 0.1, 0.18), squash: settle(t, crujeT + 0.5, 0.14) * breathe(t),
         look: t < crujeT ? V(0, 0.3, -2) : t < placasT ? V(-4.1, 1.4, 4.5) : V(0.5, 0.3, -1.5),
-        handR: cheer > 0 ? V(RX + 0.35, 1.85, RZ + 0.1) : V(RX + 0.6, 1.25, RZ + 0.1), wR: Math.max(win(t, placasT, c[10], 0.25), cheer),
+        handR: cheer > 0 ? V(RX + 0.35, 1.85, RZ + 0.1) : V(RX + 0.6, 1.25, RZ + 0.1), wR: Math.max(win(t, placasT, c[9], 0.25), cheer),
         handL: cheer > 0 ? V(RX - 0.35, 1.85, RZ + 0.1) : null, wL: cheer,
         ...moodAt(t, [[0, 'neutral'], [crujeT, 'surprised'], [placasT + 0.3, 'happy']]) };
       pj = { x: JX, z: JZ, face: -0.35, y: hop(t, crujeT + 0.15, 0.16) + hop(t, sesentaT + 0.2, 0.18), squash: settle(t, crujeT + 0.6, 0.12) * breathe(t, 2),
@@ -500,84 +501,88 @@ function poseScientists(t) {
 }
 
 // ---------------- cámara ----------------
-const hA = heroAt(empujanT + 0.6), hB = heroAt(c[11] + 0.3);
+const h00 = heroAt(0.0), hA = heroAt(empujanT + 0.6), hB = heroAt(c[10] + 0.3);
 k.shots([
-  { t: 0, pos: [-0.15, 1.9, 8.6], look: [-0.1, 1.15, -0.3] },
-  { t: solasT - 0.35, pos: [0.5, 1.0, 3.7], look: [0.55, 0.35, -0.6] },
+  { t: 0, pos: [h00.x + 0.95, 0.6, h00.z + 2.8], look: [h00.x + 0.15, 0.4, h00.z] },
+  { t: 1.2, pos: [-0.15, 1.9, 8.6], look: [-0.1, 1.15, -0.3] },
+  { t: solasT + 0.55, pos: [1.35, 1.0, 3.7], look: [1.35, 0.35, -0.6] },
   { t: nadieT, pos: [0.15, 1.45, 6.6], look: [0.15, 1.05, -0.3] },
-  { t: playaT, pos: [0.3, 4.2, 12], look: [1.2, 0.6, -4] },
-  { t: cincoT + 0.9, pos: [1.6, 10.5, 17], look: [2.6, 0.4, -8], glide: true },
-  { t: grietaT, pos: [-0.75, 2.1, 2.3], look: [-0.75, 0, -0.15] },
-  { t: c[2], pos: [0.7, 1.35, 5.0], look: [0.7, 0.95, -0.5] },
-  { t: surcosT, pos: [1.6, 2.2, 3.4], look: [-1.6, 0.1, -4.5] },
-  { t: c[3] - 0.05, pos: [-0.6, 2.4, 1.6], look: [-5.5, 0, -4.8], glide: true },
-  { t: c[3] + 0.25, pos: [-0.45, 1.6, 5.8], look: [-0.45, 1.15, 0.2] },
-  { t: chicaT, pos: [0.0, 0.85, 2.8], look: [0.05, 0.35, 0.5] },
-  { t: huracanT, pos: [-0.7, 1.55, 3.9], look: [-0.65, 1.35, 0.3] },
-  { t: c[4], pos: [-0.35, 1.85, 5.6], look: [-0.3, 1.55, 0.2] },
+  { t: c[1], pos: [-0.15, 1.45, 6.6], look: [-0.1, 0.95, -0.5] },
+  { t: arrasT + 0.1, pos: [1.6, 2.2, 3.4], look: [-1.6, 0.1, -4.5] },
+  { t: surcosT, pos: [0.3, 4.2, 12], look: [1.2, 0.6, -4] },
+  { t: ciT + 0.3, pos: [1.6, 10.5, 17], look: [2.6, 0.4, -8], glide: true },
+  { t: giveT - 0.15, pos: [0.3, 1.7, 3.8], look: [0.3, 1.2, -0.45] },
+  { t: giveT + 1.35, pos: [0.3, 1.5, 2.6], look: [0.3, 1.3, -0.45] },
+  { t: c[2] - 0.05, pos: [-1.9, 1.7, 6.8], look: [-1.9, 1.15, 0.2] },
+  { t: vientoT - 0.1, pos: [-1.15, 1.65, 4.9], look: [-1.15, 1.3, 0.2] },
+  { t: chicaT, pos: [-0.6, 1.4, 6.4], look: [-0.5, 0.9, 0.4] },
+  { t: huracanT, pos: [-1.1, 1.55, 3.9], look: [-1.05, 1.35, 0.3] },
+  { t: c[3], pos: [-0.35, 1.85, 5.6], look: [-0.3, 1.55, 0.2] },
   { t: bromasT, pos: [2.15, 1.35, 4.4], look: [2.3, 0.9, -0.2] },
-  { t: aliensT, pos: [0.6, 2.3, 8.6], look: [0.85, 2.2, -0.8] },
-  { t: c[5], pos: [CX, 1.9, 8.8], look: [CX + 0.3, 1.2, -1], cut: true },
-  { t: cientT, pos: [CX + 0.5, 1.5, 5.4], look: [CX + 0.5, 1.15, 0] },
+  { t: aliensT, pos: [0.6, 2.4, 11.0], look: [0.7, 2.2, -0.8] },
+  { t: c[4], pos: [CX - 0.2, 1.9, 11.5], look: [CX - 0.1, 1.2, -1], cut: true },
+  { t: cientT, pos: [CX + 0.55, 1.5, 7.2], look: [CX + 0.55, 1.15, 0] },
   { t: gpsT, pos: [CX + 0.0, 1.2, 4.4], look: [CX + 0.0, 0.75, 0.8] },
-  { t: quinceT, pos: [CX + 1.3, 2.7, 6.8], look: [CX + 3.0, 0.3, -3] },
+  { t: quinceT, pos: [CX + 0.4, 2.7, 7.6], look: [CX + 1.4, 0.3, -3] },
   { t: esperaT, pos: [CX + 0.55, 1.6, 7.0], look: [CX + 0.55, 1.0, 0] },
-  { t: c[6], pos: [CX + 0.55, 1.3, 6.0], look: [CX + 0.55, 0.9, 0] },
-  { t: anosT + 0.1, pos: [CX + 0.5, 1.15, 5.7], look: [CX + 0.5, 0.85, 0] },
-  { t: c[7], pos: [1.6, 5.6, 11], look: [2.1, 0, -3], cut: true },
+  { t: c[5], pos: [CX + 0.65, 1.3, 8.8], look: [CX + 0.65, 0.95, 0] },
+  { t: anosT + 0.1, pos: [CX + 0.65, 1.3, 8.6], look: [CX + 0.65, 0.95, 0] },
+  { t: c[6], pos: [1.6, 3.4, 7.8], look: [2.1, 0, -3], cut: true },
   { t: aguaT + 0.3, pos: [2.2, 3.8, 8.2], look: [2.4, 0, -3.4], glide: true },
   { t: congelaT, pos: [0.55, 1.05, 3.3], look: [0.9, 0.15, -0.6] },
-  { t: c[8], pos: [-3.85, 1.6, 6.0], look: [-3.85, 1.25, 0.6] },
-  { t: crujeT, pos: [-4.15, 1.6, 3.9], look: [-4.15, 1.4, 1.0] },
+  { t: c[7], pos: [-3.85, 1.7, 7.6], look: [-3.85, 1.25, 0.6] },
+  { t: crujeT, pos: [-3.75, 1.6, 6.0], look: [-3.75, 1.4, 1.0] },
   { t: placasT, pos: [0.8, 3.6, 5.6], look: [1.0, 0, -1.8] },
-  { t: c[9], pos: [0.5, 1.5, 4.6], look: [1.2, 0.25, -0.6] },
+  { t: c[8], pos: [0.5, 1.5, 4.6], look: [1.2, 0.25, -0.6] },
   { t: empujanT + 0.6, pos: [hA.x + 0.2, 1.4, hA.z + 4.6], look: [hA.x + 0.3, 0.25, hA.z], glide: true },
-  { t: metrosT, pos: [-3.3, 1.45, 3.7], look: [-3.35, 1.3, 1.6] },
-  { t: c[10], pos: [2.6, 8.5, 11.5], look: [3.0, 0, -3.6] },
-  { t: c[11], pos: [3.4, 6.6, 9.4], look: [3.6, 0, -3.8], glide: true },
-  { t: c[11] + 0.05, pos: [hB.x - 0.2, 1.7, hB.z + 4.4], look: [hB.x, 0.3, hB.z] },
-  { t: secaT, pos: [-2.0, 1.6, 5.6], look: [-1.7, 1.15, 0.6] },
+  { t: metrosT, pos: [-3.9, 1.6, 6.2], look: [-3.9, 1.3, 1.6] },
+  { t: c[9], pos: [2.6, 8.5, 11.5], look: [3.0, 0, -3.6] },
+  { t: c[10], pos: [3.4, 6.6, 9.4], look: [3.6, 0, -3.8], glide: true },
+  { t: c[10] + 0.05, pos: [hB.x - 0.2, 1.7, hB.z + 4.4], look: [hB.x, 0.3, hB.z] },
+  { t: secaT, pos: [-3.0, 1.9, 11.5], look: [-3.0, 1.2, 0.6] },
   { t: fsurcosT, pos: [2.4, 6.4, 8.6], look: [3.2, 0, -3.5] },
+  { t: solasFinT - 0.5, pos: [hB.x - 0.2, 1.7, hB.z + 4.4], look: [hB.x, 0.3, hB.z] },
 ]);
 
 // ---------------- carteles ----------------
 const rockTop = R => () => tmp3.set(R.pos.x, R.y + R.r * 0.6, R.pos.z);
-tag({ text: 'Valle de la Muerte', big: true, off: BIG, from: 0.15, to: nadieT });
+tag({ text: 'Hasta 320 kg', big: true, off: BIG, from: -0.3, to: solasT + 0.5 });
+tag({ text: 'Valle de la Muerte', big: true, off: BIG, from: solasT + 0.6, to: nadieT });
 tag({ text: 'Nadie las vio', big: true, off: BIG, from: nadieT + 0.1, to: c[1] });
-tag({ text: 'Racetrack Playa', big: true, off: BIG, from: playaT + 0.1, to: cincoT });
-tag({ text: 'Casi 5 km', big: true, off: [540, 400], from: cincoT, to: grietaT });
-tag({ text: 'Barro seco y agrietado', at: () => tmp2.set(-0.75, 0, 0.2), off: [180, -330], from: grietaT + 0.35, to: c[2] });
-tag({ text: 'Hasta 320 kg', big: true, off: BIG, from: kilosT, to: surcosT });
-tag({ text: 'Cientos de metros', big: true, off: BIG, from: surcosT + 0.2, to: c[3] });
+tag({ text: 'Cientos de metros', big: true, off: BIG, from: surcosT + 0.2, to: giveT });
+tag({ text: 'Racetrack Playa', big: true, off: BIG, from: giveT + 0.1, to: c[2] });
 tag({ text: '¿El viento?', at: () => H.g, off: [230, -280], from: vientoT, to: chicaT });
-tag({ text: 'Piedra chica', at: () => smallRock.position, off: [200, -260], from: chicaT + 0.1, to: huracanT });
-tag({ text: '¡Un huracán!', big: true, off: BIG, from: huracanT, to: c[4] });
+tag({ text: 'Piedra chica', at: () => smallRock.position, off: [-170, -290], from: chicaT + 0.1, to: huracanT });
+tag({ text: '¡Un huracán!', big: true, off: BIG, from: huracanT, to: c[3] });
 tag({ text: '¿Hielo?', at: () => iceCube.position, off: [230, -170], from: hieloT + 0.15, to: bromasT });
 tag({ text: '¿Bromas?', at: () => H.s, off: [-260, -250], from: bromasT + 0.2, to: aliensT });
-tag({ text: '¿Aliens?', big: true, off: BIG, from: aliensT + 0.15, to: c[5] });
+tag({ text: '¿Aliens?', big: true, off: BIG, from: aliensT + 0.15, to: c[4] });
 tag({ text: '2011', big: true, off: BIG, from: onceT, to: cientT + 0.2 });
 tag({ text: 'Richard Norris', at: () => H.r, off: [-60, -300], from: cientT + 0.25, to: gpsT });
 tag({ text: 'GPS', at: () => campRocks[0].b.position, off: [200, -220], from: gpsT + 0.5, to: quinceT });
 tag({ text: '15 piedras con GPS', big: true, off: BIG, from: quinceT, to: esperaT + 0.4 });
-tag({ text: 'Y esperan…', big: true, off: BIG, from: esperaT + 0.4, to: c[6] });
-tag({ text: '¿5 o 10 años?', big: true, off: BIG, from: anosT - 0.1, to: c[7] });
+tag({ text: 'Y esperan…', big: true, off: BIG, from: esperaT + 0.4, to: c[5] });
+tag({ text: '¿5 o 10 años?', big: true, off: BIG, from: anosT - 0.1, to: peroT });
+tag({ text: '¡Sorpresa!', big: true, off: BIG, from: peroT + 0.1, to: c[6] });
 tag({ text: 'Diciembre 2013', big: true, off: BIG, from: dicT, to: lagoT + 0.6 });
 tag({ text: 'Unos 7 cm de agua', at: () => tmp2.set(3, 0.04, -2), off: [0, -360], from: aguaT - 0.3, to: nocheT });
-tag({ text: '¡Se congela!', big: true, off: BIG, from: congelaT, to: c[8] });
-tag({ text: 'Mediodía', big: true, off: BIG, from: c[8] + 0.1, to: crujeT });
+tag({ text: '¡Se congela!', big: true, off: BIG, from: congelaT, to: c[7] });
+tag({ text: 'Mediodía', big: true, off: BIG, from: c[7] + 0.1, to: crujeT });
 tag({ text: '“¡Es esto!”', at: () => H.r, off: [220, -260], from: crujeT + 0.3, to: placasT });
-tag({ text: 'Hielo de 3 a 6 mm', big: true, off: BIG, from: placasT, to: c[9] });
+tag({ text: 'Hielo de 3 a 6 mm', big: true, off: BIG, from: placasT, to: c[8] });
 tag({ text: 'Brisa suave', at: () => tmp2.set(hA.x - 1.2, 0.9, hA.z), off: [-120, -300], from: brisaT + 0.2, to: empujanT });
 tag({ text: 'Placa de hielo', at: () => tmp2.set(hero.pos.x - 0.6, 0.06, hero.pos.z + 0.5), off: [200, -380], from: empujanT, to: metrosT });
-tag({ text: '2 a 5 m por minuto', big: true, off: BIG, from: metrosT, to: c[10] });
-tag({ text: '+60 piedras a la vez', big: true, off: BIG, from: sesentaT, to: c[11] });
+tag({ text: '2 a 5 m por minuto', big: true, off: BIG, from: metrosT, to: c[9] });
+tag({ text: '+60 piedras a la vez', big: true, off: BIG, from: sesentaT, to: c[10] });
 tag({ text: 'El hielo se derrite', at: rockTop(hero), off: [40, -380], from: derriteT + 0.1, to: secaT });
-tag({ text: 'Misterio resuelto', big: true, off: BIG, from: fsurcosT, to: END + 1 });
+tag({ text: 'Misterio resuelto', big: true, off: BIG, from: fsurcosT, to: solasFinT - 0.3 });
+tag({ text: 'Se movían solas…', big: true, off: BIG, from: solasFinT - 0.2, to: END + 1 });
 
 // ---------------- sonidos ----------------
 sfx(0, 'boom', 0.5); sfx(0.5, 'roll', 0.5); sfx(nadieT + 0.05, 'pop', 0.7);
 sfx(kilosT + 0.1, 'thud', 0.8); sfx(vientoT, 'hiss', 0.35);
-for (const hit of [aliensT + 0.5, placasT + 0.3, sesentaT + 0.3, fsurcosT + 0.3]) { sfx(hit - 1.2, 'riser_to', 1); sfx(hit, 'boom', 0.45); }
+for (const hit of [aliensT + 0.5, placasT + 0.3, sesentaT + 0.3, fsurcosT + 0.3]) sfx(hit, 'boom', 0.45);
+sfx(impT - 0.02, 'riser_to', 1); sfx(impT, 'boom', 0.55);
 sfx(gpsT + 0.45, 'tap', 0.8); for (let i = 0; i < 6; i++) sfx(quinceT + 0.05 + i * 0.16, 'tap', 0.45);
 sfx(lagoT + 0.1, 'splash', 0.6);
 for (let i = 0; i < 6; i++) sfx(crujeT + 0.05 + i * 0.13, 'tap', 0.55);
@@ -592,20 +597,20 @@ k.run(t => {
     S.mats.forEach((m, j) => { m.opacity = SKY.star * (0.55 + 0.45 * Math.sin(t * (2.2 + j) + j * 2)); });
     S.big.forEach((g, i) => k.glyphAt(g, g.userData.p, 0, 0, SKY.star > 0.3 ? SKY.star * (0.5 + 0.5 * Math.sin(t * 2.5 + i * 1.7)) : 0, t * 0.6 + i));
   }
-  const inF7 = t >= F7 && t < c[7];
-  { const th = inF7 ? (t - F7) / 1.4 * PI * 2 : -0.9;
+  const inF7 = t >= F7 && t < c[6];
+  { const th = inF7 ? Math.min(t - F7, 2.1) / 1.4 * PI * 2 : -0.9;
     sunC.position.set(CX + 9 * Math.sin(th), 3 + 11 * Math.cos(th), -34); moonC.position.set(CX + 9 * Math.sin(th + PI), 3 + 11 * Math.cos(th + PI), -34.5);
     sunC.visible = sunC.position.y > -1; moonC.visible = inF7 && moonC.position.y > -1; }
   moonP.position.set(-5, 15.5, -34); moonP.children.forEach(m => { m.material.opacity = (m === moonP.children[moonP.children.length - 1] ? 0.15 : 1) * Math.min(1, SKY.star * 1.4); }); moonP.visible = SKY.star > 0.05;
   sunP.position.set(lerp(8, 5, SKY.sunset), lerp(15, 4.2, SKY.sunset), -34.5); sunP.visible = SKY.day > 0.05; sunP.children[0].material.opacity = Math.min(1, SKY.day);
   clouds.forEach(g => g.children[0].material.color.copy(SKY.cloud));
   mountains.forEach((m, i) => { m.material.color.copy(SKY.mtn); if (i % 2 === 0) m.material.color.multiplyScalar(0.92); });
-  bushes.forEach((g, i) => { g.rotation.z = (0.04 + 0.05 * win(t, c[3], c[5], 0.5)) * Math.sin(t * 2.1 + i * 1.3); });
-  anemos.forEach((a, i) => { a.rotation.y = t * (6 + 9 * win(t, c[3], c[5], 0.5) + 3 * (t > brisaT ? 1 : 0)) + i; });
+  bushes.forEach((g, i) => { g.rotation.z = (0.04 + 0.05 * win(t, c[2], c[4], 0.5)) * Math.sin(t * 2.1 + i * 1.3); });
+  anemos.forEach((a, i) => { a.rotation.y = t * (6 + 9 * win(t, c[2], c[4], 0.5) + 3 * (t > brisaT ? 1 : 0)) + i; });
   tripods.forEach(g => { g.userData.rec.visible = Math.sin(t * 6) > 0; });
 
   // piedras y surcos
-  const pre = t < c[7];
+  const pre = t < c[6];
   for (const P of panels) P.s = sAt(P, t);
   for (const R of rocks) {
     rockAt(R, t, R.pos);
@@ -616,14 +621,14 @@ k.run(t => {
     const nf = pre || R.sMax < 1e-3 ? 0 : R.P.s / R.sMax; R.newLip.visible = R.newGroove.visible = nf > 0.005; setRange(R.newLip, nf); setRange(R.newGroove, nf);
     if (R.gps) { R.gps.position.set(R.pos.x, R.y + R.r * 0.55, R.pos.z); R.gps.rotation.y = R.mesh.rotation.y; R.gps.userData.led.visible = Math.sin(t * 7 + R.seed) > 0; }
   }
-  smallRock.visible = pre; smallRock.rotation.set(0, 0.4, 0.06 * Math.sin(t * 22) * win(t, c[3] + 0.6, c[4], 0.3));
-  puffA(t, 0.55, hero.pos.x - 0.35, hero.pos.z, -1, 0.08); puffA(t, 1.6, hero.pos.x - 0.35, hero.pos.z, -1, 0.08);
+  smallRock.visible = pre; smallRock.rotation.set(0, 0.4, 0.06 * Math.sin(t * 22) * win(t, c[2] + 0.6, c[3], 0.3));
+  puffA(t, -0.25, hero.pos.x - 0.35, hero.pos.z, -1, 0.08); puffA(t, 0.6, hero.pos.x - 0.35, hero.pos.z, -1, 0.08); puffA(t, 1.5, hero.pos.x - 0.35, hero.pos.z, -1, 0.08); puffA(t, 2.3, hero.pos.x - 0.35, hero.pos.z, -1, 0.08);
   puffB(t, bromasT + 0.2, prank.pos.x - 0.3, prank.pos.z, -1, 0.08); puffB(t, bromasT + 0.9, prank.pos.x - 0.3, prank.pos.z, -1, 0.08);
-  for (let i = 0; i < 4; i++) puffC(t, c[3] + 0.4 + i * 0.75, -2.0 + i * 0.6, 0.9 - i * 0.3, 1, 0.08);
+  for (let i = 0; i < 4; i++) puffC(t, c[2] + 0.4 + i * 0.75, -2.0 + i * 0.6, 0.9 - i * 0.3, 1, 0.08);
   puffD(t, secaT + 0.1, -4.4, 1.1, -1); puffE(t, secaT + 0.25, -3.4, 1.6, -1);
 
   // agua e hielo
-  const wOn = t >= c[7];
+  const wOn = t >= c[6];
   water.visible = wOn;
   if (wOn) {
     const fill = prog(t, lagoT - 0.1, aguaT + 0.9), dry = prog(t, secaT - 0.2, secaT + 1.1);
@@ -638,39 +643,39 @@ k.run(t => {
     const gap = 1 - 0.05 * prog(t, parteT, parteT + 0.6), melt = lerp(1, 0.55, prog(t, derriteT, derriteT + 1.4));
     carry(P, P.cx, P.cz, P.s, tv); P.holder.position.set(tv.x, 0.05, tv.z); P.holder.rotation.y = P.rot * P.s; P.holder.scale.setScalar(gap * melt);
   }
-  frost.forEach((g, i) => { const tt = (t - nocheT - i * 0.18); const kk = wOn && tt > 0 && t < c[8] + 0.3 ? Math.max(0, Math.sin(Math.min(tt, 1.2) / 1.2 * PI)) * (0.7 + 0.3 * Math.sin(t * 9 + i)) : 0;
+  frost.forEach((g, i) => { const tt = (t - nocheT - i * 0.18); const kk = wOn && tt > 0 && t < c[7] + 0.3 ? Math.max(0, Math.sin(Math.min(tt, 1.2) / 1.2 * PI)) * (0.7 + 0.3 * Math.sin(t * 9 + i)) : 0;
     k.glyphAt(g, tmp.set(-0.4 + (i % 4) * 0.7, 0.12, -0.2 - Math.floor(i / 4) * 0.8), 0, 0, kk, t + i); });
   ripples.forEach((m, i) => { const R = rocks[(i * 5) % rocks.length], u = ((t - lagoT) * 0.7 + i * 0.37) % 1;
     m.visible = wOn && t > lagoT + 0.5 && t < nocheT + 0.4; if (!m.visible) return; m.position.set(R.pos.x, 0.045, R.pos.z); m.scale.setScalar(R.r * 2 + u * 1.4); m.material.opacity = 0.6 * (1 - u); });
 
   // viento (geólogo) y brisa (placas)
-  const wind = win(t, c[3] + 0.3, c[4] + 0.5, 0.4), breeze = wOn ? win(t, brisaT, tStop, 0.5) * 0.6 : 0, wAmt = Math.max(wind, breeze);
+  const wind = win(t, c[2] + 0.3, c[3] + 0.5, 0.4), breeze = wOn ? win(t, brisaT, tStop, 0.5) * 0.6 : 0, wAmt = Math.max(wind, breeze);
   streaks.forEach((m, i) => { const u = ((t * (wind > 0 ? 1.4 : 0.6) + i * 0.137) % 1), base = wind > 0 ? -0.75 : hero.pos.x;
     m.visible = wAmt > 0.02; if (!m.visible) return;
     m.position.set(base - 3 + u * 6, wind > 0 ? (i % 2 ? 0.2 + (i % 6) * 0.12 : 0.6 + (i % 6) * 0.45) : 0.2 + (i % 6) * 0.3, wind > 0 ? (i % 2 ? 1.1 : -0.9) - (i % 3) * 0.3 : hero.pos.z + 1.2 - (i % 3) * 0.7); m.scale.x = wind > 0 ? 1.4 : 0.8;
     m.material.opacity = wAmt * 0.65 * Math.sin(PI * u); });
-  { const u = lin(t, c[3] + 0.4, c[4] + 0.9), u2 = lin(t, F7 - 0.2, c[7]);
+  { const u = lin(t, c[2] + 0.4, c[3] + 0.9), u2 = lin(t, F7 - 0.2, c[6]);
     weed.visible = (u > 0 && u < 1) || (u2 > 0 && u2 < 1);
-    const x = u > 0 && u < 1 ? lerp(-3.6, 3.4, u) : lerp(CX - 3.5, CX + 3.6, u2), z = u > 0 && u < 1 ? 1.4 : 1.6;
+    const x = u > 0 && u < 1 ? lerp(-3.6, 3.4, u) : lerp(CX - 3.5, CX + 3.6, u2), z = u > 0 && u < 1 ? -1.2 : 1.6;
     weed.position.set(x, 0.28 + Math.abs(Math.sin(x * 2.2)) * 0.22, z); weed.rotation.set(0.3, 0, -x / 0.28); }
 
   // personajes
   poseTourist(t); poseGeo(t); poseStudent(t); poseScientists(t);
   k.glyphAt(qT, H.t, 0.08, 0.62, popIn(t, nadieT + 0.15, c[1] + 0.3), 0.12 * Math.sin(t * 6));
-  sweat.forEach((m, i) => { const on = t > c[2] + 0.4 && t < surcosT, u = (t * 1.7 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return;
+  sweat.forEach((m, i) => { const on = t > c[1] + 2.0 && t < giveT, u = (t * 1.7 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return;
     m.position.set(H.t.x + s * (0.3 + 0.25 * u), H.t.y + 0.22 + 0.3 * u - 0.6 * u * u, H.t.z + 0.25); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
   k.glyphAt(qG, H.g, 0.05, 0.66, popIn(t, hieloT + 0.1, bromasT + 0.2), 0.12 * Math.sin(t * 6));
-  k.glyphAt(bangG, H.g, 0.05, 0.68, popIn(t, aliensT + 0.45, c[5]));
-  k.glyphAt(bangS, H.s, 0.05, 0.68, popIn(t, aliensT + 0.45, c[5]));
+  k.glyphAt(bangG, H.g, 0.05, 0.68, popIn(t, aliensT + 0.45, c[4]));
+  k.glyphAt(bangS, H.s, 0.05, 0.68, popIn(t, aliensT + 0.45, c[4]));
   k.glyphAt(bangR, H.r, 0.05, 0.66, popIn(t, crujeT + 0.05, placasT + 0.2));
   k.glyphAt(bangJ, H.j, 0.05, 0.66, popIn(t, crujeT + 0.15, placasT + 0.2));
   k.glyphAt(okR, H.r, 0.05, 0.66, popIn(t, fsurcosT, END + 1));
-  zzz.forEach((g, i) => { const u = ((t - anosT) * 0.8 + i / 3) % 1; k.glyphAt(g, H.j, 0.25 + 0.2 * u, 0.4 + 0.5 * u, t > anosT && t < c[7] ? Math.sin(PI * u) : 0, 0.3); });
+  zzz.forEach((g, i) => { const u = ((t - anosT) * 0.8 + i / 3) % 1; k.glyphAt(g, H.j, 0.25 + 0.2 * u, 0.4 + 0.5 * u, t > anosT && t < c[6] ? Math.sin(PI * u) : 0, 0.3); });
 
   // teorías: cubo de hielo y platillo
   { const s = popIn(t, hieloT, bromasT + 0.3); iceCube.visible = s > 0.01; iceCube.scale.setScalar(Math.max(s, 0.001));
     iceCube.position.set(-0.05, 2.2 + 0.06 * Math.sin(t * 3), 0.4); iceCube.rotation.set(0.4, t * 1.5, 0.2); }
-  { const a = back(lin(t, aliensT, aliensT + 0.6)), vis = t >= aliensT && t < c[5];
+  { const a = back(lin(t, aliensT, aliensT + 0.6)), vis = t >= aliensT && t < c[4];
     ufo.visible = vis; beam.visible = beamSpot.visible = vis && t > aliensT + 0.5;
     if (vis) {
       ufo.position.set(lerp(5, UFO_AT.x, a), lerp(7, UFO_AT.y, a) + 0.08 * Math.sin(t * 4), UFO_AT.z); ufo.rotation.set(0.12 * Math.sin(t * 3), t * 2, 0.08);
@@ -684,7 +689,7 @@ k.run(t => {
   campRocks.forEach((R, i) => {
     if (i === 0) {
       const placed = t > gpsT + 0.45;
-      if (!placed && t >= c[5]) { rich.hand(1, R.b.position); R.b.position.y -= 0.03; } else R.b.position.set(CX + 0.2, R.m.position.y + R.r * 0.55, 1.3);
+      if (!placed && t >= c[4]) { rich.hand(1, R.b.position); R.b.position.y -= 0.03; } else R.b.position.set(CX + 0.2, R.m.position.y + R.r * 0.55, 1.3);
       R.b.visible = t >= gpsT - 0.1; R.b.scale.setScalar(placed ? settle(t, gpsT + 0.45, 0.2) : 1);
     } else { const s = popIn(t, quinceT + (i - 1) * 0.07, END + 5); R.b.visible = s > 0.01; R.b.scale.setScalar(Math.max(s, 0.001)); }
     R.b.userData.led.visible = Math.sin(t * 7 + i) > 0;
@@ -693,6 +698,6 @@ k.run(t => {
   calPages.forEach((pv, i) => { if (i === 0) return; const tf = i === 2 ? F7 + 0.55 : F7 + 1.3, f = prog(t, tf, tf + 0.3); pv.rotation.x = -f * 2.6; pv.visible = f < 0.95; });
   sparks.forEach((m, i) => { const kk = popIn(t, fsurcosT, END + 1) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6));
     k.glyphAt(m, tmp.set(hero.pos.x, 0.1, hero.pos.z), [-1.4, 1.2, -0.6, 0.9][i], [0.4, 0.6, 1.0, 1.1][i], Math.max(kk, 0), t * 1.5 + i); });
-  if (t >= metrosT - 0.5 && t < c[10] + 0.5 || t >= brisaT && t < c[11]) drawScreen(t);
+  if (t >= metrosT - 0.5 && t < c[9] + 0.5 || t >= brisaT && t < c[10]) drawScreen(t);
 });
-k.follow(t => t < c[3] ? H.t : t < c[5] ? H.g : H.r);
+k.follow(t => t < c[2] ? H.t : t < c[4] ? H.g : H.r);

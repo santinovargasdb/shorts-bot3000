@@ -1,0 +1,52 @@
+{
+  "canal": "misterios",
+  "orden": 22,
+  "titulo": "El piloto que desapareció sobre el estrecho de Bass",
+  "resumen": "el piloto Frederick Valentich, que en mil novecientos setenta y ocho reportó por radio un objeto que lo seguía y desapareció con su avioneta sobre el estrecho de Bass",
+  "pregunta": "¿Qué creés que lo seguía?",
+  "fuente": "https://en.wikipedia.org/wiki/Disappearance_of_Frederick_Valentich ; https://es.wikipedia.org/wiki/Frederick_Valentich ; https://www.flightsafetyaustralia.com/?p=209431 (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Un piloto reportó algo que lo SEGUÍA… y nunca más apareció",
+    "resumen": "El 21 de octubre de 1978, el piloto Frederick Valentich, de 20 años, avisó por radio que un objeto lo seguía sobre el estrecho de Bass, en Australia. Después de un ruido metálico se cortó la transmisión y ni él ni su avioneta aparecieron."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Teoría del ovni marcada como teoría; también se cuenta la explicación de desorientación (Venus, Marte, Mercurio y Antares, según McGaha y Nickell, 2013). El informe oficial no pudo determinar la causa.",
+    "Dejé afuera por dudosos: duración exacta de la búsqueda (las fuentes dicen 4 días o hasta el 25-oct), la isla donde apareció la pieza (King vs Flinders), la teoría de la desaparición armada y las fotos de Roy Manifold.",
+    "La pieza de 1983 es de un Cessna 182 de una serie que incluía al suyo: no se pudo probar que fuera de su avioneta, así se dice en el guion.",
+    "Ritmo medido: movimiento 10,7, un cambio cada 1,9 s, 7 cortes en 57 s, 0,4 % quieto. Defectos: el re-gancho cae al 37 % (21 s); en la ventanilla de la avioneta el piloto es chico; el objeto sale algo cortado contra el borde en el seg 0-1."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "remate"
+  ],
+  "frases": [
+    "Un piloto avisa por radio que algo enorme lo sigue, de noche, sobre el mar.",
+    "Y minutos después, ni él ni su avioneta volvieron a aparecer. Nunca.",
+    "Tenía veinte años, y volaba solo, en una avioneta, rumbo a una isla.",
+    "Por radio cuenta que un objeto con cuatro luces potentes pasa sobre él, y que da vueltas a su alrededor.",
+    "La torre le dice que no hay ningún otro avión cerca.",
+    "Pero ahí se pone todavía más raro. Dice que su motor empieza a fallar, y que el objeto está quieto, justo arriba.",
+    "Le piden que diga qué es. Y responde: no es un avión.",
+    "Después se oye un ruido metálico. Y la transmisión se corta.",
+    "Se busca por aire y por mar durante días. No aparece ni el piloto, ni el avión.",
+    "Cinco años después, una pieza de una avioneta del mismo modelo aparece en una isla. Pero no resuelve el caso.",
+    "¿Un ovni? Es solo una teoría. Otros creen que se desorientó de noche, y que confundió planetas con luces.",
+    "Pero hasta hoy, nadie sabe qué lo siguió. Ni a dónde fue."
+  ]
+}

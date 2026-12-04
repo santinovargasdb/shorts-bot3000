@@ -1,0 +1,36 @@
+{
+  "canal": "misterios",
+  "orden": 23,
+  "titulo": "El Mary Celeste, el barco sin nadie",
+  "resumen": "el bergantín Mary Celeste, encontrado a la deriva en el Atlántico en mil ochocientos setenta y dos, con la carga intacta y sin nadie a bordo",
+  "pregunta": "¿Qué creés que les pasó?",
+  "fuente": "https://en.wikipedia.org/wiki/Mary_Celeste ; https://es.wikipedia.org/wiki/Mary_Celeste ; https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste ; resultados de búsqueda de yacht.de, American Heritage y Smithsonian sobre el mito de la comida (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Hallaron un barco VACÍO en pleno océano… y diez personas habían desaparecido",
+    "resumen": "En diciembre de 1872, el Mary Celeste apareció a la deriva en el Atlántico con la carga intacta, pero sin nadie a bordo y sin el bote salvavidas. Diez personas, entre ellas una nena de dos años, nunca volvieron a verse."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera por dudosos o mitos: la comida caliente en la mesa (se dice que es mito), la bomba desarmada (no hay acuerdo entre fuentes) y el cronómetro defectuoso. Vapores, maremoto y piratas van como teorías.",
+    "Los 'diez desaparecidos' son capitán, esposa, nena de dos años y siete tripulantes (Wikipedia). La espada bajo la cama también sale de Wikipedia y de RMG.",
+    "Ritmo medido: movimiento 10,3, un cambio de imagen cada 1,6 s, 0 % quieto, pero 17 cortes fuertes en 55 s (tope 8/min): son los cambios de decorado entre cubierta, bodega, camarote y mar.",
+    "Defectos menores: en 22 s (espada) el marinero queda grande y pegado al borde izquierdo; en 41 s (piratas) el plano es muy cerrado."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "impacto", "intriga", "tension", "normal", "remate"],
+  "frases": [
+    "Un barco flota a la deriva en pleno océano. Y no queda nadie a bordo.",
+    "La carga está intacta. Pero diez personas desaparecieron, hasta una nena de dos años.",
+    "Unos marineros ven al barco dar vueltas sin rumbo. Y deciden subir.",
+    "Adentro encuentran las escotillas abiertas y un poco de agua en la bodega. Pero ninguna señal de pelea.",
+    "Ni fuego, ni sangre. Hasta una espada sigue guardada bajo la cama del capitán.",
+    "Pero ahí aparece lo más raro. El bote salvavidas no está. Y tampoco los instrumentos del capitán.",
+    "Todo indica que se fueron en él. Y jamás volvieron a verlos.",
+    "¿Qué pasó? Una teoría dice que los vapores del alcohol de la carga los asustaron, por miedo a una explosión.",
+    "Otras hablan de un maremoto o de piratas. Pero la carga seguía ahí, y nada se pudo probar.",
+    "Y la comida caliente sobre la mesa, que tanto se cuenta, es un mito de escritores y diarios.",
+    "Hasta hoy, nadie sabe qué les pasó. Y el barco sigue flotando, sin nadie a bordo."
+  ]
+}

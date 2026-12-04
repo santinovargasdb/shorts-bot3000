@@ -15,15 +15,20 @@ const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide
 const v3 = () => new THREE.Vector3();
 
 // ---------- tiempos ----------
-const everT = at('everest'), altaT = at('alta'), crecT = at('creciendo');
-const mideT = at('mide', c[1]), ochoT = at('ocho', c[1]), metrosT = at('metros', c[1]), medT = at('medicion', c[1]), dosT = at('dos', c[1]);
-const milloT = at('millones', c[2]), indiaT = at('india', c[2]), norteT = at('norte', c[2]), chocoT = at('choco', c[2]), asiaT = at('asia', c[2]);
+const everT = 0.05, altaT = at('alta') + 0.2, crecT = at('creciendo');
+const WALK = 0.7;                           // el alpinista llega a la cima y levanta la bandera
+const mideT = 3.5, ochoT = 3.95, metrosT = 5.1, medT = 4.0, dosT = 5.3;   // cartel de altura que cuenta mientras "algo la empuja"
+const empuT = at('empuja', c[1]);
+const milloT = at('millones', c[2]);
+const indiaT = c[2] + 1.2, norteT = c[2] + 2.0, chocoT = at('choco', c[3]), asiaT = at('asia', c[3]);
 const arrT = at('arrugo', c[3]), alfT = at('alfombra', c[3]), himT = at('himalaya', c[3]);
+const CUT0 = arrT - 0.25;                   // del mapa al corte de la tierra
 const empT = at('empujar', c[4]), ever2T = at('everest', c[4]), milimT = at('milimetros', c[4]);
-const veinT = at('veinticuatro', c[5]), estT = at('estudio', c[5]), rioT = at('rio', c[5]), arunT = at('arun', c[5]), comT = at('comiendo', c[5]);
-const pesoT = at('peso', c[6]), rebT = at('rebota', c[6]), barcoT = at('barco', c[6]), sacanT = at('sacan', c[6]), cargaT = at('carga', c[6]);
-const quinceT = at('quince', c[7]), cincT = at('cincuenta', c[7]);
-const cimaT = at('cima', c[8]), tod2T = at('todavia', c[8]), crecerT = at('crecer', c[8]);
+const veinT = at('veinticuatro', c[5]), estT = at('estudio', c[5]), rioT = at('rio', c[5]);
+const arunT = at('arun', c[6]), comT = at('comiendo', c[6]), pesoT = at('peso', c[6]);
+const rebT = at('rebota', c[7]), barcoT = at('barco', c[7]), sacanT = at('sacan', c[7]), cargaT = at('carga', c[7]);
+const eseT = at('ese', c[8]), quinceT = at('quince', c[8]), cincT = at('cincuenta', c[8]);
+const cimaT = at('montana', c[9]), tod2T = at('todavia', c[9]), crecerT = at('crecer', c[9]);
 const PLANT = altaT + 0.35;                // la bandera se clava en la nieve
 const CRASH = chocoT + 0.02;               // la India toca Asia
 
@@ -392,27 +397,27 @@ const liftA = t => 0.22 * back(lin(t, crecT, crecT + 0.4)) + 0.25 * back(lin(t, 
 const slopeY = x => x < -SUM_R ? -(-SUM_R - x) * 1.28 : 0;
 
 function poseSummit(t) {
-  const on = t < c[2] + 0.1 || t >= c[8] - 0.1;
+  const on = t < c[2] + 0.1 || t >= c[9] - 0.1;
   [climber.root, sherpa.root, flagA, gps, altSign].forEach(o => { o.visible = on; }); snowFx.forEach(s => { s.m.visible = on; }); gpsRings.forEach(m => { m.visible = false; });
   if (!on) return;
-  const L = liftA(t), end = t >= c[8] - 0.1; gA.position.y = L;
+  const L = liftA(t), end = t >= c[9] - 0.1; gA.position.y = L;
   // alpinista: sube la última cuesta, levanta la bandera y la clava
-  const walking = !end && t < 1.55;
-  const w = walking ? go(t, 0, 1.5, -2.2, -0.45, 0.42) : { x: -0.45, face: 0.35 };
+  const walking = !end && t < WALK;
+  const w = walking ? go(t, 0, WALK, -1.5, -0.45, 0.42) : { x: -0.45, face: 0.35 };
   const cx = w.x, cy = slopeY(cx) + L;
-  const raise = lin(t, 1.55, altaT), plant = lin(t, altaT + 0.05, PLANT);
+  const raise = lin(t, WALK, altaT), plant = lin(t, altaT + 0.05, PLANT);
   let hl, wl = 1;
   if (end) hl = V(cx - 0.4, 1.95 + L + 0.08 * Math.sin(t * 9), 0.25);
-  else if (t < 1.55) hl = V(cx + 0.05, cy + 1.2, 0.3);
+  else if (t < WALK) hl = V(cx + 0.05, cy + 1.2, 0.3);
   else if (t < altaT + 0.05) hl = V(lerp(cx + 0.05, cx - 0.35, raise), cy + lerp(1.2, 2.05, back(raise)), 0.3);
   else if (t < PLANT + 0.15) hl = V(lerp(cx - 0.35, -0.9, plant), lerp(2.05, 1.2, plant * plant) + L, 0.25);
   else { hl = V(cx - 0.4, 1.9 + L + 0.08 * Math.sin(t * 9), 0.25); }
   const cheer = end || t > PLANT + 0.15;
   const hr = cheer ? V(cx + 0.38, 1.95 + L + 0.08 * Math.sin(t * 9 + 1), 0.25) : walking ? undefined : V(cx + 0.3, cy + 1.1, 0.3);
-  const lookC = end ? V(-0.3, 1.4 + L, 6) : t < 1.55 ? V(cx + 1.5, cy + 1.0, 2.5) : t > mideT && t < ochoT ? V(0.15, 2.3 + L, -0.7) : V(-0.2, 1.5 + L, 4);
+  const lookC = end ? V(-0.3, 1.4 + L, 6) : t < WALK ? V(cx + 1.5, cy + 1.0, 2.5) : t > mideT && t < metrosT ? V(-0.1, 2.0 + L, 3.5) : V(-0.2, 1.5 + L, 4);
   climber.pose(alive({ ...w, x: cx, z: 0.25, y: cy + (end ? hop(t, tod2T + 0.05, 0.2) : Math.max(hop(t, PLANT + 0.1, 0.18), hop(t, crecT + 0.02, 0.22))), lean: walking ? 0.22 : 0,
     squash: (walking ? 1 : settle(t, crecT + 0.4, 0.14)) * breathe(t), blink: blinkAt(t, 0.3), look: lookC, handL: hl, wL: wl, handR: hr, wR: hr ? 1 : 0,
-    ...(end ? moodAt(t, [[0, 'happy'], [tod2T, 'surprised'], [tod2T + 0.6, 'happy']]) : moodAt(t, [[0, 'effort'], [1.5, 'neutral'], [PLANT, 'happy'], [crecT, 'surprised'], [crecT + 0.7, 'happy'], [mideT, 'neutral'], [metrosT, 'surprised'], [metrosT + 0.5, 'happy']])) }, t, 0.4));
+    ...(end ? moodAt(t, [[0, 'happy'], [tod2T, 'surprised'], [tod2T + 0.6, 'happy']]) : moodAt(t, [[0, 'effort'], [WALK, 'neutral'], [PLANT, 'happy'], [crecT, 'surprised'], [crecT + 0.7, 'happy'], [mideT, 'neutral'], [metrosT, 'surprised'], [metrosT + 0.5, 'happy']])) }, t, 0.4));
   // bandera: en la mano hasta que se clava
   if (!end && t < PLANT) { climber.hand(0, T.tmp); flagA.position.set(T.tmp.x, T.tmp.y - 1.1, T.tmp.z - 0.05); flagA.rotation.set(0, 0, 0.12 * (1 - raise)); }
   else { flagA.position.set(-0.95, 0.02 + L, 0.2); flagA.rotation.set(0, 0, 0); }
@@ -429,12 +434,12 @@ function poseSummit(t) {
   if (!end && t > medT) gpsRings.forEach((m, i) => { const u = ((t - medT) * 1.1 + i / 3) % 1; m.visible = t < c[2]; m.position.set(1.08, 1.9 + L, 0.32); m.scale.setScalar(0.1 + 0.6 * u); m.material.opacity = 0.9 * (1 - u); });
   // cartel de altura
   const sg = end ? 1 : popIn(t, mideT - 0.25, END + 5);
-  altSign.visible = sg > 0.01; altSign.scale.setScalar(Math.max(sg, 0.001)); altSign.position.set(0.15, 2.22 + L + 0.03 * Math.sin(t * 2), -0.75); altSign.rotation.z = 0.03 * Math.sin(t * 1.6);
+  altSign.visible = sg > 0.01; altSign.scale.setScalar(Math.max(sg, 0.001)); altSign.position.set(0.3, (end ? 2.2 : 2.75) + L + 0.03 * Math.sin(t * 2), -0.75); altSign.rotation.z = 0.03 * Math.sin(t * 1.6);
   if (end || t > metrosT + 0.1) drawAlt('8.848,86 m');
   else if (t > ochoT - 0.05) { const v = 8848.86 * (1 - (1 - prog(t, ochoT - 0.05, metrosT + 0.1)) ** 2); const s = v.toFixed(2).replace('.', ','), [a, b] = s.split(','); drawAlt(`${a.length > 3 ? a.slice(0, -3) + '.' + a.slice(-3) : a},${b} m`); }
   else drawAlt('? m');
   // la montaña sube: flechas a los costados
-  const ar = end ? popIn(t, tod2T - 0.1, END + 5) : popIn(t, crecT - 0.1, c[1] + 0.4);
+  const ar = end ? popIn(t, tod2T - 0.1, END + 5) : popIn(t, crecT - 0.1, c[2] + 0.2);
   arrowsA.forEach((g, i) => showArrow(g, ar, [-2.5, 2.6, -3.9, 4.0][i], [-1.5, -1.7, -3.0, -3.3][i] + L, [2.6, 2.5, 2.4, 2.2][i], t, i));
   sparkA.forEach((m, i) => { const kk = (end ? popIn(t, crecerT - 0.4, END + 5) : popIn(t, PLANT, crecT)) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, T.tmp2.set(-0.95, 1.95 + L, 0.2), [-0.45, 0.25, -0.5, 0.3, -0.15, 0.1][i], [0.3, 0.45, -0.1, 0.2, 0.55, 0.62][i], Math.max(kk, 0), t * 1.5 + i); });
   k.glyphAt(bangC, T.hC, 0.35, 0.5, end ? popIn(t, tod2T, tod2T + 1.2) : popIn(t, crecT, crecT + 1.1), 0.1 * Math.sin(t * 7));
@@ -444,7 +449,7 @@ function poseSummit(t) {
 
 const iy = t => lerp(-4.6, 0.4, lin(t, c[2] + 0.3, CRASH) ** 1.3);
 function poseMap(t) {
-  const on = t >= c[2] - 0.1 && t < c[3] + 0.1;
+  const on = t >= c[2] - 0.1 && t < CUT0 + 0.1;
   india.visible = on; faceAs.g.visible = on; trail.forEach(m => { m.visible = false; }); wakes.forEach(m => { m.visible = on; }); miniPeaks.forEach(g => { g.visible = false; });
   if (!on) return;
   const y = iy(t), crashed = t > CRASH;
@@ -458,12 +463,12 @@ function poseMap(t) {
   trail.forEach((m, i) => { const ty = y - 1.3 - i * 0.32; m.visible = ty > -6 && t > c[2] + 0.4; m.position.set(MX + 0.02 * Math.sin(i), ty, 0.0); m.scale.setScalar(0.045 * (1 - i / 16)); });
   wakes.forEach((m, i) => { const u = ((t * 1.3 + i / 6) % 1), s = i % 2 ? 1 : -1; m.position.set(MX + s * (0.35 + 0.5 * u), y - 1.0 - 0.6 * u, 0.0); m.rotation.z = s * 0.9; m.material.opacity = crashed ? 0 : 0.85 * (1 - u); m.scale.x = 0.6 + u; });
   miniPeaks.forEach((g, i) => { const kk = back(lin(t, CRASH + 0.05 + i * 0.06, CRASH + 0.35 + i * 0.06)); g.visible = kk > 0.01; g.position.set(MX - 0.95 + i * 0.27, 1.42 + 0.02 * Math.sin(i * 2), 0.06 + (i % 2) * 0.01); g.scale.set(1, Math.max(kk, 0.001) * (1 + 0.04 * Math.sin(t * 4 + i)), 1); });
-  starsB.forEach((m, i) => { const kk = popIn(t, CRASH, c[3]); const a = t * 3 + i * PI * 0.4; k.glyphAt(m, T.tmp.set(MX, 1.5, 0.1), Math.cos(a) * 1.0, Math.sin(a) * 0.3 + 0.2, kk, t * 3); });
+  starsB.forEach((m, i) => { const kk = popIn(t, CRASH, CUT0); const a = t * 3 + i * PI * 0.4; k.glyphAt(m, T.tmp.set(MX, 1.5, 0.1), Math.cos(a) * 1.0, Math.sin(a) * 0.3 + 0.2, kk, t * 3); });
   puffB(t, CRASH, MX - 0.4, 0.3, -1, 1.45); puffB2(t, CRASH, MX + 0.4, 0.3, 1, 1.45);
 }
 
 function poseCut(t) {
-  const on = t >= c[3] - 0.1 && t < c[5] + 0.1;
+  const on = t >= CUT0 - 0.1 && t < c[5] + 0.1;
   [plateI, plateA, foldMesh, ruler, marker, miniG].forEach(o => { o.visible = on; }); caps.forEach(g => { g.visible = false; }); lavaBlobs.forEach(m => { m.visible = on; });
   if (!on) return;
   // la India empuja dos veces: el choque y el empujón que sigue
@@ -495,7 +500,7 @@ function poseCut(t) {
 }
 
 function poseValley(t) {
-  const on = t >= c[5] - 0.1 && t < c[8] + 0.1;
+  const on = t >= c[5] - 0.1 && t < c[9] + 0.1;
   [yak.g, boat, sherpaB.root, sci.root, clip].forEach(o => { o.visible = on; }); sacks.forEach(s => { s.visible = on; }); chunks.forEach(g => { g.visible = on; }); pebbles.forEach(m => { m.visible = on; });
   splashes.forEach(m => { m.visible = false; }); boatRings.forEach(m => { m.visible = on; });
   if (!on) return;
@@ -503,7 +508,7 @@ function poseValley(t) {
   // la montaña rebota
   const LM = 0.7 * back(lin(t, rebT - 0.1, rebT + 0.35)) + 0.9 * back(lin(t, quinceT - 0.15, quinceT + 0.3));
   gM.position.y = LM - 0.001 + 0.04 * Math.sin(t * 9) * win(t, rebT - 0.1, rebT + 0.6, 0.1);
-  bigArrowsD.forEach((g, i) => { const kk = Math.max(popIn(t, rebT - 0.15, barcoT - 0.3), popIn(t, quinceT - 0.2, c[8])); showArrow(g, kk, RX - 2.6 + i * 2.6, 2.2 + (i === 1 ? 0.5 : 0), -2.6, t, i); });
+  bigArrowsD.forEach((g, i) => { const kk = Math.max(popIn(t, rebT - 0.15, barcoT - 0.3), popIn(t, quinceT - 0.2, c[9])); showArrow(g, kk, RX - 2.6 + i * 2.6, 2.2 + (i === 1 ? 0.5 : 0), -2.6, t, i); });
   // piedras que el río arrastra
   pebbles.forEach((m, i) => { const s = ((t * 0.55 + i * 1.17) % 16) - 8, off = (((i * 0.37) % 1) - 0.5) * 1.3; riverP(s, off, m.position); m.position.y = 0.04 + 0.02 * Math.sin(t * 3 + i); m.rotation.y = t + i; });
   // el paredón se desarma: tres terrones caen al agua y se van río abajo
@@ -541,7 +546,7 @@ function poseValley(t) {
     ...moodAt(t, [[0, 'neutral'], [thr[0] - 0.3, 'effort'], [thr[2] + 0.3, 'happy']]) }, t, 2.6));
   sherpaB.head.getWorldPosition(T.hB);
   boatRings.forEach((m, i) => { const u = ((t * 0.6 + i / 3) % 1); m.position.set(bp.x, 0.035, bp.z); m.scale.set(0.8 + 0.9 * u, 0.6 + 0.6 * u, 1); m.rotation.set(-PI / 2, 0, -RA); m.material.opacity = 0.6 * (1 - u); });
-  boatArrows.forEach((g, i) => showArrow(g, popIn(t, thr[2] + 0.3, c[7] + 0.3), bp.x + (i ? 0.85 : -0.85) * RD.x, 0.15, bp.z + (i ? 0.85 : -0.85) * RD.z + 0.3, t, i));
+  boatArrows.forEach((g, i) => showArrow(g, popIn(t, thr[2] + 0.3, c[8] + 0.3), bp.x + (i ? 0.85 : -0.85) * RD.x, 0.15, bp.z + (i ? 0.85 : -0.85) * RD.z + 0.3, t, i));
   puffD2(t, thr[1] + 0.45, T.tmp2.x, T.tmp2.z, 1, 0.1); puffD3(t, thr[2] + 0.45, T.tmp2.x, T.tmp2.z, -1, 0.1);
   // científica en la orilla de adelante
   const scP = riverP(-1.6, 1.95, T.tmp); const scx = scP.x, scz = scP.z;
@@ -553,28 +558,27 @@ function poseValley(t) {
   sci.hand(1 - 1, clip.position); clip.position.z += 0.05; clip.rotation.set(-0.3, 0.4, 0.2);
   sci.head.getWorldPosition(T.hX);
   k.glyphAt(bangD, T.hX, 0.05, 0.62, popIn(t, estT, rioT), 0.12 * Math.sin(t * 7));
-  k.glyphAt(bangE, T.hB, 0.05, 0.62, popIn(t, thr[2] + 0.4, c[7] + 0.4), 0.12 * Math.sin(t * 7));
+  k.glyphAt(bangE, T.hB, 0.05, 0.62, popIn(t, thr[2] + 0.4, c[8] + 0.4), 0.12 * Math.sin(t * 7));
 }
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [-0.9, 0.9, 9.6], look: [-0.9, 0.4, 0] },
-  { t: altaT - 0.25, pos: [-0.6, 1.5, 4.5], look: [-0.6, 1.35, 0] },
+  { t: 0, pos: [-0.4, 2.05, 7.8], look: [-0.4, 1.5, 0] },
+  { t: altaT + 0.2, pos: [-0.65, 1.7, 3.9], look: [-0.65, 1.55, 0] },
   { t: crecT - 0.25, pos: [0.1, 0.8, 17], look: [0.1, 0.5, 0] },
-  { t: mideT - 0.1, pos: [0.15, 1.85, 5.0], look: [0.15, 1.8, -0.5] },
-  { t: metrosT + 0.25, pos: [0.0, 1.45, 6.6], look: [0.0, 1.35, 0] },
-  { t: dosT - 0.45, pos: [0.85, 1.6, 4.0], look: [0.85, 1.6, 0] },
-  { t: c[2], pos: [MX, -1.3, 11.2], look: [MX, -1.3, 0], cut: true },
-  { t: milloT - 0.1, pos: [MX, iy(10.4) + 0.25, 5.3], look: [MX, iy(10.4), 0] },
-  { t: indiaT, pos: [MX, iy(12.2) + 0.2, 5.8], look: [MX, iy(12.2), 0], glide: true },
+  { t: mideT - 0.1, pos: [-0.05, 2.0, 6.4], look: [-0.05, 2.0, -0.5] },
+  { t: empuT - 0.2, pos: [0.2, -0.3, 9.0], look: [0.2, 1.6, 0] },
+  { t: c[2], pos: [MX, -3.7, 7.4], look: [MX, -3.7, 0], cut: true },
+  { t: c[2] + 1.0, pos: [MX, iy(c[2] + 1.6) + 0.25, 5.3], look: [MX, iy(c[2] + 1.6), 0] },
+  { t: c[2] + 2.2, pos: [MX, iy(CRASH - 0.9) + 0.2, 5.8], look: [MX, iy(CRASH - 0.9), 0], glide: true },
   { t: CRASH - 0.08, pos: [MX, 1.25, 6.2], look: [MX, 1.25, 0], glide: true },
   { t: asiaT - 0.1, pos: [MX + 0.25, 1.75, 4.4], look: [MX + 0.25, 1.75, 0] },
-  { t: c[3], pos: [CX, 0.3, 12.5], look: [CX, 0.3, 0], cut: true },
+  { t: CUT0, pos: [CX, 0.3, 12.5], look: [CX, 0.3, 0], cut: true },
   { t: alfT - 0.2, pos: [CX, 0.9, 8.2], look: [CX, 0.9, 0] },
   { t: himT - 0.25, pos: [CX + 0.1, 0.9, 12.5], look: [CX + 0.1, 0.7, 0] },
   { t: c[4] + 0.05, pos: [CX - 1.5, -0.8, 6.6], look: [CX - 1.5, -1.0, 0] },
   { t: ever2T - 0.3, pos: [CX + 0.3, 2.2, 5.0], look: [CX + 0.3, 2.05, 0] },
-  { t: milimT - 0.25, pos: [CX + 0.42, 2.45, 2.9], look: [CX + 0.42, 2.4, 0] },
+  { t: milimT - 0.25, pos: [CX + 0.42, 2.95, 2.9], look: [CX + 0.42, 2.9, 0] },
   { t: c[5], pos: [RX, 3.2, 15], look: [RX, 3.6, -5], cut: true },
   { t: estT - 0.15, pos: [RX - 1.95, 1.35, 5.6], look: [RX - 1.95, 1.2, 1.8] },
   { t: rioT - 0.15, pos: [RX - 0.3, 2.3, 7.6], look: [RX - 0.3, 0.3, 0.6] },
@@ -582,52 +586,52 @@ k.shots([
   { t: pesoT - 0.2, pos: [RX, 3.0, 15.5], look: [RX, 3.4, -6] },
   { t: rebT - 0.05, pos: [RX, 3.2, 11], look: [RX, 3.6, -9] },
   { t: barcoT - 0.25, pos: [RX + 2.0, 1.2, 5.6], look: [RX + 2.0, 0.6, 1.5] },
-  { t: c[7], pos: [RX, 3.0, 15.5], look: [RX, 3.6, -6] },
+  { t: c[8], pos: [RX, 3.0, 15.5], look: [RX, 3.6, -6] },
   { t: quinceT - 0.1, pos: [RX + 0.3, 4.0, 12.5], look: [RX + 0.3, 4.6, -9] },
-  { t: c[8], pos: [-0.2, 1.5, 5.8], look: [-0.2, 1.3, 0], cut: true },
+  { t: c[9], pos: [-0.2, 1.5, 5.8], look: [-0.2, 1.3, 0], cut: true },
   { t: tod2T - 0.1, pos: [0.0, 0.9, 14], look: [0.0, 0.6, 0] },
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'Monte Everest', big: true, off: BIG, from: everT, to: crecT - 0.15 });
-tag({ text: '¡Todavía crece!', big: true, off: BIG, from: crecT, to: c[1] + 0.1 });
-tag({ text: 'Medición 2020', at: () => V(1.08, 1.9 + liftA(dosT), 0.32), off: [-60, -250], from: dosT - 0.3, to: c[2] });
-tag({ text: 'Hace 50 millones', big: true, off: BIG, from: milloT - 0.1, to: indiaT + 0.4 });
+tag({ text: 'Monte Everest', big: true, off: BIG, from: 0, to: crecT - 0.15 });
+tag({ text: '¡Todavía crece!', big: true, off: BIG, from: crecT, to: mideT - 0.1 });
+tag({ text: '¿Qué la empuja?', big: true, off: BIG, from: empuT - 0.1, to: c[2] + 0.1 });
+tag({ text: 'Hace 50 millones', big: true, off: BIG, from: milloT - 0.5, to: indiaT + 1.2 });
 tag({ text: 'India', at: () => india.position, off: [-230, 160], from: indiaT, to: CRASH });
-tag({ text: 'Asia', at: () => faceAs.g.position, off: [220, -200], from: norteT, to: c[3] });
-tag({ text: '¡CRASH!', big: true, off: BIG, from: CRASH, to: c[3] });
-tag({ text: 'Placa India', at: () => T.tmp.set(plateI.position.x - 1.5, -2.2, 1), off: [-60, 120], from: c[3] + 0.3, to: c[4] + 0.6 });
-tag({ text: 'Placa de Asia', at: () => T.tmp2.set(CX + 2.6, -2.2, 1), off: [40, 120], from: c[3] + 0.5, to: c[4] + 0.6 });
+tag({ text: 'Asia', at: () => faceAs.g.position, off: [220, -200], from: norteT, to: CUT0 });
+tag({ text: '¡CRASH!', big: true, off: BIG, from: CRASH, to: CUT0 });
+tag({ text: 'Placa India', at: () => T.tmp.set(plateI.position.x - 1.5, -2.2, 1), off: [-60, 120], from: CUT0 + 0.3, to: c[4] + 0.6 });
+tag({ text: 'Placa de Asia', at: () => T.tmp2.set(CX + 2.6, -2.2, 1), off: [40, 120], from: CUT0 + 0.5, to: c[4] + 0.6 });
 tag({ text: 'Como una alfombra', off: [540, 560], from: alfT - 0.1, to: himT - 0.2 });
 tag({ text: 'Himalaya', big: true, off: BIG, from: himT - 0.1, to: c[4] + 0.3 });
 tag({ text: '¡Sigue empujando!', big: true, off: BIG, from: empT - 0.3, to: ever2T - 0.2 });
 tag({ text: 'Everest', at: () => T.ep, off: [-200, -230], from: ever2T - 0.1, to: milimT });
 tag({ text: '+2 mm por año', big: true, off: BIG, from: milimT - 0.05, to: c[5] });
-tag({ text: 'Estudio de 2024', big: true, off: BIG, from: veinT, to: rioT });
-tag({ text: 'Río Arun', at: () => riverP(-0.2, 0, T.tmp), off: [-200, 220], from: arunT - 0.1, to: pesoT - 0.3 });
+tag({ text: 'Estudio de 2024', big: true, off: BIG, from: veinT, to: rioT - 0.1 });
+tag({ text: 'Río Arun', at: () => riverP(-0.2, 0, T.tmp), off: [-200, 220], from: rioT - 0.1, to: pesoT - 0.3 });
 tag({ text: 'Se come el valle', off: [540, 560], from: comT, to: pesoT - 0.3 });
 tag({ text: 'Menos peso', big: true, off: BIG, from: pesoT - 0.1, to: rebT - 0.1 });
 tag({ text: '¡REBOTA!', big: true, off: BIG, from: rebT, to: barcoT - 0.2 });
-tag({ text: 'Como un bote', at: () => boat.position, off: [-150, -330], from: barcoT, to: c[7] });
-tag({ text: '+15 a 50 m', big: true, off: BIG, from: quinceT - 0.1, to: c[8] });
-tag({ text: 'En unos 89.000 años', off: [540, 560], from: cincT + 0.2, to: c[8] });
+tag({ text: 'Como un bote', at: () => boat.position, off: [-150, -330], from: barcoT, to: c[8] });
+tag({ text: '+15 a 50 m', big: true, off: BIG, from: quinceT - 0.1, to: c[9] });
+tag({ text: 'En unos 89.000 años', off: [540, 560], from: cincT + 0.2, to: c[9] });
 tag({ text: '¡Sigue subiendo!', big: true, off: BIG, from: tod2T, to: END + 1 });
 
 // ---------- sonidos ----------
 sfx(PLANT, 'thud', 0.7);
-sfx(crecT - 0.05, 'riser_to', 0.9); sfx(crecT, 'boom', 0.5);
+sfx(crecT, 'boom', 0.45);
 for (let i = 0; i < 6; i++) sfx(ochoT + i * 0.22, 'tap', 0.35);
 sfx(metrosT + 0.1, 'pop', 0.6);
-sfx(CRASH, 'riser_to', 1); sfx(CRASH, 'boom', 0.6); sfx(CRASH + 0.02, 'thud', 0.9);
+sfx(CRASH, 'riser_to', 0.8); sfx(CRASH, 'boom', 0.6); sfx(CRASH + 0.02, 'thud', 0.9);
 sfx(arrT - 0.2, 'roll', 0.5); sfx(himT - 0.1, 'boom', 0.35);
 sfx(milimT, 'tap', 0.7);
 sfx(comT, 'splash', 0.45); sfx(comT + 0.5, 'splash', 0.35);
-sfx(rebT - 0.1, 'riser_to', 1); sfx(rebT + 0.1, 'boom', 0.5);
+sfx(rebT + 0.1, 'boom', 0.4);
 sfx(sacanT - 0.4 + 0.45, 'thud', 0.4); sfx(sacanT + 0.43, 'thud', 0.4); sfx(cargaT + 0.57, 'thud', 0.45);
-sfx(quinceT - 0.1, 'riser_to', 0.9); sfx(quinceT + 0.1, 'boom', 0.45);
-sfx(tod2T, 'riser_to', 0.8);
+sfx(eseT, 'riser_to', 1); sfx(eseT + 0.04, 'boom', 0.55);
+sfx(tod2T, 'boom', 0.3);
 
-k.follow(t => t < c[2] ? V(-0.3, 1.3, 0) : t < c[3] ? V(MX, iy(t), 0) : t < c[5] ? V(CX, 1.0, 0) : t < c[8] ? V(RX, 2, 0) : V(-0.3, 1.3, 0));
+k.follow(t => t < c[2] ? V(-0.3, 1.3, 0) : t < CUT0 ? V(MX, iy(t), 0) : t < c[5] ? V(CX, 1.0, 0) : t < c[9] ? V(RX, 2, 0) : V(-0.3, 1.3, 0));
 k.run(t => {
   flutterFlags(t); flutter(t);
   poseSummit(t); poseMap(t); poseCut(t); poseValley(t);

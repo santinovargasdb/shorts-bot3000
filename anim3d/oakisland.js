@@ -9,21 +9,26 @@ import { tex, surface, picture } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('oakisland', { sky: [[0, '#2c3672'], [0.45, '#6e5398'], [0.78, '#d9808a'], [1, '#f9c08a']], light: { ambient: 1.95, sun: 2.0 } });
-const { scene, camera, c, at, END, sfx, tag, BIG } = k;
+const { scene, camera, c: c0, at, END, sfx, tag, BIG } = k;
+// c0 = inicio de cada frase del guion (la 0 y la 1 son el arranque: misterio + apuesta). c conserva la numeración
+// de la escena original (c[1] = Daniel, c[2] = polea ... c[10] = geólogos), que arranca en la frase 2.
+const c = [c0[0], ...c0.slice(2)];
 scene.fog = new THREE.Fog(0x7a62a0, 26, 90);
 
 const X0 = 0, X = 40, M = 80, H = 120;
 // ---------- tiempos (palabras) ----------
-const pozoT = at('pozo', 0), escT = at('todavia', 0);
+const pozoT = at('pozo', 0), escT = at('nadie', 0), vacT = at('vaciarlo', 0);
+const muerT = at('murieron', c0[1]), abajoIT = at('abajo', c0[1]), cutI0 = c0[1] - 0.07;
+const impA = at('y', c0[7]), impB = at('y', c0[10]);          // arranque de la voz tras el silencio de cada frase `impacto`
 const danT = at('daniel', c[1]), hundT = at('hundimiento', c[1]), robleT = at('roble', c[1]);
 const relT = at('segun', c[2]), ramaT = at('rama', c[2]), poleaT = at('polea', c[2]), asiT = at('asi', c[2]), cavarT = at('cavar', c[2]);
 const lajasT = at('lajas', c[3]), tresT = at('tres', c[3]), capaT = at('capa', c[3]);
 const ciaT = at('compania', c[4]), bajT = at('bajando', c[4]), aparT = at('aparecen', c[4]);
 const veinT = at('veintisiete', c[5]), piedraT = at('piedra', c[5]), millT = at('dos', c[5] + 3), perdT = at('perdio', c[5]);
 const aguaT = at('agua', c[6]);
-const bombT = at('bombas', c[7]), vapT = at('maquinas', c[7]), gruT = at('gruas', c[7]), seisT = at('seis', c[7]);
+const bombT = at('bombas', c[7]), vapT = at('maquinas', c[7]), gruT = at('gruas', c[7]), seisT = at('muertes', c[7]);
 const frT = at('franklin', c[8]), busqT = at('busqueda', c[8]), presT = at('presidente', c[8]);
-const hoyT = at('hoy', c[9]), siglosT = at('siglos', c[9]), excT = at('siguen', c[9]), tesT = at('tesoro', c[9]);
+const hoyT = at('hoy', c[9]), siglosT = at('siguen', c[9]), excT = at('siguen', c[9]), tesT = at('tesoro', c[9]);
 const geoT = at('geologos', c[10]), natT = at('hueco', c[10]), entT = at('entonces', c[10]), abajoT = at('hay', c[10] + 1);
 
 // ---------- utilidades ----------
@@ -70,7 +75,7 @@ const seaMap = canvasTex(256, 256, (g, w) => {
   for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * w, l = 20 + r() * 30; g.strokeStyle = r() < 0.6 ? '#3f6c9c' : '#8fb5d6'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 8, x + l, y); g.stroke(); }
 }, 60, 60);
 { const seaMat = new THREE.MeshLambertMaterial({ map: seaMap });            // el mar no pasa por delante del corte (x = 40)
-  for (const [x0, x1, z0, z1] of [[-200, 300, -250, 0.3], [-200, X - 8, 0.3, 60], [X + 8, 300, 0.3, 60]]) {
+  for (const [x0, x1, z0, z1] of [[-200, X - 1.35, -250, 0.3], [X + 1.35, 300, -250, 0.3], [X - 1.35, X + 1.35, -250, -0.95], [-200, X - 8, 0.3, 60], [X + 8, 300, 0.3, 60]]) {
     const sea = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), seaMat); sea.rotation.x = -PI / 2; sea.position.set((x0 + x1) / 2, -0.08, (z0 + z1) / 2); sea.receiveShadow = true; scene.add(sea); } }
 const grassMap = tex.grass({ base: '#5f9c52', blade: '#477e40', light: '#7fbd68', seed: 21 }, 0.5, 0.5);
 const foams = [];
@@ -128,6 +133,7 @@ const HOLE = V(X0 + 1.3, 0, -0.9);
   const pit = new THREE.Mesh(new THREE.CircleGeometry(0.68, 36), new THREE.MeshBasicMaterial({ color: 0x2a1e18 })); pit.rotation.x = -PI / 2; pit.scale.y = 0.75; pit.position.set(HOLE.x, 0.015, HOLE.z); scene.add(pit);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.66, 0.72, 36), INK); ring.rotation.x = -PI / 2; ring.scale.y = 0.75; ring.position.set(HOLE.x, 0.02, HOLE.z); scene.add(ring);
 }
+glow(scene, 1.6, HOLE.x, 0.45, HOLE.z + 0.3, 0xffd070, 5);   // luz dorada que sale del pozo (ya está en el cuadro 0)
 // polea colgada de la rama
 const pulley = new THREE.Group(); pulley.position.set(X0 + 1.3, 2.32, -1.6); scene.add(pulley);
 { stick(pulley, V(0, 0.1, 0), V(0, -0.35, 0), 0.012, 0xc9a26a, 0.006);
@@ -203,7 +209,7 @@ function buildCut(cx, depth, { ground = true, levels = 9, seed = 1 } = {}) {
     const edge = new THREE.Mesh(new THREE.PlaneGeometry(0.07, depth), INK); edge.position.set(cx + s * SW, -depth / 2, ZF + 0.005); scene.add(edge);
   }
   const bw = picture(scene, SW * 2, depth, cx, -depth / 2, ZB, (g, W, Hh) => paintStrata(g, W, Hh, cx - SW, cx + SW, depth, 0.55, seed + 9), 128); bw.material.transparent = false;
-  if (ground) { const top = new THREE.Mesh(new THREE.PlaneGeometry(14, 0.07), INK); top.position.set(cx, 0, ZF + 0.006); scene.add(top); }
+  if (ground) for (const s of [-1, 1]) { const w = 7 - SW, top = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.07), INK); top.position.set(cx + s * (SW + w / 2), 0, ZF + 0.006); scene.add(top); }   // sin cruzar la boca del pozo (tapaba las caras)
   if (ground) {                                          // la isla, cortada al frente y con el agujero del pozo
     const sh = new THREE.Shape(); sh.moveTo(-9, -ZF); sh.lineTo(-SW, -ZF); sh.lineTo(-SW, -ZB); sh.lineTo(SW, -ZB); sh.lineTo(SW, -ZF); sh.lineTo(9, -ZF);
     for (let a = 0; a <= 24; a++) { const ang = (a / 24) * PI; sh.lineTo(9 * Math.cos(ang), -ZF + 10 * Math.sin(ang)); }
@@ -403,6 +409,7 @@ const deepQ = k.glyph('?', '#ffd23a', 1.4);
 const deepRock = new THREE.Group(); deepRock.position.set(PIT.x, -15.75, -0.2); scene.add(deepRock);
 { const rk = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), flat(0x3a3040)), 0.02); rk.scale.set(1.5, 0.75, 0.7); rk.position.y = 0.2; deepRock.add(rk); }
 const deepGlints = [0, 1, 2, 3].map(() => k.glyph('✦', '#fff1a8', 0.3));
+const botQ = k.glyph('?', '#ffd23a', 1.4), botGlints = [0, 1, 2, 3].map(() => k.glyph('✦', '#fff1a8', 0.3));
 mist(H, 6);
 
 // ---------- partículas ----------
@@ -480,8 +487,8 @@ function poseIsla(t) {
   if (t >= c[3]) { hide(daniel, john, anthony); return false; }
   // Daniel: espera de lejos con el farol, se acerca, descubre, mira la rama, cava
   let p;
-  const x0 = -1.5, x1 = 0.15, z = -0.3;
-  if (t < c[1]) p = { x: x0, z, face: 0.5, look: V(HOLE.x, 0.2, HOLE.z + 1.5), ...moodAt(t, [[0, 'neutral'], [pozoT, 'surprised'], [escT + 0.4, 'worried']]), y: hop(t, pozoT, 0.12), squash: settle(t, pozoT + 0.4, 0.1) * breathe(t) };
+  const x0 = 0.1, x1 = 0.15, z = -0.3, z0 = 0.5;
+  if (t < c[1]) p = { x: x0, z: z0, face: 0.6, look: V(HOLE.x, 0.2, HOLE.z + 1.5), ...moodAt(t, [[0, 'surprised'], [escT + 0.2, 'worried']]), y: hop(t, pozoT, 0.12), squash: settle(t, pozoT + 0.4, 0.1) * breathe(t) };
   else if (t < c[1] + 1.1) p = { ...go(t, c[1], c[1] + 1.0, x0, x1), z, mood: 'neutral' };
   else if (t < cavarT - 0.1) {
     const up = win(t, ramaT - 0.2, asiT, 0.25);
@@ -511,6 +518,12 @@ function poseIsla(t) {
 
 function poseCorte(t) {
   const on = t >= c[3] && t < c[7];
+  if (t >= cutI0 && t < c[1]) {                          // arranque: el pozo vacío en corte, la cámara cae hasta el fondo
+    cut.set(t, -26.5, null); hide(w1, w2, w3); tools.w1.visible = tools.w2.visible = false; [...cl.w1, ...cl.w2].forEach(m => { m.visible = false; });
+    stone.visible = false; lajas.forEach(b => { b.visible = false; });
+    bucket.position.set(X + 0.1, -0.8 + 0.3 * Math.sin(t * 1.4), -0.3); bucket.rotation.z = 0.08 * Math.sin(t * 2.3); bucket.visible = true; setStick(rope, APEX, bucket.position);
+    shaftLantern.position.set(X - 0.05, -21.4, -0.82); shaftLantern.visible = true; apexWheel.rotation.z = t * 3; return;
+  }
   if (!on) { hide(w1, w2, w3); tools.w1.visible = tools.w2.visible = false; shaftLantern.visible = bucket.visible = false; [...cl.w1, ...cl.w2].forEach(m => { m.visible = false; }); stone.visible = false; return; }
   const d = D(t), w = Wt(t), boys = t < c[4], z = -0.2;
   cut.set(t, d, w);
@@ -616,38 +629,42 @@ function poseHoy(t) {
 // CÁMARA
 // =====================================================================================
 k.shots([
-  { t: 0, pos: [X0 + 0.6, 2.9, 13.5], look: [X0 + 0.6, 1.4, -2] },
-  { t: pozoT - 0.15, pos: [X0 + 0.9, 1.9, 5.6], look: [X0 + 0.9, 0.55, -0.9] },
-  { t: escT, pos: [X0 + 0.4, 2.0, 8.4], look: [X0 + 0.4, 1.5, -1] },
-  { t: c[1], pos: [X0 - 0.9, 1.45, 6.4], look: [X0 - 0.9, 1.2, 0] },
+  { t: 0, pos: [X0 + 0.4, 1.35, 5.5], look: [X0 + 0.45, 0.85, -0.2] },                  // cuadro 0: el pozo que brilla + el chico
+  { t: 1.5, pos: [X0 + 0.7, 1.7, 10.5], look: [X0 + 0.7, 1.0, -1.5] },
+  { t: at('mas', 0) - 0.05, pos: [X0 + 1.7, 1.0, 3.6], look: [X0 + 1.6, 0.3, -0.9] },
+  { t: vacT - 0.6, pos: [X0 + 0.35, 1.45, 3.9], look: [X0 + 0.1, 1.3, 0.5] },
+  { t: cutI0, pos: [X, 0.9, 7.2], look: [X, -0.5, 0], cut: true },                      // el pozo en corte: cae hasta el fondo
+  { t: muerT + 1.1, pos: [X, -12, 9.6], look: [X, -12.5, 0], glide: true },
+  { t: c0[2] - 0.15, pos: [X, -22.6, 9.4], look: [X, -23.4, 0], glide: true },
+  { t: c[1], pos: [X0 + 0.0, 1.45, 6.4], look: [X0 + 0.0, 1.2, 0], cut: true },
   { t: danT + 0.7, pos: [X0 + 0.1, 1.42, 4.6], look: [X0 + 0.1, 1.28, 0], glide: true },
   { t: at('anos', c[1]) - 0.1, pos: [X0 + 0.15, 1.45, 3.4], look: [X0 + 0.15, 1.35, 0] },
   { t: hundT - 0.05, pos: [X0 + 0.8, 2.0, 5.4], look: [X0 + 0.9, 0.7, -0.6] },
   { t: robleT - 0.1, pos: [X0 + 0.1, 2.5, 8.6], look: [X0 + 0.1, 2.3, -1.4] },
   { t: ramaT - 0.25, pos: [X0 + 0.7, 2.3, 6.2], look: [X0 + 0.7, 1.9, -1.4] },
   { t: poleaT - 0.1, pos: [X0 + 0.9, 2.2, 5.0], look: [X0 + 0.9, 1.85, -1.4] },
-  { t: asiT - 0.1, pos: [X0 + 1.6, 1.8, 8.6], look: [X0 + 1.6, 1.2, -0.6] },
+  { t: asiT - 0.1, pos: [X0 + 1.5, 1.9, 10.8], look: [X0 + 1.5, 1.2, -0.6] },
   { t: cavarT - 0.15, pos: [X0 + 1.5, 1.7, 7.4], look: [X0 + 1.5, 0.9, -0.7] },
   { t: c[3], pos: [X, 0.9, 7.4], look: [X, 0.0, 0], cut: true },
   { t: lajasT - 0.1, pos: [X, 0.6, 6.6], look: [X, -0.2, 0] },
   { t: tresT - 0.1, pos: [X, 0.3, 6.0], look: [X, -0.7, 0] },
   { t: capaT + 0.2, pos: [X, -2.0, 6.0], look: [X, -2.2, 0], glide: true },
-  { t: c[4], pos: [X + 0.6, -0.6, 10.8], look: [X + 0.6, -1.3, 0] },
+  { t: c[4], pos: [X + 0.9, 0.0, 11.6], look: [X + 0.9, -0.7, 0] },
   { t: ciaT - 0.1, pos: [X, -1.5, 6.6], look: [X, -1.7, 0] },
   { t: (ciaT + c[5]) / 2 - 0.1, pos: [X + 0.3, -10.8, 9.8], look: [X + 0.3, -11.0, 0], glide: true },
   { t: c[5] - 0.1, pos: [X, -LEV * 8 + 1.1, 6.4], look: [X, -LEV * 8 + 0.9, 0], glide: true },
   { t: veinT - 0.05, pos: [X, -LEV * 9 + 1.3, 6.6], look: [X, -LEV * 9 + 0.8, 0] },
-  { t: piedraT - 0.1, pos: [X + 0.35, -LEV * 9 + 1.15, 4.4], look: [X + 0.35, -LEV * 9 + 0.95, 0] },
+  { t: piedraT - 0.1, pos: [X + 0.0, -LEV * 9 + 1.2, 5.6], look: [X + 0.0, -LEV * 9 + 0.95, 0] },
   { t: piedraT + 1.1, pos: [X - 0.2, -LEV * 9 + 1.3, 6.4], look: [X - 0.2, -LEV * 9 + 1.1, 0] },
   { t: millT - 0.2, pos: [X, -LEV * 9 + 1.2, 5.8], look: [X, -LEV * 9 + 1.1, 0] },
-  { t: millT + 0.9, pos: [X + 0.42, -LEV * 9 + 1.25, 4.2], look: [X + 0.42, -LEV * 9 + 1.15, 0] },
-  { t: perdT - 0.2, pos: [X + 0.4, -LEV * 9 + 1.1, 4.6], look: [X + 0.4, -LEV * 9 + 1.0, 0] },
+  { t: millT + 0.9, pos: [X + 0.1, -LEV * 9 + 1.25, 5.2], look: [X + 0.1, -LEV * 9 + 1.15, 0] },
+  { t: perdT - 0.2, pos: [X + 0.15, -LEV * 9 + 1.1, 5.2], look: [X + 0.15, -LEV * 9 + 1.0, 0] },
   { t: c[6], pos: [X, -LEV * 9 + 1.5, 7.6], look: [X, -LEV * 9 + 1.1, 0] },
   { t: c[7] - 0.05, pos: [X, -10.9, 7.4], look: [X, -11.3, 0], glide: true },
   { t: c[7], pos: [M + 0.3, 2.4, 10.5], look: [M + 0.3, 1.6, 0], cut: true },
-  { t: bombT - 0.1, pos: [M + 2.6, 1.3, 5.6], look: [M + 2.6, 0.85, 0] },
+  { t: bombT - 0.1, pos: [M + 2.3, 1.4, 7.2], look: [M + 2.3, 0.9, 0] },
   { t: vapT - 0.1, pos: [M - 1.9, 1.5, 5.6], look: [M - 1.9, 1.15, 0] },
-  { t: gruT - 0.1, pos: [M + 1.3, 2.4, 8.2], look: [M + 1.5, 2.5, -2] },
+  { t: gruT - 0.1, pos: [M + 1.7, 2.4, 8.2], look: [M + 1.8, 2.5, -2] },
   { t: seisT - 0.25, pos: [M - 0.3, 1.25, 6.2], look: [M - 0.3, 0.85, 0.5] },
   { t: c[8], pos: [M + 5.2, 2.0, 9.6], look: [M + 5.2, 1.8, 0] },
   { t: frT - 0.1, pos: [DR.x + 0.4, 1.45, 4.9], look: [DR.x + 0.4, 1.3, 0] },
@@ -666,9 +683,12 @@ k.shots([
 // =====================================================================================
 // CARTELES Y SONIDO
 // =====================================================================================
-tag({ text: 'Oak Island, 1795', big: true, off: BIG, from: 0.15, to: pozoT - 0.15 });
-tag({ text: 'Canadá', at: () => tmp.set(X0 + 3.5, 0.2, -6), off: [120, -120], from: at('canada', 0) - 0.2, to: escT });
-tag({ text: '¿Qué esconde?', big: true, off: BIG, from: escT + 0.3, to: c[1] });
+tag({ text: 'Oak Island, 1795', big: true, off: BIG, from: -0.3, to: 1.45 });
+tag({ text: 'Canadá', at: () => tmp.set(X0 + 1.8, 0.2, -6), off: [120, -120], from: at('canada', 0) - 0.2, to: at('mas', 0) - 0.1 });
+tag({ text: '+200 años', big: true, off: BIG, from: at('mas', 0) - 0.05, to: escT - 0.1 });
+tag({ text: 'Nadie lo vació', big: true, off: BIG, from: escT, to: cutI0 });
+tag({ text: 'Al menos 6 muertes', big: true, off: BIG, from: cutI0 + 0.1, to: abajoIT - 0.5 });
+tag({ text: '¿Qué hay abajo?', big: true, off: BIG, from: abajoIT - 0.4, to: c[1] });
 tag({ text: 'Daniel McGinnis · 16 años', at: () => hpT('dan'), off: [160, -200], from: danT + 0.6, to: hundT - 0.1 });
 tag({ text: 'Hundimiento', at: () => HOLE, off: [200, 160], from: hundT + 0.25, to: robleT });
 tag({ text: 'Roble', at: () => tmp.set(X0 - 0.8, 3.4, -1.6), off: [-140, -160], from: robleT + 0.1, to: ramaT - 0.25 });
@@ -678,7 +698,7 @@ tag({ text: '+ 2 amigos', big: true, off: BIG, from: at('amigos', c[2]) - 0.2, t
 tag({ text: 'Lajas de piedra', at: () => tmp.set(X - 0.6, -0.55, -0.6), off: [-170, 230], from: lajasT + 0.15, to: tresT - 0.1 });
 tag({ text: '3 m', big: true, off: BIG, from: tresT, to: c[4] });
 tag({ text: 'Troncos', at: () => tmp.set(X + 0.9, -LEV + 0.2, -0.4), off: [140, 200], from: capaT, to: c[4] });
-tag({ text: 'Años después', big: true, off: BIG, from: c[4] + 0.05, to: ciaT + 0.1 });
+tag({ text: 'Años después', big: true, off: [380, 450], from: c[4] + 0.05, to: ciaT + 0.1 });
 tag({ text: 'Otra compañía', at: () => hpT('w3'), off: [-60, -170], from: ciaT - 0.1, to: bajT + 0.5 });
 tag({ text: 'Troncos cada 3 m', big: true, off: BIG, from: aparT, to: c[5] });
 tag({ text: '27 m', big: true, off: BIG, from: veinT, to: piedraT });
@@ -689,28 +709,27 @@ tag({ text: '¡Agua de mar!', big: true, off: BIG, from: aguaT - 0.3, to: c[7] }
 tag({ text: 'Bombas', at: () => tmp.set(PUMP.x + 1.05, 0.75, PUMP.z), off: [-60, -330], from: bombT, to: vapT - 0.1 });
 tag({ text: 'Máquina de vapor', at: () => tmp.set(ENG.x - 0.5, 2.0, ENG.z), off: [200, -180], from: vapT + 0.05, to: gruT - 0.1 });
 tag({ text: 'Grúa', at: () => craneBucket.position, off: [-200, -160], from: gruT, to: seisT - 0.25 });
-tag({ text: 'Al menos 6 muertes', big: true, off: BIG, from: seisT, to: c[8] });
+tag({ text: 'Más muertes', big: true, off: BIG, from: seisT, to: c[8] });
 tag({ text: '1909', big: true, off: BIG, from: c[8] + 0.1, to: frT - 0.1 });
 tag({ text: 'Franklin D. Roosevelt', at: () => hpT('fdr'), off: [-120, -200], from: frT + 0.3, to: busqT });
 tag({ text: 'Old Gold Salvage', at: () => tmp.set(DR.x, 2.6, DR.z), off: [-230, -280], from: busqT - 0.1, to: presT - 0.2 });
 tag({ text: '→ Presidente de EE. UU.', big: false, at: () => hpT('fdr'), off: [-60, -200], from: presT, to: c[9] });
-tag({ text: 'Hoy', big: true, off: BIG, from: hoyT, to: siglosT - 0.3 });
-tag({ text: '+200 años', big: true, off: BIG, from: siglosT - 0.3, to: excT });
-tag({ text: 'Siguen excavando', at: () => tmp.set(EX.x + 0.9, 2.6, EX.z), off: [-120, -300], from: excT + 0.1, to: tesT - 0.2 });
+tag({ text: 'Hoy · +200 años', big: true, off: BIG, from: hoyT, to: excT + 0.8 });
+tag({ text: 'Siguen excavando', at: () => tmp.set(EX.x + 0.9, 2.6, EX.z), off: [-120, -300], from: excT + 0.8, to: tesT - 0.2 });
 tag({ text: 'Ni rastro del tesoro', big: true, off: [540, 330], from: tesT + 0.1, to: c[10] });
 tag({ text: 'Geólogos', at: () => hpT('geo'), off: [-170, -190], from: geoT + 0.4, to: natT });
 tag({ text: '¿Un hueco natural?', big: true, off: BIG, from: natT, to: entT });
 tag({ text: '¿Hay algo abajo?', big: true, off: BIG, from: abajoT - 0.2, to: END + 1 });
 
-sfx(0, 'boom', 0.45); sfx(0, 'splash', 0.25);
+sfx(0, 'boom', 0.45); sfx(0, 'splash', 0.25); sfx(cutI0 + 0.05, 'boom', 0.4);
 sfx(hundT, 'riser_to', 0.9); sfx(hundT + 0.05, 'pop', 0.6);
 sfx(cavarT, 'thud', 0.6); sfx(lajasT, 'clang', 0.5); sfx(capaT, 'thud', 0.6);
 sfx(piedraT + 0.15, 'riser_to', 1); sfx(piedraT + 0.15, 'boom', 0.45);
 sfx(millT, 'riser_to', 0.9); sfx(millT, 'boom', 0.4); sfx(perdT, 'puff', 0.7);
-sfx(c[6] + 0.15, 'splash', 0.8); sfx(aguaT, 'splash', 0.6);
+sfx(impA, 'riser_to', 1); sfx(impA, 'boom', 0.5); sfx(impA + 0.05, 'splash', 0.8); sfx(aguaT, 'splash', 0.6);
 sfx(vapT, 'hiss', 0.6); sfx(seisT, 'thud', 0.5);
 sfx(presT - 0.1, 'riser_to', 0.9); sfx(presT, 'boom', 0.4);
-sfx(excT, 'drill', 0.5); sfx(tesT, 'thud', 0.5);
+sfx(impB, 'riser_to', 0.9); sfx(impB, 'boom', 0.4); sfx(excT, 'drill', 0.5); sfx(tesT, 'thud', 0.5);
 sfx(abajoT - 0.1, 'riser_to', 1); sfx(abajoT + 0.2, 'boom', 0.55);
 
 // =====================================================================================
@@ -725,6 +744,9 @@ k.run(t => {
   const dq = popIn(t, abajoT - 0.1, END + 2);
   k.glyphAt(deepQ, tmp.set(PIT.x, -13.4 + 0.08 * Math.sin(t * 3), -0.2), 0, 0, dq * (1 + 0.06 * Math.sin(t * 6)), 0.1 * Math.sin(t * 2));
   deepGlints.forEach((m, i) => k.glyphAt(m, tmp.set(PIT.x, -15.6, -0.1), [-0.7, 0.75, -0.35, 0.5][i], [0.2, 0.35, 0.7, 0.75][i], Math.max(0, (0.55 + 0.45 * Math.sin(t * 7 + i * 1.7)) * (t > entT ? 1 : 0)), t + i));
+  { const bi = t >= cutI0 && t < c[1];                   // el fondo del pozo del arranque: signo de pregunta y destellos
+    k.glyphAt(botQ, tmp.set(X, -24.2 + 0.08 * Math.sin(t * 3), 0.1), 0, 0, bi ? popIn(t, abajoIT - 0.15, c[1]) * (1 + 0.06 * Math.sin(t * 6)) : 0, 0.1 * Math.sin(t * 2));
+    botGlints.forEach((m, i) => k.glyphAt(m, tmp.set(X, -24.9, 0.1), [-0.7, 0.75, -0.35, 0.5][i], [0.2, 0.35, 0.7, 0.75][i], bi && t > abajoIT - 0.1 ? Math.max(0, 0.55 + 0.45 * Math.sin(t * 7 + i * 1.7)) : 0, t + i)); }
   // mar, espuma, niebla, estrellas, faroles
   seaMap.offset.set(t * 0.012, 0.004 * Math.sin(t * 0.8));
   foams.forEach((f, i) => { f.scale.setScalar(1 + 0.012 * Math.sin(t * 1.8 + i)); f.material.opacity = 0.45 + 0.25 * Math.sin(t * 2.2 + i); });
@@ -762,8 +784,8 @@ k.run(t => {
     let base = null, kk = 0;
     if (t >= c[8] && t < c[9]) { base = hp('fdr'); kk = popIn(t, presT, c[9]); }
     else if (t >= c[5] && t < c[6]) { base = stone.position; kk = popIn(t, piedraT + 0.5, perdT); }
-    else if (t < c[1]) { base = tmp.set(HOLE.x, 0.3, HOLE.z); kk = popIn(t, pozoT, c[1]); }
-    k.glyphAt(m, base || tmp, (base === stone.position ? 0.75 : 0) + [-0.55, 0.6, -0.4, 0.5, 0][i] * (base === stone.position ? 0.5 : 1), [0.25, 0.4, -0.25, -0.2, 0.7][i], base ? Math.max(kk * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)), 0) : 0, t * 1.5 + i);
+    else if (t < c[1]) { base = tmp.set(HOLE.x, 0.3, HOLE.z); kk = popIn(t, -0.4, c0[1]); }
+    k.glyphAt(m, base || tmp, (base === stone.position ? 0.75 : 0) + [-0.55, 0.6, -0.4, 0.5, 0][i] * (base === stone.position ? 0.5 : 1), [0.25, 0.4, -0.25, -0.2, 0.7][i], base ? Math.max(kk * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)), 0) * (t < c[1] ? 0.6 : 1) : 0, t * 1.5 + i);
   });
   puffA(t, perdT - 0.1, stone.position.x - 0.3, 0.45 - 0.2, 1, stone.position.y - 0.2);
   puffB(t, lajasT - 0.1, X - 0.9, -0.2, 1, -0.6); puffB(t, cavarT, HOLE.x - 0.6, -0.6, 1, 0.05);

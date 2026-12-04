@@ -6,7 +6,9 @@
   "pregunta": "¿Sabías que la joroba era grasa?",
   "fuente": "https://en.wikipedia.org/wiki/Dromedary ; https://en.wikipedia.org/wiki/Camel ; https://animals.sandiegozoo.org/animals/camel ; https://www.frontiersin.org/articles/10.3389/fvets.2023.1236425/full (Ali et al. 2023, Frontiers in Veterinary Science, cita a Schmidt-Nielsen 1997) (leídas el 27-nov-2026). Joroba = grasa unida por tejido fibroso, hasta 36 kg (dromedario); se ablanda y se cae al gastarla (Wikipedia Camel, San Diego Zoo); toma agua cada ~10 días aun con mucho calor; glóbulos rojos ovalados que facilitan la circulación deshidratado y se hinchan hasta 240 % sin romperse; hasta 110 L en 10 min (Frontiers) / 114 L de una vez a 10-20 L por minuto (Wikipedia); el agua se guarda en la sangre, no en la joroba (Wikipedia Camel)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "La joroba del camello NO tiene agua… tiene grasa",
@@ -18,11 +20,23 @@
     "'Hasta diez días sin tomar': Wikipedia dice 'cada 10 días aun con mucho calor' (10-15 días entre 30 y 40 °C); San Diego Zoo dice 'una semana o más'.",
     "'Cien litros en diez minutos': Frontiers 2023 dice hasta 110 L en 10 min; Wikipedia 114 L de una vez a 10-20 L por minuto."
   ],
+  "tonos": [
+    "tension",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "remate"
+  ],
   "frases": [
     "La joroba del camello no guarda agua. Guarda grasa.",
-    "Es una reserva de hasta treinta y seis kilos, que el camello quema como energía cuando no encuentra comida.",
-    "Así que, si pasa hambre, la joroba se desinfla, se ablanda y se cae para un costado.",
-    "¿Y el agua? Para eso tiene otros trucos.",
+    "Y cuando pasa hambre, se desinfla, se ablanda y se cae para un costado.",
+    "Pero ese no es su mayor truco.",
+    "La grasa es una reserva de hasta treinta y seis kilos, que quema como energía cuando no encuentra comida.",
+    "¿Y el agua? Ahí viene lo increíble.",
     "Puede pasar unos diez días sin tomar, incluso con un calor terrible.",
     "Sus glóbulos rojos son ovalados: siguen circulando aunque le falte agua, y se hinchan sin romperse cuando vuelve a tomar.",
     "Y cuando encuentra un oasis, se toma unos cien litros en solo diez minutos.",

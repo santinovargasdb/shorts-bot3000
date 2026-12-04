@@ -18,12 +18,13 @@ const AX = 0, BX = 40, CX = 80, DX = CX + 7.6, EX = 160, FX = 200, GX = 240, QX 
 // ---------------- tiempos ----------------
 const T = {
   encierra: at('encierra'), treinta: at('treinta'), nadie: at('nadie'),
-  orden1: at('orden', c[1]), rey: at('rey', c[1]), luis: at('luis', c[1]),
-  figura: at('figura', c[2]), eustache: at('eustache', c[2]), casi: at('casi', c[2]),
+  esconden: at('esconden'),
+  orden1: at('orden', c[1]), rey: at('rey', c[1]),
+  figura: c[2], eustache: c[2] + 0.2, papeles: at('papeles', c[2]), casi: at('casi', c[2]), nada: at('nada', c[2]),
   carcelero: at('carcelero', c[3]), orden2: at('orden', c[3]), habla: at('habla', c[3]), matar: at('matar', c[3]),
   varias: at('varias', c[4]), detras: at('detras', c[4]), otra: at('otra', c[4]), escuche: at('escuche', c[4]),
   prision: at('prision', c[5]), escondido: at('escondido', c[5]), silla: at('silla', c[5]),
-  hierro: at('hierro', c[6]), terciopelo: at('terciopelo', c[6]), del: at('del', c[6]), voltaire: at('voltaire', c[6]), dumas: at('dumas', c[6]),
+  pero: at('pero', c[6]), hierro: at('hierro', c[6]), terciopelo: at('terciopelo', c[6]), del: at('del', c[6]), voltaire: at('voltaire', c[6]), dumas: at('dumas', c[6]),
   bastilla: at('bastilla', c[7]), muere: at('muere', c[7]), sete: at('setecientos', c[7]),
   otro: at('otro', c[8]), queman: at('queman', c[8]), raspan: at('raspan', c[8]),
   hermano: at('hermano', c[9]), otros: at('otros', c[9]), sirviente: at('sirviente', c[9]), vio: at('vio', c[9]), debia: at('debia', c[9]),
@@ -567,9 +568,9 @@ function frame(t) {
     show(g2, { x: GATEX + 0.55, z: -2.75, face: -0.25, look: toCam(GATEX + 0.4), handR: V(GATEX + 0.55 + 0.38, 1.0, -2.85), wR: 1 }, t, 3);
     holdPike(pikes[pk++], g1); holdPike(pikes[pk++], g2);
   }
-  const fall = lin(t, T.encierra - 0.18, T.encierra);
+  const fall = lin(t, -0.2, T.encierra);
   winBars.position.y = (1 - fall * fall) * 1.3 + (t > T.encierra ? 0.06 * Math.exp(-7 * (t - T.encierra)) * Math.abs(Math.cos(16 * (t - T.encierra))) : 0);
-  winBars.visible = t > T.encierra - 0.18 || t > c[1];
+  winBars.visible = true;
   if (flag) flag.userData.parts.forEach((p, i) => { p.position.z = 0.06 * Math.sin(t * 5 - i * 0.9) * (i / 5); p.rotation.y = 0.3 * Math.sin(t * 5 - i * 0.9); });
 
   // ---------------- PALACIO: la orden ----------------
@@ -619,12 +620,12 @@ function frame(t) {
   }
 
   // ---------------- PASILLO DE PUERTAS ----------------
-  const CL = [[21.15, 21.5], [22.55, 22.9], [23.65, 24.0]];
+  const CL = [[c[4] + 1.05, c[4] + 1.4], [c[4] + 2.45, c[4] + 2.8], [c[4] + 3.55, c[4] + 3.9]];
   const closeT = [CL[0], CL[1], CL[2]].map(([a, b]) => [a, b]);
   doors.forEach((d, i) => { const [a, b] = closeT[2 - i]; const u = prog(t, a, b); d.rotation.y = lerp(-1.5, 0, u) + (t > b ? 0.03 * Math.exp(-8 * (t - b)) * Math.sin(40 * (t - b)) : 0); });
   if (t >= CB && t < c[5]) {
     // camina hacia la cámara cerrando las tres puertas: C (la del fondo), B, A
-    const segs = [[c[4] + 0.1, 20.95, -3.5, -2.55], [21.6, 22.4, -2.55, -1.15], [23.0, 23.55, -1.15, 0.25], [24.1, 24.5, 0.25, 0.75]];
+    const segs = [[c[4] + 0.1, c[4] + 0.85, -3.5, -2.55], [c[4] + 1.5, c[4] + 2.3, -2.55, -1.15], [c[4] + 2.9, c[4] + 3.45, -1.15, 0.25], [c[4] + 4.0, c[4] + 4.4, 0.25, 0.75]];
     let si = 0; while (si < segs.length - 1 && t >= segs[si + 1][0]) si++;
     const p = walkZ(t, ...segs[si].slice(0, 2), segs[si][2], segs[si][3], DX + 0.12, 0.5);
     let closing = -1; CL.forEach(([a, b], i) => { if (t > a - 0.25 && t < b + 0.1) closing = i; });
@@ -777,29 +778,27 @@ function frame(t) {
 // ---------------- cámara ----------------
 const QZ = T.queman - 0.45;
 k.shots([
-  { t: 0, pos: [AX + 0.6, 3.0, 13.5], look: [AX + 0.6, 3.25, -2] },
-  { t: 1.0, pos: [AX + 0.7, 3.05, 12.0], look: [AX + 0.7, 3.25, -2] },
-  { t: T.encierra - 0.12, pos: [TWX - 0.1, 3.3, 8.0], look: [TWX, 3.3, -2] },
-  { t: T.treinta - 0.2, pos: [TWX, 3.42, 5.2], look: [TWX, 3.4, -1.9] },
-  { t: T.nadie - 0.15, pos: [TWX, 3.44, 3.4], look: [TWX, 3.4, -1.9] },
+  { t: 0, pos: [TWX - 0.05, 3.42, 3.5], look: [TWX, 3.4, -1.9] },                        // cuadro 0: la cara tapada y la reja que cae
+  { t: T.esconden - 0.25, pos: [AX + 0.6, 3.0, 12.0], look: [AX + 0.6, 3.25, -2] },        // "lo esconden": la torre entera
+  { t: T.treinta - 0.2, pos: [TWX, 3.42, 5.0], look: [TWX, 3.4, -1.9] },
+  { t: T.nadie - 0.25, pos: [TWX, 3.44, 2.6], look: [TWX, 3.4, -1.9] },
   { t: c[1], pos: [BX + 0.35, 1.55, 5.4], look: [BX + 0.35, 1.25, 0], cut: true },
-  { t: T.orden1 - 0.2, pos: [BX + 0.5, 1.4, 2.6], look: [BX + 0.5, 0.95, 0.1] },
+  { t: T.orden1 - 0.2, pos: [BX + 0.45, 1.6, 3.9], look: [BX + 0.4, 1.28, 0.1] },
   { t: T.rey - 0.1, pos: [BX + 0.35, 1.5, 3.5], look: [BX + 0.35, 1.38, 0] },
   { t: c[2], pos: [CX - 1.29, 1.8, 0.95], look: [CX - 1.29, 0.8, 0.18], cut: true },
-  { t: T.eustache - 0.1, pos: [CX - 1.29, 1.74, 0.82], look: [CX - 1.29, 0.8, 0.18] },
   { t: T.casi - 0.12, pos: [CX - 1.25, 1.5, 3.7], look: [CX - 1.25, 1.15, 0.0] },
+  { t: T.nada - 0.1, pos: [CX - 1.3, 1.58, 2.5], look: [CX - 1.3, 1.3, 0] },
   { t: c[3], pos: [CX - 0.9, 1.5, 4.8], look: [CX - 0.9, 1.3, 0] },
-  { t: 14.3, pos: [CX - 1.2, 1.5, 4.0], look: [CX - 1.2, 1.32, 0] },
-  { t: T.orden2 - 0.2, pos: [CX - 1.35, 1.45, 3.4], look: [CX - 1.35, 1.32, 0] },
+  { t: T.orden2 - 0.25, pos: [CX - 1.35, 1.45, 3.4], look: [CX - 1.35, 1.32, 0] },
   { t: T.habla - 0.15, pos: [CELL + 0.1, 1.5, 3.9], look: [CELL + 0.1, 1.35, -0.4] },
-  { t: 18.1, pos: [CELL + 0.05, 1.52, 3.0], look: [CELL + 0.05, 1.4, -0.4] },
+  { t: (T.habla + T.matar) / 2, pos: [CELL + 0.05, 1.52, 3.0], look: [CELL + 0.05, 1.4, -0.4] },
   { t: T.matar - 0.3, pos: [CX - 1.4, 1.52, 3.0], look: [CX - 1.4, 1.4, 0] },
   { t: c[4] - 0.3, pos: [CX - 1.4, 1.53, 2.7], look: [CX - 1.4, 1.42, 0] },
   { t: c[4] + 0.3, pos: [DX, 1.6, 3.4], look: [DX, 1.3, -3.2], glide: true },
-  { t: 21.2, pos: [DX + 0.05, 1.55, 3.6], look: [DX, 1.3, -2.6] },
-  { t: 22.6, pos: [DX + 0.08, 1.55, 3.9], look: [DX, 1.3, -1.4] },
-  { t: 23.7, pos: [DX + 0.1, 1.55, 4.3], look: [DX + 0.1, 1.3, -0.3] },
-  { t: T.escuche - 0.2, pos: [DX + 0.12, 1.55, 3.2], look: [DX + 0.12, 1.4, 0.5] },
+  { t: c[4] + 1.1, pos: [DX + 0.05, 1.55, 3.6], look: [DX, 1.3, -2.6] },
+  { t: c[4] + 2.5, pos: [DX + 0.08, 1.55, 3.9], look: [DX, 1.3, -1.4] },
+  { t: c[4] + 3.6, pos: [DX + 0.1, 1.55, 4.3], look: [DX + 0.1, 1.3, -0.3] },
+  { t: T.escuche - 0.2, pos: [DX + 0.12, 1.5, 3.8], look: [DX + 0.12, 1.3, 0.5] },
   { t: c[5], pos: [chairX(c[5]) + 1.2, 1.75, 9.6], look: [chairX(c[5]) + 1.2, 1.3, 0], cut: true },
   { t: T.prision - 0.3, pos: [chairX(T.prision - 0.3) + 1.2, 1.7, 8.0], look: [chairX(T.prision - 0.3) + 1.2, 1.3, 0] },
   { t: T.escondido - 0.1, pos: [chairX(T.escondido - 0.1) + 1.2, 1.7, 7.6], look: [chairX(T.escondido - 0.1) + 1.2, 1.3, 0], glide: true },
@@ -808,11 +807,11 @@ k.shots([
   { t: c[6] - 0.05, pos: [PX, 1.5, PZ + 3.4], look: [PX, 1.4, PZ] },
   { t: T.hierro - 0.2, pos: [PX, 1.52, PZ + 2.5], look: [PX, 1.44, PZ] },
   { t: T.terciopelo - 0.15, pos: [PX - 0.12, 1.56, PZ + 2.05], look: [PX, 1.45, PZ] },
-  { t: CUT_STUDY, pos: [PX, 1.45, PZ + 6.4], look: [PX, 1.22, PZ] },
-  { t: T.voltaire + 0.05, pos: [PX - 0.45, 1.4, PZ + 4.6], look: [PX - 0.45, 1.2, PZ] },
-  { t: T.dumas + 0.05, pos: [PX + 0.4, 1.4, PZ + 4.8], look: [PX + 0.4, 1.2, PZ] },
+  { t: CUT_STUDY, pos: [PX - 0.3, 1.45, PZ + 7.2], look: [PX - 0.3, 1.22, PZ] },
+  { t: T.voltaire + 0.05, pos: [PX - 0.3, 1.4, PZ + 7.2], look: [PX - 0.3, 1.2, PZ] },
+  { t: T.dumas + 0.05, pos: [PX, 1.4, PZ + 7.6], look: [PX, 1.2, PZ] },
   { t: c[7], pos: [GX, 3.3, 15.5], look: [GX, 3.3, -3], cut: true },
-  { t: 38.2, pos: [GX - 0.1, 3.35, 13.4], look: [GX - 0.1, 3.35, -3] },
+  { t: (c[7] + T.bastilla - 0.15) / 2, pos: [GX - 0.1, 3.35, 13.4], look: [GX - 0.1, 3.35, -3] },
   { t: T.bastilla - 0.15, pos: [GX - 0.3, 3.4, 11.0], look: [GX - 0.3, 3.4, -3] },
   { t: T.muere - 0.3, pos: [BTX[1], 4.2, 2.6], look: [BTX[1], 4.2, -3.8] },
   { t: T.sete - 0.1, pos: [BTX[1] + 0.1, 4.15, 1.6], look: [BTX[1], 4.2, -3.8] },
@@ -821,7 +820,7 @@ k.shots([
   { t: QZ, pos: [CMX + 0.3, 1.25, 4.2], look: [CMX + 0.3, 0.9, -1] },
   { t: T.queman + 0.12, pos: [QX + 0.2, 1.45, 5.8], look: [QX + 0.2, 1.15, -0.5], glide: true },
   { t: T.raspan - 0.1, pos: [QX + 0.8, 1.5, 3.8], look: [QX + 0.85, 1.3, -1.3] },
-  { t: 45.8, pos: [QX + 0.95, 1.48, 3.2], look: [QX + 1.0, 1.33, -1.4] },
+  { t: (T.raspan - 0.1 + c[9]) / 2, pos: [QX + 0.95, 1.48, 3.2], look: [QX + 1.0, 1.33, -1.4] },
   { t: c[9], pos: [BX + 0.7, 1.5, 4.3], look: [BX + 0.7, 1.4, 0], cut: true },
   { t: T.hermano - 0.15, pos: [BX, 1.55, 6.0], look: [BX, 1.4, 0] },
   { t: T.otros - 0.1, pos: [BX + 2.3, 1.5, 4.3], look: [BX + 2.3, 1.4, 0] },
@@ -834,11 +833,12 @@ k.shots([
 ]);k.follow(() => head.pr);
 
 // ---------------- carteles ----------------
-tag({ text: 'Francia, 1669', big: true, off: BIG, from: 0.2, to: T.treinta - 0.25 });
-tag({ text: '34 años', big: true, off: BIG, from: T.treinta, to: c[1] });
-tag({ text: 'Luis XIV', at: () => V(head.k.x + 0.2, head.k.y + 0.3, head.k.z), off: [200, -170], from: T.luis - 0.1, to: c[2] });
+tag({ text: 'Francia, 1669', big: true, off: BIG, from: -0.4, to: T.treinta - 0.12 });
+tag({ text: '34 años preso', big: true, off: BIG, from: T.treinta - 0.1, to: T.nadie - 0.1 });
+tag({ text: '¿Quién era?', big: true, off: BIG, from: T.nadie - 0.05, to: c[1] });
+tag({ text: 'Luis XIV', at: () => V(head.k.x + 0.2, head.k.y + 0.3, head.k.z), off: [200, -170], from: T.rey - 0.1, to: c[2] });
 tag({ text: 'Orden del rey', big: true, off: BIG, from: T.orden1, to: c[2] });
-tag({ text: 'Eustache Dauger', at: () => ledger.position, off: [0, 230], from: T.eustache + 0.3, to: c[3] });
+tag({ text: 'Eustache Dauger', at: () => ledger.position, off: [0, 230], from: T.eustache + 0.1, to: c[3] });
 tag({ text: 'Saint-Mars, el carcelero', at: () => V(head.sm.x, head.sm.y + 0.55, head.sm.z), off: [60, -260], from: T.carcelero + 0.2, to: T.orden2 - 0.2 });
 tag({ text: 'Si habla…', big: true, off: BIG, from: T.habla, to: T.matar - 0.3 });
 tag({ text: '¡Lo matan!', big: true, off: BIG, from: T.matar - 0.2, to: c[4] });
@@ -846,7 +846,8 @@ tag({ text: 'Varias puertas', at: () => V(DX - 0.5, 2.1, DOOR_Z[0]), off: [120, 
 tag({ text: 'Que nadie escuche', big: true, off: BIG, from: T.escuche - 0.2, to: c[5] });
 tag({ text: 'Pignerol → Exilles', big: true, off: BIG, from: T.prision - 0.2, to: T.escondido - 0.15 });
 tag({ text: '→ Sainte-Marguerite', big: true, off: BIG, from: T.escondido, to: c[6] });
-tag({ text: '¿De hierro?', big: true, off: BIG, from: c[6] + 0.25, to: T.terciopelo - 0.2 });
+tag({ text: 'La máscara', big: true, off: BIG, from: T.pero, to: T.hierro - 0.15 });
+tag({ text: '¿De hierro?', big: true, off: BIG, from: T.hierro - 0.1, to: T.terciopelo - 0.2 });
 tag({ text: 'Terciopelo negro', big: true, off: BIG, from: T.terciopelo - 0.05, to: CUT_STUDY + 0.1 });
 tag({ text: 'Voltaire', at: () => tmp2.copy(head.vo).setY(head.vo.y + 0.42), off: [140, -200], from: T.voltaire, to: c[7] });
 tag({ text: 'Dumas', at: () => V(head.du.x, head.du.y + 0.42, head.du.z), off: [-140, -200], from: T.dumas, to: c[7] });
@@ -865,13 +866,13 @@ tag({ text: 'Nadie lo sabe', big: true, off: BIG, from: T.nadie2, to: END + 1 })
 // ---------------- sonidos ----------------
 sfx(0, 'boom', 0.5);
 sfx(T.encierra, 'thud', 0.8);
-sfx(T.treinta, 'riser_to', 0.9); sfx(T.treinta, 'boom', 0.45);
+sfx(T.treinta, 'boom', 0.45); sfx(T.nadie - 0.05, 'riser_to', 0.7);
 sfx(T.orden1 + 0.1, 'thud', 0.7);
 sfx(T.carcelero + 0.1, 'tap', 0.6); sfx(T.carcelero + 0.3, 'tap', 0.5);
 sfx(T.matar - 0.1, 'riser_to', 1); sfx(T.matar - 0.1, 'boom', 0.55);
-for (const [, b] of [[0, 21.5], [0, 22.9], [0, 24.0]]) sfx(b, 'clang', 0.55);
+for (const b of [c[4] + 1.4, c[4] + 2.8, c[4] + 3.9]) sfx(b, 'clang', 0.55);
 sfx(T.escondido + 0.05, 'tap', 0.5); sfx(STOP + 0.3, 'thud', 0.6); sfx(c[4] - 0.05, 'whoosh', 0.7); sfx(T.queman - 0.4, 'whoosh', 0.7); sfx(T.voltaire - 0.12, 'pop', 0.6); sfx(T.dumas - 0.12, 'pop', 0.6);
-sfx(T.hierro - 0.05, 'thud', 0.7); sfx(T.terciopelo - 0.1, 'puff', 0.7);
+sfx(T.pero, 'riser_to', 1); sfx(T.pero, 'boom', 0.5); sfx(T.hierro - 0.05, 'thud', 0.7); sfx(T.terciopelo - 0.1, 'puff', 0.7);
 sfx(T.bastilla - 0.1, 'riser_to', 0.9); sfx(T.bastilla - 0.1, 'boom', 0.5);
 sfx(T.muere, 'thud', 0.45);
 sfx(T.otro, 'thud', 0.6);

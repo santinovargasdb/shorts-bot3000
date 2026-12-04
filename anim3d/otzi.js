@@ -19,17 +19,17 @@ const S = (o, s) => { o.visible = s > 0.01; o.scale.setScalar(Math.max(s, 0.001)
 // ---------------- tiempos ----------------
 const T = {
   excurs: at('excursionistas'), cuerpo0: at('cuerpo'), hielo0: at('hielo'), cinco0: at('cinco'),
-  frontera: at('frontera', c[1]), italia: at('italia', c[1]), tres: at('tres', c[1]),
-  cuerpo2: at('cuerpo', c[2]), glaciar: at('glaciar', c[2]), alpinista: at('alpinista', c[2]), poco: at('poco', c[2]),
+  raro1: at('raro', c[1]), murio: at('murio', c[1]), diez: at('diez', c[1]),
+  cuerpo2: at('cuerpo', c[2]), glaciar: at('glaciar', c[2]), alpinista: at('alpinista', c[2]),
   cientif: at('cientificos', c[3]), confirman: at('confirman', c[3]), edad: at('edad', c[3]), llaman: at('llaman', c[3]), otzi3: at('otzi', c[3]),
   hacha: at('hacha', c[4]), arco: at('arco', c[4]), carcaj: at('carcaj', c[4]), capa: at('capa', c[4]),
   ropa: at('ropa', c[5]), gorro: at('gorro', c[5]), hongos: at('hongos', c[5]),
   frio: at('frio', c[6]), pero6: at('pero', c[6]), dosmil: at('dos', c[6]), radio: at('radiografia', c[6]), hombro: at('hombro', c[6]),
-  punta: at('punta', c[7]), piedra: at('piedra', c[7]), dispararon: at('dispararon', c[7]), espalda: at('espalda', c[7]), desangro: at('desangro', c[7]),
+  punta: at('una', c[7]) + 0.05, piedra: at('piedra', c[7]), dispararon: at('dispararon', c[7]), espalda: at('espalda', c[7]), desangro: at('desangro', c[7]),
   comida: at('comida', c[8]), cabra: at('cabra', c[8]), menos: at('menos', c[8]),
   tatuajes: at('tatuajes', c[9]), hollin: at('hollin', c[9]),
   raro: at('raro', c[10]), nadie10: at('nadie', c[10]), valiosa: at('valiosa', c[10]), hacha10: at('hacha', c[10]),
-  nadie11: at('nadie', c[11]), quien: at('quien', c[11]), otzi11: at('otzi', c[11]),
+  hielo11: at('hielo', c[11]), nadie11: at('nadie', c[11]), quien: at('quien', c[11]), otzi11: at('quien', c[11]) + 0.55,
 };
 const LO = T.llaman - 0.17;                       // "Lo llaman Ötzi": corte al pasado
 const HIT = T.espalda - 0.12;                     // la flecha llega
@@ -407,8 +407,8 @@ function hiker(toon, t, x, z, side, kk) {
   const walking = t < ARR, ph = (x - (GX - 4.3)) / (2 * 0.32);
   const BODY = V(BX + 0.5, 0.2, BZ);
   let p;
-  if (walking) p = { x, z, face: 1.15, walk: 1, phase: ph, stride: 0.32, lean: 0.12, look: t < c[1] - 0.3 || t > c[1] + 3.5 ? V(x + 1.2, 1.35, 3) : V(GX - 0.35, 1.9, -2.2),
-    handR: V(x + 0.32, 0.75 + 0.06 * Math.sin(ph * 2 * PI), z + 0.35), wR: 1, ...moodAt(t, [[0, 'neutral'], [c[1] + 0.5, 'happy'], [c[1] + 3.2, 'neutral']]) };
+  if (walking) p = { x, z, face: 1.15, walk: 1, phase: ph, stride: 0.32, lean: 0.12, look: t < c[2] - 0.3 ? V(x + 1.2, 1.35, 3) : V(GX - 0.35, 1.9, -2.2),
+    handR: V(x + 0.32, 0.75 + 0.06 * Math.sin(ph * 2 * PI), z + 0.35), wR: 1, ...moodAt(t, [[0, 'neutral'], [c[2] - 0.1, 'happy'], [ARR, 'neutral']]) };
   else {
     const pointing = side > 0 && t > T.glaciar - 0.3 && t < T.alpinista;
     p = { x, z, face: t < T.alpinista - 0.1 ? 0.75 : 0.15 * side, squash: settle(t, ARR, 0.14) * breathe(t, kk), y: hop(t, T.cuerpo2 - 0.05, 0.14),
@@ -577,7 +577,8 @@ function frame(t) {
   lampL.rotation.z = 0.04 * Math.sin(t * 1.1);
   mist.forEach(m => { const u = (t * 0.2 + m.userData.k) % 1; m.position.set(LX - 2.75 + 0.9 * u, 0.15 + 0.15 * Math.sin(t + m.userData.k * 6), -1.4 + 0.5 * u); m.scale.setScalar(0.7 + 1.5 * u); m.material.opacity = 0.4 * (1 - u); });
   // el cuerpo en el glaciar (no se ve al final: ya no está)
-  mummy.visible = t < c[3];
+  mummy.visible = t < c[3] || t >= c[11];
+  border.visible = !(t < c[1] - 0.1 || t >= c[11]);
   // el tirador desconocido
   const sk = t >= c[11] ? back(lin(t, T.nadie11 - 0.3, T.nadie11 + 0.2)) : 0;
   shooter.visible = sk > 0.01; shooter.scale.set(Math.max(sk, 0.001), Math.max(sk, 0.001), Math.max(sk, 0.001));
@@ -588,9 +589,9 @@ function frame(t) {
   k.glyphAt(bang, head.h, 0.05, 0.62, t < c[3] ? popIn(t, T.cuerpo2 - 0.05, T.cuerpo2 + 0.9) : 0, 0.1 * Math.sin(t * 8));
   k.glyphAt(bang2, head.e, 0.05, 0.6, t < c[3] ? popIn(t, T.cuerpo2 + 0.05, T.cuerpo2 + 0.9) : 0, -0.1 * Math.sin(t * 8));
   k.glyphAt(bang3, head.o, 0.42, 0.3, (t >= c[7] && t < c[8] ? popIn(t, HIT, HIT + 0.9) : 0) + (t >= c[8] && t < c[9] ? 0 : 0), 0.1 * Math.sin(t * 8));
-  const qAt = t < c[1] ? tmp.set(BX + 0.3, 0.3, BZ + 0.2) : t < c[11] ? head.s : tmp.set(GX - 2.5, 2.4, -4.6);
-  const qOn = (t >= c[10] && t < c[11] ? popIn(t, T.nadie10, c[11]) : 0) + (t >= c[11] ? popIn(t, T.quien - 0.1, END + 2) : 0);
-  qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i] * (t >= c[11] ? 1.5 : 1), (t >= c[11] ? 0.35 : t >= c[10] ? 0.42 : 0.35) + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0) * (t >= c[11] ? 1.4 : 1), 0.15 * Math.sin(t * 4 + i)));
+  const qAt = t < c[2] ? tmp.set(BX + 0.3, 0.3, BZ + 0.2) : t < c[11] ? head.s : tmp.set(GX - 2.5, 2.1, -4.6);
+  const qOn = (t >= c[1] && t < c[2] ? popIn(t, T.murio - 0.1, c[2] - 0.1) : 0) + (t >= c[11] ? popIn(t, T.quien - 0.1, END + 2) : 0);
+  qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i] * (t >= c[11] ? 1.5 : 1), (t >= c[11] ? 0.35 : t >= c[10] ? 0.42 : 0.35) + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0) * (t >= c[11] ? 1.4 : t < c[2] ? 0.6 : 1), 0.15 * Math.sin(t * 4 + i)));
   // destellos: el hacha (equipo, Edad del Cobre, vitrina)
   sparks.forEach((m, i) => {
     let on = 0, at3 = null;
@@ -610,16 +611,15 @@ function frame(t) {
 const hx = t => hX(t), mid = t => (hX(t) + eX(t)) / 2;
 const OTX = FX, FH = 1.4;
 k.shots([
-  { t: 0, pos: [mid(1.2) + 0.9, 3.0, 10.5], look: [mid(1.2) + 0.9, 2.0, -3] },
-  { t: T.excurs - 0.1, pos: [mid(2.6), 1.6, 4.4], look: [mid(2.6), 1.2, 0] },
-  { t: T.cuerpo0 - 0.15, pos: [BX + 0.25, 2.2, 2.9], look: [BX + 0.25, 0.1, 0.05] },
-  { t: T.cinco0 - 0.3, pos: [BX + 0.2, 1.5, 3.4], look: [BX + 0.2, 0.45, 0] },
-  { t: c[1], pos: [mid(7.6) - 0.2, 1.55, 3.4], look: [mid(7.6) - 0.2, 1.3, 0] },
-  { t: T.frontera - 0.15, pos: [GX - 0.6, 1.95, 3.2], look: [GX - 0.6, 1.85, -2.2] },
-  { t: T.tres - 0.15, pos: [GX - 1.0, 3.4, 9.5], look: [GX - 1.0, 2.6, -4] },
-  { t: c[2], pos: [mid(12.3) + 0.15, 1.6, 4.9], look: [mid(12.3) + 0.15, 1.25, 0] },
+  { t: 0, pos: [BX + 0.35, 0.8, 4.5], look: [BX + 0.35, 0.75, -1] },
+  { t: 1.0, pos: [BX - 1.0, 2.6, 4.2], look: [BX + 0.3, 0.05, 0] },
+  { t: T.cinco0 - 0.65, pos: [BX + 1.1, 1.3, 3.9], look: [BX + 0.25, 0.1, 0] },
+  { t: c[1] - 0.05, pos: [GX - 0.7, 2.6, 16], look: [GX - 0.7, 1.0, -3] },
+  { t: T.murio - 0.35, pos: [BX + 0.05, 1.8, 4.4], look: [BX + 0.05, 0.2, 0] },
+  { t: T.diez - 0.5, pos: [BX - 1.2, 1.9, 4.1], look: [BX + 0.1, 0.15, 0] },
+  { t: c[2] - 0.15, pos: [mid(8.7) + 0.15, 1.7, 6.2], look: [mid(8.7) + 0.15, 1.25, 0] },
   { t: T.glaciar - 0.15, pos: [GX - 1.55, 1.9, 2.6], look: [BX + 0.3, 0.35, BZ] },
-  { t: T.alpinista - 0.2, pos: [mid(14) + 0.1, 1.5, 4.1], look: [mid(14) + 0.1, 1.3, 0] },
+  { t: T.alpinista - 0.2, pos: [mid(14) + 0.1, 1.5, 5.4], look: [mid(14) + 0.1, 1.3, 0] },
   { t: c[3], pos: [LX - 1.05, 1.95, 2.6], look: [LX - 1.05, 1.15, -0.5], cut: true },
   { t: T.confirman - 0.1, pos: [LX - 0.6, 1.8, 4.3], look: [LX - 0.6, 1.1, -0.2] },
   { t: T.edad - 0.15, pos: [CASE.x - 0.1, 1.5, 1.9], look: [CASE.x - 0.1, 1.3, CASE.z] },
@@ -648,9 +648,10 @@ k.shots([
   { t: c[9], pos: [LX - 0.6, 1.8, 4.2], look: [LX - 0.6, 1.65, -0.8], cut: true },
   { t: T.tatuajes - 0.1, pos: [TT.x, TT.y - 0.05, 1.5], look: [TT.x, TT.y, -1.77] },
   { t: T.hollin - 0.15, pos: [LX - 0.1, 1.48, 2.2], look: [LX - 0.15, 1.42, 0.35] },
-  { t: c[10], pos: [LX + 0.3, 1.75, 4.0], look: [LX + 0.3, 1.35, 0] },
+  { t: c[10], pos: [LX + 0.2, 1.7, 5.8], look: [LX + 0.2, 1.2, 0] },
   { t: T.valiosa - 0.2, pos: [CASE.x - 0.5, 1.6, 3.4], look: [CASE.x - 0.5, 1.35, -0.1], glide: true },
-  { t: c[11], pos: [GX + 0.2, 2.7, 9.0], look: [GX - 1.0, 2.0, -3], cut: true },
+  { t: c[11], pos: [BX + 0.35, 0.8, 4.5], look: [BX + 0.35, 0.75, -1], cut: true },
+  { t: T.hielo11 - 0.3, pos: [BX - 0.6, 1.5, 3.8], look: [BX + 0.1, 0.3, 0] },
   { t: T.nadie11 - 0.1, pos: [GX - 1.9, 2.1, 1.8], look: [GX - 2.45, 1.9, -4.6] },
   { t: T.otzi11 - 0.1, pos: [GX - 1.4, 2.4, 3.6], look: [GX - 2.2, 1.9, -4.6] },
 ]);
@@ -660,12 +661,12 @@ k.follow(t => t < c[3] ? head.h : t < LO ? head.s : t < T.pero6 ? head.o : t < T
 // CARTELES
 // =====================================================================================
 const at3 = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Alpes, 1991', big: true, off: BIG, from: 0.15, to: T.cuerpo0 - 0.2 });
-tag({ text: '¿Un cuerpo?', at: () => tmp2.set(BX + 0.3, 0.35, BZ), off: [0, -300], from: T.cuerpo0 + 0.2, to: T.cinco0 - 0.35 });
-tag({ text: '+5.000 años', big: true, off: BIG, from: T.cinco0 - 0.2, to: c[1] });
-tag({ text: 'Helmut y Erika Simon', at: at3(head.h, 0.45), off: [-80, -200], from: c[1] + 0.3, to: T.frontera - 0.2 });
-tag({ text: 'La frontera', big: true, off: BIG, from: T.frontera - 0.05, to: T.tres - 0.2 });
-tag({ text: '3.210 m', big: true, off: BIG, from: T.tres, to: c[2] });
+tag({ text: 'Alpes, 1991', big: true, off: BIG, from: 0.0, to: 1.7 });
+tag({ text: '¿Un cuerpo?', at: () => tmp2.set(BX + 0.3, 0.35, BZ), off: [0, -300], from: 1.8, to: 2.8 });
+tag({ text: '+5.000 años', big: true, off: BIG, from: T.cinco0 - 0.2, to: c[1] - 0.1 });
+tag({ text: '¿Cómo murió?', big: true, off: BIG, from: T.murio - 0.35, to: T.diez - 0.15 });
+tag({ text: '10 años', big: true, off: BIG, from: T.diez - 0.05, to: c[2] - 0.05 });
+tag({ text: 'Italia - Austria', big: true, off: BIG, from: c[2] + 0.05, to: T.cuerpo2 - 0.25 });
 tag({ text: '¿Un alpinista?', big: true, off: BIG, from: T.alpinista - 0.1, to: c[3] });
 tag({ text: 'Edad del Cobre', big: true, off: BIG, from: T.edad - 0.05, to: LO });
 tag({ text: 'ÖTZI', big: true, off: BIG, from: T.otzi3 - 0.05, to: c[4] + 0.6 });
@@ -691,6 +692,7 @@ tag({ text: '+60 tatuajes', big: true, off: [540, 240], from: T.tatuajes - 0.1, 
 tag({ text: 'Hechos con hollín', at: at3(head.s, 0.45), off: [60, -220], from: T.hollin, to: c[10] });
 tag({ text: '¿Y el hacha?', big: true, off: BIG, from: c[10] + 0.1, to: T.valiosa - 0.2 });
 tag({ text: 'Nadie se la llevó', big: true, off: BIG, from: T.valiosa - 0.1, to: c[11] });
+tag({ text: '5.000 años después', big: true, off: BIG, from: c[11] + 0.05, to: T.hielo11 - 0.35 });
 tag({ text: '¿Quién le disparó?', big: true, off: BIG, from: T.quien - 0.1, to: END + 1 });
 
 // =====================================================================================
@@ -698,12 +700,13 @@ tag({ text: '¿Quién le disparó?', big: true, off: BIG, from: T.quien - 0.1, t
 // =====================================================================================
 sfx(0, 'boom', 0.5);
 sfx(T.cinco0 - 0.3, 'riser_to', 0.9); sfx(T.cinco0 - 0.25, 'boom', 0.5);
+sfx(T.murio - 0.1, 'boom', 0.45); sfx(T.diez - 0.05, 'thud', 0.35);
 sfx(T.cuerpo2 - 0.05, 'riser_to', 0.8); sfx(T.cuerpo2 - 0.05, 'boom', 0.4);
 sfx(T.edad - 0.1, 'riser_to', 0.8); sfx(T.edad - 0.05, 'boom', 0.45);
 sfx(LO + 0.05, 'puff', 0.6);
 sfx(T.hacha, 'clang', 0.45);
 sfx(T.radio - 0.1, 'tap', 0.6); sfx(T.radio + 0.05, 'hiss', 0.35);
-sfx(T.punta - 0.1, 'riser_to', 1); sfx(T.punta - 0.05, 'boom', 0.55);
+sfx(T.punta - 0.03, 'riser_to', 1); sfx(T.punta, 'boom', 0.55);
 sfx(HIT - 0.4, 'whoosh', 0.9); sfx(HIT, 'thud', 0.8);
 sfx(T.desangro + 0.5, 'thud', 0.4);
 sfx(T.tatuajes - 0.1, 'pop', 0.5);

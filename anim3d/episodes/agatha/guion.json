@@ -18,13 +18,14 @@
     "El médium del guante (Horace Leaf) era un hombre: por eso dice 'un médium'. El nombre del registro varía según la fuente (Teresa/Tressa Neele); el cartel dice solo 'NEELE'.",
     "'Once días' es la cifra clásica (3 al 14 de diciembre)."
   ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "normal", "impacto", "intriga", "normal", "remate"],
   "frases": [
-    "En mil novecientos veintiséis, Agatha Christie, la reina del misterio, desaparece durante once días. Y nunca se supo bien por qué.",
-    "Una noche de diciembre sale de su casa en su auto. Y no vuelve.",
-    "A la mañana siguiente, el auto aparece abandonado al borde de una pendiente, con las luces prendidas y su ropa adentro.",
+    "Agatha Christie, la reina del misterio, desaparece durante once días. Y nunca se supo bien por qué.",
+    "Una noche sale en su auto. Y no vuelve. Pero lo más raro viene después.",
+    "Por la mañana, el auto aparece abandonado al borde de una pendiente, con las luces prendidas y su ropa adentro.",
     "Muy cerca hay un lago, el Silent Pool. Así que lo dragan. Pero no aparece nada.",
     "La buscan más de mil policías, miles de voluntarios, perros y hasta aviones.",
-    "Los diarios no hablan de otra cosa. Y Arthur Conan Doyle, el creador de Sherlock Holmes, le lleva un guante de ella a un médium.",
+    "Los diarios no hablan de otra cosa. Y la historia se pone más rara: Conan Doyle, el creador de Sherlock Holmes, le lleva un guante a un médium.",
     "Once días después, la encuentran en un hotel de Harrogate, a más de trescientos kilómetros.",
     "Está registrada con otro nombre. Y el apellido es el de la amante de su marido.",
     "Los médicos dicen que perdió la memoria. Otros creen que lo planeó todo.",

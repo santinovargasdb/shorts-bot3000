@@ -1,0 +1,53 @@
+{
+  "canal": "historia",
+  "orden": 35,
+  "titulo": "La guerra de los pasteles",
+  "resumen": "cómo un pastelero francés que reclamaba sesenta mil pesos terminó siendo el pretexto de una guerra entre francia y méxico en mil ochocientos treinta y ocho",
+  "pregunta": "¿Vos hubieras pagado?",
+  "publicar": {
+    "titulo": "La guerra de los PASTELES… que en realidad era por plata",
+    "resumen": "En 1838, Francia bloqueó los puertos de México y bombardeó San Juan de Ulúa. El reclamo de un pastelero de Tacubaya fue la excusa, no la única causa. Santa Anna perdió una pierna, y la guerra terminó con mediación británica."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Pastry_War ; https://es.wikipedia.org/wiki/Guerra_de_los_Pasteles ; https://www.historynet.com/santa-anna-rides-againand ; https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/pastry-war (leídas el 4-dic-2026)",
+  "rate": "+18%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Pendiente de confirmar: el apodo 'guerra de los pasteles' es el nombre popular; el reclamo del pastelero fue la excusa, y entre las otras causas figuran deudas sin pagar, impuestos a productos franceses y un francés fusilado por piratería.",
+    "Dejado afuera por dudoso: año del saqueo (1828 o 1832 según la fuente), valor del local (menos de 1.000 pesos, solo Wikipedia en inglés), suba del reclamo a 850.000 pesos, si México llegó a pagar, y dónde terminó enterrada la pierna.",
+    "La pierna enterrada con honores sale de Wikipedia en inglés y de una biblioteca de Texas; HistoryNet no lo menciona. El tono de la escena del entierro es caricatura."
+  ],
+  "frases": [
+    "Un pastelero francés exige sesenta mil pesos por su local destrozado. Y su país responde con una flota de guerra.",
+    "Y por unos pasteles, un país entero queda bloqueado.",
+    "Todo empieza con un disturbio: saquean su pastelería de Tacubaya, en México.",
+    "El pastelero pide una indemnización, y las autoridades no pagan.",
+    "Así que el rey francés suma todos los reclamos, y exige seiscientos mil pesos.",
+    "Pero ahí aparece lo más raro: el pastelero era solo la excusa. También pesaban deudas sin pagar, e impuestos a los productos franceses.",
+    "Como México no paga, una flota bloquea sus puertos del Golfo durante meses.",
+    "Y un día, los barcos bombardean la fortaleza de San Juan de Ulúa.",
+    "El fuerte se rinde ese mismo día.",
+    "Pero el general Santa Anna sale a defender Veracruz, y una bala le destroza la pierna.",
+    "Los médicos se la amputan. Y él la hace enterrar con honores militares.",
+    "Al final, Gran Bretaña media, y México acepta pagar los seiscientos mil pesos.",
+    "Y todo empezó con una pastelería revuelta."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "remate"
+  ]
+}

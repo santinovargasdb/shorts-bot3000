@@ -1,0 +1,31 @@
+{
+  "canal": "faceless",
+  "orden": 24,
+  "titulo": "El ornitorrinco brilla bajo luz ultravioleta",
+  "resumen": "el ornitorrinco brilla de verde azulado bajo luz ultravioleta, y además pone huevos, tiene espolón venenoso y caza detectando electricidad",
+  "pregunta": "¿Cuál de sus rarezas te parece la más loca?",
+  "fuente": "https://en.wikipedia.org/wiki/Platypus ; https://www.degruyterbrill.com/document/doi/10.1515/mammalia-2020-0027/html (Anich et al., Mammalia 2020) ; https://www.nationalgeographic.com/animals/2020/11/glowing-platypus.html ; https://www.livescience.com/platypuses-glow-uv-light.html (resultados de búsqueda y Wikipedia leída el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El ORNITORRINCO brilla en la oscuridad… y es lo menos raro que tiene",
+    "resumen": "Bajo luz ultravioleta, el pelo del ornitorrinco brilla de verde azulado (estudio de 2020 con ejemplares de museo). Además pone huevos, el macho tiene un espolón venenoso en cada pata trasera y caza con el pico detectando la electricidad de sus presas."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "El brillo se midió en ejemplares de museo (3 pieles), no en animales vivos; para qué sirve no se sabe. Wikipedia dice cian-verde, la nota científica verde-azulado.",
+    "Dejé afuera que no tiene estómago (verificado, pero cuatro rarezas era mucho para 35 s)."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "intriga", "impacto", "normal", "remate"],
+  "frases": [
+    "Bajo una luz ultravioleta, este animal brilla de verde azulado.",
+    "Y eso es lo menos raro que tiene.",
+    "Es un mamífero, pero pone huevos.",
+    "El macho guarda un espolón venenoso en cada pata de atrás, y lo usa para pelear con otros machos.",
+    "Pero ahí aparece lo más raro: cuando bucea, cierra los ojos, las orejas y la nariz.",
+    "Así que caza a ciegas, con el pico: detecta la electricidad que sueltan los músculos de sus presas.",
+    "Y de su brillo nadie sabe todavía para qué sirve.",
+    "Por eso, cuando lo iluminan con luz ultravioleta, lo raro ya no es que brille."
+  ]
+}

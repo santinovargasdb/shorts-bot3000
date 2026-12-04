@@ -6,7 +6,9 @@
   "pregunta": "¿Quién creés que le disparó a Ötzi?",
   "fuente": "https://en.wikipedia.org/wiki/%C3%96tzi ; https://es.wikipedia.org/wiki/%C3%96tzi ; https://www.nationalgeographic.com/science/article/-iceman-bled-out-from-arrow-wound--x-ray-scan-reveals ; https://www.iceman.it/en/the-iceman/ (leídas el 27-nov-2026)",
   "rate": "+12%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Tenía 5.300 años en el hielo… y lo MATARON por la espalda",
@@ -19,18 +21,32 @@
     "'Nadie se llevó su hacha' es un hecho (se encontró con él), no se afirma el motivo; el cartel solo pregunta '¿Y el hacha?'.",
     "Visual: la flecha queda clavada en la animación (en la realidad le sacaron el astil y quedó solo la punta); el tirador del final es una silueta inventada para la pregunta."
   ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "normal",
+    "normal",
+    "intriga",
+    "remate"
+  ],
   "frases": [
-    "En mil novecientos noventa y uno, dos excursionistas encuentran un cuerpo en el hielo de los Alpes. Y tiene más de cinco mil años.",
-    "Caminan cerca de la frontera entre Italia y Austria, a más de tres mil metros de altura.",
-    "Ven un cuerpo que asoma del glaciar, y creen que es un alpinista que murió hace poco.",
+    "Un cuerpo aparece en el hielo de una montaña. Y tiene más de cinco mil años.",
+    "Pero lo más raro es cómo murió. Y nadie lo notó durante diez años.",
+    "Dos excursionistas ven el cuerpo asomar del glaciar, y creen que es un alpinista.",
     "Pero los científicos lo confirman: es de la Edad del Cobre. Lo llaman Ötzi.",
-    "Tiene todo su equipo: un hacha de cobre, un arco sin terminar, un carcaj con flechas y una capa de pasto tejido.",
-    "Además, ropa de cuero, un gorro de piel de oso y hongos medicinales.",
+    "Tiene todo su equipo: un hacha de cobre, un arco sin terminar, un carcaj con flechas y una capa de pasto.",
+    "Pero ahí viene lo raro: lo tiene todo. Ropa de cuero, un gorro de oso y hongos medicinales.",
     "Durante años creen que murió de frío. Pero en dos mil uno, una radiografía muestra algo en su hombro.",
     "Una punta de flecha de piedra. Le dispararon por la espalda, y se desangró en minutos.",
     "Su última comida fue carne de cabra montés, menos de dos horas antes de morir.",
     "Y en la piel tiene más de sesenta tatuajes, hechos con hollín.",
     "Lo raro: nadie se llevó su valiosa hacha de cobre.",
-    "Cinco mil años después, nadie sabe quién le disparó a Ötzi, ni por qué."
+    "Cinco mil años después, el hielo lo devolvió. Pero nadie sabe quién le disparó, ni por qué."
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "canal": "misterios",
+  "orden": 31,
+  "titulo": "El zumbido de Taos",
+  "resumen": "el zumbido de Taos, un pueblo de Nuevo México donde algunos vecinos oyen un ruido grave que casi nadie más escucha y que los científicos no pudieron encontrar",
+  "pregunta": "¿Vos lo escucharías?",
+  "fuente": "https://en.wikipedia.org/wiki/The_Hum ; https://en.wikipedia.org/wiki/Taos_Hum ; https://www.osti.gov/biblio/6963322 (resumen del artículo de la Acoustical Society of America sobre las mediciones de 1993) ; https://www.heraldnet.com/?p=391895 (encuesta de 1994) (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Una vecina oye un ZUMBIDO que nadie más escucha… y los científicos no lo encuentran",
+    "resumen": "En Taos, Nuevo México, desde principios de los años 90 algunos vecinos dicen oír un zumbido grave. En 1993 científicos de laboratorios nacionales y de la universidad midieron sonido, vibraciones y señales eléctricas y magnéticas, y no hallaron nada que coincidiera."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Dejé afuera por dudoso lo de Bristol (no lo pude confirmar en una fuente primaria) y las cifras de teorías sin confirmar como ondas de radio militares.",
+    "Discutido: nunca se encontró la fuente. Algunos investigadores creen que no es un sonido real (un posible trastorno de la audición), y eso va como hipótesis, no como hecho.",
+    "La cifra de la encuesta (8.000 enviadas, 161 que lo oyen) sale de una nota periodística de 2004; el 2 % de vecinos y las frecuencias de 32 a 80 Hz salen de Wikipedia."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Una vecina se despierta de noche, tapándose los oídos. Y su marido duerme tranquilo, a su lado.",
+    "Hay un zumbido grave que no para. Y nadie encuentra de dónde sale.",
+    "Pasa en un pueblo del desierto de Nuevo México. Desde los noventa, algunos vecinos dicen oír lo mismo.",
+    "Dicen que suena como un motor diésel encendido, sobre todo de madrugada.",
+    "Así que llegan científicos de laboratorios nacionales, con sensores.",
+    "Miden sonido, vibraciones y señales magnéticas. Y no encuentran nada.",
+    "Pero hay algo todavía más raro: cada uno lo oye con un tono distinto.",
+    "Una encuesta a ocho mil vecinos: ciento sesenta y uno dicen oírlo.",
+    "Se habla de un zumbido del oído, de fábricas o de tuberías de gas. Pero nada se confirmó.",
+    "Y no es el único lugar. En una ciudad de Canadá, una noche llegaron veintidós mil denuncias.",
+    "Ahí señalaron una zona industrial. Al apagar sus altos hornos, el zumbido se detuvo.",
+    "Y esta noche, alguien vuelve a taparse los oídos. Y a su lado, nadie oye nada."
+  ]
+}

@@ -19,7 +19,7 @@ const OX = 0, RX = 40, JX = 80, CX = 120, BX = 160, LB = 200, TX = 240, DX = 280
 // ---------------- tiempos ----------------
 const T = {
   explorador: at('explorador'), ciudad0: at('ciudad'), nunca0: at('nunca'),
-  percy: at('percy', c[1]), lleva: at('lleva', c[1]), mapas: at('mapas', c[1]), brasil: at('brasil', c[1]), bolivia: at('bolivia', c[1]),
+  percy: c[1] + 0.05, mapas: c[1] + 0.7, brasil: c[2] + 0.2, bolivia: at('hijo', c[1]), mapasR: at('mapas', c[3]),
   convencido: at('convencido', c[2]), ciudad2: at('ciudad', c[2]), antigua: at('antigua', c[2]), zeta: at('zeta', c[2]),
   hijo: at('hijo', c[3]), amigo: at('amigo', c[3]), raleigh: at('raleigh', c[3]),
   internan: at('internan', c[4]), mato: at('mato', c[4]), xingu: at('xingu', c[4]),
@@ -29,8 +29,9 @@ const T = {
   huesos: at('huesos', c[8]), pero: at('pero', c[8]), analisis: at('analisis', c[8]), noSon: at('son', c[8]),
   atacaron: at('atacaron', c[9]), otros: at('otros', c[9]), hambre: at('hambre', c[9]), enfermos: at('enfermos', c[9]), nunca9: at('nunca', c[9]),
   zona: at('zona', c[10]), arqueologos: at('arqueologos', c[10]), pueblos: at('pueblos', c[10]), plazas: at('plazas', c[10]), caminos: at('caminos', c[10]),
-  equivocado: at('equivocado', c[11]),
+  equivocado: at('ciudad', c[11]), empieza: at('empieza', c[6]),
 };
+const VOZ6 = at('pero', c[6]), VOZ10 = at('y', c[10]);              // donde arranca la voz tras el silencio del impacto
 const VANISH = T.silencio + 0.2;                       // el campamento queda vacío (la cámara está en el fuego)
 const FOG9 = [T.nunca9 - 0.1, c[10] - 0.1];            // la niebla que se los lleva en las teorías
 
@@ -589,9 +590,9 @@ function paddleStroke(toon, x, ph, pd) {
 function poseFawcett(t) {
   let p = null; quill.visible = false; lanF.visible = false; smallLetter.visible = false;
   if (t < c[1]) {                                                    // selva: entra en la niebla
-    if (t > 6.75) { fawcett.root.visible = false; return; }
-    const w = go(t, 0.3, 6.7, JX - 2.6, JX + 4.8, 0.46);
-    p = { ...w, z: 0, look: t > 1.3 && t < 4.5 ? CAM(w.x, 1.5) : V(w.x + 1.5, 1.35, 1.2), handL: V(w.x + 0.24, 1.0, 0.3), wL: 1,
+    if (t > c[1] - 0.05) { fawcett.root.visible = false; return; }
+    const w = go(t, 0.0, 4.5, JX - 1.6, JX + 3.9, 0.46);
+    p = { ...w, z: 0, look: t > 0.8 && t < 3.6 ? CAM(w.x, 1.5) : V(w.x + 1.5, 1.35, 1.2), handL: V(w.x + 0.24, 1.0, 0.3), wL: 1,
       ...moodAt(t, [[0, 'neutral'], [T.explorador, 'happy'], [T.nunca0 - 0.6, 'neutral']]) };
     lanF.userData.on = true;
   } else if (t < c[3]) {                                             // oficina
@@ -646,7 +647,12 @@ function poseFawcett(t) {
 }
 function poseJack(t) {
   let p = null;
-  if (t >= c[3] && t < c[4]) {
+  if (t >= c[1] && t < c[2] + 1.0) {                                 // oficina: aparece junto a su padre y sale caminando
+    const jx = OX + 0.25, w = t > c[2] + 0.05 ? go(t, c[2] + 0.05, c[2] + 1.0, jx, jx + 3.2, 0.46) : null;
+    p = { ...(w || { x: jx, face: -0.3, squash: settle(t, c[1] + 0.2, 0.1) * breathe(t, 1) }), z: 0.3, y: hop(t, T.bolivia, 0.1),
+      look: w ? V(jx + 4, 1.4, 1) : CAM(jx, 1.5), handL: V(jx - 0.22, 0.95, 0.3), wL: 0.5, handR: talk(t, jx, 0.3, 1, 2), wR: 0.5,
+      ...moodAt(t, [[0, 'neutral'], [T.bolivia - 0.05, 'happy']]) };
+  } else if (t >= c[3] && t < c[4]) {
     const x = canoeX(t), st = paddleStroke(jack, x, t * 3.2 + 1.6, paddles[1]);
     p = { x, y: 0.03 + 0.015 * Math.sin(t * 2 + 1), z: 0, face: 0.75, crouch: 1, squash: breathe(t, 1), ...st, look: t > T.hijo - 0.2 && t < T.raleigh ? CAM(x, 1.2) : V(x + 1.5, 1.2, 1),
       y2: 0, ...moodAt(t, [[0, 'neutral'], [T.hijo, 'happy']]) };
@@ -778,7 +784,7 @@ function frame(t) {
   const qAt = t < c[1] ? tmp.set(JX + 4.4, 1.9, 0.6) : t < c[7] ? tmp.set(CX - 0.6, 0.95, 0.15) : t < c[10] ? head.f : tmp.set(DX, 1, 0);
   const qOn = (t < c[1] ? popIn(t, T.nunca0 + 0.2, c[1]) : 0) + (t >= c[6] && t < c[7] ? popIn(t, T.nunca6 + 0.1, c[7]) : 0) + (t >= c[9] && t < T.atacaron - 0.2 ? popIn(t, c[9] + 0.15, T.atacaron - 0.2) : 0);
   qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.4, 0, 0.4][i], 0.45 + [0, 0.15, 0][i] + 0.04 * Math.sin(t * 5 + i), qOn, 0.15 * Math.sin(t * 4 + i)));
-  k.glyphAt(bang, head.f, 0.05, 0.62, t >= c[9] ? popIn(t, T.atacaron, T.atacaron + 1.0) : 0, 0.1 * Math.sin(t * 8));
+  k.glyphAt(bang, head.f, 0.42, 0.5, t >= c[9] ? popIn(t, T.atacaron, T.atacaron + 1.0) : 0, 0.1 * Math.sin(t * 8));
   k.glyphAt(xMark, tmp2.set(LB - 0.35, 1.2, -0.1), 0, 0, t >= c[8] && t < c[9] ? popIn(t, T.noSon - 0.1, c[9]) : 0, -0.1);
   sparks.forEach((m, i) => { const on = t >= c[2] && t < c[3] ? popIn(t, T.zeta, c[3]) : t >= c[11] ? popIn(t, T.equivocado - 0.1, END + 2) * 1.6 : 0;
     const base = t >= c[11] ? tmp2.set(DX, 0.7, 0) : tmp2.set(ZX, ZY, -1.6); k.glyphAt(m, base, [-0.32, 0.32, -0.28, 0.3, 0][i] * (t >= c[11] ? 2.2 : 1), [0.25, 0.22, -0.2, -0.22, 0.34][i] * (t >= c[11] ? 2 : 1), on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
@@ -787,28 +793,26 @@ function frame(t) {
 // =====================================================================================
 // CÁMARA
 // =====================================================================================
+const cxr = t => canoeX(t);
 k.shots([
-  // gancho: selva
-  { t: 0, pos: [JX - 1.0, 2.8, 9.5], look: [JX - 1.0, 2.3, -2] },
-  { t: 1.5, pos: [JX - 1.25, 1.55, 2.9], look: [JX - 1.25, 1.42, 0] },
-  { t: 3.0, pos: [JX + 0.45, 1.55, 2.9], look: [JX + 0.45, 1.42, 0], glide: true },
-  { t: 3.4, pos: [JX + 1.3, 1.8, 4.6], look: [JX + 1.5, 1.4, 0] },
-  { t: 4.6, pos: [JX + 3.0, 1.9, 5.0], look: [JX + 3.3, 1.4, 0] },
-  { t: T.nunca0 - 0.15, pos: [JX + 2.3, 2.0, 6.2], look: [JX + 3.0, 1.5, 0] },
-  // oficina
-  { t: c[1], pos: [OX - 0.45, 1.55, 2.4], look: [OX - 0.5, 1.45, 0], cut: true },
-  { t: T.lleva - 0.1, pos: [OX + 0.35, 1.95, 5.6], look: [OX + 0.35, 1.5, -0.6] },
-  { t: T.mapas - 0.15, pos: [OX - 0.45, 1.45, 1.4], look: [OX - 0.6, 0.98, 0.25] },
-  { t: T.brasil - 0.25, pos: [MAPX, 2.0, 2.4], look: [MAPX, 2.0, -1.7] },
+  // gancho: selva (cuadro 0 ya con Fawcett caminando hacia la niebla)
+  { t: 0, pos: [JX - 1.45, 1.7, 5.2], look: [JX - 1.4, 1.4, 0] },
+  { t: 1.1, pos: [JX - 0.1, 1.5, 3.4], look: [JX - 0.1, 1.4, 0] },
+  { t: T.ciudad0 - 0.3, pos: [JX + 1.5, 1.5, 3.4], look: [JX + 1.5, 1.4, 0], glide: true },
+  { t: 3.05, pos: [JX + 3.4, 1.6, 4.8], look: [JX + 3.4, 1.4, 0] },
+  { t: T.nunca0 + 0.1, pos: [JX + 3.3, 1.9, 6.0], look: [JX + 3.6, 1.5, 0] },
+  // oficina: Fawcett dibuja el mapa y aparece su hijo
+  { t: c[1], pos: [OX - 0.2, 1.4, 4.4], look: [OX - 0.2, 1.2, 0], cut: true },
+  { t: c[1] + 1.5, pos: [OX - 0.15, 1.45, 3.7], look: [OX - 0.15, 1.3, 0] },
   { t: c[2], pos: [OX + 0.3, 1.6, 3.4], look: [OX + 0.4, 1.45, -0.2] },
-  { t: T.ciudad2 - 0.2, pos: [OX + 0.55, 1.8, 3.2], look: [OX + 0.6, 1.7, -0.9] },
+  { t: T.ciudad2 - 0.2, pos: [OX + 0.25, 1.6, 3.5], look: [OX + 0.35, 1.5, -0.5] },
   { t: T.zeta - 0.2, pos: [ZX, ZY + 0.03, 0.6], look: [ZX, ZY, -1.72] },
   // río
   { t: c[3], pos: [RX - 0.6, 2.3, 7.4], look: [RX - 0.3, 0.9, -0.5], cut: true },
-  { t: T.hijo - 0.2, pos: [RX - 0.55, 1.3, 2.8], look: [RX - 0.55, 1.0, 0] },
-  { t: T.raleigh - 0.7, pos: [RX + 0.15, 1.3, 2.8], look: [RX + 0.15, 1.0, 0], glide: true },
-  { t: T.raleigh - 0.15, pos: [RX - 0.3, 1.3, 2.7], look: [RX - 0.3, 1.0, 0] },
-  { t: c[4] - 0.05, pos: [RX + 0.2, 1.3, 2.7], look: [RX + 0.2, 1.0, 0], glide: true },
+  { t: c[3] + 1.0, pos: [cxr(c[3] + 1.8), 1.8, 5.2], look: [cxr(c[3] + 1.8), 0.95, 0] },
+  { t: c[3] + 2.0, pos: [cxr(c[3] + 2.6) + 0.75, 1.3, 2.8], look: [cxr(c[3] + 2.6) + 0.75, 1.0, 0] },
+  { t: T.amigo - 0.4, pos: [cxr(T.amigo + 0.3) - 0.75, 1.3, 2.8], look: [cxr(T.amigo + 0.3) - 0.75, 1.0, 0] },
+  { t: T.hijo + 0.0, pos: [cxr(T.hijo + 0.8), 1.8, 6.6], look: [cxr(T.hijo + 0.8), 1.0, 0] },
   // selva: la marcha
   { t: c[4], pos: [JX - 4.6, 1.55, 2.8], look: [JX - 4.6, 1.4, 0], cut: true },
   { t: T.mato - 0.12, pos: [JX - 3.7, 1.55, 2.8], look: [JX - 3.7, 1.4, 0], glide: true },
@@ -817,10 +821,11 @@ k.shots([
   { t: c[5] - 0.05, pos: [JX - 2.3, 0.95, 3.9], look: [JX - 2.3, 1.4, 0], glide: true },
   // campamento
   { t: c[5], pos: [CX + 0.2, 2.1, 6.4], look: [CX + 0.2, 1.1, -0.4], cut: true },
-  { t: T.carta - 0.2, pos: [CX - 0.55, 1.25, 2.1], look: [CX - 0.6, 0.95, 0.1] },
+  { t: T.carta - 0.2, pos: [CX - 0.55, 1.2, 2.9], look: [CX - 0.6, 0.85, 0.1] },
   { t: T.dice - 0.25, pos: [CX - 0.25, 1.35, 4.2], look: [CX - 0.25, 1.05, 1.1] },
   { t: T.temas - 0.15, pos: [CX - 0.25, 1.15, 3.55], look: [CX - 0.25, 1.05, 1.1] },
-  { t: c[6], pos: [CX + 0.25, 1.15, 3.0], look: [CX + 0.25, 0.5, 0.55] },
+  { t: c[6], pos: [CX + 0.2, 1.7, 7.8], look: [CX + 0.2, 0.8, 0.3] },
+  { t: T.empieza - 0.1, pos: [CX + 0.55, 1.0, 4.4], look: [CX + 0.55, 0.8, 0.3] },
   { t: T.nunca6 - 0.15, pos: [CX + 0.1, 2.2, 6.6], look: [CX + 0.1, 1.0, -0.5] },
   { t: T.nunca6 + 1.1, pos: [CX - 0.65, 0.9, 1.9], look: [CX - 0.65, 0.45, 0.1] },
   // búsqueda
@@ -832,8 +837,8 @@ k.shots([
   // laboratorio
   { t: c[8], pos: [LB + 0.2, 1.9, 5.0], look: [LB + 0.2, 1.3, -0.3], cut: true },
   { t: T.huesos - 0.2, pos: [LB - 0.35, 1.6, 1.35], look: [LB - 0.35, 0.95, -0.1] },
-  { t: T.analisis - 0.2, pos: [LB - 0.05, 1.5, 2.3], look: [LB + 0.55, 1.3, -0.05] },
-  { t: T.noSon - 0.3, pos: [LB + 0.05, 1.6, 3.0], look: [LB, 1.15, -0.2] },
+  { t: T.analisis - 0.2, pos: [LB + 0.85, 1.5, 3.0], look: [LB + 0.85, 1.3, -0.1] },
+  { t: T.noSon - 0.3, pos: [LB + 0.35, 1.5, 6.0], look: [LB + 0.35, 1.2, -0.1] },
   // teorías
   { t: c[9], pos: [TX, 1.5, 2.3], look: [TX, 1.42, 0.2], cut: true },
   { t: c[9] + 0.95, pos: [TX, 1.9, 5.6], look: [TX, 1.4, -0.3] },
@@ -856,26 +861,27 @@ k.follow(t => t < c[7] ? head.f : t < c[8] ? head.b : t < c[9] ? head.s : t < c[
 // CARTELES
 // =====================================================================================
 const at3 = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Brasil, 1925', big: true, off: BIG, from: 0.15, to: T.ciudad0 - 0.2 });
+tag({ text: 'Brasil, 1925', big: true, off: BIG, from: -0.4, to: T.ciudad0 - 0.2 });
 tag({ text: '¿Una ciudad perdida?', big: true, off: BIG, from: T.ciudad0, to: T.nunca0 - 0.1 });
 tag({ text: 'Nunca volvió', big: true, off: BIG, from: T.nunca0, to: c[1] });
-tag({ text: 'Percy Fawcett', at: at3(head.f, 0.42), off: [150, -200], from: T.percy, to: T.mapas - 0.2 });
-tag({ text: 'Brasil y Bolivia', big: true, off: [540, 330], from: T.brasil - 0.1, to: c[2] });
+tag({ text: 'Percy Fawcett', at: at3(head.f, 0.42), off: [150, -200], from: T.percy + 0.1, to: T.bolivia - 0.2 });
+tag({ text: 'Su hijo Jack', at: at3(head.j, 0.4), off: [170, -250], from: T.bolivia - 0.1, to: c[2] });
 tag({ text: '¿Una ciudad antigua?', big: true, off: BIG, from: T.ciudad2 - 0.1, to: T.zeta - 0.15 });
 tag({ text: 'La ciudad Z', big: true, off: [540, 330], from: T.zeta, to: c[3] });
-tag({ text: 'Jack, su hijo', at: at3(head.j, 0.4), off: [40, -230], from: T.hijo, to: T.raleigh - 0.2 });
+tag({ text: 'Años haciendo mapas', big: true, off: [540, 330], from: T.mapasR - 0.1, to: T.amigo - 0.3 });
 tag({ text: 'Raleigh Rimell', at: at3(head.r, 0.4), off: [60, -230], from: T.raleigh - 0.1, to: c[4] });
 tag({ text: 'Mato Grosso', big: true, off: BIG, from: T.mato - 0.1, to: T.xingu - 0.15 });
 tag({ text: 'Rumbo al alto Xingu', big: true, off: BIG, from: T.xingu - 0.1, to: c[5] });
 tag({ text: 'Mayo de 1925', big: true, off: BIG, from: c[5] + 0.1, to: T.carta - 0.2 });
 tag({ text: 'La última carta', at: () => tmp2.copy(smallLetter.position).setY(smallLetter.position.y + 0.1), off: [120, -330], from: T.carta, to: T.dice - 0.3 });
+tag({ text: 'Ahí empieza lo raro', big: true, off: BIG, from: T.empieza - 0.05, to: T.silencio - 0.1 });
 tag({ text: 'Silencio', big: true, off: BIG, from: T.silencio - 0.05, to: T.nunca6 - 0.15 });
 tag({ text: 'Nunca más se supo', big: true, off: BIG, from: T.nunca6, to: c[7] });
-tag({ text: 'Más de 13 expediciones', big: true, off: [540, 360], from: T.trece - 0.05, to: T.algunos - 0.15 });
+tag({ text: '13+ expediciones', big: true, off: [540, 360], from: T.trece - 0.05, to: T.algunos - 0.15 });
 tag({ text: 'Algunos no volvieron', big: true, off: [540, 360], from: T.tampoco - 0.1, to: c[8] });
 tag({ text: '1951', big: true, off: BIG, from: c[8] + 0.1, to: T.huesos - 0.2 });
 tag({ text: 'Unos huesos', at: () => tmp2.set(LB - 0.35, 1.05, -0.1), off: [-60, -330], from: T.huesos, to: T.analisis - 0.2 });
-tag({ text: 'No eran de Fawcett', big: true, off: [540, 360], from: T.noSon - 0.1, to: c[9] });
+tag({ text: 'No era Fawcett', big: true, off: [540, 360], from: T.noSon - 0.1, to: c[9] });
 tag({ text: '¿Qué les pasó?', big: true, off: BIG, from: c[9] + 0.05, to: T.atacaron - 0.15 });
 tag({ text: '¿Los atacaron?', big: true, off: BIG, from: T.atacaron - 0.1, to: T.otros - 0.15 });
 tag({ text: '¿Hambre?', big: true, off: BIG, from: T.hambre - 0.2, to: T.enfermos - 0.15 });
@@ -894,17 +900,17 @@ tag({ text: '¿Tenía razón?', big: true, off: BIG, from: T.equivocado - 0.15, 
 sfx(0, 'boom', 0.5);
 sfx(T.nunca0 - 0.1, 'riser_to', 0.9); sfx(T.nunca0 - 0.1, 'boom', 0.45);
 for (let i = 0; i < 3; i++) sfx(T.mapas + 0.05 + i * 0.4, 'tap', 0.35);
-sfx(T.zeta - 0.05, 'riser_to', 0.9); sfx(T.zeta - 0.05, 'boom', 0.5);
+sfx(T.zeta - 0.05, 'riser_to', 0.8); sfx(T.zeta - 0.05, 'boom', 0.45);
 sfx(c[3] + 0.2, 'splash', 0.35);
 sfx(T.dice - 0.2, 'pop', 0.6);
 sfx(T.silencio - 0.05, 'hiss', 0.5);
-sfx(T.nunca6 - 0.1, 'riser_to', 0.9); sfx(T.nunca6 - 0.1, 'boom', 0.45);
+sfx(VOZ6 - 0.02, 'riser_to', 0.9); sfx(VOZ6, 'boom', 0.5);
 sfx(HELM_T + 0.45, 'thud', 0.6);
 sfx(T.huesos, 'thud', 0.4);
-sfx(T.noSon - 0.15, 'riser_to', 0.9); sfx(T.noSon - 0.1, 'boom', 0.5);
-sfx(T.atacaron - 0.1, 'riser_to', 0.9); sfx(T.atacaron - 0.1, 'boom', 0.45);
+sfx(T.noSon - 0.1, 'boom', 0.5);
+sfx(T.atacaron - 0.1, 'boom', 0.4);
 sfx(FOG9[0], 'whoosh', 0.8); sfx(T.nunca9, 'boom', 0.45);
-sfx(T.pueblos - 0.1, 'riser_to', 0.8); sfx(T.plazas, 'boom', 0.4);
-sfx(T.equivocado - 0.2, 'riser_to', 1); sfx(T.equivocado - 0.15, 'boom', 0.6);
+sfx(VOZ10 - 0.02, 'riser_to', 0.9); sfx(VOZ10, 'boom', 0.5); sfx(T.plazas, 'boom', 0.35);
+sfx(T.equivocado - 0.15, 'boom', 0.55);
 
 k.run(frame);

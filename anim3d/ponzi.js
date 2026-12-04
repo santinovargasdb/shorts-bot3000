@@ -17,16 +17,17 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 const SW = 0.14;                                         // alto de la vereda
 
 // ---------- tiempos (palabras) ----------
-const veinT = at('veinte', 0), inmT = at('inmigrante', 0), juntaT = at('junta', 0), millT = at('millones', 0), bostT = at('boston', 0);
-const tenT = at('tenia', 0), negT = at('negocio', 0);
-const llamaT = at('llama', c[1]), ponziT = at('ponzi', c[1]), trucoT = at('truco', c[1]), cupT = at('cupones', c[1]), correoT = at('correo', c[1]);
-const baratT = at('baratos', c[2]), italT = at('italia', c[2]), estT = at('estados', c[2]), canjT = at('canjean', c[2]), estamT = at('estampillas', c[2]);
-const promT = at('promete', c[3]), incT = at('increible', c[3]), cincT = at('cincuenta', c[3]), ganT = at('ganancia', c[3]), cuarT = at('cuarenta', c[3]);
+const milesT0 = at('miles', 0), filaT0 = at('fila', 0), plataT0 = at('plata', 0), hombreT = at('hombre', 0), tenT = at('tenia', 0), negT = at('negocio', 0);
+const solo2T = at('solo', c[1]), juntaT = at('junta', c[1]), millT = at('millon', c[1]);
+const llamaT = at('llama', c[2]), ponziT = at('ponzi', c[2]), trucoT = at('compra', c[2]), cupT = at('cupones', c[2]), correoT = at('correo', c[2]);
+const baratT = at('baratos', c[2]), italT = at('italia', c[2]), canjT = at('canjea', c[2]), estamT = at('estampillas', c[2]), estT = canjT - 0.05, unidT = at('unidos', c[2]);
+const WKT = baratT + 0.1;                                 // Ponzi camina del escritorio al mapa
+const promT = at('promete', c[3]), cincT = at('cincuenta', c[3]), ganT = at('ganancia', c[3]), cuarT = at('cuarenta', c[3]), incT = promT + 0.2;
 const eneT = at('enero', c[4]), dieT = at('dieciocho', c[4]), primT = at('primeros', c[4]), cobT = at('cobran', c[4]), corrT = at('corren', c[4]), vozT = at('voz', c[4]);
-const julT = at('julio', c[5]), filT = at('filas', c[5]), milesT = at('miles', c[5]), calleT = at('calle', c[5]), llegT = at('llega', c[5]), millonT = at('millon', c[5]), soloT = at('solo', c[5]);
-const casiT = at('casi', c[6]), compT = at('compra', c[6]), prim2T = at('primeros', c[6]), plataT = at('plata', c[6]), nuevT = at('nuevos', c[6]);
-const diarT = at('diario', c[7]), postT = at('post', c[7]), bost2T = at('boston', c[7]), invT = at('investigar', c[7]);
-const descT = at('descubre', c[8]), cubT = at('cubrir', c[8]), cienT = at('ciento', c[8]), circT = at('circulacion', c[8]), veintiT = at('veintisiete', c[8]);
+const llegT = at('llega', c[5]), julT = at('julio', c[5]), milesT = at('miles', c[5]), filT = at('fila', c[5]), millonT = at('millon', c[5]), soloT = at('solo', c[5]), dondeT = at('donde', c[5]);
+const casiT = at('casi', c[6]), compT = at('compra', c[6]), prim2T = at('primeros', c[6]), plataT = at('plata', c[6]), nuevT = at('nuevos', c[6]), peroT7 = at('pero', c[6]);
+const postT = at('post', c[7]), bost2T = at('boston', c[7]), invT = at('investigar', c[7]);
+const descT = at('descubre', c[8]), cubT = at('cubrir', c[8]), cienT = at('ciento', c[8]), circT = at('circulacion', c[8]), veintiT = at('veintisiete', c[8]), yT9 = at('y', c[8]);
 const agoT = at('agosto', c[9]), derrT = at('derrumba', c[9]), presoT = at('preso', c[9]), genteT = at('gente', c[9]), pierT = at('pierde', c[9]), veint2T = at('veinte', pierT);
 const entT = at('entonces', c[10]), estafT = at('estafa', c[10]), nomT = at('nombre', c[10]), esqT = at('esquema', c[10]);
 
@@ -224,7 +225,7 @@ function sign2(lines, w, h, bg, fg) {
   });
   return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx }));
 }
-const officeSign = sign2(['SECURITIES', 'EXCHANGE CO.'], 1.7, 0.66, '#1e3f5a', '#ffd23a'); officeSign.position.set(0, 3.4, FZ + 0.06); scene.add(officeSign);
+const officeSign = sign2(['SECURITIES', 'EXCHANGE CO.'], 1.7, 0.66, '#1e3f5a', '#ffd23a'); officeSign.position.set(0, 4.6, FZ + 0.06); scene.add(officeSign);
 block(scene, 0x8f8a7e, -0.75, 0.75, 0, SW + 0.1, FZ, FZ + 0.4, 0.014);                    // escalón
 // vereda y calle
 block(scene, 0xcfc6b0, -12, 17, 0, SW, FZ, -1.6, 0.016);
@@ -453,8 +454,8 @@ const TV = V(0, 0, 0), above = (v, d = 0.4) => () => TV.copy(v).setY(v.y + d), t
 const P = (tn, p, t, kk) => { tn.root.visible = true; tn.root.rotation.x = 0; tn.root.rotation.z = 0; tn.pose(alive({ blink: blinkAt(t, kk), ...p }, t, kk)); };
 const hide = (...ts) => ts.forEach(x => { x.root.visible = false; });
 const QX = i => 0.95 + i * 0.66, QZ = -2.35;
-const inStreet = t => t < c[1] || (t >= c[4] && t < c[6]);
-const inOffice = t => t >= c[1] && t < c[4];
+const inStreet = t => t < c[2] || (t >= c[4] && t < c[6]);
+const inOffice = t => t >= c[2] && t < c[4];
 const inPyr = t => (t >= c[6] && t < c[7]) || t >= c[9];
 const inNews = t => t >= c[7] && t < c[9];
 let billsUsed = 0;
@@ -467,9 +468,9 @@ function caneAt(tn, t, wave = 0) {
 
 function poseStreet(t) {
   const on = inStreet(t);
-  tram.visible = on && t < 2.4;
+  tram.visible = false;                                  // el tranvía ya no cruza al arranque: el cuadro 0 es la fila y la lluvia de plata
   if (tram.visible) { const x = lerp(-3.2, 13, lin(t, 0, 2.2)); tram.position.set(x, 0, 0.6); tram.userData.wheels.forEach(w => { w.rotation.z = -x / 0.24; }); }
-  const carsOn = on && t >= c[5] && t < filT;          // al principio pasaba un auto por delante de todo
+  const carsOn = false;          // al principio pasaba un auto por delante de todo
   for (const cr of cars) {
     cr.g.visible = carsOn; if (!carsOn) continue;
     const u = ((t * cr.speed + cr.off) % 32 + 32) % 32, x = cr.dir > 0 ? -14 + u : 18 - u;
@@ -480,13 +481,13 @@ function poseStreet(t) {
   // ---- Ponzi en la puerta ----
   const PZX = 0, PZZ = -2.25;
   let p;
-  if (t < c[1]) {
-    const rain = win(t, millT - 0.2, tenT, 0.25);
-    p = { x: PZX, y: SW + hop(t, millT, 0.14) + hop(t, negT + 0.1, 0.08), z: PZZ, face: 0.35, squash: breathe(t), look: t < tenT ? V(PZX + 0.5, 1.6, 2) : V(PZX, 1.7, 2.5),
-      ...moodAt(t, [[0, 'happy'], [inmT, 'neutral'], [millT - 0.1, 'happy'], [tenT - 0.1, 'sly']]) };
-    p.handR = rain > 0.05 ? V(PZX + 0.35, 1.85 + 0.08 * Math.sin(t * 8), PZZ + 0.25) : talk(t, PZX, PZZ, 1); p.wR = rain > 0.05 ? rain : 0.6;
+  if (t < c[2]) {                                            // ARRANQUE: la fila, la lluvia de plata y Ponzi festejando (cuadro 0 ya en acción)
+    const chin = win(t, tenT - 0.1, juntaT, 0.2);            // "no tenía ningún negocio": mano al mentón
+    p = { x: PZX, y: SW + hop(t, millT, 0.2) + hop(t, negT + 0.1, 0.08) + 0.03 * Math.abs(Math.sin(t * 4)), z: PZZ, face: 0.3, squash: breathe(t), look: V(PZX + 0.3, 1.7, 2.5),
+      ...moodAt(t, [[0, 'happy'], [tenT - 0.1, 'sly'], [juntaT - 0.1, 'surprised'], [millT, 'happy']]) };
+    p.handR = V(PZX + 0.36, 1.9 + 0.1 * Math.sin(t * 9), PZZ + 0.25); p.wR = 1;
     p.handL = V(PZX - 0.3, 0.86 + SW, PZZ + 0.15); p.wL = 1;
-    if (t >= tenT - 0.1) { p.handR = V(PZX + 0.2, 1.62 + SW, PZZ + 0.32); p.wR = win(t, tenT, c[1] + 1, 0.2); p.tilt = 0.12; }        // mano al mentón
+    if (chin > 0.05) { p.handR = V(PZX + 0.2, 1.62 + SW, PZZ + 0.32); p.tilt = 0.12; }
   } else if (t < c[5]) {
     const JX = 0.6;                                          // en enero está al costado de la puerta (la puerta queda libre)
     p = { x: JX, y: SW + hop(t, cobT, 0.1), z: PZZ, face: -0.2, squash: breathe(t), look: t < primT ? V(JX - 0.2, 1.6, 2.5) : (t < corrT ? toCam(crowdHead[14]) : V(JX - 2, 1.5, 1)),
@@ -496,7 +497,7 @@ function poseStreet(t) {
   } else {
     const rain = win(t, llegT - 0.2, c[6] + 1, 0.25);
     p = { x: PZX, y: SW + hop(t, millonT, 0.2) + hop(t, soloT + 0.2, 0.12), z: PZZ, face: 0.3, squash: settle(t, millonT + 0.4, 0.14) * breathe(t), look: V(PZX + 0.3, 1.7, 2.5),
-      ...moodAt(t, [[0, 'happy'], [julT, 'sly'], [milesT, 'happy'], [llegT, 'surprised'], [millonT, 'happy']]) };
+      ...moodAt(t, [[0, 'happy'], [llegT, 'sly'], [milesT, 'happy'], [millonT, 'surprised'], [millonT + 0.6, 'happy'], [dondeT, 'sly']]) };
     p.handR = rain > 0.05 ? V(PZX + 0.36, 1.9 + 0.1 * Math.sin(t * 9), PZZ + 0.25) : talk(t, PZX, PZZ, 1); p.wR = rain > 0.05 ? rain : 0.6;
     p.handL = V(PZX - 0.36, 1.85 + SW, PZZ + 0.2); p.wL = 0;            // festeja con la derecha; el bastón queda colgando
     if (p.wL < 0.05) { p.handL = V(PZX - 0.3, 0.86 + SW, PZZ + 0.15); p.wL = 1; }
@@ -504,21 +505,21 @@ function poseStreet(t) {
   P(ponzi, p, t, 0); ponzi.head.getWorldPosition(H.pz);
   caneAt(ponzi, t, 0);
   // ---- la fila ----
-  const nQ = t < c[1] ? 8 : t < c[5] ? 3 : 14;
+  const hookM = t < c[2], big = hookM || t >= c[5], mil = hookM ? millT : millonT, fil0 = hookM ? -0.5 : filT, endJ = hookM ? c[2] + 1 : c[6] + 1;
+  const nQ = big ? 14 : 3;
   crowd.forEach((tn, i) => {
     if (i >= 12 && t >= c[4] && t < c[5]) return;          // en enero, 12-15 hacen otra cosa
     if (i >= nQ) { tn.root.visible = false; return; }
-    const x = QX(i) + (t >= c[4] && t < c[5] ? 0.5 : t >= c[5] ? 0.65 : 0.45), ph = i * 1.7;
+    const x = QX(i) + (t >= c[4] && t < c[5] ? 0.5 : 0.65), ph = i * 1.7;
     const q = { x, y: SW, z: QZ + 0.06 * Math.sin(i * 2.1), face: -PI / 2 + 0.9 + 0.25 * Math.sin(t * 0.7 + ph), squash: breathe(t, ph),
       look: i % 3 === 0 ? V(x + 0.5, 1.5, 3) : V(x - 2, 1.5 + 0.1 * Math.sin(t + ph), 0.5), mood: i % 4 === 2 ? 'happy' : 'neutral' };
     if (i % 4 === 1) { q.handL = V(x - 0.1, 1.15, QZ + 0.3); q.wL = 0.9; q.look = V(x, 1.0, QZ + 0.6); }          // mira el reloj
     if (i % 4 === 3) { q.handR = talk(t, x, QZ, 1, ph); q.wR = 0.5; }
-    if (t >= c[5]) {                                         // julio: la fila se impacienta y festeja el millón
-      q.y = SW + hop(t, millonT + 0.05 * i, 0.12) + 0.03 * Math.abs(Math.sin(t * 3 + ph));
-      if (t >= millonT) Object.assign(q, moodAt(t, [[0, 'surprised'], [millonT + 0.3 + 0.05 * i, 'happy']]));
-      if (i % 2 === 0) { q.handR = V(x + 0.15, 1.7 + 0.08 * Math.sin(t * 7 + ph), QZ + 0.2); q.wR = win(t, filT + 0.1 * i, c[6] + 1, 0.2); }
+    if (big) {                                               // arranque y julio: la fila se impacienta y festeja el millón
+      q.y = SW + hop(t, mil + 0.05 * i, 0.12) + 0.03 * Math.abs(Math.sin(t * 3 + ph));
+      if (t >= mil) Object.assign(q, moodAt(t, [[0, 'surprised'], [mil + 0.3 + 0.05 * i, 'happy']]));
+      if (i % 2 === 0) { q.handR = V(x + 0.15, 1.7 + 0.08 * Math.sin(t * 7 + ph), QZ + 0.2); q.wR = win(t, fil0 + 0.1 * i, endJ, 0.2); }
     }
-    if (t < c[1] && i < 3) { q.y += hop(t, millT + 0.1 * i, 0.1); }
     P(tn, q, t, ph); tn.head.getWorldPosition(crowdHead[i]);
   });
   // ---- enero: los primeros salen con su plata y corren la voz ----
@@ -547,13 +548,13 @@ function poseStreet(t) {
     });
   }
   // ---- la lluvia de billetes ----
-  const rainK = t < c[1] ? win(t, millT - 0.2, tenT, 0.2) : t >= c[5] ? win(t, llegT - 0.2, c[6] + 1, 0.25) : 0;
+  const rainK = t < c[2] ? win(t, -1, c[2] + 0.5, 0.25) : t >= c[5] ? win(t, llegT - 0.2, c[6] + 1, 0.25) : 0;
   if (rainK > 0.01) for (let i = 0; i < 12; i++) {
     const u = ((t * 0.55 + i / 12) % 1), sx = Math.sin(i * 2.7), x = PZX + (sx >= 0 ? 1 : -1) * (0.5 + 1.3 * Math.abs(sx) * (0.4 + 0.6 * ((i * 7) % 5) / 4)), z = PZZ + 0.4 + 0.5 * Math.cos(i * 1.9);   // nunca delante de la cara
     billAt(tmp.set(x + 0.15 * Math.sin(t * 3 + i), 3.6 - 3.4 * u, z), 0.6 * Math.sin(t * 4 + i), t * 2 + i, 0.8 * Math.sin(t * 3 + i * 2), rainK);
   }
   coinsG.forEach((m, i) => { const u = (t * 0.9 + i / 5) % 1; k.glyphAt(m, H.pz, (i - 2) * 0.32, 0.3 + 0.2 * u, 0, 0.3 * Math.sin(t * 5 + i)); });
-  sparks.forEach((m, i) => { const s = t < c[1] ? popIn(t, negT - 0.1, c[1] + 0.3) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, H.pz, [-0.4, 0.42, -0.35, 0.38][i], [0.28, 0.3, -0.2, -0.15][i], s, t * 1.5 + i); });
+  sparks.forEach((m, i) => { const s = t < c[2] ? popIn(t, juntaT - 0.1, c[2] + 0.3) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, H.pz, [-0.4, 0.42, -0.35, 0.38][i], [0.28, 0.3, -0.2, -0.15][i], s, t * 1.5 + i); });
 }
 
 function poseOffice(t) {
@@ -565,8 +566,8 @@ function poseOffice(t) {
   // ---- Ponzi ----
   const AX = OX - 0.05, AZ = 0.1, BX = OX - 0.8, BZ = -1.25, WF = -PI / 2 + 0.55;
   let p;
-  if (t < c[2] + 0.1) {
-    p = { x: AX, z: AZ, face: lerp(-0.6, 0.15, prog(t, c[1], c[1] + 0.5)), squash: settle(t, llamaT, 0.1) * breathe(t), y: hop(t, ponziT, 0.14),
+  if (t < WKT) {
+    p = { x: AX, z: AZ, face: lerp(-0.6, 0.15, prog(t, c[2], c[2] + 0.5)), squash: settle(t, llamaT, 0.1) * breathe(t), y: hop(t, ponziT, 0.14),
       look: t < cupT ? V(AX, 1.6, 3) : V(AX + 0.5, 1.6, 0.6), ...moodAt(t, [[0, 'neutral'], [llamaT, 'happy'], [trucoT, 'sly'], [cupT + 0.2, 'happy']]) };
     const lift = back(lin(t, trucoT - 0.3, trucoT + 0.1));
     p.handR = V(AX + 0.6, lerp(0.9, 1.5, lift), AZ + 0.3); p.wR = lift > 0.02 ? 1 : 0;
@@ -574,13 +575,13 @@ function poseOffice(t) {
     p.handL = V(AX - 0.3, 0.86, AZ + 0.15); p.wL = 1;
     if (t >= ponziT - 0.1 && t < trucoT - 0.3) { p.handL = V(AX - 0.08, 1.88, AZ + 0.2); p.wL = win(t, ponziT - 0.1, trucoT - 0.3, 0.15); }   // se toca el sombrero
   } else {
-    const walkT = c[2] + 0.1, arr = walkT + 0.85;
+    const walkT = WKT, arr = walkT + 0.85;
     if (t < arr + 0.1) { const g2 = go(t, walkT, arr, AX, BX, 0.46); p = { ...g2, z: lerp(AZ, BZ, lin(t, walkT, arr)), face: WF, look: V(g2.x - 1, 1.6, 3), mood: 'happy' }; }
     else if (t < c[3]) {
-      const point = win(t, arr, estT - 0.1, 0.2), pt = t < estT - 0.1 ? 0.85 : 0.27;
+      const point = win(t, arr, estamT + 0.4, 0.2), pt = t < estT - 0.1 ? 0.85 : 0.27;
       p = { x: BX, z: BZ, face: lerp(WF, 0.7, prog(t, arr, arr + 0.3)), squash: settle(t, arr) * breathe(t), look: t < estamT ? mapPt(pt, 0.5, V(0, 0, 0)) : V(BX + 0.3, 1.6, 2.5),
         y: hop(t, estamT + 0.1, 0.12), ...moodAt(t, [[0, 'happy'], [baratT, 'sly'], [canjT, 'happy']]) };
-      p.handR = mapPt(lerp(0.85, 0.28, prog(t, estT - 0.2, canjT)), 0.55, V(0, 0, 0)).add(tmp3.set(0, 0, 0.3)); p.wR = point;
+      p.handR = mapPt(lerp(0.85, 0.28, prog(t, estT - 0.15, estamT - 0.1)), 0.55, V(0, 0, 0)).add(tmp3.set(0, 0, 0.3)); p.wR = point;
       p.handL = V(BX - 0.3, 0.86, BZ + 0.15); p.wL = 1;
     } else {
       p = { x: BX, z: BZ, face: lerp(0.7, -0.35, prog(t, c[3], c[3] + 0.35)), squash: settle(t, cincT, 0.14) * breathe(t), y: hop(t, cincT, 0.2) + hop(t, cuarT + 0.1, 0.12),
@@ -595,12 +596,12 @@ function poseOffice(t) {
   if (t < c[3] - 0.2 || t > c[4]) { caneAt(ponzi, t, 0); }
   else caneAt(ponzi, t, 0);
   // el cupón en la mano (crece para el primer plano) y después queda en el escritorio
-  if (t < c[2] + 0.1) {
+  if (t < WKT) {
     const s = back(lin(t, trucoT - 0.3, trucoT + 0.1)) * (1 + 0.3 * prog(t, cupT - 0.2, cupT + 0.4));
     ponzi.hand(1, tmp); coupon.visible = s > 0.01; coupon.position.copy(tmp).add(tmp2.set(0.16 * s, 0.14 * s, 0.05)); coupon.scale.setScalar(Math.max(s, 0.001));
     coupon.rotation.set(0.05 * Math.sin(t * 2), -0.25 + 0.18 * Math.sin(t * 1.7), 0.08 * Math.sin(t * 2.3));
   } else { coupon.visible = true; coupon.scale.setScalar(1); coupon.position.set(OX - 1.45, 0.815, -0.05); coupon.rotation.set(-PI / 2, 0, 0.35); }
-  sparks.forEach((m, i) => { const s = t < c[2] + 0.1 ? popIn(t, cupT, c[2]) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, coupon.position, [-0.42, 0.45, -0.36, 0.4][i] * 0.8, [0.25, 0.22, -0.22, -0.2][i], s, t * 1.5 + i); });
+  sparks.forEach((m, i) => { const s = t < WKT ? popIn(t, cupT, WKT) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)) : 0; k.glyphAt(m, coupon.position, [-0.42, 0.45, -0.36, 0.4][i] * 0.8, [0.25, 0.22, -0.22, -0.2][i], s, t * 1.5 + i); });
   // en el mapa: el cupón viaja de Italia a EE.UU. y se convierte en estampillas
   const trip = prog(t, italT + 0.2, canjT + 0.1), mcVis = t >= baratT - 0.2 && t < c[3] + 0.3;
   miniCoupon.visible = mcVis;
@@ -611,7 +612,7 @@ function poseOffice(t) {
     miniCoupon.scale.setScalar(Math.max(s, 0.001)); miniCoupon.visible = s > 0.01; miniCoupon.rotation.set(0, 0.3 * Math.sin(t * 6) * (u > 0 && u < 1 ? 1 : 0.2), 0.1 * Math.sin(t * 3));
   }
   fleet.forEach((m, i) => {
-    const u0 = (t - c[2] - 0.2) * 0.42 + i / fleet.length, u = u0 - Math.floor(u0), vis = t > c[2] + 0.2 && t < c[3] - 0.3;
+    const u0 = (t - WKT - 0.1) * 0.42 + i / fleet.length, u = u0 - Math.floor(u0), vis = t > WKT + 0.1 && t < c[3] - 0.3;
     m.visible = vis; if (!vis) return;
     const bx = lerp(lerp(0.85, 0.55, u), lerp(0.55, 0.29, u), u), by = lerp(lerp(0.62, 0.15, u), lerp(0.15, 0.22, u), u) + 0.03 * Math.sin(i * 2.1);
     mapPt(bx, by, m.position); m.position.z += 0.05 + 0.06 * Math.sin(PI * u); m.scale.setScalar(Math.min(1, 5 * u, 5 * (1 - u)) * 0.9 + 0.001);
@@ -788,7 +789,7 @@ function poseNews(t) {
   // ---- el editor ----
   const EX = NX + 0.95, EZ = 0.2;
   const e = { x: EX, z: EZ, face: lerp(-0.8, -0.35, prog(t, c[8], c[8] + 0.4)), squash: breathe(t, 2), y: hop(t, postT + 0.1, 0.1) + hop(t, veintiT + 0.2, 0.12),
-    look: t < descT ? H.rep : t < veintiT ? V(NX - 1.5, 3.0, 0.5) : V(EX, 1.6, 4), ...moodAt(t, [[0, 'neutral'], [postT, 'happy'], [invT, 'sly'], [cienT + 0.2, 'surprised'], [veintiT + 0.3, 'happy']]) };
+    look: t < descT ? H.rep : t < veintiT ? V(NX - 0.5, 2.6, 3.6) : V(EX, 1.6, 4), ...moodAt(t, [[0, 'neutral'], [postT, 'happy'], [invT, 'sly'], [cienT + 0.2, 'surprised'], [veintiT + 0.3, 'happy']]) };
   e.handL = talk(t, EX, EZ, -1, 2); e.wL = 0.6;
   e.handR = V(EX + 0.3, 1.35, EZ + 0.25); e.wR = 1;
   if (t >= cubT - 0.3 && t < circT) { e.handL = V(EX - 0.32, 1.8, EZ + 0.2); e.wL = win(t, cubT - 0.3, circT, 0.2); }
@@ -806,60 +807,75 @@ function poseNews(t) {
 }
 
 // ---------- cámara ----------
+const OPEN = { pos: [-1.4, 1.5, 4.5], look: [0.6, 1.4, -2.3] }, MID = { pos: [0.4, 2.0, 5.5], look: [0.4, 1.6, -2.3] };
 k.shots([
-  { t: 0, pos: [0.3, 3.0, 10.5], look: [0.3, 2.45, -2.4] },
-  { t: inmT - 0.15, pos: [0, 1.6, 0.9], look: [0, 1.5, -2.25] },
-  { t: millT - 0.1, pos: [0, 1.75, 1.65], look: [0, 1.55, -2.25] },
-  { t: bostT - 0.1, pos: [2.72, 4.8, 18.1], look: [2.72, 2.2, -2.4] },
-  { t: tenT - 0.15, pos: [0, 1.7, 0.55], look: [0, 1.6, -2.25] },
-  { t: c[1], pos: [OX - 0.15, 1.7, 4.4], look: [OX - 0.15, 1.35, 0.1], cut: true },
-  { t: trucoT - 0.2, pos: [OX + 0.25, 1.7, 4.4], look: [OX + 0.25, 1.55, 0.1] },
-  { t: cupT - 0.1, pos: [OX + 0.78, 1.72, 2.25], look: [OX + 0.78, 1.7, 0.25] },
-  { t: c[2], pos: [OX + 0.1, 2.0, 6.9], look: [OX + 0.1, 1.85, -2.2] },
-  { t: italT - 0.1, pos: [OX + 0.1, 2.0, 7.4], look: [OX + 0.1, 1.9, -2.2] },
-  { t: estT, pos: [OX + 0.2, 2.25, 0.4], look: [OX + 0.15, 2.2, -2.2] },
+  // ARRANQUE (calle): general con la fila y la lluvia de plata -> a lo largo de la fila -> primer plano -> contrapicado -> detalle -> primer plano -> general -> primer plano
+  { t: 0, ...OPEN },
+  { t: milesT0 + 1.0, pos: [-4.0, 2.2, 1.0], look: [4.5, 1.3, -2.8] },
+  { t: plataT0 - 0.2, pos: [0, 1.75, 1.65], look: [0, 1.55, -2.25] },
+  { t: hombreT - 0.15, pos: [0.5, 0.4, 1.4], look: [0, 1.9, -2.3] },
+  { t: tenT - 0.35, pos: [1.5, 1.5, 0.7], look: [1.6, 1.4, -2.3] },
+  { t: negT - 0.1, pos: [0.1, 1.7, 0.55], look: [0, 1.6, -2.25] },
+  { t: c[1], ...MID },
+  { t: millT - 0.1, pos: [0.1, 1.65, 0.75], look: [0.05, 1.55, -2.25] },
+  // OFICINA
+  { t: c[2], pos: [OX - 0.15, 1.7, 4.4], look: [OX - 0.15, 1.35, 0.1], cut: true },
+  { t: ponziT - 0.1, pos: [OX + 0.25, 1.7, 4.4], look: [OX + 0.25, 1.55, 0.1] },
+  { t: trucoT - 0.2, pos: [OX + 0.78, 1.72, 2.25], look: [OX + 0.78, 1.7, 0.25] },
+  { t: baratT - 0.1, pos: [OX + 0.1, 2.0, 6.8], look: [OX + 0.1, 1.9, -2.2] },
+  { t: canjT - 0.15, pos: [OX + 0.2, 2.25, 0.4], look: [OX + 0.15, 2.2, -2.2] },
   { t: estamT - 0.1, pos: [OX + 0.75, 2.0, 2.4], look: [OX + 0.75, 1.95, -2.2] },
+  { t: unidT - 0.1, pos: [OX - 0.85, 1.75, 3.0], look: [OX - 0.85, 1.65, -1.25] },
   { t: c[3], pos: [OX - 1.4, 1.8, 5.0], look: [OX - 1.4, 1.6, -1.3] },
   { t: cincT - 0.15, pos: [OX - 0.85, 1.75, 1.6], look: [OX - 0.85, 1.65, -1.25] },
   { t: cuarT - 0.1, pos: [OX - 2.25, 2.2, 2.6], look: [OX - 2.25, 2.15, -2.1] },
+  // ENERO y JULIO (calle)
   { t: c[4], pos: [1.1, 2.6, 9.6], look: [1.1, 2.4, -2.3], cut: true },
-  { t: primT - 0.2, pos: [-3.0, 2.0, 8.6], look: [-3.0, 1.4, -2.05] },
-  { t: corrT - 0.2, pos: [-3.2, 1.8, 6.6], look: [-3.2, 1.35, -2.05] },
+  { t: primT - 0.2, pos: [-3.4, 2.0, 8.6], look: [-3.4, 1.4, -2.05] },
+  { t: corrT - 0.2, pos: [-3.7, 1.8, 6.6], look: [-3.7, 1.35, -2.05] },
   { t: c[5], pos: [1.6, 2.6, 11.5], look: [1.6, 1.5, -2.4], cut: true },
-  { t: filT - 0.05, pos: [-4.0, 2.2, 1.0], look: [7.0, 1.3, -2.8] },
-  { t: milesT, pos: [-5.6, 3.6, 1.4], look: [7.0, 1.15, -2.8], glide: true },
-  { t: llegT - 0.15, pos: [-0.12, 1.6, 1.35], look: [-0.12, 1.35, -2.25] },
-  { t: millonT - 0.1, pos: [0.1, 1.65, 0.75], look: [0.05, 1.55, -2.25] },
+  { t: milesT - 0.1, pos: [-4.0, 2.2, 1.0], look: [4.5, 1.3, -2.8] },
+  { t: filT, pos: [-5.6, 3.6, 1.4], look: [4.5, 1.15, -2.8], glide: true },
+  { t: millonT - 0.35, pos: [0.1, 1.65, 0.75], look: [0.05, 1.55, -2.25] },
+  { t: soloT + 0.1, pos: [-0.5, 2.3, 5.0], look: [0.5, 1.6, -2.3] },
+  { t: dondeT - 0.1, pos: [0, 1.7, 1.3], look: [0, 1.6, -2.25] },
+  // PIRÁMIDE
   { t: c[6], pos: [PX + 0.25, 5.0, 2.15], look: [PX + 0.25, 5.0, -1.25], cut: true },
+  { t: casiT + 0.2, pos: [PX + 1.4, 4.4, 5.5], look: [PX + 0.3, 4.0, -1.0] },
   { t: prim2T - 0.15, pos: [PX, 3.0, 9.6], look: [PX, 2.6, -0.8] },
   { t: nuevT - 0.1, pos: [PX - 1.6, 2.2, 10.5], look: [PX, 2.9, -0.8] },
-  { t: c[7], pos: [NX + 0.6, 1.75, 6.4], look: [NX + 0.6, 1.5, -0.2], cut: true },
-  { t: bost2T - 0.15, pos: [NX + 3.0, 3.1, 4.0], look: [NX + 3.0, 3.3, -2.16] },
+  // REDACCIÓN
+  { t: c[7], pos: [NX + 1.6, 2.3, 12.0], look: [NX + 1.6, 2.2, -1.0], cut: true },
   { t: invT - 0.1, pos: [NX - 0.05, 1.9, 2.2], look: [NX - 0.05, 1.85, -0.3] },
   { t: c[8], pos: [NX - 0.55, 2.0, 5.6], look: [NX - 0.55, 1.75, 0.0] },
-  { t: cienT - 0.1, pos: [NX - 0.6, 2.0, 8.2], look: [NX - 0.6, 2.0, 0.2] },
-  { t: cienT + 1.0, pos: [NX - 1.3, 5.1, 6.4], look: [NX - 1.55, 5.1, 0.3], glide: true },
+  { t: cubT - 0.3, pos: [NX + 1.1, 1.9, 5.2], look: [NX + 1.1, 1.75, 0.2] },
+  { t: cienT - 0.1, pos: [NX - 0.9, 3.0, 9.0], look: [NX - 0.9, 3.0, 0.2] },
+  { t: cienT + 1.1, pos: [NX - 1.5, 5.4, 6.6], look: [NX - 1.5, 5.2, 0.3] },
   { t: circT - 0.15, pos: [NX - 0.3, 1.4, 4.8], look: [NX - 0.3, 1.2, 0.3] },
+  { t: veintiT - 0.2, pos: [NX - 0.9, 0.8, 2.6], look: [NX - 0.9, 0.3, 0.5] },
   { t: veintiT + 0.4, pos: [NX - 0.05, 1.8, 2.2], look: [NX - 0.05, 1.75, -0.3] },
+  // DERRUMBE
   { t: c[9], pos: [PX, 3.0, 9.6], look: [PX, 2.6, -0.8], cut: true },
   { t: derrT - 0.15, pos: [PX + 0.35, 2.7, 16.6], look: [PX + 0.35, 1.8, 0.2] },
   { t: presoT - 0.3, pos: [PX + 0.4, 1.55, 4.9], look: [PX + 0.4, 1.25, 1.6] },
   { t: genteT - 0.1, pos: [PX - 1.62, 1.55, 8.4], look: [PX - 1.62, 0.95, 1.6] },
   { t: veint2T - 0.1, pos: [PX + 1.5, 1.9, 11.8], look: [PX + 1.5, 1.1, 1.6] },
   { t: c[10], pos: [PX + 0.4, 2.8, 17.4], look: [PX + 0.4, 2.4, 0.5] },
+  { t: estafT - 0.15, pos: [PX - 1.62, 1.55, 8.4], look: [PX - 1.62, 0.95, 1.6] },
+  { t: nomT - 0.1, pos: [PX + 0.4, 2.8, 17.4], look: [PX + 0.4, 2.4, 0.5] },
   { t: esqT - 0.15, pos: [PX + 0.6, 2.0, 7.8], look: [PX + 0.6, 1.9, 1.6] },
 ]);
 
 // ---------- carteles ----------
-tag({ text: '1920', big: true, off: BIG, from: 0.15, to: inmT });
-tag({ text: 'Boston', big: true, off: [540, 500], from: veinT, to: inmT });
-tag({ text: 'Inmigrante italiano', at: above(H.pz, 0.42), off: [250, -260], from: inmT + 0.1, to: millT - 0.1 });
-tag({ text: '$ Millones $', big: true, off: BIG, from: millT, to: tenT - 0.1 });
+{ const t0 = tag({ text: 'Boston, 1920', big: true, off: BIG, from: -0.6, to: milesT0 + 2.2 }); Object.assign(t0.el.style, { background: '#1e1428', padding: '8px 30px 10px', borderRadius: '16px' }); }          // ya visible en el cuadro 0
+tag({ text: 'Un solo hombre', big: true, off: [540, 640], from: hombreT - 0.2, to: tenT - 0.1 });
 tag({ text: '¿El negocio?', big: true, off: [540, 330], from: tenT, to: c[1] });
 tag({ text: 'Ninguno', big: true, off: [540, 430], from: negT - 0.05, to: c[1] });
+tag({ text: 'en un solo día', big: true, off: [540, 430], from: solo2T - 0.05, to: c[2] });
+tag({ text: '$1.000.000', big: true, off: [540, 330], from: juntaT, to: c[2] });
 tag({ text: 'Charles Ponzi', at: above(H.pz), off: [-160, -330], from: llamaT, to: trucoT - 0.2 });
-tag({ text: 'Cupón de respuesta postal', at: () => coupon.position, off: [-80, -330], from: cupT + 0.1, to: c[2] });
-tag({ text: 'Barato en Italia', at: () => mapPt(0.85, 0.62, tmp3), off: [-200, -300], from: baratT, to: estT - 0.1 });
+tag({ text: 'Cupón de correo', at: () => coupon.position, off: [-80, -330], from: cupT, to: baratT - 0.1 });
+tag({ text: 'Barato en Italia', at: () => mapPt(0.85, 0.62, tmp3), off: [-200, -300], from: baratT, to: canjT - 0.1 });
 tag({ text: 'En EE.UU.: más estampillas', big: false, at: () => mapPt(0.3, 0.3, tmp3), off: [150, -330], from: canjT, to: c[3] });
 tag({ text: '+50 %', big: true, off: BIG, from: cincT, to: cuarT - 0.1 });
 tag({ text: 'en 45 días', big: true, off: BIG, from: cuarT, to: c[4] });
@@ -867,12 +883,13 @@ tag({ text: 'Enero de 1920', big: true, off: BIG, from: eneT, to: dieT - 0.1 });
 tag({ text: '18 inversores', big: true, off: BIG, from: dieT, to: primT - 0.1 });
 tag({ text: '¡Cobran!', big: true, off: BIG, from: cobT, to: corrT - 0.1 });
 tag({ text: 'Corren la voz', big: true, off: BIG, from: corrT, to: c[5] });
-tag({ text: 'Julio de 1920', big: true, off: BIG, from: julT, to: milesT - 0.1 });
-tag({ text: 'Miles en la fila', big: true, off: BIG, from: milesT, to: llegT - 0.1 });
-tag({ text: '$1.000.000', big: true, off: [540, 330], from: millonT, to: c[6] });
-tag({ text: 'en un solo día', big: true, off: [540, 430], from: soloT - 0.1, to: c[6] });
-tag({ text: '¿Cupones?', big: true, off: [540, 330], from: casiT + 0.2, to: prim2T - 0.1 });
-tag({ text: 'Casi ninguno', big: true, off: [540, 430], from: casiT + 0.5, to: prim2T - 0.1 });
+tag({ text: 'Julio de 1920', big: true, off: BIG, from: llegT, to: milesT - 0.1 });
+tag({ text: 'Miles en la fila', big: true, off: BIG, from: milesT, to: millonT - 0.05 });
+tag({ text: '$1.000.000', big: true, off: [540, 330], from: millonT, to: dondeT - 0.2 });
+tag({ text: 'en un solo día', big: true, off: [540, 430], from: soloT - 0.1, to: dondeT - 0.2 });
+tag({ text: '¿De dónde sale?', big: true, off: BIG, from: dondeT, to: c[6] + 0.3 });
+tag({ text: '¿Cupones?', big: true, off: [540, 250], from: casiT + 0.2, to: prim2T - 0.1 });
+tag({ text: 'Casi ninguno', big: true, off: [540, 340], from: casiT + 0.5, to: prim2T - 0.1 });
 tag({ text: 'Los primeros', at: () => TV.copy(crowdHead[7]).setY(crowdHead[7].y + 0.36), off: [-190, -110], from: prim2T, to: c[7] });
 tag({ text: 'Los nuevos', at: () => TV.copy(crowdHead[0]).setY(crowdHead[0].y - 0.6), off: [-40, 230], from: nuevT - 0.4, to: c[7] });
 tag({ text: 'La plata sube', big: true, off: BIG, from: plataT, to: nuevT - 0.4 });
@@ -882,7 +899,7 @@ tag({ text: 'Harían falta', big: true, off: [540, 330], from: cubT, to: circT -
 tag({ text: '160.000.000', big: true, off: [540, 430], from: cienT + 0.2, to: circT - 0.1 });
 tag({ text: 'En circulación', big: true, off: [540, 330], from: circT, to: c[9] });
 tag({ text: '27.000', big: true, off: [540, 430], from: veintiT, to: c[9] });
-tag({ text: 'Agosto de 1920', big: true, off: BIG, from: agoT, to: derrT });
+tag({ text: 'Agosto de 1920', big: true, off: [540, 170], from: agoT, to: derrT });
 tag({ text: '¡Se derrumba!', big: true, off: BIG, from: derrT + 0.6, to: presoT - 0.2 });
 tag({ text: '¡Preso!', big: true, off: BIG, from: presoT, to: genteT - 0.1 });
 tag({ text: '-$20 millones', big: true, off: BIG, from: veint2T - 0.1, to: c[10] });
@@ -891,15 +908,17 @@ tag({ text: 'Desde entonces...', big: true, off: BIG, from: entT, to: esqT - 0.5
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5); sfx(0.05, 'roll', 0.5);
-sfx(millT, 'riser_to', 0.8); sfx(negT, 'riser_to', 1); sfx(negT, 'boom', 0.5);
+sfx(negT, 'riser_to', 0.9); sfx(negT, 'boom', 0.5);
+sfx(millT, 'riser_to', 0.8);
 sfx(cupT, 'pop', 0.6);
 sfx(estamT, 'tap', 0.6); sfx(estamT + 0.2, 'tap', 0.5);
 sfx(cincT, 'riser_to', 1); sfx(cincT, 'boom', 0.5);
 sfx(cobT, 'tap', 0.6);
-sfx(millonT, 'riser_to', 1); sfx(millonT, 'boom', 0.55);
+sfx(millonT, 'riser_to', 0.9); sfx(millonT, 'boom', 0.5);
+sfx(peroT7, 'riser_to', 1); sfx(peroT7, 'boom', 0.55);           // impacto: la revelación (el riser termina justo cuando arranca la voz)
 sfx(casiT + 1.2, 'thud', 0.4);
 sfx(c[7] + 0.2, 'tap', 0.5); sfx(c[7] + 1.0, 'tap', 0.5); sfx(c[7] + 1.9, 'tap', 0.5);
-sfx(cienT + 0.2, 'riser_to', 1); sfx(cienT + 0.2, 'boom', 0.5);
+sfx(yT9, 'riser_to', 1); sfx(cienT + 0.2, 'boom', 0.5);            // impacto: los 160 millones contra 27.000
 sfx(veintiT, 'thud', 0.6);
 sfx(agoT + 0.6, 'puff', 0.5);
 sfx(derrT + 0.4, 'boom', 0.8); sfx(derrT + 0.6, 'thud', 0.8); sfx(derrT + 0.95, 'thud', 0.6);
@@ -911,6 +930,7 @@ k.follow(t => inNews(t) ? H.rep : H.pz);
 k.run(t => {
   const clear = () => { billsUsed = 0; bills.forEach(b => { b.visible = false; });
     [...sparks, ...coinsG, ...bangs, qMark, ...lossG, ...letters, ...dizzy, ...sweat, ...stamps, miniCoupon, ...cuffs, ...rubble, ...speedL].forEach(m => { m.visible = false; }); };
+  officeSign.visible = t < c[4];                           // desde enero el cartel de la oficina chocaba con los carteles grandes
   clear(); cane.visible = false; coupon.visible = false;
   hide(ponzi, cop, reporter, editor, ...crowd); club.visible = false;
   poseStreet(t); poseOffice(t); posePyramid(t); poseNews(t);

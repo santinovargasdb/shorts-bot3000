@@ -1,0 +1,39 @@
+{
+  "canal": "misterios",
+  "orden": 18,
+  "titulo": "El Hombre de Somerton",
+  "resumen": "el hombre muerto en una playa de Australia en mil novecientos cuarenta y ocho, con un papelito que decía Tamám Shud y un código sin descifrar",
+  "pregunta": "¿Qué creés que decía el código?",
+  "fuente": "https://en.wikipedia.org/wiki/Taman_Shud_Case ; https://es.wikipedia.org/wiki/Caso_Tamam_Shud ; https://www.mentalfloss.com/posts/somerton-man-dna-results ; resultados de búsqueda de InDaily y Smithsonian (leídas el 2-dic-2026)",
+  "rate": "+18%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Lo encontraron MUERTO en una playa… con un código que nadie descifró",
+    "resumen": "En 1948 apareció un hombre muerto en una playa de Adelaida, sin documentos y con las etiquetas de la ropa arrancadas. Tenía un papelito que decía Tamám Shud y, en 2022, un equipo propuso que era Carl Webb. Cómo murió y qué dice el código sigue sin saberse."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Teoría del espía (Guerra Fría) marcada como teoría: no hay pruebas. Dejé afuera el teléfono de Jessica Thomson y la valija (dudoso/especulativo).",
+    "La identificación de Carl Webb (2022) es una propuesta de dos investigadores: la policía de Australia del Sur no la verificó; así se dice en el guion.",
+    "Las letras del código se dibujan como en Wikipedia (inglés): la primera línea empieza con W (probable) y la segunda está tachada. El código aparece un segundo de adelanto en el gancho (seg 6-9).",
+    "Primeras frases reescritas por la regla de los 10 s (sin la fecha en la voz; 'Adelaida, 1948' va en cartel en el seg 11) y re-gancho 'Pero lo más raro todavía no apareció' al 44 %. El libro aparece en un auto (dato real: lo tiraron en un auto en Glenelg).",
+    "Ritmo medido: movimiento 12,7, un cambio de imagen cada 1,1 s, 9 cortes en 57 s (uno más que el tope de 8/min), 0 % quieto. Quedan dos primeros planos con algo de borde: el pantalón en el inserto del bolsillo (~15 s) y el cuerpo del muerto en el plano de cara del final (~52 s)."
+  ],
+  "tonos": ["tension", "intriga", "normal", "intriga", "normal", "tension", "intriga", "normal", "normal", "impacto", "remate"],
+  "frases": [
+    "Un hombre aparece muerto en una playa de Australia. Y nadie sabe quién es.",
+    "Le arrancaron las etiquetas de toda la ropa. Y su caso esconde un código que nadie pudo descifrar.",
+    "No tiene documentos. La autopsia no encuentra veneno, pero sospechan que lo envenenaron.",
+    "Meses después, en un bolsillo escondido, aparece un papelito enrollado. Dice: Tamám Shud.",
+    "En persa significa terminado. Lo arrancaron de la última página de un libro de poemas, el Rubaiyat.",
+    "Pero lo más raro todavía no apareció. La policía busca el libro. Alguien lo encuentra, con la última página rota. El papelito encaja justo.",
+    "En la contratapa hay cinco líneas de letras en mayúsculas. Parece un código, y nadie logra descifrarlo.",
+    "¿Un espía de la Guerra Fría? Es solo una teoría, nunca se probó.",
+    "En dos mil veintidós, dos investigadores sacan ADN de un pelo, pegado en su máscara de yeso.",
+    "Dicen que era Carl Webb, un ingeniero de Melbourne. Pero la policía todavía no lo confirmó.",
+    "Y hasta hoy, nadie sabe cómo murió. Ni qué dice el código."
+  ]
+}

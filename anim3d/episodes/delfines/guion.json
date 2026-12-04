@@ -1,0 +1,36 @@
+{
+  "canal": "faceless",
+  "orden": 35,
+  "titulo": "El delfín que duerme con medio cerebro",
+  "resumen": "los delfines duermen con medio cerebro por vez y un ojo abierto, porque respirar para ellos es voluntario",
+  "pregunta": "¿Vos podrías dormir con un ojo abierto?",
+  "fuente": "https://en.wikipedia.org/wiki/Unihemispheric_slow-wave_sleep ; https://www.livescience.com/44822-how-do-dolphins-sleep.html (solo resultado de búsqueda) ; https://utmsi.utexas.edu/science-and-the-sea/radio-program/sleeping-dolphins/ (solo resultado de búsqueda) ; https://pmc.ncbi.nlm.nih.gov/articles/PMC3474785 (estudio PLOS ONE 2012, leído el 4-dic-2026)",
+  "rate": "+22%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "El DELFÍN duerme con medio cerebro… y un ojo abierto",
+    "resumen": "Los delfines duermen con una mitad del cerebro por vez: la otra queda despierta, con el ojo opuesto abierto, para subir a respirar (para ellos respirar es voluntario) y vigilar peligros. Después cambian de lado. En un experimento de 2012, una delfín mantuvo la atención 15 días seguidos sin bajar el rendimiento."
+  },
+  "lote": "lote-3",
+  "notas": [
+    "Fuentes leídas: Wikipedia en inglés (sueño unihemisférico) y el artículo del estudio de 2012 en PLOS ONE. Live Science y UT Marine Science Institute solo como resultados de búsqueda (respiración voluntaria, ojo del lado dormido cerrado).",
+    "El estudio de 2012 NO midió sueño: una delfín (la planta de 30 días se cortó al día 15 por una tormenta) siguió detectando señales con su sonar sin bajar el rendimiento. Lo conté así, sin decir que no durmió.",
+    "Dejé afuera el 'cambian cada 2 horas' y las '4 horas por mitad' (solo vistos en resultados de búsqueda), y el estudio de 5 días (solo vi el título en Wikipedia). Aves y lobos marinos: Wikipedia en inglés. El animal del episodio es un pato porque el mallard figura en su lista; los lobos marinos solo se nombran."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "impacto", "normal", "tension", "intriga", "normal", "remate"],
+  "frases": [
+    "Un delfín duerme nadando, con un ojo abierto.",
+    "Y si se durmiera del todo, se ahogaría.",
+    "Porque respirar, para él, no es automático.",
+    "Tiene que acordarse de subir a respirar. Siempre.",
+    "Pero entonces, ¿cómo hace para dormir?",
+    "Pero lo más raro pasa adentro de su cabeza.",
+    "Se duerme solo la mitad del cerebro. La otra mitad queda de guardia.",
+    "El ojo del lado dormido se cierra. El otro vigila, por si aparece un peligro.",
+    "Y después de un rato, cambian de lado.",
+    "En un experimento, una delfín mantuvo la atención quince días seguidos, sin cansarse.",
+    "Algunas aves y lobos marinos también duermen así.",
+    "Por eso, un delfín dormido nunca está del todo dormido."
+  ]
+}

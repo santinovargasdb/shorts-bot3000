@@ -10,14 +10,16 @@ import { tex, surface, picture, windowPic } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('chicle');
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, at, END, sfx, tag, BIG } = k;
+// El guion tiene 2 frases de arranque (gancho + sube la apuesta); c reindexa para que c[1] siga siendo "El chicle baja al estómago".
+const c = [k.c[0], ...k.c.slice(2)];
 const BX = 40, IX = 80, DX = 120;
 const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide });
 const v3 = () => new THREE.Vector3();
 const GUM = 0xff6fae, GUM_PALE = 0xf9a9cf;
 
 // ---------- tiempos ----------
-const trT = at('traga'), pegT = at('pegado'), sieteT = at('siete'), peroT = at('pero', 4), menT = at('mentira');
+const trT = at('traga'), pegT = at('pegado'), sieteT = at('siete'), peroT = at('pero', 4), menT = at('mentira'), A1 = at('dicen'), pasaT = at('pasa'), raroT = at('raro', 4), yT = at('y', c[5]);
 const bajaT = at('baja', c[1]), estT = at('estomago', c[1]), piletaT = at('pileta', c[1]), acidoT = at('acido', c[1]), jugosT = at('jugos', c[1]);
 const azuT = at('azucar', c[2]), saborT = at('sabor', c[2]), disT = at('disuelven', c[2]), gomaT = at('goma', c[2]), cuerpoT = at('cuerpo', c[2]), digT = at('digerirla', c[2]);
 const igualT = c[3], pegadaT = at('pegada', c[3]), apT = at('aprieta', c[3]), empT = at('empuja', c[3]), intT = at('intestinos', c[3]);
@@ -369,38 +371,38 @@ function poseSchool(t) {
   bubble.visible = false;
   if (!on) return;
   sHand.rotation.z = -t * 2;
-  const throat = win(t, trT - 0.05, sieteT, 0.15), tummy = win(t, sieteT - 0.1, menT + 0.1, 0.2);
-  kid.pose(alive({ x: KID.x, z: KID.z, face: 0, y: hop(t, trT - 0.05, 0.14) + hop(t, menT + 0.15, 0.12), squash: settle(t, trT + 0.35, 0.14) * settle(t, menT + 0.55, 0.1) * breathe(t),
-    look: t < POP ? V(0, 1.5, 3) : t < 2.1 ? V(0, 1.2, 3) : t < sieteT ? V(-1.0, 1.5, 2.6) : V(0.3, 1.45, 3), blink: blinkAt(t, 0.4),
+  const throat = win(t, trT - 0.05, sieteT, 0.15), tummy = win(t, sieteT - 0.1, c[1] - 0.2, 0.2);
+  kid.pose(alive({ x: KID.x, z: KID.z, face: 0, y: hop(t, trT - 0.05, 0.14) + hop(t, menT + 0.15, 0.12) + hop(t, raroT - 0.1, 0.1), squash: settle(t, trT + 0.35, 0.14) * settle(t, menT + 0.55, 0.1) * breathe(t),
+    look: t < POP ? V(0, 1.5, 3) : t < A1 + 0.2 ? V(0, 1.2, 3) : t < sieteT ? V(-1.0, 1.5, 2.6) : V(0.3, 1.45, 3), blink: blinkAt(t, 0.4),
     handR: throat > 0.01 ? V(0.06, 1.13, KID.z + 0.28) : V(0.3, 0.68, KID.z + 0.05), wR: throat > 0.01 ? throat : 0.6,
     handL: tummy > 0.01 ? V(-0.05, 0.82, KID.z + 0.3) : V(-0.3, 0.68, KID.z + 0.05), wL: tummy > 0.01 ? tummy : 0.6,
-    ...moodAt(t, [[0, 'neutral'], [POP, 'surprised'], [1.9, 'worried'], [sieteT, 'surprised'], [sieteT + 0.5, 'worried'], [menT, 'surprised'], [menT + 0.3, 'happy']]) }, t, 0.3));
+    ...moodAt(t, [[0, 'surprised'], [POP, 'surprised'], [A1, 'worried'], [sieteT, 'surprised'], [sieteT + 0.5, 'worried'], [menT, 'surprised'], [menT + 0.5, 'neutral'], [pasaT, 'worried'], [raroT - 0.2, 'surprised']]) }, t, 0.3));
   kid.head.getWorldPosition(T.hK);
   // el globo crece y revienta
   const g0 = lin(t, 0.0, POP);
-  bubble.visible = t < POP + 0.05; bubble.scale.setScalar(t < POP ? 0.04 + 0.2 * Math.pow(g0, 0.8) + 0.008 * Math.sin(t * 14) : 0.25 * (1 - lin(t, POP, POP + 0.05)) + 0.001);
+  bubble.visible = t < POP + 0.05; bubble.scale.setScalar(t < POP ? 0.2 + 0.1 * Math.pow(g0, 0.8) + 0.008 * Math.sin(t * 14) : 0.3 * (1 - lin(t, POP, POP + 0.05)) + 0.001);
   bits.forEach((m, i) => { const u = lin(t, POP, POP + 0.45); m.visible = u > 0 && u < 1; if (!m.visible) return; const a = [0.3, -0.4, 0.9, PI - 0.3, PI + 0.4, PI - 0.9][i]; m.position.set(T.hK.x + Math.cos(a) * (0.22 + 0.6 * u), T.hK.y - 0.15 + Math.sin(a) * (0.1 + 0.3 * u) - 0.3 * u * u, T.hK.z + 0.4); m.rotation.z = t * 8 + i; m.scale.set(0.022, 0.016, 0.014); });
   sparks.forEach((m, i) => { const kk = popIn(t, POP, POP + 0.7) * (0.6 + 0.4 * Math.sin(t * 10 + i)); const a = i / 6 * PI * 2; k.glyphAt(m, T.hK, Math.cos(a) * 0.42, -0.05 + Math.sin(a) * 0.38, kk, t * 2 + i); });
   // el bocado baja por la garganta
   { const u = lin(t, trT, trT + 0.5); gulp.visible = u > 0 && u < 1; gulp.position.set(KID.x, lerp(1.17, 0.78, u), KID.z + 0.2 + 0.02 * Math.sin(PI * u)); gulp.scale.set(0.05 * (1 + 0.3 * Math.sin(PI * u)), 0.05, 0.03); }
-  sweat.forEach((m, i) => { const onS = t > 2.2 && t < menT, u = (t * 1.5 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = onS; if (!onS) return; m.position.set(T.hK.x + s * (0.32 + 0.1 * u), T.hK.y + 0.18 - 0.4 * u * u, T.hK.z + 0.1); });
+  sweat.forEach((m, i) => { const onS = t > A1 + 0.4 && t < menT, u = (t * 1.5 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = onS; if (!onS) return; m.position.set(T.hK.x + s * (0.32 + 0.1 * u), T.hK.y + 0.18 - 0.4 * u * u, T.hK.z + 0.1); });
   // los amigos lo asustan
-  const point = win(t, 1.85, menT, 0.2);
+  const point = win(t, A1, menT, 0.2);
   fA.pose(alive({ x: FA.x, z: FA.z, face: 0.45, y: hop(t, POP + 0.05, 0.1) + hop(t, menT + 0.05, 0.14), squash: breathe(t, 1), blink: blinkAt(t, 1.1), lean: 0.12 * point,
-    look: t < 1.85 ? V(-0.2, 1.4, 1.5) : t < sieteT + 0.4 ? V(-0.4, 1.5, 3) : V(0, 1.3, 1),
+    look: t < A1 ? V(-0.2, 1.4, 1.5) : t < sieteT + 0.4 ? V(-0.4, 1.5, 3) : V(0, 1.3, 1),
     handR: point > 0.01 ? V(-0.5, 1.05 + 0.03 * Math.sin(t * 9), FA.z + 0.35) : talk(t, FA.x, FA.z, 1), wR: point > 0.01 ? point : 0.5,
     handL: t > sieteT - 0.2 && t < menT ? talk(t, FA.x, FA.z, -1, 1) : V(FA.x - 0.3, 0.68, FA.z), wL: 0.8,
-    ...moodAt(t, [[0, 'neutral'], [POP, 'happy'], [1.7, 'sly'], [menT, 'surprised']]) }, t, 1.7));
-  const spooky = win(t, 2.1, menT, 0.25);
+    ...moodAt(t, [[0, 'surprised'], [POP, 'happy'], [A1 - 0.1, 'sly'], [menT, 'surprised']]) }, t, 1.7));
+  const spooky = win(t, A1 + 0.2, menT, 0.25);
   fB.pose(alive({ x: FB.x, z: FB.z, face: -0.45, y: hop(t, POP + 0.1, 0.1) + hop(t, menT + 0.12, 0.14), squash: breathe(t, 2), blink: blinkAt(t, 1.9),
-    look: t < 2.1 ? V(0.3, 1.4, 1.5) : V(0.4, 1.5, 3),
+    look: t < A1 + 0.2 ? V(0.3, 1.4, 1.5) : V(0.4, 1.5, 3),
     handL: V(FB.x - 0.28, 1.55 + 0.07 * Math.sin(t * 11), FB.z + 0.3), wL: spooky > 0.01 ? spooky : 0, handR: V(FB.x + 0.28, 1.55 + 0.07 * Math.sin(t * 11 + 1.5), FB.z + 0.3), wR: spooky > 0.01 ? spooky : 0,
-    ...moodAt(t, [[0, 'neutral'], [POP, 'surprised'], [1.8, 'sly'], [menT, 'surprised']]) }, t, 2.6));
+    ...moodAt(t, [[0, 'surprised'], [POP, 'surprised'], [A1, 'sly'], [menT, 'surprised']]) }, t, 2.6));
   fA.head.getWorldPosition(T.hA); fB.head.getWorldPosition(T.hB);
-  k.glyphAt(bangKid, T.hK, 0.36, 0.42, popIn(t, trT, 2.0), 0.12 * Math.sin(t * 8));
+  k.glyphAt(bangKid, T.hK, 0.36, 0.42, popIn(t, trT, A1 + 0.3), 0.12 * Math.sin(t * 8));
   k.glyphAt(qA, T.hA, -0.1, 0.55, popIn(t, menT, c[1] + 0.1), 0.12 * Math.sin(t * 6));
   k.glyphAt(qB, T.hB, 0.1, 0.55, popIn(t, menT + 0.08, c[1] + 0.1), 0.12 * Math.sin(t * 6 + 1));
-  k.glyphAt(okKid, T.hK, 0.0, 0.58, popIn(t, menT + 0.25, c[1] + 0.1), 0.1 * Math.sin(t * 7));
+  k.glyphAt(okKid, T.hK, 0.0, 0.58, popIn(t, menT + 0.25, pasaT), 0.1 * Math.sin(t * 7));
 }
 
 function poseStomach(t) {
@@ -542,12 +544,14 @@ function poseClinic(t) {
 // ---------- cámara ----------
 const BV = x => x;   // posiciones de la cinta
 k.shots([
-  // AULA
-  { t: 0, pos: [0, 1.45, 3.2], look: [0, 1.32, 0] },
-  { t: trT - 0.1, pos: [0, 1.35, 1.95], look: [0, 1.28, 0] },
-  { t: 1.95, pos: [0, 1.75, 7.6], look: [0, 1.25, 0] },
-  { t: sieteT - 0.15, pos: [-0.75, 1.5, 3.2], look: [-0.75, 1.35, 0] },
+  // AULA (arranque: 8 cambios de imagen en el mismo lugar, zoom de un tirón)
+  { t: 0, pos: [0, 1.5, 2.5], look: [0, 1.4, 0.2] },
+  { t: trT - 0.12, pos: [0, 1.4, 2.15], look: [0, 1.3, 0] },
+  { t: A1 - 0.1, pos: [0, 1.8, 9.6], look: [0, 1.25, 0] },
+  { t: sieteT - 0.15, pos: [-0.85, 1.5, 3.6], look: [-0.85, 1.35, 0] },
   { t: peroT - 0.2, pos: [0.05, 1.42, 2.4], look: [0.05, 1.3, 0] },
+  { t: pasaT - 0.25, pos: [0.05, 1.65, 9.2], look: [0.05, 1.4, 0] },
+  { t: raroT - 0.5, pos: [0, 1.28, 2.75], look: [0, 1.2, 0] },
   // ESTÓMAGO
   { t: c[1], pos: [ESO + 0.2, 4.9, 3.0], look: [ESO, 4.6, 0], cut: true },
   { t: LAND, pos: [ESO + 0.6, 1.7, 4.2], look: [ESO + 0.4, 1.0, 0], glide: true },
@@ -558,9 +562,12 @@ k.shots([
   { t: digT - 0.15, pos: [BX + 0.1, 1.3, 2.7], look: [BX + 0.1, 1.05, 0] },
   { t: igualT, pos: [BX - 0.6, 1.5, 3.6], look: [BX - 0.65, 1.0, 0] },
   { t: pegadaT - 0.1, pos: [BX - 0.8, 1.3, 2.4], look: [BX - 0.85, 0.95, -0.3] },
+  { t: pegadaT + 0.5, pos: [BX - 0.35, 1.5, 4.4], look: [BX - 0.4, 0.95, 0] },
   { t: apT - 0.15, pos: [BX + 0.4, 2.3, 8.0], look: [BX + 0.4, 0.9, 0] },
   { t: empT, pos: [BX + 0.4, 2.3, 8.0], look: [BX + 0.4, 0.9, 0], glide: true },
-  { t: empT + 0.35, pos: [BX + 1.0, 1.3, 3.8], look: [BX + 1.0, 0.6, 0], glide: true },
+  { t: empT + 0.35, pos: [BX + 0.9, 1.3, 5.0], look: [BX + 0.9, 0.6, 0], glide: true },
+  { t: empT + 0.9, pos: [BX + 2.3, 1.2, 5.0], look: [BX + 2.3, 0.6, 0], glide: true },
+  { t: empT + 1.35, pos: [BX + 3.9, 1.1, 4.8], look: [BX + 3.9, 0.6, 0], glide: true },
   { t: c[4] - 0.05, pos: [BX + 5.5, 0.9, 3.2], look: [BX + 5.5, 0.5, 0], glide: true },
   // INTESTINO (la cámara acompaña al chicle por la cinta)
   { t: c[4], pos: [beltX(c[4]) + 0.3, 1.1, 3.0], look: [beltX(c[4]) + 0.3, 0.8, 0], cut: true },
@@ -572,7 +579,7 @@ k.shots([
   { t: saleT, pos: [DOORX - 0.4, 1.1, 3.4], look: [DOORX - 0.4, 0.9, 0], glide: true },
   { t: caminoT - 0.2, pos: [DOORX - 1.2, 1.7, 6.0], look: [DOORX - 1.2, 1.0, 0] },
   // CONSULTORIO
-  { t: c[6], pos: [DX + 0.5, 1.6, 8.4], look: [DX + 0.5, 1.3, 0], cut: true },
+  { t: c[6], pos: [DX + 0.4, 1.6, 10.0], look: [DX + 0.4, 1.3, 0], cut: true },
   { t: muchT - 0.1, pos: [DESK.x, 1.3, 1.9], look: [DESK.x, 0.95, -0.4] },
   { t: casosT - 0.1, pos: [DX + 0.42, 1.8, 4.3], look: [DX + 0.42, 1.6, -0.8] },
   { t: bolaT - 0.4, pos: [DESK.x, 1.25, 1.7], look: [DESK.x, 1.0, -0.4] },
@@ -583,11 +590,13 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: '¡GLUP!', at: () => V(0.0, 1.12, 0.6), off: [180, 40], from: trT + 0.05, to: 1.9 });
+tag({ text: '¡SE LO TRAGÓ!', big: true, off: BIG, from: -0.3, to: A1 - 0.1 });
+tag({ text: '¡GLUP!', at: () => V(0.0, 1.12, 0.6), off: [180, 40], from: trT + 0.05, to: A1 - 0.1 });
 tag({ text: '¡7 AÑOS!', big: true, off: BIG, from: sieteT, to: peroT - 0.1 });
-tag({ text: '¡MENTIRA!', big: true, off: BIG, from: menT - 0.1, to: c[1] });
+tag({ text: '¡MENTIRA!', big: true, off: BIG, from: menT - 0.1, to: pasaT - 0.1 });
+tag({ text: '¿Qué pasa adentro?', big: true, off: BIG, from: pasaT, to: c[1] });
 tag({ text: 'Esófago', at: () => V(ESO + 0.4, 3.6, 0), off: [170, -60], from: c[1] + 0.2, to: estT });
-tag({ text: 'Estómago', big: true, off: BIG, from: estT, to: acidoT - 0.15 });
+tag({ text: 'Estómago', big: true, off: BIG, from: LAND + 0.1, to: acidoT - 0.15 });
 tag({ text: 'Ácido', at: () => V(BX + 0.9, 0.5, 0.5), off: [100, 200], from: acidoT, to: c[2] });
 tag({ text: 'Azúcar', at: () => V(T.g.x + 0.3, 0.7, 0.2), off: [40, 190], from: azuT + 0.05, to: disT + 0.6 });
 tag({ text: 'Sabor', at: () => V(T.g.x - 0.3, 0.7, 0.2), off: [-40, 190], from: saborT, to: disT + 0.8 });
@@ -612,7 +621,8 @@ sfx(POP, 'pop', 0.9); sfx(trT + 0.05, 'tap', 0.7);
 sfx(menT - 0.4, 'riser_to', 0.9); sfx(menT, 'boom', 0.5);
 sfx(LAND, 'splash', 0.8);
 sfx(acidoT, 'hiss', 0.4);
-sfx(digT, 'riser_to', 0.9); sfx(digT, 'boom', 0.45);
+sfx(digT, 'boom', 0.45);
+sfx(yT, 'riser_to', 1);   // impacto: sube y termina justo cuando arranca la voz
 sfx(pegadaT + 0.1, 'thud', 0.6);
 sfx(empT, 'puff', 0.6);
 sfx(cintaT, 'roll', 0.5);

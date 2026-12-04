@@ -1,0 +1,51 @@
+{
+  "canal": "historia",
+  "orden": 22,
+  "titulo": "El médico que se quedó con el cerebro de Einstein",
+  "resumen": "cómo el patólogo Thomas Harvey se llevó el cerebro de Einstein en mil novecientos cincuenta y cinco, lo cortó en pedazos y lo guardó durante décadas",
+  "pregunta": "¿Vos hubieras dejado que se lo llevara?",
+  "publicar": {
+    "titulo": "Un médico se robó el CEREBRO de Einstein… y lo guardó en una caja de sidra",
+    "resumen": "En 1955, el patólogo Thomas Harvey hizo la autopsia de Einstein, sacó su cerebro sin permiso y lo cortó en pedazos. Lo guardó en frascos durante décadas, y los estudios que se hicieron siguen discutidos."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Albert_Einstein%27s_brain ; https://en.wikipedia.org/wiki/Thomas_Stoltz_Harvey ; https://www.nationalgeographic.com/science/article/the-tragic-story-of-how-einsteins-brain-was-stolen-and-wasnt-even-special ; https://www.pbs.org/newshour/health/the-strange-story-of-einsteins-brain (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dato discutido: en cuántos pedazos lo cortó (170 según una fuente, unos 240 según otra); el guion dice 'cientos'.",
+    "Los estudios (más células de apoyo en una zona, un pliegue raro) están discutidos por muestra chica y sin comparar a ciegas: el guion lo dice así.",
+    "Cerebro en frasco dibujado caricaturesco, sin sangre."
+  ],
+  "frases": [
+    "Un médico le corta el cerebro a Einstein. Y se lo queda.",
+    "Pero nadie le había dado permiso. Y lo peor recién empieza.",
+    "Era el patólogo que hizo la autopsia, y tardó más de cuarenta años en devolverlo.",
+    "Einstein había pedido que lo cremaran, y que esparcieran sus cenizas en secreto.",
+    "Así que el médico le pidió permiso al hijo de Einstein, cuando ya era tarde.",
+    "El hijo aceptó, pero con una condición: que solo sirviera para la ciencia.",
+    "Pero lo que hizo después fue muy raro. Cortó el cerebro en cientos de pedazos, y los guardó en frascos.",
+    "El hospital lo despidió. Y él se llevó los frascos a Kansas, dentro de una caja de sidra.",
+    "Durante décadas lo llevó de un lado a otro. Hasta que un periodista lo subió al baúl de un auto.",
+    "Pero ningún estudio logró explicar su genialidad.",
+    "Uno halló más células de apoyo en una zona, comparando un cerebro contra once. Otro vio un pliegue raro, en fotos. Todo sigue discutido.",
+    "Un médico se llevó el cerebro de Einstein para encontrar su secreto. Y nunca lo encontró."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "remate"
+  ]
+}

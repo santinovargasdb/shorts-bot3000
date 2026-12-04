@@ -1,0 +1,35 @@
+{
+  "canal": "historia",
+  "orden": 32,
+  "titulo": "Laika, la perra del Sputnik 2",
+  "resumen": "la perra callejera de moscú que fue el primer animal en orbitar la tierra en mil novecientos cincuenta y siete",
+  "pregunta": "¿Valió la pena?",
+  "publicar": {
+    "titulo": "Esta perrita callejera VIAJÓ al espacio… y la verdad se supo 45 años después",
+    "resumen": "En 1957, la perra callejera Laika fue el primer animal en orbitar la Tierra a bordo del Sputnik 2, una nave que no podía volver. Durante décadas se dijo que había vivido varios días, pero en 2002 se supo que murió a las pocas horas por el calor."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Laika ; https://es.wikipedia.org/wiki/Laika ; https://www.space.com/laika-space-dog (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Hora y causa de la muerte con versiones distintas: 4.º día (fuentes rusas de 1999) vs 5-7 horas (Malashenkov, 2002). Se usó la de 2002: 'a las pocas horas'.",
+    "El arrepentimiento de Gazenko es de 1998 (antes de la revelación de 2002); en la voz solo dice 'años después' de la misión.",
+    "La ventanita de la cápsula es licencia visual: no hay fuente de que tuviera ventana."
+  ],
+  "frases": [
+    "Una perrita callejera mira la Tierra por una ventanita. Y la nave donde viaja no tiene forma de volver.",
+    "Pero eso no es lo más raro. Durante décadas, el mundo creyó una versión falsa.",
+    "Todo empieza en Moscú, donde ella vive en la calle. Unos científicos la eligen porque creen que los callejeros aguantan el frío.",
+    "La encierran en jaulas cada vez más chicas, la suben a una centrífuga, y le hacen oír el ruido de la nave.",
+    "Pero hay un problema: la nave no está hecha para volver. Y los científicos lo saben desde el principio.",
+    "Aun así, el cohete despega. Y Laika se convierte en el primer animal en orbitar la Tierra.",
+    "Pero ahí arriba, algo sale mal. La cabina empieza a calentarse.",
+    "Durante años, desde la Unión Soviética cuentan otra cosa: que vivió varios días.",
+    "Pero en dos mil dos, un científico revela la verdad. Laika murió a las pocas horas, por el calor.",
+    "Y años después, uno de los que la prepararon dijo que se arrepentía.",
+    "Hoy tiene un monumento en Moscú. Y nadie olvida a la perrita de la ventanita."
+  ],
+  "tonos": ["tension","intriga","normal","normal","tension","normal","intriga","normal","impacto","intriga","remate"]
+}

@@ -10,20 +10,36 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Pig_War_(1859) ; https://www.nps.gov/sajh/learn/historyculture/the-pig-war.htm ; https://www.thecanadianencyclopedia.ca/en/article/pig-war ; https://www.historylink.org/File/5037 ; https://www.forcesnews.com/news/history/pig-war-12-year-conflict-between-us-and-uk (leídas el 26-nov-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "frases": [
-    "En mil ochocientos cincuenta y nueve, Estados Unidos y Gran Bretaña casi van a la guerra. Por un cerdo.",
-    "Los dos países reclaman la isla San Juan, y ahí viven granjeros de ambos.",
-    "El granjero estadounidense Lyman Cutlar encuentra un cerdo comiéndose sus papas. Y le dispara.",
+    "Un granjero le dispara a un cerdo. Y por eso dos países casi van a la guerra.",
+    "Hay soldados, cañones y barcos de guerra frente a frente. Todo por un cerdo.",
+    "Todo empezó en una isla que los dos países decían suya, cuando un cerdo se comió las papas de un granjero.",
     "El cerdo era de un irlandés que trabajaba para una compañía británica.",
-    "Cutlar ofrece diez dólares. El dueño pide cien. Y los británicos amenazan con arrestarlo.",
-    "Así que llega el ejército estadounidense, con sesenta y seis soldados.",
+    "El granjero ofrece diez dólares. El dueño pide cien. Y los británicos amenazan con arrestarlo.",
+    "Así que llegan sesenta y seis soldados estadounidenses. Pero esto recién empieza.",
     "Pero Gran Bretaña manda barcos de guerra. En agosto ya son cuatrocientos sesenta y un soldados contra cinco barcos con más de dos mil hombres.",
     "Los jefes tienen la misma orden: no disparar primero. Así que se pasan los días insultándose.",
     "Hasta que un almirante británico se niega a empezar una guerra por un cerdo.",
     "Así que comparten la isla, con un campamento cada uno, durante doce años.",
-    "Al final decide el káiser alemán. Y en mil ochocientos setenta y dos, la isla queda para Estados Unidos.",
-    "¿La única baja de toda la guerra? El cerdo."
+    "Al final decide el káiser alemán, y la isla queda para Estados Unidos.",
+    "¿La única baja de toda la guerra? El cerdo del principio."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "normal",
+    "remate"
   ]
 }

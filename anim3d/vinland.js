@@ -1,5 +1,6 @@
-// Episodio (misterios): el mapa de Vinland. En 1965 Yale presenta un mapa "del siglo XV" con Vinlanda (América);
-// aparece en los años 50 junto a un manuscrito medieval; en los 70 un químico encuentra titanio en la tinta; décadas
+// Episodio (misterios): el mapa de Vinland. Arranque (0-10 s): Yale presenta el mapa, sello FALSO, "el engaño estaba en la tinta"
+// (la tinta se enciende), vistazo al debate; después flashback: años 50 con un manuscrito medieval, mapa "del siglo XV" con
+// Vinlanda (América); en los 70 un químico encuentra titanio en la tinta; décadas
 // de pelea; en 2021 Yale escanea todo el dibujo: titanio en todas las líneas, compuesto de los años 1920: FALSO.
 // Pero los vikingos sí llegaron (casas de L'Anse aux Meadows, Terranova). Decorados lado a lado en x:
 //   0 YALE 1965 (salón, prensa)   40 BIBLIOTECA (lámparas, el libro, el atril; debate en x = 37.75)
@@ -17,13 +18,14 @@ const YX = 0, LX = 40, DX = 37.75, BX = 80, SX = 120, TX = 160;
 
 // ---------------- tiempos ----------------
 const T = {
-  yale: at('yale'), mapa: at('mapa'), vikingos: at('vikingos'), america: at('america'), colon: at('colon'), falso: at('falso'),
-  aparece: at('aparece', c[1]), cincuenta: at('cincuenta', c[1]), encuad: at('encuadernado', c[1]), manuscrito: at('manuscrito', c[1]),
-  europa: at('europa', c[2]), groen: at('groenlandia', c[2]), oeste: at('oeste', c[2]), isla: at('isla', c[2]), vinlanda: at('vinlanda', c[2]),
-  siglo: at('siglo', c[3]), seria: at('seria', c[3]), antiguo: at('antiguo', c[3]), mundo: at('mundo', c[3]),
+  univ: at('universidad'), mapa: at('mapa'), vikingos: at('vikingos'), america: at('america'), colon: at('colon'), falso: at('falso'),
+  raro1: at('raro', c[1]), engano: at('engano', c[1]), escondido: at('escondido', c[1]), tinta1: at('tinta', c[1]),
+  decadas2: at('decadas', c[2]), expertos2: at('expertos', c[2]), autentico2: at('autentico', c[2]),
+  empezo: at('empezo', c[3]), cincuenta: at('cincuenta', c[3]), mapa3: at('mapa', c[3]), parecia: at('parecia', c[3]), siglo: at('siglo', c[3]), isla: at('isla', c[3]), vinlanda: at('vinlanda', c[3]),
+  voz8: at('es', c[8]),
   millonario: at('millonario', c[4]), compra: at('compra', c[4]), regala: at('regala', c[4]), presenta: at('presenta', c[4]), dia: at('dia', c[4]), colon4: at('colon', c[4]),
-  setenta: at('setenta', c[5]), quimico: at('quimico', c[5]), raro: at('raro', c[5]), tinta: at('tinta', c[5]), titanio5: at('titanio', c[5]),
-  decadas: at('decadas', c[6]), pelea: at('pelea', c[6]), autentico: at('autentico', c[6]), otros: at('otros', c[6]), estafa: at('estafa', c[6]),
+  setenta: at('setenta', c[5]), quimico: at('quimico', c[5]), algo: at('algo', c[5]), tinta: at('tinta', c[5]), titanio5: at('titanio', c[5]),
+  desde6: at('desde', c[6]), pelean: at('pelean', c[6]), autentico: at('autentico', c[6]), otros: at('otros', c[6]), estafa: at('estafa', c[6]),
   veintiuno: at('veintiuno', c[7]), escanea: at('escanea', c[7]), linea: at('linea', c[7]), titanio7: at('titanio', c[7]), dibujo: at('dibujo', c[7]),
   compuesto: at('compuesto', c[8]), tintas: at('tintas', c[8]), desde: at('desde', c[8]), veinte: at('veinte', c[8]), falso8: at('falso', c[8]),
   ojo: at('ojo', c[9]), vikingos9: at('vikingos', c[9]), llegaron: at('llegaron', c[9]), terranova: at('terranova', c[9]), casas: at('casas', c[9]), mil: at('mil', c[9]),
@@ -121,13 +123,14 @@ function paintMap(g, W, H) {
 }
 const mapTex = canvasTex(MW, MH, paintMap);
 // las líneas "de titanio" (lo que muestra el escáner): mismo dibujo, en cian brillante
-const tiTex = canvasTex(MW, MH, (g, W, H) => {
+const paintTi = (g, W, H) => {
   g.clearRect(0, 0, W, H); g.shadowColor = '#7ff8ff'; g.shadowBlur = 18; g.strokeStyle = '#a8fbff'; g.lineWidth = 7;
   for (const pts of Object.values(LANDS)) { coast(g, pts, W, H); g.stroke(); }
   g.fillStyle = '#c8fdff'; g.textAlign = 'center'; g.font = hand(30); g.fillText('Vinlanda Insula', 0.15 * W, 0.68 * H); g.font = hand(24); g.fillText('Gronelada', 0.37 * W, 0.47 * H); g.font = hand(30); g.fillText('Europa', 0.86 * W, 0.6 * H);
   g.strokeStyle = '#a8fbff'; for (let i = 0; i < 4; i++) scribbleLine(g, 0.05 * W, 0.23 * W - i * 8, 0.06 * H + i * 13, 30 + i, 3);
-});
-tiTex.wrapS = THREE.ClampToEdgeWrapping;
+};
+const tiTex = canvasTex(MW, MH, paintTi), tiTexY = canvasTex(MW, MH, paintTi);
+tiTex.wrapS = THREE.ClampToEdgeWrapping; tiTexY.wrapS = THREE.ClampToEdgeWrapping;
 const MAP_W = 1.3, MAP_H = 0.9;
 function mapMesh(s = 1) { const m = texPlane(MAP_W * s, MAP_H * s, mapTex); scene.add(m); return m; }
 const mapUV = (m, u, v, out = V(0, 0, 0)) => { out.set((u - 0.5) * MAP_W, (0.5 - v) * MAP_H, 0.01); m.updateMatrixWorld(); return m.localToWorld(out); };
@@ -204,12 +207,12 @@ function pressCam() {
   const flash = glowMesh(0xffffff, 1.2, 0); flash.position.set(0.075, 0.2, 0.1); g.add(flash);
   return { g, flash };
 }
-const JOUR = [[-1.3, 1.5, 0xb08a5a, 0x5a4a3a], [-0.55, 2.15, 0x3f6ea8, 0x6b6b6b], [0.95, 2.1, 0x8a6a4a, 0x3a2a1e], [1.65, 1.5, 0x5f7a5a, 0x23262d]].map(([x, z, shirt, hat], i) => {
+const JOUR = [[0.0, 2.4, 0x3f6ea8, 0x6b6b6b], [0.4, 1.8, 0x8a6a4a, 0x3a2a1e], [0.75, 2.6, 0x5f7a5a, 0x23262d]].map(([x, z, shirt, hat], i) => {
   const t = makeToon({ shirt, hair: 0x3a2a1e, hat: { type: 'fedora', color: hat, band: 0x15171c }, detail: ['collar', 'tie'] }); scene.add(t.root);
   const card = k.sign('PRENSA', 0.16, 0.06, { bg: '#ffffff', fg: '#1e1428' }); card.position.set(0.14, 0.27, 0.2); card.rotation.y = 0.4; t.head.add(card);
   return { t, x, z, cam: pressCam(), i };
 });
-const FLASH = [0.45, 1.15, 1.9, 2.7, 3.5, 4.85, 5.25, 5.7, 6.35, T.presenta - 0.05, T.presenta + 0.3, T.presenta + 0.6, T.dia, T.dia + 0.35, T.colon4 - 0.2, T.colon4 + 0.2];
+const FLASH = [0.1, 0.55, 1.0, 1.6, 2.3, 3.0, 3.75, T.falso, 5.3, 6.2, T.presenta - 0.05, T.presenta + 0.3, T.presenta + 0.6, T.dia, T.dia + 0.35, T.colon4 - 0.2, T.colon4 + 0.2];
 
 // =====================================================================================
 // YALE 1965 (x = 0): salón con paneles de madera, cortinas, el mapa en un atril bajo un foco
@@ -225,10 +228,10 @@ k.plane(scene, new THREE.MeshLambertMaterial({ map: canvasTex(64, 256, (g, W, H)
 for (const x of [-3.4, 3.9]) picture(scene, 1.6, 4.6, YX + x, 2.3, -2.9, (g, W, H) => { const gr = g.createLinearGradient(0, 0, W, 0); for (let i = 0; i <= 8; i++) gr.addColorStop(i / 8, i % 2 ? '#7a1c2a' : '#a02838'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   g.fillStyle = '#d9a441'; g.fillRect(0, 0, W, H * 0.05); for (let i = 0; i < 8; i++) { g.beginPath(); g.arc(i * W / 7, H * 0.06, 9, 0, PI); g.fill(); } g.strokeStyle = '#1e1428'; g.lineWidth = 6; g.strokeRect(3, 3, W - 6, H - 6); });
 // cartel de la universidad y escudo
-{ const s = k.sign('YALE UNIVERSITY', 2.0, 0.36, { bg: '#1b2a5a', fg: '#f4f1e8' }); s.position.set(YX + 0.3, 2.55, -2.95); scene.add(s); }
-picture(scene, 0.7, 0.85, YX - 1.9, 2.4, -2.95, (g, W, H) => { g.fillStyle = '#1b2a5a'; g.beginPath(); g.moveTo(8, 8); g.lineTo(W - 8, 8); g.lineTo(W - 8, H * 0.55); g.quadraticCurveTo(W - 8, H - 8, W / 2, H - 4); g.quadraticCurveTo(8, H - 8, 8, H * 0.55); g.closePath(); g.fill();
+{ const s = k.sign('YALE UNIVERSITY', 2.0, 0.36, { bg: '#1b2a5a', fg: '#f4f1e8' }); s.position.set(YX + 0.3, 4.55, -2.95); scene.add(s); }
+picture(scene, 0.7, 0.85, YX - 1.9, 4.45, -2.95, (g, W, H) => { g.fillStyle = '#1b2a5a'; g.beginPath(); g.moveTo(8, 8); g.lineTo(W - 8, 8); g.lineTo(W - 8, H * 0.55); g.quadraticCurveTo(W - 8, H - 8, W / 2, H - 4); g.quadraticCurveTo(8, H - 8, 8, H * 0.55); g.closePath(); g.fill();
   g.strokeStyle = '#d9a441'; g.lineWidth = 10; g.stroke(); g.fillStyle = '#f4f1e8'; g.fillRect(W * 0.25, H * 0.28, W * 0.5, H * 0.34); g.strokeStyle = '#1e1428'; g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2, H * 0.28); g.lineTo(W / 2, H * 0.62); g.stroke(); });
-picture(scene, 0.7, 0.85, YX + 2.5, 2.4, -2.95, (g, W, H) => { g.fillStyle = '#3a2a4a'; g.fillRect(0, 0, W, H); g.fillStyle = '#f6d2ae'; g.beginPath(); g.arc(W / 2, H * 0.42, W * 0.18, 0, 7); g.fill(); g.fillStyle = '#2f3a5a'; g.fillRect(W * 0.25, H * 0.62, W * 0.5, H * 0.38); g.strokeStyle = '#d9a441'; g.lineWidth = 18; g.strokeRect(9, 9, W - 18, H - 18); });
+picture(scene, 0.7, 0.85, YX + 2.5, 4.45, -2.95, (g, W, H) => { g.fillStyle = '#3a2a4a'; g.fillRect(0, 0, W, H); g.fillStyle = '#f6d2ae'; g.beginPath(); g.arc(W / 2, H * 0.42, W * 0.18, 0, 7); g.fill(); g.fillStyle = '#2f3a5a'; g.fillRect(W * 0.25, H * 0.62, W * 0.5, H * 0.38); g.strokeStyle = '#d9a441'; g.lineWidth = 18; g.strokeRect(9, 9, W - 18, H - 18); });
 // apliques de pared
 const sconces = [];
 for (const x of [-2.7, -0.9, 1.5, 3.2]) { const g = new THREE.Group(); g.position.set(YX + x, 2.35, -2.9); scene.add(g);
@@ -242,6 +245,9 @@ const EAS = V(YX + 0.3, 1.55, -0.35);
   block(scene, 0x6a3a1e, EAS.x - 0.75, EAS.x + 0.75, 1.0, 1.06, EAS.z + 0.08, EAS.z - 0.1, 0.01);
   block(scene, 0xd9a441, EAS.x - 0.72, EAS.x + 0.72, 1.06, 2.04, EAS.z - 0.02, EAS.z - 0.06, 0.012); }
 const mapY = mapMesh(1); mapY.position.set(EAS.x, EAS.y, EAS.z);
+// la tinta "de titanio" que se enciende sobre el mapa del atril (idx 1: "el engaño estaba escondido en la tinta")
+const tiY = texPlane(MAP_W, MAP_H, tiTexY, { depthWrite: false, blending: THREE.AdditiveBlending }); tiY.position.z = 0.012; tiY.visible = false; mapY.add(tiY);
+const tiY2 = texPlane(MAP_W, MAP_H, tiTexY, { depthWrite: false, blending: THREE.AdditiveBlending }); tiY2.position.z = 0.014; tiY2.visible = false; mapY.add(tiY2);
 const stampY = stampMesh(0.85);
 const spot = new THREE.Mesh(new THREE.ConeGeometry(0.9, 3.6, 30, 1, true), new THREE.MeshBasicMaterial({ map: canvasTex(8, 256, (g, W, H) => { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(255,244,200,0.0)'); gr.addColorStop(1, 'rgba(255,244,200,0.35)'); g.fillStyle = gr; g.fillRect(0, 0, W, H); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
 spot.position.set(EAS.x, 3.2, EAS.z + 0.2); scene.add(spot);
@@ -503,20 +509,20 @@ ship2.g.position.set(TX + 6.0, -0.12, -7.0); ship2.g.scale.setScalar(0.85);
 // =====================================================================================
 const head = { cu: V(0, 0, 0), mi: V(0, 0, 0), li: V(0, 0, 0), ea: V(0, 0, 0), eb: V(0, 0, 0), ch: V(0, 0, 0), sc: V(0, 0, 0), vb: V(0, 0, 0), vl: V(0, 0, 0) };
 const CAM = (x, y = 1.45) => V(x + 0.15, y, 9);
-const inYale = t => t < c[1] || (t >= c[4] && t < c[5]);
+const inYale = t => t < c[2] || (t >= c[4] && t < c[5]);
 const CUX = YX - 0.8, MIX = YX + 1.9;
 const MREG = { eur: [0.8, 0.58], green: [0.36, 0.24], vin: [0.14, 0.4] };
 
 function poseYale(t) {
   const on = inYale(t); curator.root.visible = on; million.root.visible = on && t >= c[4];
-  const jOn = on && (t < T.yale - 0.1 || (t >= T.colon - 0.35 && t < T.falso - 0.25) || (t >= T.presenta - 0.15 && t < T.colon4 - 0.45)); JOUR.forEach(j => { j.t.root.visible = jOn; j.cam.g.visible = jOn; });
+  const jOn = on && (t < 1.3 || (t >= T.presenta - 0.15 && t < T.colon4 - 0.45)); JOUR.forEach(j => { j.t.root.visible = jOn; j.cam.g.visible = jOn; });
   if (!on) return;
   // curador
   let p;
-  if (t < c[1]) p = { x: CUX, z: 0.1, face: 0.4, squash: settle(t, T.falso, 0.14) * breathe(t), y: hop(t, T.falso - 0.05, 0.14),
+  if (t < c[2]) p = { x: CUX, z: 0.1, face: 0.4, squash: settle(t, T.falso, 0.14) * breathe(t), y: hop(t, T.falso - 0.05, 0.14),
     look: t < T.mapa - 0.1 ? CAM(CUX) : t < T.vikingos ? V(EAS.x, EAS.y, EAS.z) : t < T.falso - 0.1 ? CAM(CUX) : V(EAS.x, EAS.y, EAS.z),
-    handR: t > T.mapa - 0.2 && t < T.falso - 0.2 ? V(CUX + 0.5, 1.4 + 0.03 * Math.sin(t * 5), 0.25) : talk(t, CUX, 0.1, 1, 1), wR: 0.9, handL: talk(t, CUX, 0.1, -1, 2), wL: 0.6,
-    ...moodAt(t, [[0, 'happy'], [T.vikingos, 'happy'], [T.falso - 0.05, 'surprised']]) };
+    handR: t > T.mapa - 0.2 && t < T.falso - 0.2 ? V(CUX + 0.5, 1.4 + 0.03 * Math.sin(t * 5), 0.25) : t > T.escondido - 0.1 ? V(CUX + 0.55, 1.55, 0.3) : talk(t, CUX, 0.1, 1, 1), wR: 0.9, handL: talk(t, CUX, 0.1, -1, 2), wL: 0.6,
+    ...moodAt(t, [[0, 'happy'], [T.vikingos, 'happy'], [T.falso - 0.05, 'surprised'], [T.raro1 + 0.2, 'worried']]) };
   else p = { x: CUX, z: 0.1, face: t < T.presenta ? 0.6 : 0.4, squash: settle(t, T.regala + 0.8, 0.12) * breathe(t), y: hop(t, T.regala + 0.75, 0.12),
     look: t < T.regala ? head.mi : t < T.presenta ? V(EAS.x, EAS.y, EAS.z) : CAM(CUX),
     handR: t > T.presenta - 0.1 ? V(CUX + 0.5, 1.45 + 0.03 * Math.sin(t * 5), 0.25) : V(CUX + 0.3, 0.95, 0.35), wR: 0.9, handL: talk(t, CUX, 0.1, -1, 2), wL: t > T.presenta ? 0.7 : 0.3,
@@ -552,11 +558,11 @@ function posePointer(on, handPos, target) {
   pointer.position.copy(handPos); tmp2.copy(target).sub(handPos); const d = tmp2.length(); pointer.scale.set(1, Math.max(d - 0.03, 0.05), 1); pointer.quaternion.setFromUnitVectors(V(0, 1, 0), tmp2.normalize());
 }
 function poseLibrary(t) {
-  const on = t >= c[1] && t < c[4]; librarian.root.visible = on;
+  const on = t >= c[3] && t < c[4]; librarian.root.visible = on;
   const LBX = LX - 0.2;
   // el mapa: dentro del libro, sube, flota al atril
-  const rise = prog(t, T.encuad - 0.1, T.encuad + 0.6), fly = prog(t, c[2] - 0.75, c[2] + 0.15);
-  mapL.visible = t >= c[1] && t < c[4];
+  const rise = prog(t, T.empezo + 0.2, T.cincuenta + 0.4), fly = prog(t, T.mapa3 - 0.25, T.mapa3 + 0.5);
+  mapL.visible = on;
   if (mapL.visible) {
     const s0 = 0.3, sA = lerp(s0, 0.5, rise), sB = lerp(sA, 1, fly);
     tmp.set(BOOK.x, BOOK.y + 0.09 + 0.72 * rise + 0.03 * Math.sin(t * 2.5) * rise, BOOK.z - 0.1 * rise);
@@ -564,50 +570,54 @@ function poseLibrary(t) {
     mapL.position.copy(tmp).lerp(tmp2, fly); mapL.position.y += 0.35 * Math.sin(PI * fly);
     mapL.scale.setScalar(sB); mapL.rotation.set(lerp(-PI / 2, -0.15, rise) * (1 - fly), 0.15 * (1 - fly), 0.05 * Math.sin(t * 2) * (1 - fly));
   }
-  const lo = prog(t, T.aparece - 0.1, T.aparece + 0.5); lid.rotation.z = PI * 0.97 * lo;
+  const lo = prog(t, T.empezo - 0.1, T.empezo + 0.5); lid.rotation.z = PI * 0.97 * lo;
   if (!on) { pointer.visible = false; lens.visible = false; return; }
   let p, ptr = null;
-  if (t < c[2]) p = { x: LBX, z: 0.3, face: -0.5, squash: settle(t, T.encuad + 0.3, 0.12) * breathe(t), y: hop(t, T.encuad + 0.1, 0.12),
-    look: t < T.aparece ? CAM(LBX) : t < T.encuad ? V(BOOK.x, BOOK.y + 0.3, BOOK.z + 0.3) : t < c[2] - 0.8 ? mapL.position : CAM(LBX),
-    handL: t < T.aparece + 0.5 ? V(BOOK.x + 0.2, 0.95, BOOK.z + 0.05) : V(LBX - 0.35, 1.4, 0.5), wL: win(t, c[1] + 0.3, c[2] - 0.6, 0.3),
-    handR: V(LBX + 0.2, 0.95, 0.5), wR: 0.4, ...moodAt(t, [[0, 'neutral'], [T.encuad, 'surprised'], [T.manuscrito, 'happy']]) };
-  else if (t < c[3]) {
-    const reg = t < T.groen - 0.05 ? 'eur' : t < T.oeste ? 'green' : 'vin';
-    mapUV(mapL, ...MREG[reg], tmp);
+  if (t < T.mapa3 + 0.6) p = { x: LBX, z: 0.3, face: -0.5, squash: settle(t, T.cincuenta + 0.3, 0.12) * breathe(t), y: hop(t, T.cincuenta + 0.1, 0.12),
+    look: t < T.empezo ? CAM(LBX) : t < T.cincuenta + 0.4 ? V(BOOK.x, BOOK.y + 0.3, BOOK.z + 0.3) : mapL.position,
+    handL: t < T.empezo + 0.5 ? V(BOOK.x + 0.2, 0.95, BOOK.z + 0.05) : V(LBX - 0.35, 1.4, 0.5), wL: win(t, c[3] + 0.3, T.mapa3 + 0.5, 0.3),
+    handR: V(LBX + 0.2, 0.95, 0.5), wR: 0.4, ...moodAt(t, [[0, 'neutral'], [T.cincuenta, 'surprised'], [T.mapa3, 'happy']]) };
+  else if (t < T.isla - 0.1) p = { x: LBX, z: 0.3, face: 0.35, squash: settle(t, T.siglo, 0.14) * breathe(t), y: hop(t, T.siglo - 0.05, 0.16),
+    look: t < T.parecia ? CAM(LBX) : V(LEAS.x, LEAS.y, LEAS.z),
+    handR: t < T.parecia ? V(LBX + 0.32, 1.38, 0.55) : V(LBX + 0.35, 1.55, 0.35), wR: 1, handL: talk(t, LBX, 0.3, -1, 1), wL: 0.7,
+    ...moodAt(t, [[0, 'sly'], [T.siglo, 'surprised']]) };
+  else {
+    mapUV(mapL, ...MREG.vin, tmp);
     p = { x: LBX, z: 0.3, face: 0.55, squash: breathe(t), y: hop(t, T.vinlanda - 0.05, 0.14),
       look: t > T.vinlanda + 0.1 ? CAM(LBX) : tmp.clone(), handR: V(LBX + 0.4, 1.25, 0.4), wR: 1, handL: talk(t, LBX, 0.3, -1, 2), wL: 0.6,
       ...moodAt(t, [[0, 'neutral'], [T.isla, 'surprised'], [T.vinlanda + 0.1, 'happy']]) };
     ptr = tmp.clone();
-  } else p = { x: LBX, z: 0.3, face: 0.35, squash: settle(t, T.antiguo, 0.14) * breathe(t), y: hop(t, T.antiguo - 0.05, 0.16),
-    look: t < T.seria ? CAM(LBX) : t < T.antiguo ? V(LEAS.x, LEAS.y, LEAS.z) : CAM(LBX),
-    handR: t < T.seria ? V(LBX + 0.32, 1.38, 0.55) : V(LBX + 0.35, 1.55, 0.35), wR: 1, handL: talk(t, LBX, 0.3, -1, 1), wL: 0.7,
-    ...moodAt(t, [[0, 'sly'], [T.seria, 'surprised'], [T.antiguo + 0.2, 'happy']]) };
+  }
   librarian.pose(alive({ blink: blinkAt(t, 0.8), ...p }, t, 2)); librarian.head.getWorldPosition(head.li);
   librarian.hand(1, hv); posePointer(!!ptr, hv, ptr || hv);
-  // lupa en f3 (siglo XV)
-  lens.visible = t >= c[3] && t < T.seria; if (lens.visible) { lens.position.copy(hv).add(V(0.02, 0.12, 0.04)); lens.rotation.z = 0.1 * Math.sin(t * 3); }
-  // brillo en la región que se nombra
-  [['eur', T.europa - 0.1, T.groen - 0.05], ['green', T.groen - 0.05, T.oeste], ['vin', T.isla - 0.1, c[3] + 0.3]].forEach(([r, a, b], i) => {
+  // lupa en "parecía del siglo quince"
+  lens.visible = t >= T.parecia - 0.1 && t < T.isla - 0.1; if (lens.visible) { lens.position.copy(hv).add(V(0.02, 0.12, 0.04)); lens.rotation.z = 0.1 * Math.sin(t * 3); }
+  // brillo en la isla que se nombra
+  [['eur', 1e9, 1e9 + 1], ['green', 1e9, 1e9 + 1], ['vin', T.isla - 0.1, c[4] + 0.3]].forEach(([r, a, b], i) => {
     const m = hiGlow[i], kk = t >= a && t < b ? popIn(t, a, b) : 0; m.visible = kk > 0.01; if (!m.visible) return;
     mapUV(mapL, ...MREG[r], m.position); m.position.z += 0.02; m.scale.setScalar(kk * (1 + 0.15 * Math.sin(t * 7))); m.material.opacity = 0.7; });
 }
 
+// el debate aparece dos veces: de pasada en el arranque (idx 2) y completo en idx 6
+const DW = [[c[2], c[3], T.autentico2, null, T.decadas2 - 0.2, c[3] - 0.3], [c[6], c[7], T.autentico, T.estafa, T.desde6 - 0.2, T.estafa + 0.3]];
+const debateWin = t => DW.find(w => t >= w[0] && t < w[1]);
 function poseDebate(t) {
-  const on = t >= c[6] && t < c[7]; expA.root.visible = expB.root.visible = mapD.visible = on;
+  const dw = debateWin(t), on = !!dw; expA.root.visible = expB.root.visible = mapD.visible = on;
   signA.visible = signB.visible = false; if (!on) return;
-  const tug = 0.09 * Math.sin((t - c[6]) * 3.4), mx = DX + tug, XA = DX - 0.62, XB = DX + 0.62;
+  const [w0, w1, tA, tB] = dw, hasB = tB !== null, tO = hasB ? T.otros : w1 + 9, tE = hasB ? tB : w1 + 9;
+  const tug = 0.09 * Math.sin((t - w0) * 3.4), mx = DX + tug, XA = DX - 0.62, XB = DX + 0.62;
   mapD.position.set(mx, 1.02, 0.5); mapD.rotation.set(-0.2, 0, 0.05 * Math.sin(t * 3.4));
   const eA = V(mx - 0.32, 1.02, 0.5), eB = V(mx + 0.32, 1.02, 0.5);
-  expA.pose(alive({ x: XA, z: 0.3, face: 0.75, lean: -0.08 - 0.08 * Math.sin((t - c[6]) * 3.4), squash: breathe(t, 1), y: hop(t, T.autentico - 0.05, 0.12),
-    look: t < T.autentico - 0.1 || t > T.otros ? head.eb : CAM(XA), handL: eA.clone().add(V(0, 0.04, 0)), handR: eA.clone().add(V(0, -0.05, 0)), wL: 1, wR: 1, blink: blinkAt(t, 0.2),
-    ...moodAt(t, [[0, 'angry'], [T.autentico - 0.1, 'happy'], [T.otros, 'angry']]) }, t, 4));
+  expA.pose(alive({ x: XA, z: 0.3, face: 0.75, lean: -0.08 - 0.08 * Math.sin((t - w0) * 3.4), squash: breathe(t, 1), y: hop(t, tA - 0.05, 0.12),
+    look: t < tA - 0.1 || t > tO ? head.eb : CAM(XA), handL: eA.clone().add(V(0, 0.04, 0)), handR: eA.clone().add(V(0, -0.05, 0)), wL: 1, wR: 1, blink: blinkAt(t, 0.2),
+    ...moodAt(t, [[0, 'angry'], [tA - 0.1, 'happy'], [tO, 'angry']]) }, t, 4));
   expA.head.getWorldPosition(head.ea);
-  expB.pose(alive({ x: XB, z: 0.3, face: -0.75, lean: -0.08 + 0.08 * Math.sin((t - c[6]) * 3.4), squash: breathe(t, 2), y: hop(t, T.estafa - 0.05, 0.12),
-    look: t < T.estafa - 0.1 ? head.ea : CAM(XB), handL: eB.clone().add(V(0, -0.05, 0)), handR: eB.clone().add(V(0, 0.04, 0)), wL: 1, wR: 1, blink: blinkAt(t, 1.4),
-    ...moodAt(t, [[0, 'angry'], [T.estafa - 0.1, 'sly'], [T.estafa + 0.6, 'angry']]) }, t, 5));
+  expB.pose(alive({ x: XB, z: 0.3, face: -0.75, lean: -0.08 + 0.08 * Math.sin((t - w0) * 3.4), squash: breathe(t, 2), y: hop(t, tE - 0.05, 0.12),
+    look: t < tE - 0.1 ? head.ea : CAM(XB), handL: eB.clone().add(V(0, -0.05, 0)), handR: eB.clone().add(V(0, 0.04, 0)), wL: 1, wR: 1, blink: blinkAt(t, 1.4),
+    ...moodAt(t, [[0, 'angry'], [tE - 0.1, 'sly'], [tE + 0.6, 'angry']]) }, t, 5));
   expB.head.getWorldPosition(head.eb);
-  const sa = popIn(t, T.autentico - 0.1, c[7]), sb = popIn(t, T.estafa - 0.15, c[7]);
-  signA.visible = sa > 0.01; signA.scale.setScalar(Math.max(sa, 0.001)); signA.position.set(XA - 0.05, 2.12 + 0.03 * Math.sin(t * 4), 0.3); signA.rotation.z = 0.06 * Math.sin(t * 3);
+  const sa = popIn(t, tA - 0.1, w1), sb = hasB ? popIn(t, tB - 0.15, w1) : 0;
+  signA.visible = sa > 0.01; signA.scale.setScalar(Math.max(sa, 0.001)); signA.position.set(hasB ? XA - 0.05 : XA + 0.3, 2.12 + 0.03 * Math.sin(t * 4), 0.3); signA.rotation.z = 0.06 * Math.sin(t * 3);
   signB.visible = sb > 0.01; signB.scale.setScalar(Math.max(sb, 0.001)); signB.position.set(XB + 0.05, 2.12 + 0.03 * Math.sin(t * 4 + 1), 0.3); signB.rotation.z = -0.06 * Math.sin(t * 3 + 1);
 }
 
@@ -615,11 +625,11 @@ function poseLab(t) {
   const on5 = t >= c[5] && t < c[6], on7 = t >= c[7] && t < c[9];
   chemist.root.visible = on5; scient.root.visible = on7; scanRig.visible = t >= c[7]; monitor.visible = t >= c[7]; mapMic.visible = t < c[7];
   if (on5) {
-    const CX = BX + 0.18, look = t < T.raro - 0.15;
-    chemist.pose(alive({ x: CX, z: 0.1, face: look ? -1.0 : 0.15, lean: look ? 0.35 : 0, crouch: look ? 0.2 : 0, squash: settle(t, T.titanio5, 0.14) * breathe(t), y: hop(t, T.titanio5 - 0.05, 0.16),
-      look: look ? V(MIC.x - 0.05, 1.5, MIC.z + 0.1) : t < T.titanio5 ? CAM(CX) : V(BX - 0.35, 2.1, -0.3),
+    const CX = BX + 0.18, look = t < T.algo - 0.15;
+    chemist.pose(alive({ x: CX, z: 0.1, face: look ? -0.6 : 0.15, lean: look ? 0.1 : 0, crouch: look ? 0.08 : 0, squash: settle(t, T.titanio5, 0.14) * breathe(t), y: hop(t, T.titanio5 - 0.05, 0.16),
+      look: look ? V(MIC.x + 0.15, 1.5, MIC.z + 1.0) : t < T.titanio5 ? CAM(CX) : V(BX - 0.35, 2.1, -0.3),
       handL: look ? V(MIC.x + 0.12, 1.1, MIC.z + 0.15) : V(CX - 0.3, 1.2, 0.4), wL: 1, handR: t > T.titanio5 - 0.1 ? V(CX - 0.15, 1.75, 0.2) : V(CX + 0.25, 0.95, 0.35), wR: t > T.titanio5 - 0.1 ? 1 : 0.4, blink: blinkAt(t, 0.5),
-      ...moodAt(t, [[0, 'neutral'], [T.raro - 0.15, 'surprised'], [T.tinta, 'worried'], [T.titanio5, 'surprised']]) }, t, 7));
+      ...moodAt(t, [[0, 'neutral'], [T.algo - 0.15, 'surprised'], [T.titanio5 - 0.4, 'worried'], [T.titanio5, 'surprised']]) }, t, 7));
     chemist.head.getWorldPosition(head.ch);
   }
   // escáner
@@ -685,14 +695,19 @@ function poseLand(t) {
 function frame(t) {
   poseYale(t); poseLibrary(t); poseDebate(t); poseLab(t); poseSea(t); poseLand(t);
   // Yale: mapa en el atril (f0), en las manos del millonario y volando (f4)
-  if (t < c[1]) { mapY.visible = true; mapY.position.copy(EAS); mapY.scale.setScalar(1); mapY.rotation.set(0, 0, 0); }
+  if (t < c[2]) { mapY.visible = true; mapY.position.copy(EAS); mapY.scale.setScalar(1); mapY.rotation.set(0, 0, 0);
+    const u = prog(t, T.escondido - 0.15, T.tinta1 + 0.5); tiY.visible = u > 0.001; tiTexY.repeat.x = Math.max(u, 0.001); tiTexY.offset.x = 0;
+    tiY.scale.x = Math.max(u, 0.001); tiY.position.x = -MAP_W / 2 + MAP_W * u / 2; tiY.material.opacity = 0.9 + 0.1 * Math.sin(t * 9);
+    mapY.material.color.setScalar(1 - 0.8 * prog(t, T.engano - 0.1, T.escondido + 0.1));                                // el pergamino se oscurece para que la tinta brille
+    tiY2.visible = tiY.visible; tiY2.scale.x = tiY.scale.x; tiY2.position.x = tiY.position.x; tiY2.material.opacity = 0.8; }
   else if (t >= c[4] && t < c[5]) {
     mapY.visible = true;
     if (t < T.regala + 0.05) { million.hand(0, hv); million.hand(1, hv2); mapY.position.copy(hv).add(hv2).multiplyScalar(0.5).add(V(0, -0.04, 0.05)); mapY.scale.setScalar(0.42); mapY.rotation.set(-0.2, -0.3, 0); }
     else { const u = prog(t, T.regala + 0.05, T.regala + 0.75); million.hand(0, hv); million.hand(1, hv2); tmp.copy(hv).add(hv2).multiplyScalar(0.5).add(V(0, -0.04, 0.05));
       mapY.position.copy(tmp).lerp(EAS, u); mapY.position.y += 0.5 * Math.sin(PI * u); mapY.scale.setScalar(lerp(0.42, 1, u)); mapY.rotation.set(-0.2 * (1 - u), -0.3 * (1 - u), 0.6 * Math.sin(PI * u)); }
   } else mapY.visible = false;
-  slam(stampY, t, T.falso + 0.05, c[1], 1); if (stampY.visible) { stampY.position.set(EAS.x, EAS.y, EAS.z + 0.03); stampY.rotation.z = -0.2; }
+  if (t >= c[2]) { mapY.material.color.setScalar(1); tiY.visible = tiY2.visible = false; }
+  slam(stampY, t, T.falso + 0.05, c[1] + 0.45, 1); if (stampY.visible) { stampY.position.set(EAS.x, EAS.y, EAS.z + 0.03); stampY.rotation.z = -0.2; }
   slam(stampB, t, T.falso8 + 0.05, c[9], 1); if (stampB.visible) { stampB.position.set(SCAN.x, SCAN.y, SCAN.z + 0.04); stampB.rotation.z = -0.2; }
   spot.material.opacity = t >= c[4] && t < T.presenta - 0.1 ? 0.25 : 0.85 + 0.1 * Math.sin(t * 3);
   spotL.intensity = t >= c[4] && t < T.presenta - 0.1 ? 1.5 : 5;
@@ -700,7 +715,8 @@ function frame(t) {
   flames.forEach(f => { const fl = 0.9 + 0.08 * Math.sin(t * 13 + f.k) + 0.05 * Math.sin(t * 23 + f.k * 2); f.gl.material.opacity = (f.pl ? 0.5 : 0.3) * fl; if (f.pl) f.pl.intensity = f.base * fl; });
   stars.forEach(s => s.scale.setScalar(0.7 + 0.3 * Math.sin(t * 3 + s.userData.tw)));
   // calendario del debate
-  if (t >= c[6] && t < c[7]) { const yy = Math.round(lerp(1974, 2020, prog(t, T.decadas - 0.2, T.estafa + 0.3))); drawCal(yy); calPage.visible = true; const fr = ((t - c[6]) * 3) % 1; calPage.rotation.x = -fr * 1.2; calPage.position.y = 2.35 + 0.2 * fr; calPage.material.opacity = 1 - fr; }
+  const dwc = debateWin(t);
+  if (dwc) { const c6 = dwc[0], yy = Math.round(lerp(1974, 2020, prog(t, dwc[4], dwc[5]))); drawCal(yy); calPage.visible = true; const fr = ((t - c6) * 3) % 1; calPage.rotation.x = -fr * 1.2; calPage.position.y = 2.35 + 0.2 * fr; calPage.material.opacity = 1 - fr; }
   else { calPage.visible = false; drawCal(1974); }
   // laboratorio
   tubesL.forEach((m, i) => { m.material.opacity = 0.35 + 0.05 * Math.sin(t * 11 + i); });
@@ -720,9 +736,9 @@ function frame(t) {
   // signos
   k.glyphAt(bang, t < c[1] ? head.cu : t < c[9] ? head.sc : head.vl, 0.05, 0.62, (t < c[1] ? popIn(t, T.falso - 0.05, c[1]) : 0) + (t >= c[7] && t < c[8] ? popIn(t, T.titanio7, c[8]) : 0) + (t >= c[8] && t < c[9] ? popIn(t, T.falso8, c[9]) : 0), 0.1 * Math.sin(t * 8));
   const qAt = t < c[6] ? head.ch : head.vl;
-  const qOn = (t >= c[5] && t < c[6] ? popIn(t, T.raro - 0.1, T.titanio5 - 0.1) : 0) + (t >= c[10] ? popIn(t, T.falsifico, END + 3) : 0);
+  const qOn = (t >= c[5] && t < c[6] ? popIn(t, T.algo - 0.1, T.titanio5 - 0.1) : 0) + (t >= c[10] ? popIn(t, T.falsifico, END + 3) : 0);
   qMarks.forEach((m, i) => k.glyphAt(m, qAt, [-0.42, 0, 0.42][i], 0.45 + [0, 0.16, 0][i] + 0.04 * Math.sin(t * 5 + i), Math.max(qOn, 0), 0.15 * Math.sin(t * 4 + i)));
-  sparks.forEach((m, i) => { const on = t >= c[3] && t < c[4] ? popIn(t, T.seria, c[4]) : 0;
+  sparks.forEach((m, i) => { const on = t >= c[3] && t < c[4] ? popIn(t, T.isla, c[4]) : 0;
     tmp.set(LEAS.x + [-0.75, 0.75, -0.7, 0.72, -0.2, 0.3][i], LEAS.y + [0.5, 0.45, -0.4, -0.38, 0.6, 0.62][i], LEAS.z + 0.1); k.glyphAt(m, tmp, 0, 0, on * (0.6 + 0.4 * Math.sin(t * 9 + i * 1.6)), t * 2 + i); });
   tiSparks.forEach((m, i) => { const on = t >= c[7] && t < c[9] ? popIn(t, T.titanio7, c[9]) : 0; const pts = [[0.1, 0.3], [0.24, 0.5], [0.36, 0.1], [0.62, 0.3], [0.8, 0.45], [0.9, 0.7]];
     tmp.set(SCAN.x + (pts[i][0] - 0.5) * MAP_W, SCAN.y + (0.5 - pts[i][1]) * MAP_H, SCAN.z - 0.2); k.glyphAt(m, tmp, 0, 0, on * (0.5 + 0.5 * Math.sin(t * 10 + i * 2)), t * 3 + i); });
@@ -737,80 +753,80 @@ function frame(t) {
 // =====================================================================================
 const sxAt = t => shipX(t);
 k.shots([
-  { t: 0, pos: [YX + 0.1, 2.3, 8.6], look: [YX + 0.1, 1.5, -0.5] },
-  { t: T.yale - 0.1, pos: [YX - 0.4, 1.55, 3.1], look: [YX - 0.4, 1.4, 0] },
-  { t: T.vikingos - 0.15, pos: [YX + 0.1, 1.62, 1.9], look: [YX + 0.1, 1.56, -0.35] },
-  { t: T.colon - 0.35, pos: [YX + 1.3, 1.9, 5.4], look: [YX, 1.4, 0] },
-  { t: T.falso - 0.25, pos: [EAS.x, 1.58, 2.2], look: [EAS.x, 1.55, EAS.z] },
-  { t: c[1], pos: [LX + 0.0, 1.75, 4.6], look: [LX - 0.1, 1.2, 0], cut: true },
-  { t: T.encuad - 0.2, pos: [LX - 0.6, 1.5, 2.1], look: [LX - 0.65, 1.0, 0.4] },
-  { t: T.manuscrito - 0.1, pos: [LX - 0.65, 1.6, 2.7], look: [LX - 0.7, 1.2, 0.35] },
-  { t: c[2] - 0.15, pos: [LX + 0.7, 1.65, 3.6], look: [LX + 0.7, 1.45, -0.2], glide: true },
-  { t: T.europa - 0.1, pos: [LEAS.x + 0.35, 1.5, 1.6], look: [LEAS.x + 0.35, 1.45, LEAS.z] },
-  { t: T.groen - 0.1, pos: [LEAS.x - 0.18, 1.72, 1.6], look: [LEAS.x - 0.18, 1.7, LEAS.z], glide: true },
-  { t: T.isla - 0.2, pos: [LEAS.x - 0.47, 1.6, 1.5], look: [LEAS.x - 0.47, 1.58, LEAS.z], glide: true },
+  { t: 0, pos: [YX - 0.1, 2.6, 9.3], look: [YX - 0.1, 1.4, 0] },                             // general: curador + mapa + 4 cámaras con flash
+  { t: 1.35, pos: [CUX + 0.25, 1.5, 3.1], look: [CUX + 0.15, 1.42, 0.1] },                   // primer plano del curador
+  { t: 2.6, pos: [EAS.x + 0.1, 1.62, 2.0], look: [EAS.x + 0.1, 1.55, EAS.z] },               // detalle del mapa
+  { t: T.colon - 0.3, pos: [EAS.x - 1.0, 0.5, 2.9], look: [EAS.x, 1.75, EAS.z] },            // contrapicado
+  { t: T.falso - 0.2, pos: [EAS.x, 1.58, 2.3], look: [EAS.x, 1.55, EAS.z] },                 // el sello FALSO
+  { t: T.raro1 - 0.9, pos: [YX + 0.2, 1.7, 5.0], look: [YX - 0.45, 1.4, 0] },                // "no es lo más raro": curador preocupado
+  { t: T.engano - 0.3, pos: [EAS.x, 1.55, 1.55], look: [EAS.x, 1.55, EAS.z] },               // la tinta se enciende
+  { t: c[2], pos: [DX, 2.0, 5.4], look: [DX, 1.6, 0.2], cut: true },                         // debate (de pasada)
+  { t: T.expertos2 - 0.1, pos: [DX - 0.35, 1.7, 3.8], look: [DX - 0.35, 1.6, 0.3] },
+  { t: T.autentico2 - 0.3, pos: [DX, 1.8, 6.2], look: [DX, 1.55, 0.3] },
+  { t: c[3], pos: [LX + 0.0, 1.75, 4.6], look: [LX - 0.1, 1.2, 0], cut: true },
+  { t: T.cincuenta - 0.1, pos: [LX - 0.55, 1.55, 4.8], look: [LX - 0.55, 1.15, 0.4] },
+  { t: T.mapa3 + 0.45, pos: [LX + 0.35, 1.7, 5.0], look: [LX + 0.35, 1.45, -0.2], glide: true },
+  { t: T.siglo - 0.2, pos: [LEAS.x - 0.15, 1.55, 1.9], look: [LEAS.x - 0.15, 1.5, LEAS.z] },
+  { t: T.isla - 0.2, pos: [LEAS.x - 0.47, 1.6, 1.5], look: [LEAS.x - 0.47, 1.58, LEAS.z] },
   { t: T.vinlanda - 0.1, pos: [LX + 0.55, 1.6, 3.3], look: [LX + 0.55, 1.45, -0.1] },
-  { t: T.siglo - 0.2, pos: [LX - 0.15, 1.45, 2.0], look: [LX - 0.15, 1.38, 0.3] },
-  { t: T.seria - 0.1, pos: [LX + 0.75, 1.75, 3.7], look: [LX + 0.75, 1.5, -0.3] },
-  { t: T.antiguo - 0.2, pos: [LX + 0.35, 1.55, 2.9], look: [LX + 0.35, 1.45, 0] },
   { t: c[4], pos: [YX + 1.6, 1.65, 4.4], look: [YX + 1.6, 1.3, 0], cut: true },
-  { t: T.compra - 0.15, pos: [MIX + 0.15, 1.45, 2.1], look: [MIX + 0.05, 1.38, 0.15] },
+  { t: T.compra - 0.15, pos: [MIX + 0.15, 1.5, 3.0], look: [MIX + 0.05, 1.4, 0.15] },
   { t: T.regala - 0.05, pos: [YX + 0.45, 1.75, 4.6], look: [YX + 0.45, 1.45, -0.2] },
-  { t: T.presenta - 0.15, pos: [YX + 0.1, 2.25, 7.0], look: [YX + 0.1, 1.5, -0.4] },
+  { t: T.presenta - 0.15, pos: [YX + 0.1, 2.25, 7.8], look: [YX + 0.0, 1.5, -0.4] },
   { t: T.colon4 - 0.45, pos: [CUX + 0.1, 1.45, 2.05], look: [CUX + 0.1, 1.38, 0.1] },
   { t: c[5], pos: [BX - 0.1, 1.75, 4.1], look: [BX - 0.1, 1.3, -0.2], cut: true },
-  { t: T.quimico - 0.15, pos: [BX - 0.05, 1.55, 2.3], look: [BX - 0.05, 1.32, -0.1] },
-  { t: T.raro - 0.15, pos: [BX + 0.18, 1.45, 1.95], look: [BX + 0.18, 1.38, 0.1] },
-  { t: T.titanio5 - 0.25, pos: [BX - 0.1, 1.95, 3.5], look: [BX - 0.15, 1.8, -0.3] },
+  { t: T.quimico - 0.15, pos: [BX - 0.15, 1.45, 3.4], look: [BX - 0.15, 1.25, -0.1] },
+  { t: T.algo - 0.15, pos: [BX + 0.18, 1.45, 1.95], look: [BX + 0.18, 1.38, 0.1] },
+  { t: T.titanio5 - 0.25, pos: [BX + 0.05, 1.95, 4.4], look: [BX + 0.0, 1.75, -0.3] },
   { t: c[6], pos: [DX, 1.65, 4.1], look: [DX, 1.35, 0.2], cut: true },
-  { t: T.decadas - 0.1, pos: [DX, 2.2, 1.6], look: [DX, 2.25, -1.9] },
-  { t: T.pelea + 0.2, pos: [DX, 1.4, 2.4], look: [DX, 1.25, 0.4] },
-  { t: T.autentico - 0.2, pos: [DX - 0.55, 1.7, 2.3], look: [DX - 0.55, 1.65, 0.3] },
-  { t: T.otros - 0.1, pos: [DX, 1.75, 3.3], look: [DX, 1.55, 0.3] },
-  { t: T.estafa - 0.25, pos: [DX + 0.55, 1.7, 2.3], look: [DX + 0.55, 1.65, 0.3] },
-  { t: c[7], pos: [BX + 1.9, 1.75, 4.8], look: [BX + 1.9, 1.4, -0.5], cut: true },
+  { t: T.desde6 - 0.1, pos: [DX, 2.2, 1.6], look: [DX, 2.25, -1.9] },
+  { t: T.pelean + 0.2, pos: [DX, 1.5, 5.2], look: [DX, 1.3, 0.4] },
+  { t: T.autentico - 0.2, pos: [DX - 0.45, 1.7, 4.2], look: [DX - 0.45, 1.65, 0.3] },
+  { t: T.otros - 0.1, pos: [DX, 1.75, 4.8], look: [DX, 1.55, 0.3] },
+  { t: T.estafa - 0.25, pos: [DX + 0.45, 1.7, 4.2], look: [DX + 0.45, 1.65, 0.3] },
+  { t: c[7], pos: [BX + 2.0, 1.8, 6.4], look: [BX + 2.0, 1.45, -0.5], cut: true },
   { t: T.escanea - 0.15, pos: [SCAN.x - 0.45, 1.55, 1.5], look: [SCAN.x - 0.45, 1.5, SCAN.z] },
   { t: T.titanio7 - 0.2, pos: [SCAN.x + 0.45, 1.55, 1.5], look: [SCAN.x + 0.45, 1.5, SCAN.z], glide: true },
   { t: T.dibujo - 0.35, pos: [SCAN.x + 0.3, 1.65, 3.0], look: [SCAN.x + 0.3, 1.55, SCAN.z] },
   { t: c[8], pos: [SCAN.x, 2.35, 2.8], look: [SCAN.x, 2.45, SCAN.z] },
   { t: T.tintas - 0.1, pos: [BX + 2.7, 1.45, 2.05], look: [BX + 2.7, 1.38, 0.2] },
-  { t: T.veinte - 0.5, pos: [SCAN.x + 0.5, 1.95, 3.9], look: [SCAN.x + 0.5, 1.85, -0.6] },
+  { t: T.veinte - 0.5, pos: [SCAN.x + 0.55, 1.95, 6.0], look: [SCAN.x + 0.55, 1.8, -0.6] },
   { t: T.falso8 - 0.25, pos: [SCAN.x, 1.52, 2.15], look: [SCAN.x, 1.5, SCAN.z] },
   { t: c[9], pos: [SH0 - 0.1, 2.4, 7.8], look: [SH0 - 0.3, 1.6, 0], cut: true },
   { t: T.vikingos9 - 0.15, pos: [sxAt(T.vikingos9) - 1.0, 2.05, 2.6], look: [sxAt(T.vikingos9) - 1.15, 1.9, 0], glide: true },
   { t: T.llegaron - 0.15, pos: [sxAt(T.llegaron) + 0.2, 2.6, 5.6], look: [sxAt(T.llegaron) - 0.2, 2.3, -2], glide: false },
   { t: T.terranova - 0.05, pos: [TX + 0.2, 2.3, 8.2], look: [TX + 0.2, 1.4, -1.5], cut: true },
-  { t: T.casas - 0.15, pos: [TX + 0.9, 1.5, 3.4], look: [TX + 0.9, 1.05, -2.0] },
+  { t: T.casas - 0.15, pos: [TX + 0.2, 1.55, 4.0], look: [TX + 0.2, 1.05, -2.0] },
   { t: T.mil - 0.3, pos: [TX - 0.45, 1.45, 2.2], look: [TX - 0.45, 1.4, 0.4] },
-  { t: c[10], pos: [TX + 0.1, 1.6, 3.4], look: [TX + 0.1, 1.45, 0.3] },
+  { t: c[10], pos: [TX + 0.05, 1.6, 6.8], look: [TX + 0.05, 1.45, 0.3] },
   { t: T.viaje - 0.2, pos: [TX + 2.2, 2.0, 6.0], look: [TX + 3.4, 1.0, -4.0] },
-  { t: T.falsifico - 0.25, pos: [TX - 0.45, 1.55, 2.45], look: [TX - 0.45, 1.5, 0.4] },
+  { t: T.falsifico - 0.25, pos: [TX - 0.4, 1.6, 3.4], look: [TX - 0.4, 1.5, 0.4] },
   { t: T.nadie - 0.2, pos: [TX + 0.2, 2.4, 7.2], look: [TX + 0.2, 1.6, -1] },
 ]);
-k.follow(t => t < c[1] ? head.cu : t < c[4] ? head.li : t < c[5] ? head.mi : t < c[6] ? head.ch : t < c[7] ? head.ea : t < c[9] ? head.sc : t < T.terranova ? head.vb : head.vl);
+k.follow(t => t < c[2] ? head.cu : t < c[3] ? head.ea : t < c[4] ? head.li : t < c[5] ? head.mi : t < c[6] ? head.ch : t < c[7] ? head.ea : t < c[9] ? head.sc : t < T.terranova ? head.vb : head.vl);
 
 // =====================================================================================
 // CARTELES
 // =====================================================================================
 const above = (v, dy) => () => tmp2.copy(v).setY(v.y + dy);
-tag({ text: 'Yale, 1965', big: true, off: BIG, from: 0.15, to: T.vikingos - 0.2 });
-tag({ text: 'El mapa', at: () => tmp2.set(EAS.x + 0.45, EAS.y + 0.3, EAS.z), off: [60, -260], from: T.mapa, to: T.vikingos - 0.2 });
-tag({ text: '¿Antes que Colón?', big: true, off: BIG, from: T.vikingos, to: T.falso - 0.3 });
-tag({ text: 'Años 50', big: true, off: BIG, from: T.aparece, to: T.encuad - 0.1 });
-tag({ text: 'Manuscrito medieval', at: () => tmp2.copy(BOOK).setY(BOOK.y + 0.1), off: [120, -330], from: T.manuscrito - 0.15, to: c[2] - 0.2 });
-tag({ text: 'Europa', at: () => mapUV(mapL, ...MREG.eur, tmp2), off: [0, -330], from: T.europa, to: T.groen - 0.1 });
-tag({ text: 'Groenlandia', at: () => mapUV(mapL, ...MREG.green, tmp2), off: [0, -280], from: T.groen, to: T.oeste });
-tag({ text: 'Vinlanda', big: true, off: BIG, from: T.vinlanda - 0.1, to: c[3] + 0.4 });
-tag({ text: '= parte de América', at: () => mapUV(mapL, ...MREG.vin, tmp2), off: [140, 330], from: T.isla, to: c[3] + 0.4 });
-tag({ text: '¿Siglo XV?', big: true, off: BIG, from: T.siglo - 0.1, to: T.seria - 0.1 });
-tag({ text: '¿El más antiguo?', big: true, off: BIG, from: T.seria, to: c[4] });
+tag({ text: 'Yale, 1965', big: true, off: BIG, from: -0.5, to: 2.0 }).el.style.fontSize = '112px';   // visible desde el cuadro 0 (sin fundido de entrada)
+tag({ text: '¿Antes que Colón?', big: true, off: BIG, from: 2.1, to: T.falso - 0.3 });
+tag({ text: '¿Lo más raro?', big: true, off: BIG, from: T.raro1 - 0.5, to: T.engano - 0.05 });
+tag({ text: 'El engaño', big: true, off: BIG, from: T.engano, to: T.escondido + 0.35 });
+tag({ text: 'En la tinta', big: true, off: BIG, from: T.escondido + 0.4, to: c[2] - 0.1 });
+tag({ text: 'Décadas', big: true, off: BIG, from: T.decadas2 - 0.05, to: T.autentico2 - 0.45 });
+tag({ text: 'Años 50', big: true, off: BIG, from: T.cincuenta - 0.1, to: T.mapa3 - 0.1 });
+tag({ text: 'Manuscrito medieval', at: () => tmp2.copy(BOOK).setY(BOOK.y + 0.1), off: [120, -330], from: T.empezo + 0.1, to: T.mapa3 + 0.1 });
+tag({ text: '¿Siglo XV?', big: true, off: BIG, from: T.siglo - 0.1, to: T.isla - 0.2 });
+tag({ text: 'Vinlanda', big: true, off: BIG, from: T.vinlanda - 0.1, to: c[4] + 0.3 });
+tag({ text: '= parte de América', at: () => mapUV(mapL, ...MREG.vin, tmp2), off: [140, 330], from: T.isla, to: c[4] + 0.3 });
 tag({ text: 'Un millonario', at: above(head.mi, 0.45), off: [-120, -200], from: T.millonario + 0.2, to: T.regala - 0.1 });
 tag({ text: 'Regalo a Yale', big: true, off: BIG, from: T.regala, to: T.presenta - 0.1 });
 tag({ text: 'Octubre de 1965', big: true, off: BIG, from: T.presenta, to: c[5] });
 tag({ text: 'Años 70', big: true, off: BIG, from: c[5] + 0.1, to: T.quimico - 0.1 });
-tag({ text: 'Un químico', at: above(head.ch, 0.4), off: [-150, -190], from: T.quimico, to: T.raro - 0.2 });
+tag({ text: 'Un químico', at: above(head.ch, 0.4), off: [-150, -190], from: T.quimico, to: T.algo - 0.2 });
 tag({ text: 'TITANIO', big: true, off: BIG, from: T.titanio5, to: c[6] });
-tag({ text: 'Décadas de pelea', big: true, off: BIG, from: T.decadas - 0.05, to: T.autentico - 0.25 });
+tag({ text: 'Décadas de pelea', big: true, off: BIG, from: T.desde6 - 0.05, to: T.autentico - 0.25 });
 tag({ text: '2021', big: true, off: BIG, from: c[7] + 0.1, to: T.escanea - 0.2 });
 tag({ text: 'Escáner de rayos X', at: () => tmp2.set(scanHead.position.x, 2.05, SCAN.z + 0.2), off: [0, -230], from: T.escanea, to: T.titanio7 - 0.15 });
 tag({ text: 'Titanio en todo', big: true, off: BIG, from: T.titanio7, to: c[8] });
@@ -830,13 +846,13 @@ tag({ text: '¿Quién fue?', big: true, off: BIG, from: T.falsifico, to: END + 1
 sfx(0, 'boom', 0.5);
 for (const tf of FLASH) sfx(tf, 'tap', 0.35);
 sfx(T.falso, 'riser_to', 0.9); sfx(T.falso + 0.05, 'thud', 0.8); sfx(T.falso + 0.05, 'boom', 0.45);
-sfx(T.aparece, 'tap', 0.5); sfx(T.encuad, 'whoosh', 0.5);
+sfx(T.escondido - 0.15, 'hiss', 0.3); sfx(T.empezo, 'tap', 0.5); sfx(T.cincuenta, 'whoosh', 0.5);
 sfx(T.vinlanda - 0.1, 'riser_to', 0.8); sfx(T.vinlanda - 0.1, 'boom', 0.4);
 sfx(T.regala + 0.05, 'whoosh', 0.7); sfx(T.regala + 0.75, 'thud', 0.5);
 sfx(T.titanio5 - 0.1, 'riser_to', 0.9); sfx(T.titanio5 - 0.1, 'boom', 0.45);
 sfx(T.escanea - 0.1, 'drill', 0.25);
 sfx(T.titanio7, 'riser_to', 0.9); sfx(T.titanio7, 'boom', 0.45);
-sfx(T.falso8, 'riser_to', 1); sfx(T.falso8 + 0.05, 'thud', 0.9); sfx(T.falso8 + 0.05, 'boom', 0.55);
+sfx(T.voz8, 'riser_to', 1); sfx(T.falso8 + 0.05, 'thud', 0.9); sfx(T.falso8 + 0.05, 'boom', 0.55);
 sfx(c[9] + 0.1, 'splash', 0.5);
 sfx(T.falso10 + 0.05, 'thud', 0.6);
 sfx(T.nadie, 'riser_to', 1); sfx(T.nadie, 'boom', 0.6);

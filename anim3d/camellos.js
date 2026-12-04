@@ -9,7 +9,10 @@ import { picture, hills } from '/lib/decor.js';
 import { rng } from '/lib/kit.js';
 
 const k = await setup('camellos', { sky: [[0, '#4fa6e6'], [0.55, '#bfe3f2'], [1, '#ffe2a6']] });
-const { scene, c, at, END, sfx, tag, BIG } = k;
+const { scene, c: cs, at, END, sfx, tag, BIG } = k;
+// Orden de frases nuevo: 0 hook, 1 hambre/cae, 2 'no es su mayor truco', 3 grasa, 4 ¿y el agua?, 5 diez días, 6 glóbulos, 7 oasis, 8 cierre.
+// `c` conserva los índices de la versión anterior (c[1] grasa, c[2] hambre, c[3] ¿y el agua?, c[4] días, c[5] glóbulos, c[6] oasis, c[7] cierre).
+const c = [cs[0], cs[3], cs[1], cs[4], cs[5], cs[6], cs[7], cs[8]];
 const DX = 0, VX = 80, OX = 120;
 const HULL = new THREE.MeshBasicMaterial({ color: 0x1e1428, side: THREE.BackSide });
 const v3 = () => new THREE.Vector3();
@@ -18,11 +21,12 @@ const v3 = () => new THREE.Vector3();
 const noT = at('no'), aguaT = at('agua'), grasaT = at('grasa');
 const reservaT = at('reserva', c[1]), kilosT = at('treinta', c[1]), quemaT = at('quema', c[1]), energiaT = at('energ', c[1]), comidaT = at('encuentra', c[1]);
 const hambreT = at('hambre', c[2]), desinflaT = at('desinfla', c[2]), ablandaT = at('ablanda', c[2]), caeT = at('cae', c[2]);
-const yaguaT = c[3], trucosT = at('otros', c[3]);
+const yaguaT = c[3], trucosT = at('increible', c[3]);
 const diezT = at('diez', c[4]), diasT = at('dias', c[4]), calorT = at('calor', c[4]), terribleT = at('terrible', c[4]);
 const globT = at('globulos', c[5]), ovalT = at('ovalados', c[5]), circT = at('circulando', c[5]), falteT = at('falte', c[5]), hinchanT = at('hinchan', c[5]), romperT = at('romperse', c[5]), tomar2T = at('tomar', c[5]);
 const oasisT = at('oasis', c[6]), tomaT = at('toma', c[6]), cienT = at('cien', c[6]), litrosT = at('litros', c[6]), minT = at('diez', c[6]);
 const oseaT = c[7], jorobaT = at('joroba', c[7]), despensaT = at('despensa', c[7]), tanqueT = at('tanque', c[7]), sangreT = at('sangre', c[7]);
+const v1 = at('y', cs[1]), v7 = at('y', cs[7]);      // donde arranca la voz tras el silencio de cada impacto
 const FLOP = caeT + 0.05;                 // la joroba termina de caerse
 const DRINK0 = tomaT - 0.25;              // baja el cuello al agua
 
@@ -228,7 +232,7 @@ const sunG = new THREE.Group(); scene.add(sunG);
   const face = new THREE.Group(); sunG.add(face); face.position.z = 0.02;
   sunG.userData.rays = Array.from({ length: 12 }, (_, i) => { const r = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.6), basic(i % 2 ? 0xffb52a : 0xffd23a)); r.geometry.translate(0, 1.6, 0); r.rotation.z = i * PI / 6; sunG.add(r); return r; });
   const glow = new THREE.Mesh(new THREE.CircleGeometry(2.4, 40), new THREE.MeshBasicMaterial({ color: 0xfff1b8, transparent: true, opacity: 0.35, depthWrite: false })); glow.position.z = -0.05; sunG.add(glow); sunG.userData.glow = glow; }
-sunG.position.set(DX + 4, 9, -20);
+sunG.position.set(DX + 5.4, 9, -20);
 for (const [x, y, s] of [[-4, 8.4, 1.1], [7.5, 9.6, 0.9], [13, 8.2, 1.2], [1, 10.8, 0.7]]) k.cloud(DX + x, y, -19, s);
 k.birds([[DX + 2, 6.5, 0], [DX + 2.6, 7.1, 1.3], [DX + 9, 6.8, 7]], -12);
 const shrubs = [];
@@ -240,14 +244,14 @@ function shrub(x, z, s = 1) {
   shrubs.push(g); return g;
 }
 shrub(DX - 2.6, -1.4, 1.1); shrub(DX + 5.8, -2.2, 1.2); shrub(DX + 9.5, -1.0, 0.9); shrub(DX - 4.5, 0.6, 0.8);
-const bush = shrub(DX + 3.95, 0.3, 1.35);                       // el arbusto seco que olfatea
+const bush = shrub(DX + 2.35, 0.3, 1.35);                       // el arbusto seco que olfatea
 { const r = rng(6); for (let i = 0; i < 18; i++) { const s = 0.08 + r() * 0.16; const x = DX - 6 + r() * 18, z = -2.8 + r() * 4.2; if (Math.abs(x - DX) < 1.2 && z > -0.8) continue; ell(scene, [0xb9896a, 0xa67a5c, 0xc9a07a][i % 3], s * 1.4, s * 0.8, s, x, s * 0.3, z, 0.016).receiveShadow = true; } }
 // huesito de pescado no: calavera de vaca no (no aporta). Cartel de ruta con flechas para darle escala
 { const g = new THREE.Group(); g.position.set(DX - 3.6, 0, -1.6); scene.add(g); block(g, 0x8a5a33, -0.05, 0.05, 0, 1.5, 0.05, -0.05, 0.014);
   const s1 = k.sign('OASIS →', 0.9, 0.26, { bg: '#f7e3b0' }); s1.position.set(0.25, 1.3, 0.06); s1.rotation.z = -0.06; g.add(s1);
   const s2 = k.sign('← AGUA ???', 0.95, 0.24, { bg: '#f7e3b0' }); s2.position.set(-0.2, 1.0, 0.06); s2.rotation.z = 0.08; g.add(s2); }
 // espejismo: un oasis azul que tiembla en el horizonte
-const mirage = new THREE.Group(); mirage.position.set(DX + 8.4, 0.02, -3.6); scene.add(mirage);
+const mirage = new THREE.Group(); mirage.position.set(DX + 4.6, 0.02, -3.6); scene.add(mirage);
 { const pool = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x7fd0f0, transparent: true, opacity: 0.75, depthWrite: false })); pool.scale.set(1.8, 0.35, 1); pool.position.y = 0.3; mirage.add(pool); mirage.userData.pool = pool;
   for (const sx of [-0.9, 0.7]) { const p = new THREE.Group(); p.position.set(sx, 0.3, -0.05); mirage.add(p); const trunk = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 1.6), new THREE.MeshBasicMaterial({ color: 0x8a6a4a, transparent: true, opacity: 0.6 })); trunk.position.y = 0.8; p.add(trunk);
     for (let i = 0; i < 5; i++) { const lf = new THREE.Mesh(new THREE.CircleGeometry(0.5, 16), new THREE.MeshBasicMaterial({ color: 0x4f9a45, transparent: true, opacity: 0.6 })); lf.scale.set(1, 0.22, 1); lf.position.set(Math.cos(i * 1.26) * 0.35, 1.6 + 0.08 * Math.sin(i * 2), 0); lf.rotation.z = i * 1.26; p.add(lf); } }
@@ -372,22 +376,22 @@ function poseDesert(t) {
   cam.root.visible = on; glass.visible = false; caravan.forEach(cv => { cv.root.visible = on; }); cards.forEach(g => { g.visible = false; }); cal.grp.visible = false;
   heat.forEach(m => { m.visible = on; }); grains.forEach(m => { m.visible = on; }); sweat.forEach(m => { m.visible = false; });
   if (!on) return;
-  // recorrido: entra caminando, se para, camina hacia el arbusto, se queda con hambre, sigue viaje
+  // recorrido: entra caminando un paso, se queda, camina hacia el arbusto (hambre), se queda sniffeando y más tarde sigue viaje
   let p;
-  if (t < 1.05) p = { x: lerp(DX - 2.4, DX, prog(t, -0.2, 1.05)), walk: 1 - lin(t, 0.75, 1.05), phase: t * 0.95 };
-  else if (t < quemaT - 0.1) p = { x: DX, walk: 0, phase: 0 };
-  else if (t < comidaT) p = { x: lerp(DX, DX + 2.35, prog(t, quemaT - 0.1, comidaT)), walk: win(t, quemaT - 0.1, comidaT + 0.15, 0.15), phase: (t - quemaT) * 1.0 };
-  else if (t < c[4] + 0.15) p = { x: DX + 2.35, walk: 0, phase: 0 };
-  else p = { x: lerp(DX + 2.35, DX + 6.4, prog(t, c[4] + 0.15, c[5] - 0.3)), walk: win(t, c[4] + 0.1, c[5] + 0.3, 0.2), phase: (t - c[4]) * 0.85 };
-  const cutK = back(lin(t, grasaT - 0.2, grasaT + 0.15)) * (1 - prog(t, comidaT + 0.2, comidaT + 0.55));
+  if (t < 0.9) p = { x: lerp(DX - 0.35, DX, prog(t, -0.2, 0.9)), walk: 1 - lin(t, 0.6, 0.9), phase: t * 0.95 };
+  else if (t < cs[1] + 0.05) p = { x: DX, walk: 0, phase: 0 };
+  else if (t < hambreT - 0.05) p = { x: lerp(DX, DX + 0.75, prog(t, cs[1] + 0.05, hambreT - 0.1)), walk: win(t, cs[1], hambreT, 0.15), phase: (t - cs[1]) * 0.9 };
+  else if (t < c[3] + 1.3) p = { x: DX + 0.75, walk: 0, phase: 0 };
+  else p = { x: lerp(DX + 0.75, DX + 3.6, lin(t, c[3] + 1.3, c[5] - 0.3)), walk: win(t, c[3] + 1.2, c[5] + 0.3, 0.2), phase: (t - c[3]) * 0.85 };
+  const cutK = back(lin(t, -0.4, 0.25)) * (1 - prog(t, cs[1] + 0.2, cs[1] + 0.55));   // la joroba arranca abierta (cuadro 0)
   // joroba: llena -> se desinfla -> blanda -> cae; después se queda caída y flaca
   const hump = 1 - 0.55 * prog(t, desinflaT - 0.2, ablandaT);
   const wob = win(t, ablandaT - 0.1, caeT + 0.2, 0.1) + 0.3 * Math.exp(-4 * Math.max(t - FLOP, 0)) * (t > FLOP ? 1 : 0);
   const flop = t < caeT ? 0 : back(lin(t, caeT, FLOP + 0.25)) * 0.95;
-  const sniff = win(t, comidaT + 0.05, c[2] + 0.4, 0.25);
+  const sniff = win(t, hambreT - 0.2, ablandaT - 0.2, 0.25);
   const lookCam = win(t, c[3] - 0.1, c[4] + 0.1, 0.25);
-  const yaw = -0.6 - 0.45 * lookCam - 0.25 * win(t, grasaT, quemaT, 0.2);
-  const mood = moodAt(t, [[0, 'neutral'], [noT, 'surprised'], [grasaT + 0.2, 'happy'], [quemaT, 'neutral'], [comidaT, 'worried'], [c[2] + 0.4, 'worried'], [caeT, 'surprised'], [FLOP + 0.5, 'worried'], [yaguaT + 0.2, 'surprised'], [trucosT, 'sly'], [c[4], 'neutral'], [calorT, 'effort']]);
+  const yaw = -0.6 - 0.45 * lookCam - 0.25 * win(t, grasaT, cs[1] + 0.3, 0.2);
+  const mood = moodAt(t, [[0, 'neutral'], [noT, 'surprised'], [grasaT + 0.2, 'happy'], [cs[1] + 0.2, 'neutral'], [hambreT, 'worried'], [caeT, 'surprised'], [FLOP + 0.5, 'worried'], [cs[2], 'sly'], [quemaT, 'neutral'], [comidaT, 'worried'], [yaguaT + 0.2, 'surprised'], [trucosT, 'sly'], [c[4], 'neutral'], [calorT, 'effort']]);
   cam.pose({ t, x: p.x, z: 0, walk: p.walk, phase: p.phase, squash: settle(t, 1.05, 0.06) * settle(t, FLOP, 0.08) * breathe(t), hump, flop, wob, cut: cutK,
     neck: -1.85 * sniff + 0.08 * hop(t, noT, 1) - 0.25 * win(t, calorT, c[5], 0.3), yaw: yaw + 0.3 * sniff, pitch: -0.2 * sniff + 0.15 * win(t, yaguaT, trucosT, 0.2),
     tiltH: 0.12 * Math.sin(t * 1.7) * lookCam, mood: mood.mix > 0.5 ? mood.mood2 : mood.mood, blink: blinkAt(t, 0.4), chew: sniff * 0.6 + 0.4 * win(t, 3.3, 5.0, 0.2) });
@@ -395,26 +399,26 @@ function poseDesert(t) {
   // vaso de agua tachado sobre la joroba
   const gl = popIn(t, aguaT - 0.25, grasaT + 0.25);
   glass.visible = gl > 0.01; glass.scale.setScalar(Math.max(gl, 0.001)); glass.position.set(T.hump.x + 0.05, T.hump.y + 0.75 + 0.04 * Math.sin(t * 4), T.hump.z + 0.3); glass.rotation.z = 0.12 * Math.sin(t * 3);
-  k.glyphAt(xMark, T.tmp.set(T.hump.x + 0.05, T.hump.y + 0.75, T.hump.z + 0.2), 0, 0, popIn(t, noT + 0.05, grasaT + 0.25), 0.08 * Math.sin(t * 8));
+  k.glyphAt(xMark, T.tmp.set(T.hump.x + 0.05, T.hump.y + 0.6, T.hump.z + 0.2), 0, 0, popIn(t, noT + 0.05, grasaT + 0.25), 0.08 * Math.sin(t * 8));
   // bolitas que salen como energía hacia las patas
   fatSparks.forEach((m, i) => { const u = ((t - quemaT) * 1.2 + i / 10) % 1; const onS = t > quemaT - 0.1 && t < comidaT + 0.2;
     cam.humpS.localToWorld(T.a.set(Math.cos(i * 1.9) * 0.2, 0.15, 0.1)); const leg = cam.bod.localToWorld(T.b.set(i % 2 ? 0.5 : -0.52, 0.45, 0.3));
     k.glyphAt(m, T.tmp.lerpVectors(T.a, leg, u), 0, 0.25 * Math.sin(PI * u), onS ? Math.sin(PI * u) : 0, t * 3 + i); });
-  sparks.forEach((m, i) => { const kk = popIn(t, grasaT + 0.05, quemaT) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, T.hump, [-0.75, 0.8, -0.6, 0.7, -0.15, 0.25, -0.9, 0.95][i], [0.25, 0.3, 0.6, 0.55, 0.85, 0.85, -0.05, 0.0][i], Math.max(kk, 0), t * 1.5 + i); });
-  k.glyphAt(qMark, T.h, 0.05, 0.55, popIn(t, comidaT + 0.1, c[2] + 0.4) + popIn(t, yaguaT, trucosT), 0.15 * Math.sin(t * 6));
-  k.glyphAt(bang, T.h, 0.05, 0.55, popIn(t, caeT, c[3] - 0.1), 0.12 * Math.sin(t * 7));
+  sparks.forEach((m, i) => { const kk = popIn(t, grasaT + 0.05, cs[1] + 0.3) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, T.hump, [-0.75, 0.8, -0.6, 0.7, -0.15, 0.25, -0.9, 0.95][i], [0.25, 0.3, 0.6, 0.55, 0.85, 0.85, -0.05, 0.0][i], Math.max(kk, 0), t * 1.5 + i); });
+  k.glyphAt(qMark, T.h, 0.05, 0.55, popIn(t, hambreT + 0.05, ablandaT) + popIn(t, yaguaT, trucosT), 0.15 * Math.sin(t * 6));
+  k.glyphAt(bang, T.h, 0.05, 0.55, popIn(t, caeT, cs[2] + 0.3), 0.12 * Math.sin(t * 7));
   growl.forEach((m, i) => { const u = (t * 1.2 + i / 3) % 1; cam.bod.localToWorld(T.a.set(0.1, 1.15, 0.45)); k.glyphAt(m, T.a, (i - 1) * 0.25, -0.1 - 0.3 * u, win(t, hambreT - 0.2, desinflaT + 0.2, 0.15) * Math.sin(PI * u), 0); });
   // sudor al final (calor terrible) y en el susto
-  sweat.forEach((m, i) => { const onS = win(t, caeT, c[3], 0.1) + win(t, calorT - 0.2, c[5], 0.1) > 0.5, u = (t * 1.5 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = onS; if (!onS) return; m.position.set(T.h.x + s * (0.2 + 0.1 * u), T.h.y + 0.2 - 0.4 * u * u, T.h.z + 0.25); m.scale.set(0.03 * (1 - u * 0.6), 0.045 * (1 - u * 0.6), 0.03); });
+  sweat.forEach((m, i) => { const onS = win(t, caeT, cs[2], 0.1) + win(t, calorT - 0.2, c[5], 0.1) > 0.5, u = (t * 1.5 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = onS; if (!onS) return; m.position.set(T.h.x + s * (0.2 + 0.1 * u), T.h.y + 0.2 - 0.4 * u * u, T.h.z + 0.25); m.scale.set(0.03 * (1 - u * 0.6), 0.045 * (1 - u * 0.6), 0.03); });
   // tres tarjetas de trucos
-  cards.forEach((g, i) => { const s = popIn(t, trucosT + i * 0.12, c[4] + 0.1); g.visible = s > 0.01; g.scale.setScalar(Math.max(s, 0.001)); g.position.set(T.h.x - 0.62 + i * 0.62, T.h.y + 0.62 + 0.05 * Math.sin(t * 3 + i), T.h.z + 0.3); g.rotation.z = 0.08 * Math.sin(t * 2 + i * 2); });
+  cards.forEach((g, i) => { const s = popIn(t, trucosT + i * 0.12, c[4] + 0.3); g.visible = s > 0.01; g.scale.setScalar(Math.max(s, 0.001)); g.position.set(T.h.x - 0.62 + i * 0.62, T.h.y + 0.62 + 0.05 * Math.sin(t * 3 + i), T.h.z + 0.3); g.rotation.z = 0.08 * Math.sin(t * 2 + i * 2); });
   // calendario
-  const cs = popIn(t, diezT - 0.4, c[5]); cal.grp.visible = cs > 0.01; cal.grp.scale.setScalar(Math.max(cs, 0.001));
+  const csc = popIn(t, diezT - 0.4, c[5]); cal.grp.visible = csc > 0.01; cal.grp.scale.setScalar(Math.max(csc, 0.001));
   cal.grp.position.set(T.h.x + 0.85, T.h.y + 0.35 + 0.04 * Math.sin(t * 2.5), 0.5); cal.grp.rotation.z = 0.06 * Math.sin(t * 3);
   cal.draw(String(Math.max(1, Math.min(10, Math.round(1 + 9 * prog(t, diezT - 0.3, diasT + 0.5))))));
   // sol: cruza el cielo rápido mientras pasan los días; en "calor terrible" crece y se pone naranja
   const days = prog(t, diezT - 0.3, diasT + 0.5), hot = win(t, calorT - 0.2, c[5] + 0.2, 0.3);
-  sunG.position.set(DX + 4 + 6 * Math.sin(PI * 2 * days * 3) * (days > 0 && days < 1 ? 1 : 0), 9 + 1.2 * Math.cos(PI * 2 * days * 3) * (days > 0 && days < 1 ? 1 : 0), -20);
+  sunG.position.set(DX + 5.4 + 6 * Math.sin(PI * 2 * days * 3) * (days > 0 && days < 1 ? 1 : 0), 9 + 1.2 * Math.cos(PI * 2 * days * 3) * (days > 0 && days < 1 ? 1 : 0), -20);
   sunG.scale.setScalar(1 + 0.5 * hot + 0.04 * Math.sin(t * 5)); sunG.rotation.z = t * 0.3; sunG.userData.glow.material.opacity = 0.3 + 0.3 * hot;
   sunG.children[0].material.color.set(hot > 0.5 ? 0xffa42a : 0xffd23a);
   // espejismo
@@ -426,7 +430,7 @@ function poseDesert(t) {
   grains.forEach((m, i) => { const u = (t * (0.35 + (i % 4) * 0.07) + i / 26) % 1; m.position.set(p.x - 5 + 10 * u, 0.06 + ((i * 0.37) % 1) * 0.9 + 0.08 * Math.sin(t * 4 + i), -1.6 + ((i * 0.61) % 1) * 3.2); });
   // caravana sobre la duna de atrás
   caravan.forEach((cv, i) => { const xx = DX - 3.5 + 0.4 * t - i * 1.0; cv.pose({ t, x: xx, y: duneY(xx, -9.0) - 0.04, z: -9.0, walk: 1, phase: t * 0.9 + i * 0.3, yaw: -0.2, mood: 'neutral', blink: blinkAt(t, i) }); });
-  puffA(t, 1.0, p.x + 0.5, 0.2, 1, 0.08); puffB(t, FLOP, T.hump.x, 0.5, 1, 0.9); puffC(t, c[4] + 0.2, p.x - 0.5, 0.2, -1, 0.08);
+  puffA(t, 0.9, p.x + 0.5, 0.2, 1, 0.08); puffB(t, FLOP, T.hump.x, 0.5, 1, 0.9); puffC(t, c[3] + 1.3, p.x - 0.5, 0.2, -1, 0.08);
   bush.rotation.z = 0.06 * Math.sin(t * 2.4) + 0.15 * win(t, comidaT, comidaT + 0.6, 0.1) * Math.sin(t * 20);
   shrubs.forEach((g, i) => { if (g !== bush) g.rotation.z = 0.05 * Math.sin(t * 1.8 + i); });
 }
@@ -500,51 +504,65 @@ function poseOasis(t) {
 
 // ---------- cámara ----------
 k.shots([
-  { t: 0, pos: [DX - 0.2, 2.2, 8.6], look: [DX - 0.2, 1.95, 0] },
-  { t: noT - 0.1, pos: [DX + 0.2, 2.5, 5.6], look: [DX + 0.2, 2.45, 0] },
-  { t: grasaT - 0.25, pos: [DX - 0.05, 2.35, 3.3], look: [DX - 0.05, 2.15, 0] },
-  { t: kilosT - 0.15, pos: [DX + 0.3, 2.1, 7.3], look: [DX + 0.3, 2.0, 0] },
-  { t: quemaT - 0.1, pos: [DX + 0.6, 2.0, 7.0], look: [DX + 0.6, 1.9, 0], glide: true },
-  { t: comidaT, pos: [DX + 2.7, 1.9, 6.6], look: [DX + 2.7, 1.75, 0], glide: true },
-  { t: comidaT + 0.35, pos: [DX + 3.6, 1.25, 3.6], look: [DX + 3.6, 1.05, 0] },
-  { t: hambreT - 0.2, pos: [DX + 3.0, 2.3, 6.8], look: [DX + 2.7, 1.95, 0] },
-  { t: desinflaT - 0.1, pos: [DX + 2.6, 2.6, 4.0], look: [DX + 2.45, 2.15, 0] },
-  { t: caeT - 0.1, pos: [DX + 3.4, 3.7, 5.2], look: [DX + 2.5, 1.95, 0] },
-  { t: yaguaT, pos: [DX + 3.4, 2.6, 3.6], look: [DX + 3.35, 2.45, 0] },
-  { t: trucosT - 0.1, pos: [DX + 3.3, 2.75, 5.4], look: [DX + 3.3, 2.85, 0] },
-  { t: c[4] + 0.1, pos: [DX + 3.4, 2.4, 7.0], look: [DX + 3.4, 2.2, 0] },
-  { t: diasT + 0.4, pos: [DX + 5.2, 2.6, 7.2], look: [DX + 5.2, 2.3, 0], glide: true },
-  { t: calorT - 0.1, pos: [DX + 6.4, 3.0, 8.4], look: [DX + 6.6, 2.7, 0] },
-  { t: c[5] - 0.45, pos: [DX + 6.4, 3.0, 8.4], look: [DX + 6.6, 2.7, 0], glide: true },
-  { t: c[5] - 0.02, pos: [DX + 7.1, 2.4, 1.6], look: [DX + 7.0, 2.3, 0], glide: true },
+  // Ritmo: general / cara / contrapicado / joroba / picado / caravana / de atrás, un cambio cada ~1,2 s
+  { t: 0, pos: [0.2, 2.2, 8.8], look: [0.0, 2.0, 0] },
+  { t: 0.9, pos: [1.0, 3.0, 3.4], look: [0.9, 3.0, 0] },
+  { t: 1.7, pos: [0.9, 0.45, 6.4], look: [0.4, 2.7, 0] },
+  { t: 2.3, pos: [-0.1, 2.5, 4.4], look: [-0.1, 2.3, 0] },
+  { t: cs[1], pos: [-3.7, 2.3, -3.5], look: [-3.7, 2.2, -12] },
+  { t: 4.3, pos: [2.2, 1.0, 3.4], look: [2.2, 0.8, 0] },
+  { t: 5.1, pos: [0.7, 2.6, 4.8], look: [0.7, 2.1, 0] },
+  { t: 5.95, pos: [1.8, 0.4, 6.4], look: [1.3, 2.2, 0] },
+  { t: 6.55, pos: [1.4, 5.0, 6.2], look: [0.9, 1.8, 0] },
+  { t: 7.3, pos: [-2.4, 2.0, 6.0], look: [0.9, 2.0, 0] },
+  { t: cs[2], pos: [1.9, 3.0, 3.6], look: [1.9, 3.0, 0] },
+  { t: 9.0, pos: [-1.3, 2.3, -3.5], look: [-1.3, 2.2, -12] },
+  { t: cs[3], pos: [0.8, 2.5, 4.6], look: [0.8, 2.2, 0] },
+  { t: reservaT + 0.05, pos: [1.6, 0.5, 5.8], look: [1.0, 2.3, 0] },
+  { t: kilosT - 0.15, pos: [1.9, 2.4, 8.8], look: [1.1, 2.0, 0] },
+  { t: quemaT - 0.3, pos: [1.1, 0.7, 4.2], look: [1.1, 0.9, 0] },
+  { t: 13.0, pos: [-2.4, 2.0, 6.0], look: [1.0, 2.0, 0] },
+  { t: 13.9, pos: [1.9, 4.6, 6.0], look: [1.2, 1.2, 0] },
+  { t: 14.5, pos: [1.4, 2.7, 9.4], look: [1.2, 2.4, 0] },
+  { t: cs[4] - 0.1, pos: [1.9, 3.0, 3.6], look: [1.9, 3.0, 0] },
+  { t: 15.8, pos: [2.4, 0.5, 5.6], look: [1.7, 2.8, 0] },
+  { t: 16.35, pos: [1.2, 2.3, -3.5], look: [1.2, 2.2, -12] },
+  { t: trucosT - 0.1, pos: [2.0, 2.8, 9.0], look: [1.9, 2.8, 0] },
+  { t: c[4] + 0.1, pos: [2.6, 3.0, 3.8], look: [2.6, 3.0, 0] },
+  { t: 18.4, pos: [3.0, 0.5, 6.0], look: [2.2, 2.4, 0] },
+  { t: 19.0, pos: [2.6, 2.3, -3.5], look: [2.6, 2.2, -12] },
+  { t: 19.7, pos: [3.4, 2.4, 8.8], look: [3.2, 2.2, 0] },
+  { t: 20.3, pos: [4.6, 3.0, 4.4], look: [4.6, 3.0, 0] },
   { t: c[5], pos: [VX, 1.7, 7.4], look: [VX, 1.7, 0], cut: true },
   { t: ovalT - 0.1, pos: [VX - 0.95, 2.1, 3.9], look: [VX - 0.95, 2.1, 0] },
   { t: circT - 0.1, pos: [VX + 0.2, 1.7, 6.6], look: [VX + 0.2, 1.7, 0] },
   { t: hinchanT - 0.15, pos: [VX + 0.3, 1.6, 4.3], look: [VX + 0.3, 1.5, 0] },
   { t: romperT + 0.3, pos: [VX - 0.25, 2.0, 4.6], look: [VX - 0.25, 2.0, 0] },
   { t: c[6], pos: [OX + 0.4, 2.4, 9.4], look: [OX + 0.4, 1.6, 0], cut: true },
-  { t: oasisT, pos: [OX - 0.2, 2.1, 5.6], look: [OX - 0.2, 1.7, 0] },
+  { t: oasisT, pos: [OX - 0.4, 2.1, 8.0], look: [OX - 0.4, 1.7, 0] },
   { t: tomaT - 0.1, pos: [OX + 0.8, 1.8, 6.2], look: [OX + 0.8, 1.5, 0] },
   { t: cienT - 0.05, pos: [OX + 0.9, 2.2, 4.4], look: [OX + 0.9, 2.1, 0] },
   { t: minT - 0.1, pos: [OX + 1.3, 1.7, 5.4], look: [OX + 1.3, 1.5, 0] },
   { t: oseaT + 0.05, pos: [OX - 0.1, 2.1, 6.2], look: [OX - 0.1, 1.85, 0] },
-  { t: jorobaT - 0.1, pos: [OX - 0.55, 2.3, 3.9], look: [OX - 0.55, 2.1, 0] },
-  { t: tanqueT - 0.2, pos: [OX - 0.1, 1.8, 5.0], look: [OX - 0.1, 1.6, 0] },
+  { t: jorobaT - 0.1, pos: [OX - 0.3, 2.3, 5.6], look: [OX - 0.3, 2.1, 0] },
+  { t: tanqueT - 0.2, pos: [OX - 0.1, 1.9, 6.6], look: [OX - 0.1, 1.7, 0] },
   { t: sangreT + 0.4, pos: [OX + 0.1, 2.0, 7.2], look: [OX + 0.1, 1.7, 0] },
 ]);
 
 // ---------- carteles ----------
-tag({ text: '¿Agua?', big: true, off: BIG, from: aguaT - 0.2, to: grasaT - 0.1 });
-tag({ text: '¡GRASA!', big: true, off: BIG, from: grasaT, to: kilosT - 0.15 });
+tag({ text: '¿Agua?', big: true, off: [540, 230], from: -0.3, to: grasaT - 0.1 });
+tag({ text: '¡GRASA!', big: true, off: BIG, from: grasaT, to: cs[1] + 0.3 });
 tag({ text: 'Grasa', at: () => T.hump, off: [-200, -60], from: reservaT, to: quemaT - 0.1 });
-tag({ text: 'Hasta 36 kg', big: true, off: BIG, from: kilosT, to: quemaT });
-tag({ text: 'Energía', big: true, off: BIG, from: energiaT - 0.1, to: comidaT });
+tag({ text: 'Hasta 36 kg', big: true, off: [540, 280], from: kilosT, to: quemaT });
+tag({ text: 'Energía', big: true, off: [540, 250], from: energiaT - 0.1, to: comidaT });
 tag({ text: 'Sin comida', at: () => bush.position, off: [60, -230], from: comidaT + 0.1, to: hambreT });
-tag({ text: 'Hambre', big: true, off: BIG, from: hambreT - 0.1, to: desinflaT - 0.1 });
+tag({ text: 'Hambre', big: true, off: BIG, from: hambreT - 0.1, to: desinflaT - 0.05 });
 tag({ text: 'Se desinfla…', big: true, off: BIG, from: desinflaT - 0.05, to: caeT - 0.1 });
-tag({ text: '¡Se cae!', big: true, off: BIG, from: caeT, to: yaguaT });
+
+tag({ text: '¡Se cae!', big: true, off: BIG, from: caeT, to: cs[2] });
+tag({ text: '¡Hay más!', big: true, off: BIG, from: cs[2] + 0.05, to: cs[3] - 0.05 });
 tag({ text: '¿Y el agua?', big: true, off: BIG, from: yaguaT, to: trucosT - 0.1 });
-tag({ text: 'Otros TRUCOS', big: true, off: [540, 300], from: trucosT, to: c[4] });
+tag({ text: 'Sus TRUCOS', big: true, off: [540, 250], from: trucosT - 0.3, to: c[4] + 0.5 });
 tag({ text: '10 días', big: true, off: BIG, from: diezT, to: calorT - 0.1 });
 tag({ text: 'Sin tomar', at: () => cal.grp.position, off: [0, 150], from: diasT, to: calorT - 0.1 });
 tag({ text: 'Calor terrible', big: true, off: BIG, from: calorT - 0.05, to: c[5] });
@@ -556,21 +574,21 @@ tag({ text: 'Siguen pasando', big: true, off: BIG, from: circT, to: hinchanT - 0
 tag({ text: 'Se hinchan…', big: true, off: BIG, from: hinchanT - 0.05, to: romperT });
 tag({ text: '¡Sin romperse!', big: true, off: BIG, from: romperT, to: c[6] });
 tag({ text: 'Oasis', big: true, off: BIG, from: oasisT - 0.1, to: tomaT - 0.1 });
-tag({ text: '100 litros', big: true, off: BIG, from: cienT, to: minT - 0.1 });
-tag({ text: 'En 10 minutos', big: true, off: BIG, from: minT - 0.05, to: oseaT + 0.2 });
+tag({ text: '100 litros', big: true, off: [540, 170], from: cienT, to: minT - 0.1 });
+tag({ text: 'En 10 minutos', big: true, off: [540, 170], from: minT - 0.05, to: oseaT + 0.2 });
 tag({ text: 'Despensa', at: () => T.hump, off: [-210, -120], from: despensaT - 0.1, to: END + 1 });
 tag({ text: 'Tanque de agua: la SANGRE', big: false, at: () => cam2.bod.localToWorld(T.tmp2.set(0.1, 1.45, 0.4)), off: [60, 260], from: tanqueT, to: END + 1 });
 tag({ text: 'Grasa, no agua', big: true, off: BIG, from: jorobaT, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(noT, 'pop', 0.6); sfx(grasaT - 0.1, 'riser_to', 1); sfx(grasaT, 'boom', 0.5); sfx(grasaT + 0.05, 'puff', 0.5);
+sfx(noT, 'pop', 0.6); sfx(v1 - 0.0, 'riser_to', 0.9); sfx(v1, 'boom', 0.45); sfx(grasaT - 0.1, 'riser_to', 1); sfx(grasaT, 'boom', 0.5); sfx(grasaT + 0.05, 'puff', 0.5);
 sfx(quemaT, 'tap', 0.6);
 sfx(caeT, 'riser_to', 0.8); sfx(FLOP, 'thud', 0.9);
 sfx(trucosT, 'pop', 0.6); sfx(trucosT + 0.12, 'pop', 0.5); sfx(trucosT + 0.24, 'pop', 0.5);
 for (let i = 0; i < 5; i++) sfx(diezT - 0.2 + i * 0.16, 'tap', 0.4);
 sfx(calorT, 'hiss', 0.4);
 sfx(hinchanT - 0.1, 'riser_to', 0.8); sfx(romperT, 'pop', 0.7);
-sfx(oasisT, 'boom', 0.4); sfx(tomaT, 'splash', 0.6);
+sfx(v7, 'riser_to', 0.9); sfx(v7, 'boom', 0.4); sfx(tomaT, 'splash', 0.6);
 sfx(minT, 'riser_to', 0.9); sfx(minT + 0.05, 'boom', 0.45);
 sfx(jorobaT, 'pop', 0.8); sfx(tanqueT, 'tap', 0.6);
 

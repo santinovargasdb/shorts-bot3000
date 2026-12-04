@@ -6,7 +6,9 @@
   "pregunta": "¿Qué creés que pasó esa noche?",
   "fuente": "https://en.wikipedia.org/wiki/Dyatlov_Pass_incident ; https://es.wikipedia.org/wiki/Incidente_del_paso_Di%C3%A1tlov ; https://www.nationalgeographic.com/science/article/has-science-solved-history-greatest-adventure-mystery-dyatlov ; https://www.sciencedaily.com/releases/2021/01/210129090520.htm ; https://longread.epfl.ch/en/dossier/quand-la-science-permet-dexplorer-un-mystere-russe-vieux-de-60-ans (leídas el 1-dic-2026)",
   "rate": "+18%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Nueve excursionistas cortaron su carpa desde ADENTRO… y huyeron descalzos a -30 °C",
@@ -17,20 +19,34 @@
     "Temperatura: Wikipedia en inglés da -25 a -30 °C en la investigación (el encabezado dice hasta -40); ScienceDaily dice 'hasta -30'. Se usa 'unos treinta bajo cero'.",
     "'Una fuerza natural': la conclusión de 1959 según Wikipedia ('compelling natural force' / 'fuerza natural convincente'); en 2020 la fiscalía rusa la atribuyó a una avalancha.",
     "Avalancha de placa (Gaume y Puzrin, Communications Earth & Environment, 28-ene-2021): bloque de ~5 m ('16 feet, del tamaño de una camioneta', NatGeo); código de nieve de Frozen según NatGeo. Es 'plausible', no probado; no explica la huida ni el resto.",
-    "Visual: no se muestra ninguna herida; teorías como dibujos en globos; el 'cambio cada' quedó en ~3 s (pauta 2,5) por tomas largas del bloque de nieve."
+    "Visual: arranque rehecho (3-dic): cartel desde el cuadro 0, huida de los nueve; 1959 y lugar van en cartel, no en la voz. Medido: movimiento 9,9, cambio cada 2,1 s."
   ],
   "frases": [
-    "En mil novecientos cincuenta y nueve, nueve excursionistas cortan su carpa desde adentro. Y huyen descalzos por la nieve.",
-    "Es febrero, en los Urales soviéticos. Los lidera Ígor Diátlov, de veintitrés años.",
-    "Acampan en una ladera, a unos treinta grados bajo cero.",
-    "Pero de noche pasa algo. Rajan la lona y salen corriendo, en medias o descalzos.",
+    "Nueve excursionistas cortan su carpa desde adentro. Y huyen descalzos por la nieve.",
+    "Ninguno vuelve con vida. Y nadie sabe del todo qué los hizo salir.",
+    "Es febrero, en los Urales. Los lidera Ígor Diátlov y acampan a treinta bajo cero.",
+    "Pero de noche rajan la lona y salen corriendo, en medias o descalzos.",
     "Bajan casi un kilómetro y medio, hasta un pino al borde del bosque.",
-    "Semanas después, encuentran la carpa vacía. Ninguno sobrevivió.",
-    "La mayoría murió de frío. Pero tres tienen fracturas graves, en el cráneo o el pecho.",
+    "Semanas después, encuentran la carpa vacía. Y a ellos, muertos, lejos de ahí.",
+    "La mayoría murió de frío. Pero lo más raro: tres tienen fracturas graves.",
     "La investigación solo habla de una fuerza natural. Y nacen teorías: un yeti, pruebas militares secretas.",
     "En dos mil veintiuno, dos científicos en Suiza proponen una pequeña avalancha de placa.",
     "Al armar la carpa cavaron en la ladera, y el viento juntó nieve arriba durante horas.",
     "Un bloque del tamaño de una camioneta pudo caer sobre la carpa y causar esas heridas. Lo simularon con el código de nieve de Frozen.",
-    "Pero no lo explica todo. Lo que pasó esa noche, nadie lo sabe."
+    "Pero no lo explica todo. Por qué huyeron esa noche, nadie lo sabe."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "normal",
+    "tension",
+    "impacto",
+    "remate"
   ]
 }

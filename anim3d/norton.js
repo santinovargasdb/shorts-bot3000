@@ -18,16 +18,17 @@ const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tmp3 = V(0, 0, 0);
 
 // ---------- tiempos (palabras) ----------
 const hombT = at('hombre', 0), emp1T = at('emperador', 0), estT = at('estados', 0), ciuT = at('ciudad', 0), jueT = at('juego', 0);
-const joshT = at('joshua', c[1]), comT = at('comerciante', c[1]), perT = at('perdio', c[1]), fortT = at('fortuna', c[1]), arrozT = at('arroz', c[1]);
+const B1 = at('pero', c[1]) - 0.05;                       // la calle sigue hasta que el comerciante entra en escena ("Pero todo empieza...")
+const joshT = B1 + 0.2, comT = at('comerciante', B1), perT = at('perdio', B1), fortT = at('fortuna', B1), arrozT = at('arroz', B1);
 const entraT = at('entra', c[2]), cartaT = at('carta', c[2]), declT = at('declara', c[2]), emp2T = at('emperador', c[2]), diar2T = at('diario', at('emperador', c[2])), publT = at('publica', c[2]);
 const paseaT = at('pasea', c[3]), unifT = at('uniforme', c[3]), charT = at('charreteras', c[3]), sombT = at('sombrero', c[3]), plumT = at('plumas', c[3]), sableT = at('sable', c[3]);
 const decrT = at('decreta', c[4]), congT = at('congreso', c[4]), nadieT = at('nadie', c[4]), peroT = at('pero', c[4]), firmT = at('firmando', c[4]);
 const billT = at('billetes', c[5]), caraT = at('cara', c[5]), restT = at('restaurantes', c[5]), acepT = at('aceptan', c[5]);
 const poliT = at('policia', c[6]), arrT = at('arresta', c[6]), genteT = at('gente', c[6]), indT = at('indigna', c[6]), jefeT = at('jefe', c[6]), sueltaT = at('suelta', c[6]), perdT = at('perdon', c[6]);
-const saluT = at('saludan', c[7]);
+const saluT = at('saludan', c[7]), deT = at('desde', c[7]), saludaT = at('saluda', c[1]), nadie2T = at('nadie', c[9]);
 const puenT = at('puente', c[8]), oakT = at('oakland', c[8]), sfT = at('francisco', c[8]), islaT = at('isla', c[8]);
 const consT = at('construye', c[9]), hastaT = at('hasta', c[9]), treT = at('treinta', c[9]), abreT = at('abre', c[9]), mismaT = at('misma', c[9]);
-const muereT = at('muere', c[10]), ochT = at('ochenta', c[10]), diezT = at('diez', c[10]), despT = at('despedirlo', c[10]);
+const muereT = at('muere', c[10]), ochT = muereT + 0.6, diezT = at('diez', c[10]), despT = at('despedirlo', c[10]);
 const impT = at('imperio', c[11]), pero2T = at('pero', c[11]), ciu2T = at('ciudad', c[11]);
 
 // ---------- piezas propias ----------
@@ -525,7 +526,7 @@ const head = { n: V(0, 0, 0), m: V(0, 0, 0), ed: V(0, 0, 0), ga: V(0, 0, 0), la:
 const TV = V(0, 0, 0), above = (v, h = 0.4) => () => TV.copy(v).setY(v.y + h), toCam = v => V(v.x, v.y, 2.6);
 const P = (tn, p, t, kk) => { tn.root.visible = true; tn.pose(alive({ blink: blinkAt(t, kk), ...p }, t, kk)); };
 const hide = (...ts) => ts.forEach(x => { x.root.visible = false; });
-const inStreet = t => (t < c[1]) || (t >= c[3] && t < c[5]) || (t >= c[6] && t < c[8]);
+const inStreet = t => (t < B1) || (t >= c[3] && t < c[5]) || (t >= c[6] && t < c[8]);
 
 function poseStreet(t) {
   const on = inStreet(t);
@@ -534,17 +535,17 @@ function poseStreet(t) {
   tram.position.set(tx, 0, -0.35); tram.visible = on; tramHorse.root.visible = on;
   tramWheels.forEach(w => { w.rotation.z = -u / 0.22; });
   tramHorse.pose({ x: tx + 2.55, z: -0.35, face: 0, phase: u / 1.1, walk: 1, t });
-  crate.visible = on && t < c[1]; board.visible = on && t >= c[3] - 0.01 && t < c[5]; if (board.visible) S(board, t < c[4] ? 1 : 1);
+  crate.visible = on && t < B1; board.visible = on && t >= c[3] - 0.01 && t < c[5]; if (board.visible) S(board, t < c[4] ? 1 : 1);
   if (!on) { hide(lady, gentA, gentB, boy, barbier, crowley, cop2); return; }
   const NX = SX;
   // ---------------- frase 1: el emperador en su cajón y la gente que le sigue el juego ----------------
-  if (t < c[1]) {
-    const shout = win(t, hombT, ciuT, 0.2);
+  if (t < B1) {
+    const shout = win(t, -0.6, ciuT, 0.2);
     P(norton, { x: NX, y: 0.42 + hop(t, emp1T, 0.14), z: 1.9, face: 0.12 * Math.sin(t * 0.9), squash: settle(t, emp1T + 0.4) * breathe(t),
-      look: t < ciuT ? V(NX, 2.0, 5) : V(NX + 1.2, 1.4, 3.5), ...moodAt(t, [[0, 'neutral'], [hombT, 'happy'], [estT, 'surprised'], [ciuT - 0.2, 'happy']]),
+      look: t < ciuT ? V(NX, 2.0, 5) : V(NX + 1.2, 1.4, 3.5), ...moodAt(t, [[0, 'happy'], [estT - 0.3, 'surprised'], [ciuT - 0.2, 'happy']]),
       handR: V(NX + 0.32, 0.42 + 1.85 + 0.06 * Math.sin(t * 6), 2.05), wR: shout, handL: V(NX - 0.22, 0.42 + 0.72, 2.05), wL: 0.8 }, t, 0);
     norton.head.getWorldPosition(head.n);
-    const bow = win(t, ciuT + 0.15, c[1] + 0.5, 0.25);
+    const bow = win(t, ciuT + 0.15, B1 + 0.5, 0.25);
     const crowd = [[lady, -1.0, 1.4, 0.45, 'surprised', 1], [gentA, 1.0, 1.45, -0.45, 'surprised', 2], [gentB, -1.75, 0.95, 0.5, 'neutral', 3], [boy, 1.75, 0.95, -0.5, 'surprised', 4]];
     for (const [tn, x, z, f, m0, kk] of crowd) {
       const p = { x, z, face: f, look: t < ciuT ? head.n : toCam(head.n), squash: breathe(t, kk) * settle(t, ciuT + 0.3 + kk * 0.1), y: hop(t, jueT + kk * 0.08, 0.1),
@@ -554,9 +555,18 @@ function poseStreet(t) {
       P(tn, p, t, kk);
     }
     lady.head.getWorldPosition(head.la); gentA.head.getWorldPosition(head.ga);
-    hide(barbier, crowley, cop2);
+    hide(crowley);
+    for (const [tn, sd, kk] of [[barbier, -1, 3], [cop2, 1, 6]]) {              // la policía llega y lo saluda (gancho: "Hasta la policía lo saluda")
+      const t0 = c[1] - 0.35, t1 = c[1] + 0.5, X = SX + sd * 1.0;
+      if (t < t0) { hide(tn); continue; }
+      let q;
+      if (t < t1 + 0.1) q = { ...go(t, t0, t1, SX + sd * 5.4, X, 0.5), z: 2.9 };
+      else q = { x: X, z: 2.9, face: lerp(sd < 0 ? PI / 2 : -PI / 2, -sd * 0.4, prog(t, t1, t1 + 0.3)), squash: settle(t, t1) * breathe(t, kk), look: toCam(head.n), mood: 'happy', y: hop(t, saludaT - 0.05, 0.12),
+        handR: V(X + 0.1, 1.68, 3.15), wR: win(t, t1 + 0.1, B1 + 0.4, 0.15) };
+      P(tn, q, t, kk);
+    }
     qMarks.forEach((m, i) => { const hd = [head.la, head.ga, boy.head.getWorldPosition(tmp3).clone()][i]; k.glyphAt(m, hd, 0.05, 0.55, popIn(t, hombT + 0.3 + i * 0.25, ciuT), 0.15 * Math.sin(t * 5 + i)); });
-    sparks.forEach((m, i) => { const s = popIn(t, jueT - 0.3, c[1]) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, head.n, [-0.55, 0.55, -0.45, 0.5, 0][i], [0.25, 0.3, -0.25, -0.2, 0.62][i], s, t * 1.5 + i); });
+    sparks.forEach((m, i) => { const s = popIn(t, jueT - 0.3, B1) * (0.55 + 0.45 * Math.sin(t * 9 + i * 1.6)); k.glyphAt(m, head.n, [-0.55, 0.55, -0.45, 0.5, 0][i], [0.25, 0.3, -0.25, -0.2, 0.62][i], s, t * 1.5 + i); });
     return;
   }
   qMarks.forEach(m => { m.visible = false; });
@@ -564,7 +574,7 @@ function poseStreet(t) {
   if (t < c[5]) {
     let p;
     const W0 = c[3] + 0.05, W1 = unifT - 0.05, X1 = SX + 0.5;
-    if (t < W1 + 0.1) p = { ...go(t, W0, W1, SX - 1.8, X1, 0.5), z: 1.85 };
+    if (t < W1 + 0.1) p = { ...go(t, W0, W1, SX - 1.0, X1, 0.5), z: 1.85 };
     else if (t < c[4]) {
       const pr = win(t, unifT, sombT - 0.1, 0.2);
       p = { x: X1, z: 1.85, face: lerp(PI / 2, 0.25 + 0.1 * Math.sin(t * 1.2), prog(t, W1, W1 + 0.35)), squash: settle(t, W1) * breathe(t), look: V(X1, 1.5, 5),
@@ -729,19 +739,19 @@ function poseDiario(t) {
 }
 
 function poseBahia(t) {
-  const on = (t >= c[1] && t < c[2]) || (t >= c[8] && t < c[10]);
+  const on = (t >= B1 && t < c[2]) || (t >= c[8] && t < c[10]);
   ship.position.y = -0.28 + 0.04 * Math.sin(t * 1.5); ship.rotation.z = 0.025 * Math.sin(t * 1.2); ship.rotation.x = 0.015 * Math.sin(t * 1.7);
   // bolsas: en la frase 2 las de arriba se caen
   sacks.forEach((g, i) => {
     const p0 = g.userData.p0; g.position.copy(p0); g.rotation.set(0, 0, 0);
-    if (t >= c[1] && t < c[2] && i >= 3) {
+    if (t >= B1 && t < c[2] && i >= 3) {
       const u = prog(t, arrozT - 0.15 + (i - 3) * 0.1, arrozT + 0.35 + (i - 3) * 0.1), dir = i === 4 ? 1 : -1;
       g.position.x += dir * (0.75 + 0.15 * i) * u; g.position.y = lerp(p0.y, 0.16, u) + 0.25 * Math.sin(PI * u); g.position.z += 0.35 * u * (i - 3.5);
       g.rotation.z = -dir * 1.6 * u; g.scale.setScalar(1);
     }
-    g.visible = t < c[8] ? t >= c[1] : true;
+    g.visible = t < c[8] ? t >= B1 : true;
   });
-  const fall = (t >= c[1] && t < c[2]) ? prog(t, fortT - 0.1, arrozT + 0.4) : 0;
+  const fall = (t >= B1 && t < c[2]) ? prog(t, fortT - 0.1, arrozT + 0.4) : 0;
   chartSegs.forEach((m, i) => { m.visible = t < c[2] ? (fall * 5 > i) : true; });
   for (const d of DASHES) d.visible = false;
   if (!on) return;
@@ -871,13 +881,14 @@ function poseFuneral(t) {
 // ---------- cámara ----------
 k.shots([
   // CALLE: el emperador en su cajón
-  { t: 0, pos: [SX + 0.2, 2.3, 9.6], look: [SX + 0.1, 1.5, 0] },
-  { t: hombT - 0.1, pos: [SX, 2.0, 5.4], look: [SX, 1.7, 1.9] },
-  { t: estT - 0.15, pos: [SX + 0.2, 2.0, 4.6], look: [SX, 1.75, 1.9] },
-  { t: ciuT - 0.15, pos: [SX + 0.2, 2.4, 8.2], look: [SX + 0.2, 1.25, 0.8] },
-  { t: jueT - 0.1, pos: [SX - 0.3, 1.9, 6.2], look: [SX - 0.3, 1.3, 1.4] },
+  { t: 0, pos: [SX + 0.2, 2.2, 6.2], look: [SX + 0.1, 1.8, 1.9] },
+  { t: emp1T - 0.1, pos: [SX, 2.0, 4.6], look: [SX, 1.85, 1.9] },
+  { t: ciuT - 0.15, pos: [SX + 0.2, 2.3, 8.0], look: [SX + 0.2, 1.3, 1.0] },
+  { t: c[1] - 0.1, pos: [SX + 0.1, 2.3, 9.4], look: [SX + 0.1, 1.4, 0.6] },
+  { t: saludaT - 0.15, pos: [SX - 1.0, 1.8, 6.4], look: [SX - 1.0, 1.4, 1.5] },
   // BAHÍA: el comerciante arruinado
-  { t: c[1], pos: [BX + 1.15, 2.0, 7.2], look: [BX + 1.15, 1.1, 0.4], cut: true },
+  { t: B1, pos: [BX + 1.15, 2.0, 7.2], look: [BX + 1.15, 1.1, 0.4], cut: true },
+  { t: comT - 0.25, pos: [BX + 0.7, 1.75, 4.8], look: [BX + 0.6, 1.4, 1.0] },
   { t: perT - 0.1, pos: [BX + 0.3, 1.6, 3.4], look: [BX + 0.25, 1.5, 1.0] },
   { t: fortT + 0.4, pos: [BX + 0.7, 2.0, 5.0], look: [BX + 0.8, 1.5, 0.6] },
   { t: arrozT - 0.25, pos: [BX + 1.45, 1.8, 5.9], look: [BX + 1.45, 0.95, 0.3] },
@@ -903,15 +914,15 @@ k.shots([
   { t: c[5], pos: [RX + 0.2, 2.0, 6.8], look: [RX + 0.4, 1.25, -0.5], cut: true },
   { t: billT - 0.1, pos: [RX + 0.45, 1.5, 2.7], look: [RX + 0.55, 1.35, 0.3] },
   { t: caraT - 0.3, pos: [RX + 0.55, 1.75, 3.4], look: [RX + 0.6, 1.62, 0.2] },
-  { t: restT - 0.1, pos: [RX + 0.9, 1.7, 3.9], look: [RX + 1.0, 1.25, -0.4] },
-  { t: acepT - 0.1, pos: [RX + 1.3, 1.5, 2.6], look: [RX + 1.4, 1.35, -0.9] },
+  { t: restT - 0.1, pos: [RX + 0.6, 1.65, 4.6], look: [RX + 0.65, 1.3, -0.4] },
+  { t: acepT - 0.1, pos: [RX + 0.9, 1.55, 4.3], look: [RX + 0.9, 1.35, -0.6] },
   // CALLE: el arresto
   { t: c[6], pos: [SX - 0.1, 2.2, 8.8], look: [SX - 0.1, 1.25, 1.2], cut: true },
   { t: poliT - 0.2, pos: [SX - 0.95, 1.7, 5.0], look: [SX - 0.95, 1.35, 1.8] },
-  { t: genteT - 0.15, pos: [SX + 2.2, 1.8, 6.4], look: [SX + 2.2, 1.4, 1.0] },
+  { t: genteT - 0.15, pos: [SX + 0.6, 1.9, 9.2], look: [SX + 0.6, 1.4, 1.0] },
   { t: jefeT - 0.1, pos: [SX - 2.3, 1.7, 5.0], look: [SX - 2.3, 1.35, 1.8] },
   { t: perdT - 0.2, pos: [SX - 2.15, 1.8, 6.0], look: [SX - 2.1, 1.3, 1.6] },
-  { t: c[7], pos: [SX - 1.2, 1.9, 6.0], look: [SX - 1.0, 1.35, 1.5] },
+  { t: c[7], pos: [SX - 0.8, 1.9, 8.0], look: [SX - 0.8, 1.35, 1.4] },
   { t: saluT - 0.2, pos: [SX + 1.4, 1.85, 6.0], look: [SX + 1.4, 1.35, 1.5], glide: true },
   { t: saluT + 0.05, pos: [SX + 0.9, 1.6, 3.6], look: [SX + 0.6, 1.45, 1.2] },
   // BAHÍA: el puente
@@ -933,12 +944,13 @@ k.shots([
 
 // ---------- carteles ----------
 const nTop = above(head.n, 0.45);
-tag({ text: '1859', big: true, off: BIG, from: 0.15, to: emp1T - 0.05 });
+tag({ text: '1859', big: true, off: [540, 230], from: 0, to: ciuT - 0.2 });
 tag({ text: 'Emperador', big: true, off: [540, 330], from: emp1T, to: ciuT - 0.2 });
 tag({ text: 'de EE.UU.', big: true, off: [540, 430], from: estT, to: ciuT - 0.2 });
-tag({ text: 'San Francisco', at: () => tmp3.set(SX + 0.1, 3.2, -2.1), off: [0, -240], from: 0.4, to: hombT - 0.2 });
 tag({ text: '¡Le siguen', big: true, off: [540, 330], from: ciuT, to: c[1] });
 tag({ text: 'el juego!', big: true, off: [540, 430], from: ciuT + 0.3, to: c[1] });
+tag({ text: 'La policía', big: true, off: [540, 330], from: c[1] + 0.05, to: B1 });
+tag({ text: 'lo saluda', big: true, off: [540, 430], from: saludaT - 0.1, to: B1 });
 tag({ text: 'Joshua Norton', at: above(head.m), off: [160, -320], from: joshT, to: perT - 0.15 });
 tag({ text: '¡Ruina!', big: true, off: BIG, from: fortT, to: arrozT - 0.3 });
 tag({ text: 'Arroz', at: () => tmp3.set(BX + 1.75, 0.75, 0.2), off: [-120, -280], from: arrozT - 0.2, to: c[2] });
@@ -964,7 +976,7 @@ tag({ text: '¡Indignación!', big: true, off: BIG, from: indT, to: jefeT - 0.1 
 tag({ text: 'Jefe Patrick Crowley', at: above(head.cr), off: [130, -330], from: jefeT + 0.3, to: perdT - 0.2 });
 tag({ text: '¡Perdón!', big: true, off: BIG, from: perdT, to: c[7] });
 tag({ text: '¡Saludo!', big: true, off: BIG, from: saluT, to: c[8] });
-tag({ text: '1872', big: true, off: BIG, from: c[8] + 0.05, to: puenT - 0.15 });
+tag({ text: '1872', big: true, off: BIG, from: c[8] + 0.05, to: puenT + 0.2 });
 tag({ text: 'San Francisco', at: () => tmp3.set(BX - 2.0, 1.0, 0.0), off: [-60, 260], from: puenT, to: islaT - 0.4 });
 tag({ text: 'Oakland', at: () => tmp3.set(BRX, 0.8, -31), off: [0, -230], from: oakT, to: consT - 0.1 });
 tag({ text: 'Goat Island (hoy Yerba Buena)', at: () => tmp3.set(BRX, 1.1, ISZ), off: [-80, -260], from: islaT - 0.3, to: consT - 0.1 });
@@ -990,12 +1002,13 @@ sfx(caraT, 'riser_to', 1); sfx(caraT, 'boom', 0.4);
 sfx(acepT, 'tap', 0.6);
 sfx(arrT, 'thud', 0.6);
 sfx(perdT, 'pop', 0.6);
-sfx(treT, 'riser_to', 1); sfx(treT + 0.05, 'boom', 0.55); sfx(treT + 0.1, 'splash', 0.5);
+sfx(deT, 'riser_to', 1); sfx(deT, 'boom', 0.45);
+sfx(nadie2T, 'riser_to', 1); sfx(nadie2T, 'boom', 0.45); sfx(treT + 0.05, 'boom', 0.55); sfx(treT + 0.1, 'splash', 0.5);
 sfx(diezT, 'boom', 0.35);
 sfx(c[11] + 0.1, 'puff', 0.6);
 
 // ---------- cuadro ----------
-k.follow(t => (t >= c[1] && t < c[3]) ? (t >= c[2] ? head.ed : head.m) : head.n);
+k.follow(t => (t >= B1 && t < c[3]) ? (t >= c[2] ? head.ed : head.m) : head.n);
 k.run(t => {
   merchant.root.visible = false;
   poseStreet(t); poseDiario(t); poseBahia(t); poseRest(t); poseFuneral(t);

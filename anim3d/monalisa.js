@@ -13,9 +13,9 @@ const { scene, c, at, END, sfx, tag, BIG } = k;
 const G = 0, S = 40, P = 80, R = 120, H = 160;
 
 // ---------- tiempos (palabras de la voz) ----------
-const robaT = at('roba'), nadieT = at('nadie');
-const lunesT = at('lunes', c[1]), vinT = at('vincenzo', c[1]), blusT = at('blus', c[1]), emplT = at('empleados', c[1]);
-const descT = at('descuelga', c[2]), ganT = at('ganchos', c[2]), marcoT = at('marco', c[2]), versT = at('version', c[2]), tapaT = at('tapa', c[2]);
+const robaT = at('lleva'), nadieT = at('nadie'), imp1T = at('pero', c[1]), imp7T = at('y', c[7]);
+const lunesT = at('lunes', c[2]), vinT = at('peruggia', c[2]), blusT = at('blus', c[2]), trabT = at('trabajado', c[1]), museoT = at('museo', c[1]);
+const descT = at('descuelga', c[2]), ganT = descT + 0.6, marcoT = at('marco', c[2]), versT = at('version', c[2]), tapaT = at('tapa', c[2]);
 const plomT = at('plomero', c[3]), abreT = at('abre', c[3]), calleT = at('calle', c[3]);
 const pintT = at('pintor', c[4]), encT = at('encuentra', c[4]), vaciaT = at('vacia', c[4]);
 const detT = at('detiene', c[5]), apoT = at('apollinaire', c[5]), hastaT = at('hasta', c[5]), picT = at('picasso', c[5]);
@@ -24,6 +24,11 @@ const baulT = at('baul', c[7]), piezaT = at('pieza', c[7]), masT = at('mas', c[7
 const florT = at('florencia', c[8]), vendT = at('venderla', c[8]);
 const compT = at('comprador', c[9]), llamaT = at('llama', c[9]), uffT = at('uffizi', c[9]), confT = at('confirma', c[9]), verdT = at('verdadera', c[9]), poliT = at('policia', c[9]);
 const caeT = at('cae', c[10]), presoT = at('preso', c[10]), backT = at('mona', c[10]) - 0.1;
+// fases del arranque (la voz cambió el 2-dic: gancho -> quién fue -> lunes/blusón -> galería)
+const GAL0 = descT - 0.35, RUN0 = descT + 0.55, RUN1 = RUN0 + 0.9;             // galería: corte, carrera con el cuadro
+const T3 = c[3] + 0.82, T4 = c[3] + 1.72, T5 = c[3] + 2.52, LEAVE = c[3] + 2.97;   // sale por la puerta de servicio
+const YA = -0.3, YB = 0.5;                                                      // el cuadro sale deslizándose (ya en movimiento en el cuadro 0)
+const ARR = c[8] + 1.67;                                                         // el baúl llega al hotel
 const caraT = at('cara', c[11]), diarT = at('diarios', c[11]), asiT = at('asi', c[11]), cuadroT = at('cuadro', c[11]);
 
 // ---------- dibujos en canvas ----------
@@ -219,7 +224,7 @@ lamp(scene, S - 2.6, -2.3); lamp(scene, S + 3.3, -2.3);
 k.cloud(S - 3, 6.2, -9, 1.1); k.cloud(S + 2.5, 7.0, -9, 0.9); k.cloud(S + 6, 6.0, -9, 1);
 k.birds([[S, 5.6, 0], [S, 6.3, 6], [S, 5.1, 11]], -6);
 const DOOR_X = S + 2.6;                                         // la puerta del personal (en la fachada)
-k.walker({ toon: { shirt: 0xb5654a, hair: 0x23262d, hat: { type: 'bowler', color: 0x4a3222 }, detail: ['buttons'] }, cx: S, z: -2.6, speed: 0.8, off: 3, dir: -1 });
+k.walker({ toon: { shirt: 0xb5654a, hair: 0x23262d, hat: { type: 'bowler', color: 0x4a3222 }, detail: ['buttons'] }, cx: S, z: -2.6, speed: 0.8, off: 9, dir: -1 });
 k.walker({ toon: { shirt: 0x6a8fd0, hair: 0xc98a3a, hat: { type: 'boater', color: 0xf0d78a, band: 0xc8443a }, detail: ['collar'] }, cx: S, z: -2.85, speed: 1.0, off: 2, dir: 1 });
 
 // =====================================================================================
@@ -388,21 +393,21 @@ const PX0 = 0.72, PZ = -1.55, PX1 = 3.0;
 let peruHold = null;                                      // dónde lleva el cuadro (en el mundo) o null
 function posePeruW(t) {
   peruHold = null;
-  if (t >= c[1] && t < c[2]) {                           // calle: camina hasta la puerta del personal y entra
-    const tIn = 9.35, tEnd = 10.35, zw = -1.2;
+  if (t >= c[1] && t < GAL0) {                           // calle: camina hasta la puerta del personal y entra
+    const tIn = GAL0 - 1.2, tEnd = GAL0 - 0.2, zw = -1.2;
     let p;
-    if (t < tIn) p = { ...go(t, c[1], tIn, S - 2.0, DOOR_X, 0.5), z: zw, mood: 'neutral' };
+    if (t < tIn) p = { ...go(t, c[1], tIn, S - 1.6, DOOR_X, 0.5), z: zw, mood: 'neutral' };
     else p = { ...goZ(t, tIn, tEnd, DOOR_X, zw, -3.1, 0.5) };
-    if (t < tIn && t > vinT - 0.3) { p.look = V(p.x + 0.6, 1.4, 4); p.mood = 'sly'; }
+    if (t < tIn && t > c[1] + 0.9) { p.look = V(p.x + 0.6, 1.4, 4); p.mood = 'sly'; }
     if (!show(peruW, p.z > -2.95)) return;
     pose(peruW, 'pw', p, t, 0.3); return;
   }
-  if (t < c[2] || t >= 19.7) { show(peruW, false); return; }
+  if (t < GAL0 || t >= LEAVE) { show(peruW, false); return; }
   show(peruW, true);
-  const lift = prog(t, descT + 0.2, descT + 0.7), t1 = 12.1, t2 = 13.2, t3 = 17.55, t4 = 18.45, t5 = 19.25;
+  const lift = prog(t, descT + 0.2, descT + 0.7), t1 = RUN0, t2 = RUN1, t3 = T3, t4 = T4, t5 = T5;
   let p;
   if (t < t1) {                                          // junto al cuadro: lo descuelga
-    const reach = win(t, c[2] + 0.05, descT + 0.75, 0.2);
+    const reach = win(t, GAL0 + 0.05, descT + 0.75, 0.2);
     p = { x: PX0, z: PZ, face: lerp(-0.45, 0.25, prog(t, descT + 0.6, descT + 0.95)), squash: breathe(t), look: t < descT + 0.7 ? V(G - 0.6, 1.5, 0.6) : V(PX0, 1.4, 3),
       handL: V(G + 0.36, 1.45, -1.95), wL: reach, handR: V(G + 0.38, 1.25, -1.9), wR: reach, ...moodAt(t, [[0, 'sly'], [descT + 0.75, 'happy'], [ganT + 0.2, 'sly']]) };
   } else if (t < t2 + 0.1) p = { ...go(t, t1, t2, PX0, PX1, 0.68), z: PZ, mood: 'effort' };
@@ -425,7 +430,7 @@ const bulge = outlined(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), flat(0xf4f
 function poseCoworkers(t) {
   coworkers.forEach((cw, i) => {
     const t0 = c[1], t1 = [6.2, 7.2][i], t2 = [7.0, 8.0][i], x0 = [S + 1.2, S + 0.4][i], z = [-1.2, -1.2][i];
-    if (!show(cw, t >= c[1] && t < c[2])) return;
+    if (!show(cw, false)) return;
     const p = t < t1 ? { ...go(t, t0, t1, x0, DOOR_X, 0.48), z } : goZ(t, t1, t2, DOOR_X, z, -3.1, 0.48);
     if (!show(cw, (p.z ?? z) > -2.95)) return;
     pose(cw, 'cw' + i, p, t, 2 + i);
@@ -434,11 +439,11 @@ function poseCoworkers(t) {
 
 function posePlumber(t) {
   wrench.visible = false;
-  if (!show(plumber, t >= c[2] && t < c[4])) return;
-  const x = G + 6.05, z = -1.5, open = back(lin(t, abreT - 0.1, abreT + 0.35)) * (1 - prog(t, 19.25, 19.6));
-  const p = { x, z, face: -0.5, squash: breathe(t, 3) * settle(t, plomT, 0.08), y: hop(t, plomT, 0.1), look: t < c[3] ? V(G + 3.4, 1.4, 1) : t < 19.3 ? V(hp('pw').x, 1.4, 1.5) : V(x, 1.4, 4),
-    handL: V(G + 5.75, 1.08, -2.0), wL: open > 0.05 ? 1 : 0, handR: t > 19.4 ? V(x + 0.38, 1.25 + 0.03 * Math.sin(t * 9), z + 0.3) : V(x + 0.3, 0.9, z + 0.3), wR: 1,
-    ...moodAt(t, [[0, 'neutral'], [plomT, 'happy'], [19.4, 'surprised'], [19.9, 'neutral']]) };
+  if (!show(plumber, t >= GAL0 && t < c[4])) return;
+  const x = G + 6.05, z = -1.5, open = back(lin(t, abreT - 0.1, abreT + 0.35)) * (1 - prog(t, T5, T5 + 0.35));
+  const p = { x, z, face: -0.5, squash: breathe(t, 3) * settle(t, plomT, 0.08), y: hop(t, plomT, 0.1), look: t < c[3] ? V(G + 3.4, 1.4, 1) : t < T5 + 0.05 ? V(hp('pw').x, 1.4, 1.5) : V(x, 1.4, 4),
+    handL: V(G + 5.75, 1.08, -2.0), wL: open > 0.05 ? 1 : 0, handR: t > T5 + 0.15 ? V(x + 0.38, 1.25 + 0.03 * Math.sin(t * 9), z + 0.3) : V(x + 0.3, 0.9, z + 0.3), wR: 1,
+    ...moodAt(t, [[0, 'neutral'], [plomT, 'happy'], [T5 + 0.15, 'surprised'], [T5 + 0.65, 'neutral']]) };
   pose(plumber, 'pl', p, t, 3);
   wrench.visible = true; plumber.hand(1, tmp); wrench.position.copy(tmp); wrench.rotation.z = 0.4 + 0.15 * Math.sin(t * 3);
 }
@@ -526,7 +531,7 @@ function posePeru(t) {
       handL: V(x + 0.05 + 0.05 * Math.sin(t * 14) * rub, 0.95, z + 0.32), wL: rub, handR: V(x + 0.1 - 0.05 * Math.sin(t * 14) * rub, 0.95, z + 0.34), wR: rub,
       ...moodAt(t, [[0, 'neutral'], [baulT, 'happy'], [piezaT, 'sly'], [masT + 0.1, 'neutral']]) };
   } else {                                              // Florencia
-    const xe = H - 1.05, z = 0.25, arrive = 37.25;
+    const xe = H - 1.05, z = 0.25, arrive = ARR;
     if (t < arrive + 0.1) { p = { ...go(t, c[8] + 0.1, arrive, H - 3.1, xe, 0.46), z, mood: 'effort' }; p.handL = V(p.x + 0.33, 0.48, z + 0.05); p.handR = V(p.x + 0.33, 0.48, z - 0.05); p.wL = p.wR = 1; }
     else {
       const caught = t > caeT - 0.1;
@@ -546,9 +551,9 @@ function poseHotel(t) {
   for (const tn of [geri, poggi, cara]) show(tn, false);
   if (!on) { lupa.visible = false; return; }
   // Geri (el comprador)
-  if (show(geri, t >= 38.45)) {
-    const xg = H + 1.65, z = 0.2, arr = 39.3;
-    const p = t < arr ? { ...go(t, 38.45, arr, H + 3.4, xg, 0.46), z, mood: 'neutral' }
+  if (show(geri, t >= c[9] - 0.41)) {
+    const xg = H + 1.65, z = 0.2, arr = c[9] + 0.44;
+    const p = t < arr ? { ...go(t, c[9] - 0.41, arr, H + 3.4, xg, 0.46), z, mood: 'neutral' }
       : { x: xg, z, face: -0.45, squash: settle(t, arr) * breathe(t, 6), y: hop(t, verdT + 0.15, 0.12),
         look: t < llamaT ? V(hp('pe').x, 1.4, 1) : t < uffT ? V(xg - 1.0, 1.5, 2.2) : t < poliT ? V(H - 0.15, 1.0, 0.3) : V(xg - 0.3, 1.4, 4),
         handR: t > llamaT && t < uffT ? V(xg + 0.25 + 0.06 * Math.sin(t * 12), 1.65, z + 0.1) : t > poliT ? V(xg - 0.05, 1.22, z + 0.34) : null, wR: 1,
@@ -585,9 +590,9 @@ const WALL = V(G, 1.5, -2.17), LEAN = V(G + 2.15, 0.49, -2.03);
 function placeMona(t) {
   let pos = null, s = 1;
   const side = tmp2.set(0, 0, 0);
-  if (t < robaT) pos = tmp.copy(WALL);
-  else if (t < c[1]) { const u = lin(t, robaT, robaT + 0.32); if (u < 1) { pos = tmp.copy(WALL); pos.x += 5 * u * u; pos.y += 0.15 * u; } }
-  else if (t >= c[2] && t < 19.7) {
+  if (t < YA) pos = tmp.copy(WALL);
+  else if (t < c[1]) { const u = lin(t, YA, YB); if (u < 1) { pos = tmp.copy(WALL); pos.x += 5 * u * u; pos.y += 0.15 * u; pos.z += 0.16 * Math.min(u * 4, 1); } }
+  else if (t >= GAL0 && t < LEAVE) {
     if (t < descT + 0.2) pos = tmp.copy(WALL);
     else {
       side.set(peruW.root.position.x + 0.52, 0.84, peruW.root.position.z + 0.12);
@@ -603,9 +608,9 @@ function placeMona(t) {
   } else if (t >= c[9] && t < backT) { const up = prog(t, c[9] + 0.1, c[9] + 0.55); if (up > 0.01) pos = tmp.set(trunk.position.x, lerp(0.3, 0.98, up), trunk.position.z); }
   else if (t >= backT) { pos = tmp.copy(WALL); s = back(lin(t, backT + 0.25, backT + 0.6)); }
   mona.visible = !!pos && s > 0.01;
-  if (mona.visible) { mona.position.copy(pos); mona.scale.setScalar(Math.max(s, 0.001)); mona.rotation.z = t < 19.7 && t > descT ? 0.04 * Math.sin(t * 6) : 0; }
+  if (mona.visible) { mona.position.copy(pos); mona.scale.setScalar(Math.max(s, 0.001)); mona.rotation.z = t < LEAVE && t > descT ? 0.04 * Math.sin(t * 6) : 0; }
   // marco: va con el cuadro, sale volando hacia la pared de la escalera y queda apoyado ahí
-  const withPanel = t < c[1] || (t >= c[2] && t < marcoT + 0.1) || t >= backT;
+  const withPanel = t < c[1] || (t >= GAL0 && t < marcoT + 0.1) || t >= backT;
   if (withPanel && mona.visible) { mframe.visible = true; mframe.position.copy(mona.position); mframe.position.z += 0.006; mframe.scale.copy(mona.scale); mframe.rotation.set(0, 0, mona.rotation.z); }
   else if (t >= marcoT + 0.1 && t < marcoT + 0.5) { const u = prog(t, marcoT + 0.1, marcoT + 0.5); mframe.visible = true; mframe.scale.setScalar(1);
     mframe.position.copy(side).lerp(LEAN, u); mframe.position.y += 0.45 * Math.sin(PI * u); mframe.position.z += 0.006; mframe.rotation.set(-0.25 * u, 0, 0.5 * Math.sin(PI * u)); }
@@ -615,17 +620,20 @@ function placeMona(t) {
 
 // ---------- tomas ----------
 k.shots([
-  { t: 0, pos: [G, 1.7, 8.6], look: [G, 1.85, -2] },
-  { t: 1.3, pos: [G, 1.55, 4.2], look: [G, 1.5, -2.2] },
-  { t: robaT + 0.35, pos: [G + 1.2, 1.6, 5.4], look: [G + 0.9, 1.6, -2.2] },
-  { t: nadieT, pos: [G + 0.3, 1.95, 4.4], look: [G + 0.3, 2.0, -2.2] },
+  { t: 0, pos: [G + 0.5, 1.65, 5.0], look: [G + 0.5, 1.6, -2.2] },
+  { t: 0.95, pos: [G + 0.1, 1.55, 3.4], look: [G + 0.1, 1.5, -2.2] },
+  { t: nadieT - 0.1, pos: [G + 0.3, 1.95, 4.4], look: [G + 0.3, 2.0, -2.2] },
+  { t: 3.3, pos: [G, 1.7, 7.8], look: [G, 1.8, -2.2] },
   { t: c[1], pos: [S, 2.1, 10.5], look: [S, 2.3, -3], cut: true },
-  { t: vinT - 0.2, pos: [S + 0.3, 1.45, 4.4], look: [S + 0.3, 1.3, -1.2] },
-  { t: blusT, pos: [S + 2.0, 1.4, 3.9], look: [S + 2.0, 1.15, -1.2], glide: true },
-  { t: emplT, pos: [DOOR_X - 0.2, 1.9, 7.5], look: [DOOR_X - 0.2, 1.8, -3] },
-  { t: c[2], pos: [G + 0.35, 1.5, 5.0], look: [G + 0.35, 1.35, -1.6], cut: true },
-  { t: 11.6, pos: [G + 0.55, 1.45, 3.8], look: [G + 0.55, 1.3, -2] },
-  { t: 13.2, pos: [G + 3.0, 1.35, 4.6], look: [G + 3.0, 1.05, -1.5], glide: true },
+  { t: c[1] + 0.65, pos: [S - 1.0, 1.5, 4.4], look: [S - 1.0, 1.3, -1.2] },
+  { t: 6.1, pos: [S - 0.15, 1.5, 4.2], look: [S - 0.15, 1.3, -1.2] },
+  { t: 7.35, pos: [S + 0.3, 2.3, 9.0], look: [S + 0.3, 2.7, -3] },
+  { t: c[2], pos: [S, 2.35, 2.5], look: [S, 2.4, -3.1] },
+  { t: 10.25, pos: [S + 1.95, 1.45, 4.4], look: [S + 1.95, 1.3, -1.2] },
+  { t: 11.15, pos: [DOOR_X - 0.2, 1.6, 4.6], look: [DOOR_X - 0.2, 1.4, -2.4], glide: true },
+  { t: GAL0, pos: [G + 0.35, 1.5, 5.0], look: [G + 0.35, 1.35, -1.6], cut: true },
+  { t: descT + 0.3, pos: [G + 0.55, 1.45, 3.8], look: [G + 0.55, 1.3, -2] },
+  { t: RUN0, pos: [G + 3.0, 1.35, 4.6], look: [G + 3.0, 1.05, -1.5], glide: true },
   { t: versT, pos: [G + 3.1, 1.45, 3.2], look: [G + 3.1, 1.3, -1.5] },
   { t: tapaT - 0.1, pos: [G + 3.0, 1.2, 4.0], look: [G + 3.0, 1.0, -1.5] },
   { t: c[3], pos: [G + 4.6, 1.6, 7.2], look: [G + 4.6, 1.4, -2] },
@@ -661,12 +669,14 @@ k.shots([
 ]);
 
 // ---------- carteles ----------
-tag({ text: 'París, 1911', big: true, off: BIG, from: 0.15, to: robaT });
-tag({ text: 'La Mona Lisa', at: () => tmp2.set(G - 0.2, 1.95, -2.1), off: [-200, -230], from: 0.5, to: robaT });
+tag({ text: 'París, 1911', big: true, off: BIG, from: -0.4, to: nadieT - 0.05 });
+tag({ text: 'La Mona Lisa', at: () => tmp2.set(G - 0.2, 1.95, -2.1), off: [-200, -230], from: 0.05, to: 1.7 });
 tag({ text: '¡Nadie lo notó!', big: true, off: BIG, from: nadieT, to: c[1] });
+tag({ text: '¿Quién fue?', big: true, off: BIG, from: imp1T, to: trabT - 0.3 });
+tag({ text: 'Vincenzo Peruggia', at: () => top('pw'), off: [40, -150], from: c[1] + 1.35, to: trabT - 0.3 });
+tag({ text: 'Había trabajado ahí', big: true, off: BIG, from: trabT - 0.2, to: c[2] });
 tag({ text: 'Lunes: cerrado', big: true, off: BIG, from: lunesT, to: vinT });
-tag({ text: 'Vincenzo Peruggia', at: () => top('pw'), off: [40, -150], from: vinT + 0.1, to: blusT });
-tag({ text: 'Blusón de empleado', at: () => V(hp('pw').x, 0.85, -1.0), off: [230, 120], from: blusT + 0.1, to: c[2] });
+tag({ text: 'Blusón de empleado', at: () => V(hp('pw').x, 0.85, -1.0), off: [230, 120], from: vinT + 0.4, to: GAL0 });
 tag({ text: '4 ganchos', at: () => V(G + 0.42, 1.88, -2.08), off: [180, -170], from: ganT - 0.1, to: marcoT });
 tag({ text: 'El marco', at: () => mframe.position, off: [150, -200], from: marcoT + 0.55, to: tapaT - 0.3 });
 tag({ text: '¿Bajo el blusón?', big: true, off: BIG, from: tapaT - 0.1, to: c[3] });
@@ -675,6 +685,7 @@ tag({ text: '¡Afuera!', big: true, off: BIG, from: calleT + 0.25, to: c[4] });
 tag({ text: 'Al otro día', big: true, off: BIG, from: c[4] + 0.05, to: pintT + 0.3 });
 tag({ text: 'Louis Béroud, pintor', at: () => top('be'), off: [60, -150], from: pintT + 0.35, to: encT });
 tag({ text: '¡La pared vacía!', big: true, off: BIG, from: vaciaT, to: c[5] });
+tag({ text: 'Lo más raro…', big: true, off: BIG, from: c[5] + 0.05, to: detT });
 tag({ text: '¡Detenido!', big: true, off: BIG, from: detT, to: apoT + 0.4 });
 tag({ text: 'Apollinaire, poeta', at: () => top('ap'), off: [60, -150], from: apoT, to: hastaT + 0.2 });
 tag({ text: 'Pablo Picasso', at: () => top('pi'), off: [-40, -150], from: picT - 0.1, to: c[6] });
@@ -694,12 +705,12 @@ tag({ text: 'En todo el mundo', big: true, off: BIG, from: diarT, to: asiT });
 tag({ text: '¡El más famoso!', big: true, off: BIG, from: cuadroT, to: END + 1 });
 
 // ---------- sonidos ----------
-sfx(0, 'boom', 0.5); sfx(robaT, 'riser_to', 1); sfx(robaT, 'whoosh', 0.9); sfx(robaT + 0.05, 'boom', 0.45);
+sfx(0, 'boom', 0.5); sfx(0.05, 'whoosh', 0.9); sfx(imp1T, 'riser_to', 1); sfx(imp1T, 'boom', 0.5);
 sfx(descT + 0.25, 'tap', 0.6); sfx(marcoT + 0.5, 'thud', 0.6); sfx(tapaT + 0.05, 'puff', 0.5);
-sfx(abreT, 'tap', 0.5); sfx(19.55, 'thud', 0.7); sfx(vaciaT, 'riser_to', 1); sfx(vaciaT, 'boom', 0.45); sfx(vaciaT + 0.35, 'thud', 0.5);
+sfx(abreT, 'tap', 0.5); sfx(T5 + 0.3, 'thud', 0.7); sfx(vaciaT, 'riser_to', 1); sfx(vaciaT, 'boom', 0.45); sfx(vaciaT + 0.35, 'thud', 0.5);
 sfx(detT, 'thud', 0.9); sfx(dosT, 'tap', 0.6); sfx(dosT + 0.25, 'tap', 0.6);
-sfx(baulT, 'thud', 0.4); sfx(baulT + 0.6, 'riser_to', 0.8); sfx(masT + 0.6, 'thud', 0.6); [0, 1].forEach(i => sfx(masT + 0.15 + i * 0.35, 'tap', 0.5));
-sfx(37.3, 'thud', 0.5); sfx(verdT, 'riser_to', 1); sfx(verdT, 'boom', 0.45); sfx(presoT, 'clang', 0.8); sfx(presoT + 0.15, 'thud', 0.8);
+sfx(baulT, 'thud', 0.4); sfx(imp7T, 'riser_to', 1); sfx(imp7T, 'boom', 0.5); sfx(masT + 0.6, 'thud', 0.6); [0, 1].forEach(i => sfx(masT + 0.15 + i * 0.35, 'tap', 0.5));
+sfx(ARR + 0.05, 'thud', 0.5); sfx(verdT, 'riser_to', 1); sfx(verdT, 'boom', 0.45); sfx(presoT, 'clang', 0.8); sfx(presoT + 0.15, 'thud', 0.8);
 sfx(backT + 0.3, 'boom', 0.5); sfx(cuadroT, 'riser_to', 1); sfx(cuadroT, 'boom', 0.5);
 
 // ---------- cuadro por cuadro ----------
@@ -708,7 +719,7 @@ k.run(t => {
   // baúl
   trunk.visible = t >= c[7] && t < backT;
   if (t < c[8]) trunk.position.set(R + 0.25, 0, 0.05);
-  else { const arrive = 37.25; trunk.position.set(t < arrive ? lerp(H - 3.1, H - 1.05, lin(t, c[8] + 0.1, arrive)) + 0.9 : H - 0.15, 0.012 * Math.abs(Math.sin(t * 18)) * (t < arrive ? 1 : 0), 0.25); }
+  else { const arrive = ARR; trunk.position.set(t < arrive ? lerp(H - 3.1, H - 1.05, lin(t, c[8] + 0.1, arrive)) + 0.9 : H - 0.15, 0.012 * Math.abs(Math.sin(t * 18)) * (t < arrive ? 1 : 0), 0.25); }
   const lidOpen = t < c[8] ? back(lin(t, baulT - 0.05, baulT + 0.25)) * (1 - prog(t, masT + 0.35, masT + 0.6)) : back(lin(t, c[9] - 0.05, c[9] + 0.25));
   lid.rotation.x = -1.9 * lidOpen;
   posePeru(t); poseHotel(t);
@@ -719,7 +730,7 @@ k.run(t => {
   bulge.visible = peruW.root.visible && t > tapaT - 0.05;
   if (bulge.visible) { const s = back(lin(t, tapaT - 0.05, tapaT + 0.25)); const ry = peruW.root.rotation.y; bulge.position.set(peruW.root.position.x + 0.2 * Math.sin(ry), 0.8, peruW.root.position.z + 0.18 * Math.cos(ry)); bulge.scale.set(0.42 * s, 0.52 * s, 0.16 * s); bulge.rotation.y = peruW.root.rotation.y; }
   // puertas
-  door.rotation.y = 1.1 * back(lin(t, abreT - 0.05, abreT + 0.4)) * (1 - prog(t, 19.25, 19.6)) * (t >= c[2] && t < c[4] ? 1 : 0);
+  door.rotation.y = 1.1 * back(lin(t, abreT - 0.05, abreT + 0.4)) * (1 - prog(t, T5, T5 + 0.35)) * (t >= GAL0 && t < c[4] ? 1 : 0);
   hdoor.rotation.y = -1.5 * back(lin(t, llamaT + 0.05, llamaT + 0.4)) * (1 - prog(t, uffT + 0.4, uffT + 0.8));
   // reloj, luz y polvo de la galería
   const fast = win(t, nadieT - 0.1, c[1], 0.2), spin = t * 0.4 + 18 * Math.max(0, Math.min(t, c[1]) - nadieT + 0.1) * (t > nadieT - 0.1 ? 1 : 0);
@@ -761,9 +772,9 @@ k.run(t => {
   });
   flashes.forEach((m, i) => { const tt = cuadroT + 0.2 + i * 0.45, u = lin(t, tt, tt + 0.25); k.glyphAt(m, tmp2.set(G + [-0.75, 0.78, -0.7][i], [1.2, 1.55, 1.95][i], -1.2), 0, 0, u > 0 && u < 1 ? Math.sin(PI * u) * 1.2 : 0, u * 2); });
   sweat.forEach((m, i) => { const on = t > caeT + 0.1 && t < backT, u = (t * 1.7 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return; m.position.set(hp('pe').x + s * (0.3 + 0.25 * u), hp('pe').y + 0.22 + 0.3 * u - 0.6 * u * u, 0.55); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
-  const yank = t > robaT && t < robaT + 0.45, running = (t > 12.15 && t < 13.2);
+  const yank = t < YB + 0.2, running = (t > RUN0 && t < RUN1);
   speed.forEach((m, i) => { const on = yank || running; m.visible = on; if (!on) return;
     const bx = yank ? mona.position.x - 0.5 : hp('pw').x - 0.55; m.position.set(bx - 0.14 * ((i * 3) % 5) + 0.2 * Math.sin(t * 40 + i), (yank ? 1.25 : 0.45) + i * (yank ? 0.12 : 0.26), yank ? -2.0 : PZ + 0.2); m.material.opacity = 0.5 + 0.4 * Math.sin(t * 50 + i * 2); });
-  puffA(t, 12.1, G + PX0, PZ, -1); puffB(t, marcoT + 0.5, LEAN.x, -1.85, 1); puffC(t, vaciaT + 0.35, G - 1.17, -0.2, -1); puffD(t, 37.25, H - 0.15, 0.25, 1);
+  puffA(t, RUN0, G + PX0, PZ, -1); puffB(t, marcoT + 0.5, LEAN.x, -1.85, 1); puffC(t, vaciaT + 0.35, G - 1.17, -0.2, -1); puffD(t, ARR, H - 0.15, 0.25, 1);
   puffA(t, hastaT + 0.25, P + 1.25, 0.45, 1);
 });

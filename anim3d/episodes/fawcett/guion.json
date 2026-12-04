@@ -6,7 +6,9 @@
   "pregunta": "¿Creés que Fawcett encontró algo antes de desaparecer?",
   "fuente": "https://en.wikipedia.org/wiki/Percy_Fawcett ; https://es.wikipedia.org/wiki/Percy_Fawcett ; https://www.nationalgeographic.com/history/article/percy-fawcett-search-lost-city-of-z ; https://www.nationalgeographic.com/history/history-magazine/article/western-explorers-amelia-earhart-franklin-harrison-mallory-bierce ; https://www.historyhit.com/facts-about-percy-fawcett-and-the-lost-city-of-z/ ; https://news.mongabay.com/2008/08/pre-colombian-amazonians-lived-in-sustainable-urban-society/ (leídas el 27-nov-2026)",
   "rate": "+16%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Entró a la selva buscando una ciudad PERDIDA… y nunca volvió",
@@ -20,17 +22,31 @@
     "Cierre: Heckenberger y otros hallaron en el alto Xingu pueblos con plazas y caminos (picos entre 1250 y 1650). Se dice 'pueblos antiguos', no 'ciudad'."
   ],
   "frases": [
-    "En mil novecientos veinticinco, un explorador británico entra en la selva de Brasil buscando una ciudad perdida. Y nunca vuelve.",
-    "Se llama Percy Fawcett. Lleva años haciendo mapas de la selva entre Brasil y Bolivia.",
-    "Y está convencido de que ahí adentro se esconde una ciudad antigua. La llama zeta.",
-    "Así que se lleva a su hijo Jack y a un amigo de Jack, Raleigh Rimell.",
+    "Un explorador entra en la selva de Brasil buscando una ciudad perdida. Y nunca vuelve.",
+    "Y no va solo: se lleva a su propio hijo.",
+    "Está convencido de que ahí adentro se esconde una ciudad antigua. La llama zeta.",
+    "Lleva años haciendo mapas de esa selva. Y con él va un amigo de su hijo, Raleigh Rimell.",
     "Se internan en la selva del Mato Grosso, rumbo al alto Xingu.",
     "En mayo manda su última carta a su esposa. Dice: no temas ningún fracaso.",
-    "Y después, silencio. Nunca más se sabe nada de ellos.",
+    "Pero ahí empieza lo raro. Silencio. Nunca más se sabe nada de ellos.",
     "Salen más de trece expediciones a buscarlos. Y algunos buscadores tampoco vuelven.",
     "En mil novecientos cincuenta y uno aparecen unos huesos. Pero los análisis dicen que no son de Fawcett.",
     "¿Qué les pasó? Unos creen que los atacaron. Otros, que murieron de hambre o enfermos. Nunca se supo.",
-    "Y lo más raro: en esa misma zona, los arqueólogos encontraron restos de pueblos antiguos, con plazas y caminos.",
-    "Quizás Fawcett no estaba tan equivocado."
+    "Y hay algo más: en esa misma zona, los arqueólogos encontraron restos de pueblos antiguos, con plazas y caminos.",
+    "Quizás esa ciudad perdida sí existía."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "remate"
   ]
 }

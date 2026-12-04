@@ -1,0 +1,51 @@
+{
+  "canal": "historia",
+  "orden": 37,
+  "titulo": "Stubby, el perro callejero de la Primera Guerra",
+  "resumen": "cómo un perro callejero adoptado por un soldado en mil novecientos diecisiete llegó al frente de la Primera Guerra Mundial, avisó de bombardeos y gas, y hoy está en un museo de Washington",
+  "pregunta": "¿Vos lo hubieras escondido en el barco?",
+  "publicar": {
+    "titulo": "Un perro CALLEJERO se coló a la guerra… y lo llamaron sargento",
+    "resumen": "En 1917, un soldado adoptó a un perro callejero en Yale y lo llevó escondido a Francia. En el frente de la Primera Guerra Mundial, Stubby avisaba de bombardeos y de ataques con gas, y encontraba heridos. Volvió siendo famoso y hoy su cuerpo se exhibe en el Smithsonian."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Sergeant_Stubby ; https://es.wikipedia.org/wiki/Sargento_Stubby ; https://connecticuthistory.org/a-true-dog-of-war-sergeant-stubby ; https://www.yalealumnimagazine.com/blog_posts/1799-meet-sgt-stubby-the-war-dog-who-trained-at-camp-yale (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dicho con cuidado: el espía alemán es 'según los relatos' (lo cuentan crónicas y la exposición del Smithsonian, sin documento firme). El rango de sargento se discute si fue oficial o un apodo: en la voz solo 'lo llamaron sargento'.",
+    "Afuera quedaron por dudosos: 'el perro más condecorado de la guerra', la raza exacta (Boston terrier o mestizo de bull terrier según la fuente), el año de nacimiento, el número de batallas y la fecha de muerte (1926 en la mayoría de las fuentes, 1929 en una).",
+    "Licencia visual: la nube de gas es caricaturesca y suave; el abrigo y el casco del perro dramatizan al perro de la historia, no hay ilustración exacta. La granada se cuenta solo con sonido, sin heridas a la vista."
+  ],
+  "frases": [
+    "En plena guerra, un perro ladró en la trinchera. Y todos los soldados corrieron a cubrirse.",
+    "No era un perro militar. Era un callejero, y había olido algo que nadie más sentía.",
+    "Todo empezó en una universidad, cuando un soldado encontró al perro sin dueño y lo adoptó.",
+    "Pero estaba prohibido llevarlo. Así que lo escondió en el barco y, en Francia, bajo su abrigo.",
+    "Hasta que un oficial lo descubrió. Y según los relatos, el perro lo saludó como en el entrenamiento. Pudo quedarse.",
+    "Pero en el frente pasó lo más raro. Oía los obuses antes que los soldados, y ladraba para avisar.",
+    "Después de respirar gas, detectaba hasta el menor rastro. Y ladraba para que todos se pusieran la máscara.",
+    "También encontraba heridos en tierra de nadie.",
+    "Y según los relatos, atrapó él solo a un espía alemán.",
+    "Una granada lo hirió, pero se recuperó. Y lo llamaron sargento.",
+    "Al volver, fue una celebridad: desfiló en festejos y conoció a tres presidentes.",
+    "Hoy está en un museo de Washington. El callejero que ladró primero."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "remate"
+  ]
+}

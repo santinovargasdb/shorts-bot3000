@@ -1,0 +1,54 @@
+{
+  "canal": "historia",
+  "orden": 31,
+  "titulo": "El Vasa, el barco que se hundió frente a todos",
+  "resumen": "cómo el barco de guerra más poderoso del rey de suecia se hundió a los pocos minutos de zarpar en mil seiscientos veintiocho y lo rescataron casi entero en mil novecientos sesenta y uno",
+  "pregunta": "¿Vos lo hubieras dejado zarpar?",
+  "publicar": {
+    "titulo": "El barco de guerra más poderoso del rey se HUNDIÓ frente a todos… y lo sacaron 333 años después",
+    "resumen": "El 10 de agosto de 1628, el Vasa zarpó de Estocolmo y se hundió a unos 1.300 metros del muelle, con 30 muertos. Era demasiado alto y pesado arriba. En 1961 lo rescataron casi entero del Báltico, y hoy está en un museo."
+  },
+  "fuente": "https://en.wikipedia.org/wiki/Vasa_(ship) ; https://www.vasamuseet.se/en/vasa-history/disaster ; https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst ; https://www.discovermagazine.com/the-sciences/the-vasa-warship-sank-after-only-25-minutes-of-sailing-taking-30-lives-with (leídas el 3-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "lote": "lote-3",
+  "notas": [
+    "Dudoso y dejado afuera: minutos exactos de navegación (fuentes dicen 'pocos minutos' o 25), cantidad de lastre en toneladas, total de personas a bordo y quién dio la orden de zarpar. Se usa 1.300 m y 30 muertos (Wikipedia y Museo Vasa).",
+    "La prueba de estabilidad (30 hombres corriendo, el almirante la frena al tercer viaje) sale de Wikipedia en inglés. Visual simplificado: la cubierta es genérica y el almirante, el rey y la multitud no son personas reales.",
+    "Medición: movimiento 14,2; cambio cada 1,6 s; quieto 0 %; 11 cortes fuertes en 56,7 s (por encima de 8/min: son los cambios de decorado). Defecto menor: personajes que quedarían cortados contra el borde se ocultan en el empuje de cámara (cubierta 33-40 s).",
+    "Primeros 10 s: el barco se hunde de forma adelantada (frase 2) y se repite en detalle en las frases 4-5."
+  ],
+  "frases": [
+    "Uno de los barcos de guerra más poderosos del mundo zarpa, y toda la ciudad lo aplaude.",
+    "Pero en minutos, delante de todos, se hunde con gente adentro.",
+    "Un rey lo había mandado construir con dos pisos de cañones, para dominar el mar.",
+    "A mil trescientos metros del muelle, una ráfaga lo inclina, y el agua entra por los cañones.",
+    "Mueren treinta personas, casi todas atrapadas adentro.",
+    "Pero lo más raro pasa después: más de trescientos años más tarde, lo sacan del fondo, casi entero.",
+    "Porque el agua del Báltico es fría y poco salada, y no tiene el gusano que come madera.",
+    "Pero, ¿cómo se hundió algo tan poderoso? Antes de zarpar, treinta hombres corrieron por la cubierta para probarlo.",
+    "Al tercer viaje, el almirante frenó la prueba: temía que volcara.",
+    "Y aun así, lo dejaron zarpar.",
+    "El problema: era demasiado alto y pesado arriba, y con muy poco casco bajo el agua.",
+    "Hoy está en un museo, y millones lo visitan.",
+    "Otra vez toda la ciudad lo mira. Y esta vez, no se hunde."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "normal",
+    "remate"
+  ]
+}

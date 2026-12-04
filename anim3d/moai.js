@@ -22,19 +22,19 @@ const IX = 0, QX = 40, MX = 80, RX = 120, TX = 160;
 // ---------------- tiempos ----------------
 const T = {
   novec: at('novecientas'), leyenda: at('leyenda'), caminando: at('caminando'),
-  moai1: at('moai', c[1]), cantera: at('cantera', c[1]), rano: at('rano', c[1]),
-  cientos: at('cientos', c[2]), algunas: at('algunas', c[2]), medio: at('medio', c[2]),
-  toneladas: at('toneladas', c[3]), grande: at('grande', c[3]), ochenta: at('ochenta', c[3]),
-  ruedas: at('ruedas', c[4]), animales: at('animales', c[4]), reparten: at('reparten', c[4]),
+  toneladas: at('toneladas', c[1]), ruedas: at('ruedas', c[1]), animales: at('animales', c[1]), reparten: at('reparten', c[2]),
+  cantera: at('cantera', c[3]), rano: at('rano', c[3]), ahi: at('ahi', c[3]), cientos: at('cientos', c[3]), algunas: at('algunas', c[3]), medio: at('medio', c[3]),
+  voz5: at('la', c[4]), grande: at('grande', c[4]), ochenta: at('ochenta', c[4]),
   tradicion: at('tradicion', c[5]), respuesta: at('respuesta', c[5]), caminaron: at('caminaron', c[5]),
   arrastraron: at('arrastraron', c[6]), acostadas: at('acostadas', c[6]), troncos: at('troncos', c[6]),
   caminos: at('caminos', c[7]), caidos: at('caidos', c[7]), pistas: at('pistas', c[7]), pie: at('pie', c[7]),
   terry: at('terry', c[8]), carl: at('carl', c[8]), replica: at('replica', c[8]), cuatro: at('cuatro', c[8]),
   sogas: at('sogas', c[9]), atras: at('atras', c[9]), costado: at('costado', c[9]),
-  dieciocho: at('dieciocho', c[10]), lado: at('lado', c[10]), otro: at('otro', c[10]), balancea: at('balancea', c[10]), caminara: at('caminara', c[10]),
+  dieciocho: at('dieciocho', c[10]), lado: at('lado', c[10]), otro: at('otro', c[10]), balancea: at('avanza', c[10]), caminara: at('caminara', c[10]),
   cien: at('cien', c[11]), cuarenta: at('cuarenta', c[11]),
   show: at('show', c[12]), debate: at('debate', c[12]), pero: at('pero', c[12]), leyenda12: at('leyenda', c[12]), razon: at('razon', c[12]),
 };
+const M0 = T.ruedas - 0.12;        // corte de la isla al mapa (f2/f3)
 
 // ---------------- utilidades ----------------
 function canvasTex(w, h, paint) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
@@ -350,10 +350,10 @@ const walkState = t => { const ph = OM * (t - W0), env = win(t, W0, W1, 0.6);
   return { ph, env, theta: 0.14 * Math.sin(ph) * env, yaw: -0.15 * Math.cos(ph) * env, z: Z0 + 3.5 * lin(t, W0, W1) - 0.03 * Math.sin(2 * ph) * env, lean: 0.06 * env }; };
 
 function poseElder(t) {
-  const on = (t < c[4] || (t >= c[5] && t < c[6])); elder.root.visible = on; if (!on) return;
+  const on = (t < M0 || (t >= c[4] && t < c[6])); elder.root.visible = on; if (!on) return;
   let p;
-  if (t < c[3]) p = { x: EX, z: EZ, face: -0.5, look: V(IX, 2.5, -2), mood: 'neutral', handL: V(EX - 0.25, 0.9, EZ + 0.2), wL: 0.3 };
-  else if (t < c[4]) p = { x: EX, z: EZ, face: 0.55, y: hop(t, T.ochenta - 0.1, 0.14),
+  if (t < c[4]) p = { x: EX, z: EZ, face: -0.5, look: V(IX, 2.5, -2), mood: 'neutral', handL: V(EX - 0.25, 0.9, EZ + 0.2), wL: 0.3 };
+  else if (t < c[5]) p = { x: EX, z: EZ, face: 0.55, y: hop(t, T.ochenta - 0.1, 0.14),
     look: t < T.grande ? V(EX, 1.5, 9) : t < T.ochenta - 0.2 ? V(IX + 5.9, 5.0, -1.6) : V(EX + 0.4, 1.6, 9),
     handR: t > T.grande ? V(EX + 0.4, 1.75 + 0.05 * Math.sin(t * 6), EZ + 0.15) : V(EX + 0.3, 0.95, EZ + 0.3), wR: t > T.grande ? 1 : 0.5,
     handL: t > T.ochenta ? V(EX - 0.18, 1.3, EZ + 0.25) : V(EX - 0.25, 0.9, EZ + 0.2), wL: 0.8,
@@ -366,7 +366,7 @@ function poseElder(t) {
 }
 
 function poseCarver(t) {
-  const on = t >= c[1] && t < c[3]; carver.root.visible = on; toki.visible = on; if (!on) return;
+  const on = t >= c[3] && t < c[4]; carver.root.visible = on; toki.visible = on; if (!on) return;
   const x = RKX + 1.85, z = -0.5, hitPh = (t * 2.6) % 1, strike = hitPh < 0.25 ? 1 - hitPh / 0.25 : (hitPh - 0.25) / 0.75;
   const hx = RKX + 0.95, hy = 1.0 + 0.35 * strike, hz = -0.45;
   carver.pose(alive({ x, z, face: -1.15, crouch: 0.55, lean: 0.25 + 0.1 * strike, squash: breathe(t),
@@ -446,16 +446,16 @@ function frame(t) {
   scene.background = night ? skyTex.night : day ? skyTex.day : skyTex.dusk;
   k.light.sun.color.set(night ? 0xbfc8ff : day ? 0xfff0d6 : 0xffe2c8); k.light.sun.intensity = night ? 1.5 : 1.8;
   sunGlow.visible = sunDisc.visible = sunPath.visible = !night; moon.visible = night; for (const cl of [clA, clB]) cl.children[0].material.color.set(night ? 0x2e3266 : 0xc07a8e);
-  stars.forEach(s => { s.visible = night || t < c[1] + 0.1; s.material.opacity = 1; s.scale.setScalar((night ? 1 : 0.55) * (0.7 + 0.3 * Math.sin(t * 3 + s.userData.tw))); });
+  stars.forEach(s => { s.visible = night || t < M0; s.material.opacity = 1; s.scale.setScalar((night ? 1 : 0.55) * (0.7 + 0.3 * Math.sin(t * 3 + s.userData.tw))); });
   seaTex.offset.set(0.01 * Math.sin(t * 0.5), -t * 0.03);
   foam.forEach(f => { const u = ((t * 0.5 + f.userData.k) % 1); f.material.opacity = 0.8 * Math.sin(PI * u); f.scale.set(1.2 + 1.2 * u, 0.4 + 0.3 * u, 0.6); });
   tufts.forEach(g => { g.rotation.z = 0.16 * Math.sin(t * 2.2 + g.userData.k) + 0.08; g.rotation.x = 0.05 * Math.sin(t * 1.7 + g.userData.k); });
   palms.forEach(p => { p.crown.rotation.z = 0.08 * Math.sin(t * 1.4 + p.k); p.crown.rotation.x = 0.05 * Math.sin(t * 1.1 + p.k); });
 
   // ahu: el moai de ojos se balancea al decir "caminando", "caminaron" y al final
-  const hk = win(t, T.caminando - 0.1, c[1] + 0.05, 0.25), mk = win(t, T.caminaron - 0.15, c[6] + 0.05, 0.2), nk = win(t, T.pero + 0.1, END + 3, 0.4);
-  const hph = OM * 1.15 * (t - T.caminando), nph = OM * (t - T.pero - 0.1);
-  rock(hero, 0.09 * Math.sin(hph) * Math.max(hk, mk) + 0.13 * Math.sin(nph) * nk, -0.12 * Math.cos(nph) * nk + 0.05 * Math.sin(hph) * hk, 0.04 * nk);
+  const hk = win(t, -0.6, M0, 0.25), mk = win(t, T.caminaron - 0.15, c[6] + 0.05, 0.2), nk = win(t, T.pero + 0.1, END + 3, 0.4);
+  const hph = OM * 1.3 * (t - T.caminando), nph = OM * (t - T.pero - 0.1);
+  rock(hero, 0.12 * Math.sin(hph) * Math.max(hk, mk) + 0.13 * Math.sin(nph) * nk, -0.12 * Math.cos(nph) * nk + 0.05 * Math.sin(hph) * hk, 0.04 * nk);
   hero.root.position.set(IX, 0.6, -2.0 + 0.25 * lin(t, T.pero + 0.1, END + 1.5));
   AHU.forEach((mo, i) => { if (mo !== hero) rock(mo, 0.035 * Math.sin(OM * (t - T.caminaron) + i) * mk + 0.05 * Math.sin(OM * (t - T.leyenda12) + i * 1.3) * win(t, T.leyenda12, END + 3, 0.4), 0, 0); });
   puffHook(t, T.caminando + 0.45, IX + 0.6, -1.4, 1, 0.65); puffHook(t, T.caminando + 1.45, IX - 0.6, -1.4, -1, 0.65);
@@ -464,33 +464,33 @@ function frame(t) {
 
   // cantera: cabezas quietas, polvo y chispas del tallado
   poseCarver(t);
-  if (t >= c[1] && t < c[3]) { const base = Math.floor(t * 2.6); for (let j = 0; j < 3; j++) puffChip(t, (base - j) / 2.6 + 0.02, RKX + 1.0, -0.35, 1, 0.95); }
+  if (t >= c[3] && t < c[4]) { const base = Math.floor(t * 2.6); for (let j = 0; j < 3; j++) puffChip(t, (base - j) / 2.6 + 0.02, RKX + 1.0, -0.35, 1, 0.95); }
 
   // mapa: rueda que gira, buey que mueve la cola; los moai chiquitos salen por los caminos
-  wheelG.rotation.z = -t * 0.8; const wk = t >= c[4] && t < c[5] ? popIn(t, c[4] + 0.05, T.reparten + 0.1) : 0; wheelG.scale.setScalar(Math.max(wk, 0.001)); wheelG.visible = wk > 0.01;
-  const ok = t >= c[4] && t < c[5] ? popIn(t, T.ruedas + 0.1, T.reparten + 0.2) : 0; ox.scale.setScalar(Math.max(ok, 0.001)); ox.visible = ok > 0.01;
+  wheelG.rotation.z = -t * 0.8; const wk = t >= M0 && t < c[3] ? popIn(t, M0 + 0.05, T.ruedas + 0.45) : 0; wheelG.scale.setScalar(Math.max(wk, 0.001)); wheelG.visible = wk > 0.01;
+  const ok = t >= M0 && t < c[3] ? popIn(t, T.animales - 0.1, T.animales + 0.5) : 0; ox.scale.setScalar(Math.max(ok, 0.001)); ox.visible = ok > 0.01;
   ox.userData.tail.rotation.x = 0.4 * Math.sin(t * 5); ox.userData.hd.rotation.z = 0.08 * Math.sin(t * 2.3);
-  tinyMoai.forEach((mo, i) => { const u = prog(t, T.reparten - 0.4 + i * 0.12, T.reparten + 1.2 + i * 0.1); const [ru, rv] = ROADS[i];
+  tinyMoai.forEach((mo, i) => { const u = prog(t, T.reparten - 0.5 + i * 0.08, T.reparten + 0.7 + i * 0.08); const [ru, rv] = ROADS[i];
     mapXZ(RR[0], RR[1], tinyFrom); mapXZ(ru, rv, tinyTo); const cu = 1 - u;
     const qx = lerp(RR[0], ru, 0.5) + 20 / 1024, qv = lerp(RR[1], rv, 0.5) - 20 / 1024; const mid = mapXZ(qx, qv, V(0, 0, 0));
     mo.root.position.set(cu * cu * tinyFrom.x + 2 * cu * u * mid.x + u * u * tinyTo.x, 0.02, cu * cu * tinyFrom.z + 2 * cu * u * mid.z + u * u * tinyTo.z);
-    const vis = t >= c[4] && t < c[5] && t > T.reparten - 0.5 + i * 0.12; mo.root.visible = vis;
-    const sc = vis ? back(lin(t, T.reparten - 0.5 + i * 0.12, T.reparten - 0.2 + i * 0.12)) : 0; mo.root.scale.setScalar(Math.max(sc, 0.001));
+    const vis = t >= M0 && t < c[3] && t > T.reparten - 0.5 + i * 0.08; mo.root.visible = vis;
+    const sc = vis ? back(lin(t, T.reparten - 0.5 + i * 0.08, T.reparten - 0.2 + i * 0.08)) : 0; mo.root.scale.setScalar(Math.max(sc, 0.001));
     rock(mo, 0.18 * Math.sin(t * 9 + i) * (u > 0 && u < 1 ? 1 : 0), Math.atan2(tinyTo.x - tinyFrom.x, tinyTo.z - tinyFrom.z), 0); });
 
   poseElder(t); poseDraggers(t); poseTest(t);
 
   // signos
-  qMarks.forEach((m, i) => { const onHook = t < c[1] ? popIn(t, T.caminando + 0.1, c[1]) : 0, onDrag = t >= c[6] && t < c[7] ? popIn(t, T.acostadas - 0.1, c[7]) : 0, onEnd = 0;
-    const pos = t < c[1] ? tmp.set(IX, 5.6, -1.6) : t < c[7] ? tmp.set(XD0 + 1.8, 1.7, 0) : tmp.set(IX, 5.6, -1.4);
+  qMarks.forEach((m, i) => { const onHook = t < M0 ? popIn(t, T.caminando + 0.1, M0) : 0, onDrag = t >= c[6] && t < c[7] ? popIn(t, T.acostadas - 0.1, c[7]) : 0, onEnd = 0;
+    const pos = t < M0 ? tmp.set(IX, 5.6, -1.6) : t < c[7] ? tmp.set(XD0 + 1.8, 1.7, 0) : tmp.set(IX, 5.6, -1.4);
     k.glyphAt(m, pos, [-0.55, 0, 0.55][i], [0, 0.22, 0][i] + 0.05 * Math.sin(t * 5 + i), Math.max(onHook, onDrag, onEnd) * 1.2, 0.15 * Math.sin(t * 4 + i)); });
-  k.glyphAt(bang, head.e, 0.5, 0.25, t >= c[3] && t < c[4] ? popIn(t, T.ochenta, c[4]) : 0, 0.1 * Math.sin(t * 8));
-  k.glyphAt(xWheel, wheelG.position, 0, 0, t >= c[4] && t < c[5] ? popIn(t, T.ruedas + 0.2, T.reparten + 0.1) : 0, -0.1);
-  k.glyphAt(xOx, tmp.set(ox.position.x - 0.15, 0.62, ox.position.z - 0.15), 0, 0, t >= c[4] && t < c[5] ? popIn(t, T.animales + 0.25, T.reparten + 0.2) : 0, 0.1);
+  k.glyphAt(bang, head.e, 0.5, 0.25, t >= c[4] && t < c[5] ? popIn(t, T.ochenta, c[5]) : 0, 0.1 * Math.sin(t * 8));
+  k.glyphAt(xWheel, wheelG.position, 0, 0, t >= M0 && t < c[3] ? popIn(t, T.ruedas + 0.2, T.reparten + 0.1) : 0, -0.1);
+  k.glyphAt(xOx, tmp.set(ox.position.x - 0.15, 0.62, ox.position.z - 0.15), 0, 0, t >= M0 && t < c[3] ? popIn(t, T.animales + 0.25, T.reparten + 0.2) : 0, 0.1);
   k.glyphAt(check, tmp.set(RX + 9.2, 1.9, -1.75), 0, 0, t >= c[7] && t < c[8] ? popIn(t, T.pie - 0.2, c[8]) : 0, 0.1 * Math.sin(t * 4));
-  sparks.forEach((m, i) => { const on = t >= c[2] && t < c[3] ? popIn(t, c[2], c[3]) : 0, u = (t * 2.6 + i / 6) % 1;
+  sparks.forEach((m, i) => { const on = t >= T.ahi && t < c[4] ? popIn(t, T.ahi, c[4]) : 0, u = (t * 2.6 + i / 6) % 1;
     k.glyphAt(m, tmp.set(RKX + 1.0, 1.0, -0.2), (i - 2.5) * 0.12 * (1 + u), 0.15 + 0.5 * u, on * Math.sin(PI * u), t * 3 + i); });
-  chips.forEach((m, i) => { const on = t >= c[1] && t < c[2] ? popIn(t, T.moai1, c[2]) : 0, u = (t * 2.6 + i / 4) % 1;
+  chips.forEach((m, i) => { const on = t >= c[3] && t < T.ahi ? popIn(t, T.cantera, T.ahi) : 0, u = (t * 2.6 + i / 4) % 1;
     k.glyphAt(m, tmp.set(RKX + 1.0, 1.0, -0.2), (i - 1.5) * 0.15 * (1 + u), 0.1 + 0.4 * u, on * Math.sin(PI * u), t * 4 + i); });
   mana.forEach((m, i) => { const on = (t >= c[5] && t < c[6] ? popIn(t, T.respuesta - 0.2, c[6]) : 0) + (t >= T.pero ? popIn(t, T.pero + 0.2, END + 3) : 0), u = (t * 0.35 + i / 8) % 1, mo = AHU[i % 5];
     k.glyphAt(m, mo.root.position, (i % 2 ? 0.7 : -0.7) * (0.8 + 0.3 * Math.sin(t + i)), 1.2 + 3.2 * u, on * Math.sin(PI * u) * 1.1, t * 2 + i); });
@@ -506,53 +506,54 @@ function frame(t) {
 // =====================================================================================
 const hx = TX + 2.1;            // Hunt (primero de la derecha) antes de caminar
 const EXTRA = [
-  { t: T.novec + 0.9, pos: [IX + 2.8, 2.0, 7], look: [IX + 2.4, 3.0, -2], glide: true },
-  { t: T.leyenda + 0.9, pos: [IX - 2.2, 1.6, 6], look: [IX - 1.2, 2.8, -2] },
-  { t: c[1] + 1.3, pos: [QX + 2.6, 2.6, 9], look: [QX + 2, 2, -3], glide: true },
-  { t: T.cantera + 1.0, pos: [QX + 3.5, 1.4, 6.5], look: [QX + 2.4, 1.2, -4.5] },
-  { t: c[2] + 1.2, pos: [RKX - 1.2, 1.6, 3.8], look: [RKX - 0.4, 1.0, -1.5] },
-  { t: c[2] + 2.4, pos: [RKX + 2.4, 1.2, 3.6], look: [RKX + 1, 1.0, -0.4], glide: true },
-  { t: c[3] + 1.4, pos: [IX + 5.6, 4.5, 7], look: [IX + 5.7, 5.5, -1.6] },
-  { t: T.ochenta + 0.8, pos: [EX - 0.6, 1.9, 2.2], look: [EX, 1.7, EZ] },
-  { t: c[4] + 1.0, pos: [MX - 1.5, 3.5, 6], look: [MX - 1, 0.5, 1.5], glide: true },
-  { t: T.reparten + 0.9, pos: [MX + 2.5, 8, 3], look: [MX + 0.5, 0, -1] },
   { t: c[5] + 1.0, pos: [EX + 0.8, 1.9, 3.2], look: [EX - 0.2, 1.6, EZ] },
   { t: T.caminaron + 0.5, pos: [IX - 2.6, 1.4, 5], look: [IX - 0.5, 2.6, -2], glide: true },
   { t: c[6] + 1.3, pos: [XD0 + 3, 1.2, 5], look: [XD0 + 2, 0.7, 0], glide: true },
   { t: T.troncos + 0.9, pos: [XD0 + 4.5, 2.0, 3.5], look: [XD0 + 3.5, 0.8, 0.4] },
   { t: c[7] + 1.3, pos: [RX + 8, 2.2, 5.5], look: [RX + 9, 0.9, -1.7], glide: true },
+  { t: 31.2, pos: [RX + 14.6, 2.6, 5.6], look: [RX + 14.4, 0.6, -1.6] },
   { t: c[8] + 1.3, pos: [TX + 3.2, 1.6, 3.2], look: [TX + 2.4, 1.4, -2.2] },
   { t: T.carl + 1.2, pos: [TX - 0.8, 2.4, 5], look: [TX, 1.6, -2.5] },
   { t: c[9] + 1.2, pos: [TX + 3, 1.5, 5], look: [TX + 1.5, 1.2, -2.5], glide: true },
   { t: T.caminara + 0.9, pos: [TX - 3, 1.2, 5.5], look: [TX, 1.5, -0.5] },
   { t: c[11] + 0.3, pos: [TX + 3.5, 1.0, 6], look: [TX, 1.6, 0.3] },
+  { t: 52.3, pos: [TX + 2.4, 1.5, 6.8], look: [TX + 0.9, 1.45, 3.4] },
   { t: T.show + 0.8, pos: [TX - 0.5, 1.6, 7], look: [TX + 0.9, 1.45, 3.4] },
   { t: T.leyenda12 + 0.9, pos: [IX + 2, 2.2, 8], look: [IX, 3, -2] },
   { t: T.leyenda12 + 2.2, pos: [IX - 1.8, 1.5, 6], look: [IX, 3, -2], glide: true },
 ];
 k.shots([
   ...EXTRA,
-  { t: 0, pos: [IX, 3.4, 16], look: [IX, 3.0, -4] },
-  { t: T.novec - 0.1, pos: [IX - 1.6, 2.4, 9], look: [IX - 0.8, 2.6, -2], glide: true },
-  { t: T.leyenda - 0.4, pos: [IX, 3.2, 5.0], look: [IX, 3.1, -2] },
-  { t: T.caminando - 0.15, pos: [IX + 0.5, 1.2, 5.4], look: [IX, 2.6, -2] },
-  { t: c[1], pos: [QX, 3.2, 13], look: [QX, 3.0, -4], cut: true },
-  { t: T.cantera - 0.15, pos: [QX - 1.0, 2.2, 7.5], look: [QX - 0.6, 2.0, -3.5] },
-  { t: c[2], pos: [RKX + 0.3, 3.8, 3.4], look: [RKX + 0.1, 0.9, -1.3] },
-  { t: T.algunas - 0.15, pos: [RKX + 1.7, 1.75, 2.5], look: [RKX + 1.4, 1.0, -0.4] },
-  { t: c[3], pos: [IX + 5.0, 2.4, 9.5], look: [IX + 5.3, 3.1, -1.5], cut: true },
-  { t: T.grande - 0.15, pos: [IX + 5.0, 0.6, 5.6], look: [IX + 5.6, 3.8, -1.5] },
-  { t: T.ochenta - 0.2, pos: [EX + 0.3, 1.5, 3.0], look: [EX + 0.1, 1.45, EZ] },
-  { t: c[4], pos: [MX + 0.95, 2.1, 7.0], look: [MX + 0.95, 0.6, 2.3], cut: true },
+  { t: 0, pos: [IX, 2.4, 10.5], look: [IX, 2.9, -2] },
+  { t: 1.3, pos: [IX - 2.2, 1.8, 6.5], look: [IX - 1.2, 2.7, -2] },
+  { t: 2.5, pos: [IX + 2.8, 2.6, 7.5], look: [IX + 2.4, 3.9, -2] },
+  { t: T.leyenda - 0.05, pos: [IX, 3.4, 7.0], look: [IX, 3.9, -2] },
+  { t: T.caminando - 0.2, pos: [IX + 0.5, 1.2, 5.4], look: [IX, 2.6, -2] },
+  { t: T.toneladas - 0.4, pos: [IX + 4.6, 2.4, 12.5], look: [IX + 5.4, 3.6, -1.5] },
+  { t: T.toneladas + 0.7, pos: [IX + 5.6, 4.5, 7], look: [IX + 5.7, 5.5, -1.6] },
+  { t: M0, pos: [MX + 0.45, 3.0, 6.2], look: [MX + 0.55, 0.4, 1.8], cut: true },
   { t: T.animales - 0.15, pos: [MX + 1.5, 1.5, 4.7], look: [MX + 1.45, 0.75, 2.2] },
-  { t: T.reparten - 0.55, pos: [MX + 0.5, 12.5, 5.5], look: [MX + 0.3, 0, -1.4] },
+  { t: T.animales + 0.9, pos: [MX - 1.5, 3.5, 6], look: [MX - 1, 0.5, 1.5] },
+  { t: T.reparten - 0.4, pos: [MX + 0.5, 12.5, 5.5], look: [MX + 0.3, 0, -1.4] },
+  { t: T.reparten + 0.6, pos: [MX + 2.5, 8, 3], look: [MX + 0.5, 0, -1] },
+  { t: c[3], pos: [QX, 3.2, 13], look: [QX, 3.0, -4], cut: true },
+  { t: T.cantera - 0.15, pos: [QX - 1.0, 2.2, 7.5], look: [QX - 0.6, 2.0, -3.5] },
+  { t: T.rano + 0.2, pos: [QX + 3.5, 1.4, 6.5], look: [QX + 2.4, 1.2, -4.5] },
+  { t: T.ahi - 0.1, pos: [RKX + 0.3, 3.8, 3.4], look: [RKX + 0.1, 0.9, -1.3] },
+  { t: T.cientos - 0.2, pos: [RKX - 1.2, 1.6, 3.8], look: [RKX - 0.4, 1.0, -1.5] },
+  { t: T.algunas - 0.15, pos: [RKX + 1.7, 1.75, 2.5], look: [RKX + 1.4, 1.0, -0.4] },
+  { t: T.medio + 0.4, pos: [RKX + 2.4, 1.2, 3.6], look: [RKX + 1, 1.0, -0.4] },
+  { t: c[4], pos: [IX + 5.0, 2.4, 9.5], look: [IX + 5.3, 3.1, -1.5], cut: true },
+  { t: T.grande - 0.15, pos: [IX + 5.0, 0.6, 5.6], look: [IX + 5.6, 3.8, -1.5] },
+  { t: T.ochenta - 0.4, pos: [EX + 0.3, 1.5, 3.0], look: [EX + 0.1, 1.45, EZ] },
+  { t: T.ochenta + 0.6, pos: [EX - 0.6, 1.9, 2.2], look: [EX, 1.7, EZ] },
   { t: c[5], pos: [EX - 0.05, 1.65, 4.2], look: [EX - 0.3, 1.75, -0.5], cut: true },
   { t: T.respuesta, pos: [EX - 0.2, 1.55, 2.6], look: [EX - 0.3, 1.45, EZ] },
   { t: T.caminaron - 0.2, pos: [IX + 0.3, 2.4, 6.6], look: [IX, 2.9, -2] },
   { t: c[6], pos: [RX + 2.2, 2.6, 9.5], look: [RX + 2.3, 0.8, 0], cut: true },
   { t: T.acostadas - 0.15, pos: [XD0 + 8.5, 2.4, 5.5], look: [XD0 + 4.0, 0.8, 0] },
   { t: T.troncos - 0.15, pos: [XD0 + 1.6, 1.7, 4.4], look: [XD0 + 1.6, 0.5, 0] },
-  { t: c[7], pos: [RX + 5.0, 3.4, 7.2], look: [RX + 6.5, 0.6, -1.2] },
+  { t: c[7], pos: [RX + 9.2, 2.2, 7.0], look: [RX + 9.2, 0.8, -1.75] },
   { t: T.pistas - 0.15, pos: [RX + 11.5, 3.0, 6.5], look: [RX + 10.5, 0.5, -1.4], glide: true },
   { t: T.pistas + 0.6, pos: [RX + 9.5, 1.4, 3.0], look: [RX + 9.2, 0.9, -1.7] },
   { t: c[8], pos: [TX, 2.4, 9.5], look: [TX, 1.7, -2], cut: true },
@@ -572,29 +573,28 @@ k.shots([
   { t: T.pero, pos: [IX, 1.3, 6.0], look: [IX, 3.2, -2], cut: true },
   { t: T.leyenda12 - 0.1, pos: [IX, 3.8, 10.0], look: [IX, 3.6, -2] },
 ].sort((a, b) => a.t - b.t));
-k.follow(t => t < c[1] ? hero.root.position : t < c[3] ? head.c : t < c[4] ? head.e : t < c[5] ? wheelG.position : t < c[6] ? head.e : t < c[8] ? head.d : t < T.pero ? replica.root.position : hero.root.position);
+k.follow(t => t < M0 ? hero.root.position : t < c[3] ? wheelG.position : t < c[4] ? head.c : t < c[6] ? head.e : t < c[8] ? head.d : t < T.pero ? replica.root.position : hero.root.position);
 
 // =====================================================================================
 // CARTELES
 // =====================================================================================
-tag({ text: 'Isla de Pascua', big: true, off: BIG, from: 0.15, to: T.novec - 0.1 });
-tag({ text: '+900 moai', big: true, off: BIG, from: T.novec, to: T.leyenda - 0.2 });
-tag({ text: '¿Caminando?', big: true, off: BIG, from: T.caminando - 0.1, to: c[1] });
-tag({ text: 'Rano Raraku', big: true, off: BIG, from: c[1] + 0.1, to: c[2] });
-tag({ text: 'Cantera', at: () => tmp2.set(QX - 0.6, 1.6, -5.2), off: [-120, -320], from: T.cantera, to: c[2] });
-tag({ text: 'Quedan cientos', big: true, off: BIG, from: c[2] + 0.1, to: T.medio - 0.1 });
-tag({ text: 'A medio tallar', at: () => tmp2.set(RKX, 1.1, -0.4), off: [-180, -330], from: T.medio, to: c[3] });
-tag({ text: 'Varias toneladas', big: true, off: BIG, from: T.toneladas - 0.1, to: T.grande - 0.1 });
-tag({ text: 'Paro', at: () => tmp2.set(IX + 5.9, 4.2, -1.6), off: [-260, -120], from: T.grande, to: T.ochenta - 0.2 });
-tag({ text: '82 toneladas', big: true, off: BIG, from: T.ochenta - 0.05, to: c[4] });
+tag({ text: 'Isla de Pascua', big: true, off: BIG, from: -0.5, to: T.novec + 0.25 });
+tag({ text: '+900 moai', big: true, off: BIG, from: T.novec + 0.3, to: T.leyenda + 0.45 });
+tag({ text: '¿Caminando?', big: true, off: BIG, from: T.leyenda + 0.55, to: T.toneladas - 0.3 });
+tag({ text: 'Varias toneladas', big: true, off: BIG, from: T.toneladas - 0.25, to: M0 - 0.05 });
 tag({ text: 'Sin ruedas', at: () => wheelG.position, off: [-160, -300], from: T.ruedas + 0.1, to: T.reparten - 0.4 });
-tag({ text: 'Sin animales', at: () => tmp2.set(ox.position.x + 0.3, 1.0, ox.position.z), off: [120, -330], from: T.animales + 0.1, to: T.reparten - 0.4 });
-tag({ text: 'Por toda la isla', big: true, off: BIG, from: T.reparten, to: c[5] });
+tag({ text: 'Sin animales', at: () => tmp2.set(ox.position.x + 0.3, 1.0, ox.position.z), off: [-260, -330], from: T.animales + 0.1, to: T.reparten - 0.4 });
+tag({ text: 'Por toda la isla', big: true, off: BIG, from: T.reparten, to: c[3] });
+tag({ text: 'Rano Raraku', big: true, off: BIG, from: c[3] + 0.1, to: T.ahi - 0.1 });
+tag({ text: 'Cantera', at: () => tmp2.set(QX - 0.6, 1.6, -5.2), off: [-120, -320], from: T.cantera, to: T.ahi - 0.1 });
+tag({ text: 'Quedan cientos', big: true, off: BIG, from: T.ahi, to: T.medio - 0.1 });
+tag({ text: 'A medio tallar', at: () => tmp2.set(RKX, 1.1, -0.4), off: [-180, -330], from: T.medio, to: c[4] });
+tag({ text: '82 toneladas', big: true, off: BIG, from: T.ochenta - 0.05, to: c[5] });
 tag({ text: 'Tradición rapanui', at: () => tmp2.copy(head.e).setY(head.e.y + 0.5), off: [-80, -230], from: c[5] + 0.2, to: T.caminaron - 0.3 });
 tag({ text: '«Caminaron»', big: true, off: BIG, from: T.caminaron - 0.1, to: c[6] });
 tag({ text: '¿Acostadas?', big: true, off: BIG, from: T.arrastraron, to: T.troncos - 0.1 });
 tag({ text: 'Troncos', at: () => logs[1].position, off: [-120, -260], from: T.troncos, to: c[7] });
-tag({ text: 'Moai caídos', at: () => tmp2.set(RX + 9.2, 1.2, -1.75), off: [-60, -300], from: T.caidos - 0.1, to: T.pistas + 0.4 });
+tag({ text: 'Moai caídos', at: () => tmp2.set(RX + 9.2, 1.2, -1.75), off: [0, -300], from: T.caidos - 0.1, to: T.pistas + 0.4 });
 tag({ text: '¿De pie?', big: true, off: BIG, from: T.pistas + 0.5, to: c[8] });
 tag({ text: 'Terry Hunt', at: () => tmp2.copy(head.h).setY(head.h.y + 0.45), off: [-40, -200], from: T.terry, to: T.carl - 0.15 });
 tag({ text: 'Carl Lipo', at: () => tmp2.copy(head.l).setY(head.l.y + 0.45), off: [40, -200], from: T.carl, to: T.cuatro - 0.3 });
@@ -611,8 +611,8 @@ tag({ text: '¿Caminaron?', big: true, off: BIG, from: T.leyenda12 - 0.2, to: EN
 // =====================================================================================
 sfx(0, 'boom', 0.5);
 sfx(T.caminando - 0.1, 'riser_to', 0.9); sfx(T.caminando - 0.1, 'boom', 0.45); sfx(T.caminando + 0.45, 'thud', 0.5);
-for (let i = 0; i < 4; i++) sfx(c[2] + 0.2 + i / 2.6 * 2, 'tap', 0.45);
-sfx(T.ochenta - 0.1, 'riser_to', 0.9); sfx(T.ochenta - 0.1, 'boom', 0.45);
+for (let i = 0; i < 4; i++) sfx(T.ahi + 0.2 + i / 2.6 * 2, 'tap', 0.45);
+sfx(T.voz5, 'riser_to', 0.9); sfx(T.voz5, 'boom', 0.45);
 sfx(T.ruedas + 0.2, 'pop', 0.5); sfx(T.animales + 0.25, 'pop', 0.5);
 sfx(T.caminaron - 0.15, 'riser_to', 1); sfx(T.caminaron - 0.15, 'boom', 0.5);
 sfx(T.troncos - 0.3, 'roll', 0.5);
@@ -620,7 +620,7 @@ sfx(T.caidos - 0.1, 'thud', 0.6);
 sfx(T.cuatro - 0.1, 'boom', 0.4);
 sfx(T.sogas, 'tap', 0.5); sfx(T.costado - 0.3, 'tap', 0.5);
 sfx(W0 + 0.5, 'thud', 0.6); sfx(W0 + 1.5, 'thud', 0.45);
-sfx(T.balancea - 0.15, 'riser_to', 1); sfx(T.balancea - 0.15, 'boom', 0.5);
+sfx(T.dieciocho, 'riser_to', 1); sfx(T.dieciocho, 'boom', 0.5);
 sfx(W1 + 0.1, 'pop', 0.5);
 sfx(T.show - 0.2, 'riser_to', 0.8); sfx(T.show - 0.2, 'boom', 0.4);
 sfx(T.leyenda12 - 0.2, 'riser_to', 1); sfx(T.leyenda12 - 0.2, 'boom', 0.6);
