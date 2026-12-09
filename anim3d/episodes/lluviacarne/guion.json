@@ -1,0 +1,62 @@
+{
+  "canal": "misterios",
+  "orden": 47,
+  "variante": "control",
+  "voz": "gemini:Sadachbia",
+  "titulo": "La lluvia de carne de Kentucky: el culpable tenía alas",
+  "resumen": "en mil ochocientos setenta y seis, en un campo de kentucky, cayeron trozos de carne de un cielo despejado durante unos minutos; dos hombres la probaron y dijeron carnero o venado; hubo teorías de huevos de rana, de una bacteria gelatinosa y, en broma, de un cinturón de carne en el espacio; el microscopio encontró pulmón, músculo y cartílago, y la hipótesis más creíble es una bandada de buitres que devolvió la comida en vuelo",
+  "pregunta": "¿La habrías probado?",
+  "fuente": "https://en.wikipedia.org/wiki/Kentucky_meat_shower ; https://www.scientificamerican.com/blog/running-ponies/the-great-kentucky-meat-shower-mystery-unwound-by-projectile-vulture-vomit/ ; https://mentalfloss.com/article/59487/time-it-rained-flesh-kentucky (leídas el 8-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Llovió CARNE de un cielo sin nubes… y el culpable tenía alas",
+    "resumen": "El 3 de marzo de 1876, cerca de Olympia Springs (Bath County, Kentucky), cayeron trozos de carne de unos 5 cm durante varios minutos sobre una franja de unos 90 × 45 m, con el cielo despejado. Dos hombres la probaron y dijeron que parecía carnero o venado. Se habló de huevos de rana, de nostoc (una cianobacteria que se hincha con la lluvia, pero no había llovido) y, en broma, de un cinturón de carne en el espacio. Al microscopio aparecieron pulmón, músculo y cartílago, y la hipótesis más creíble, la del médico L. D. Kastenbine, es una bandada de buitres que devolvió la comida en vuelo, como hacen para aligerarse o cuando se asustan. Nadie dijo haber visto los pájaros. Un trozo se conserva en un frasco en un museo de Lexington."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Superficie: 100 × 50 YARDAS (≈ 90 × 45 m), no metros; la voz dice 'una franja de noventa metros'. Cielo despejado: relato de la señora Crouch (NYT, citado por SciAm y Mental Floss). La protagonista hacía jabón en su porche (Wikipedia); su nombre no se dice.",
+    "Buitres = hipótesis de Kastenbine (Louisville Medical News, 1876), apoyada también por los vecinos y el químico Robert Peter; SciAm (2014) la llama la más plausible. Ninguna fuente dice que alguien haya visto aves: la voz lo aclara. El vecino que se burla es una reacción genérica, no una cita.",
+    "Análisis: de 7 muestras, 2 de pulmón, 3 de músculo y 2 de cartílago (Edwards, Arnold, Hamilton y otros). Afuera por dudoso o delicado: 'pulmón de caballo o de bebé humano' (Hamilton, marcado como poco sustentado). Los 'huevos de rana' los planteó J. L. Smith y después los descartó; el nostoc es de Brandeis.",
+    "El tema tiene videos en español con pocas vistas (el short más visto ~3.700) y ninguno animado del nicho con la misma mecánica. El museo es el Moosnick (Transylvania University, Lexington); el ADN no pudo identificar la especie."
+  ],
+  "frases": [
+    "Estaba haciendo jabón en su porche, y del cielo despejado empezó a caer carne.",
+    "Y no paró: durante minutos, cubrió una franja de noventa metros.",
+    "Un vecino se burla: ¿Carne del cielo? ¡A usted le pegó el sol!",
+    "Pero los trozos estaban ahí, en el pasto, del tamaño de una galleta.",
+    "Así que dos hombres hicieron lo más valiente, o lo más tonto: los probaron.",
+    "El veredicto: carnero, o tal vez venado.",
+    "Pero arriba no había ni una nube.",
+    "Un químico culpó a huevos de rana, levantados por el viento.",
+    "Otro juró que era una bacteria que se hincha como gelatina al llover.",
+    "Pero ese día no había llovido.",
+    "Y un humorista propuso, en broma, un cinturón de carne en el espacio.",
+    "Hasta que los trozos pasaron por el microscopio.",
+    "Y apareció carne de verdad: pulmón, músculo y cartílago.",
+    "Un médico juntó las pistas y miró hacia arriba: buitres.",
+    "Cuando un buitre se asusta o quiere despegar ligero, devuelve el almuerzo.",
+    "Es como un globo que suelta bolsas de arena para subir.",
+    "Y cuando uno empieza, toda la bandada lo imita.",
+    "Nadie dijo haber visto la bandada, pero es la explicación más creíble.",
+    "Un trozo todavía se guarda en un frasco, en un museo de Kentucky.",
+    "Cielo despejado. Pronóstico: buitres."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "tension", "normal", "intriga", "normal", "tension", "intriga", "normal", "intriga", "impacto", "tension", "normal", "intriga", "tension", "normal", "normal", "remate"],
+  "tomas": [
+    { "t": "0-2", "accion": "Cuadro 0: la cámara ya viaja hacia el porche; la mujer (vestido verde, delantal) revuelve una olla de jabón humeante y un trozo de carne cae girando y rebota en la baranda. Sin cartel.", "suma": "la imagen más fuerte, en movimiento" },
+    { "t": "2-4", "accion": "Plano abierto del campo: caen trozos por todos lados sobre el pasto, cielo azul sin nubes. Cartel grande 'LLOVIÓ CARNE' desde 2,6 s.", "suma": "la franja crece (regla de '90 m' pintada en un poste de la cerca)" },
+    { "t": "4-7", "accion": "El vecino (camisa marrón, sombrero de paja) en la tranquera se ríe y se toca la sien; '!' al costado.", "suma": "la burla antes del seg 15 (bando marrón)" },
+    { "t": "7-9", "accion": "Primer plano del pasto: un trozo junto a una galleta para comparar.", "suma": "la cifra como objeto" },
+    { "t": "9-13", "accion": "Dos hombres (camisas azules) se acercan, uno pincha un trozo con un tenedor y lo prueba; el otro hace cara de duda; cartelito 'CARNERO? VENADO?'.", "suma": "eslabón: la prueba" },
+    { "t": "13-15", "accion": "La cámara sube al cielo azul limpio, sol brillante; la mujer mira arriba con la mano de visera.", "suma": "ni una nube" },
+    { "t": "15-23", "accion": "Corte al gabinete de expertos: pizarra con dibujos que aparecen; químico (bata violeta) muestra un frasco con huevos de rana; otro sostiene una gelatina verde que tiembla; ventana con sol y paraguas cerrado; el humorista (levita roja, galera) señala un dibujo de un planeta con anillo de bifes.", "suma": "eslabones: tres teorías que crecen en la pizarra" },
+    { "t": "23-28", "accion": "Zoom al microscopio: el círculo de la lente muestra tres tejidos dibujados con etiquetas PULMÓN, MÚSCULO, CARTÍLAGO.", "suma": "LA revelación (impacto)" },
+    { "t": "28-31", "accion": "El médico (traje gris, bombín) mira hacia arriba; corte al cielo: bandada de buitres en círculo.", "suma": "el porqué" },
+    { "t": "31-36", "accion": "Un buitre se asusta, suelta un bulto marrón chico (sin detalle) y sube; al lado, un globo aerostático suelta bolsas de arena y sube.", "suma": "la analogía casera" },
+    { "t": "36-41", "accion": "Uno empieza y los demás lo imitan, en cadena; abajo se ve el campo de la granja.", "suma": "el contagio de la bandada" },
+    { "t": "41-45", "accion": "Museo: estante con un frasco con un trozo, etiqueta 'OLYMPIA SPRINGS'; cartel grande 'KENTUCKY, 1876'.", "suma": "el anclaje real" },
+    { "t": "45-48", "accion": "Vuelta al porche (mismo encuadre del cuadro 0): la mujer revuelve el jabón y mira arriba; una sombra de buitre cruza (loop).", "suma": "remate" }
+  ]
+}

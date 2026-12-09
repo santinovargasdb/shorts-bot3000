@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- Barcos cebra (dazzle). #scope = vista por el periscopio (la prende dazzle.js) -->
+<style>
+  @font-face { font-family: Montserrat; font-weight: 800; src: url(/fonts/Montserrat-Black.ttf); }
+  @font-face { font-family: Montserrat; font-weight: 600; src: url(/fonts/Montserrat-SemiBold.ttf); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  canvas { position: absolute; left: 0; top: 0; }
+  #lines { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  /* viñeta y tinte cálido encima de la imagen (como la referencia). Misterios puede oscurecerla más. */
+  #post { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+          background: radial-gradient(ellipse 78% 64% at 50% 46%, rgba(255,232,180,.10) 0%, rgba(255,232,180,0) 42%, rgba(46,16,56,0) 60%, rgba(46,16,56,.40) 100%); }
+  .tag { position: absolute; transform: translate(-50%, -50%); background: #1e1428; color: #fff; opacity: 0;
+         font: 600 30px Montserrat, sans-serif; letter-spacing: .5px; padding: 8px 16px;
+         border-radius: 8px; white-space: nowrap; text-transform: uppercase; }
+  .tag.big { font: 800 76px Montserrat, sans-serif; background: none; color: #ffd23a; padding: 0;
+             text-shadow: 0 5px 0 #1e1428, 5px 0 0 #1e1428, -5px 0 0 #1e1428, 0 -5px 0 #1e1428, 4px 4px 0 #1e1428, -4px 4px 0 #1e1428, 4px -4px 0 #1e1428, -4px -4px 0 #1e1428; }
+  /* recuadro con la vista del periscopio: dazzle.js dibuja la escena del mar en este mismo cuadrado (x 270, y 250, 540 px) */
+  #scope { position: absolute; left: 270px; top: 250px; width: 540px; height: 540px; pointer-events: none; opacity: 0; border-radius: 34px; overflow: hidden;
+           background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 0, rgba(0,0,0,0) 246px, #0d1118 256px); box-shadow: 0 0 0 9px #1e1428, 0 14px 30px rgba(0,0,0,.35); }
+  #scope .ring { position: absolute; left: 14px; top: 14px; width: 512px; height: 512px; border-radius: 50%; box-sizing: border-box; border: 12px solid #1e1428; box-shadow: inset 0 0 50px rgba(0,0,0,.5); }
+  #scope .hx { position: absolute; left: 50px; top: 268px; width: 440px; height: 4px; background: rgba(20,20,28,.85); }
+  #scope .vx { position: absolute; left: 268px; top: 50px; width: 4px; height: 440px; background: rgba(20,20,28,.85); }
+  #scope .tk { position: absolute; background: rgba(20,20,28,.85); width: 4px; height: 26px; top: 257px; }
+  #scope .t1 { left: 160px; } #scope .t2 { left: 214px; } #scope .t3 { left: 322px; } #scope .t4 { left: 376px; }
+</style>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="post"></div>
+<div id="scope"><div class="ring"></div><div class="hx"></div><div class="vx"></div><div class="tk t1"></div><div class="tk t2"></div><div class="tk t3"></div><div class="tk t4"></div></div>
+<svg id="lines"></svg>
+<div id="tags"></div>
+<script type="module" src="/dazzle.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "canal": "misterios",
+  "orden": 41,
+  "titulo": "La epidemia de risa de Tanganica (1962)",
+  "resumen": "cómo en mil novecientos sesenta y dos tres alumnas de un internado de kashasha, en tanganica, empezaron a reírse y llorar sin parar, la risa se contagió a noventa y cinco de ciento cincuenta y nueve chicas y a los pueblos de alrededor, y terminaron cerrando catorce escuelas",
+  "pregunta": "¿A vos te contagian la risa?",
+  "fuente": "https://en.wikipedia.org/wiki/Tanganyika_laughter_epidemic ; https://www.iflscience.com/the-tanganyika-laughing-epidemic-of-1962-a-case-of-mass-hysteria-at-the-end-of-colonial-psychiatry-83540 ; https://www.xataka.com/magnet/1962-remoto-pueblo-tanzania-sufrio-epidemia-risas-a-dia-hoy-todavia-no-hemos-logrado-curarla ; https://www.mentalfloss.com/history/strange-months-long-laughing-epidemic-1962-no-one-could-stop (leídas el 4-dic-2026)",
+  "rate": "+18%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Tres chicas se RIERON en clase… y cerraron 14 escuelas",
+    "resumen": "El 30 de enero de 1962, en un internado de chicas de Kashasha (Tanganica, hoy Tanzania), tres alumnas empezaron a reírse y llorar sin poder parar: se contagió a 95 de 159 alumnas, la escuela cerró y el brote siguió 18 meses por los pueblos, con unas 1.000 personas afectadas y 14 escuelas cerradas. Los análisis dieron normales y nadie murió; la explicación más aceptada es una enfermedad psicógena masiva bajo estrés (el país acababa de independizarse), aunque no hay una prueba definitiva."
+  },
+  "lote": "lote-4",
+  "variante": "compartir",
+  "notas": [
+    "Ángulo: misterio primero (la risa que salta de banco en banco y no toca a los maestros) y la explicación psicógena con el bostezo recién al final. En el canal historia ya está 'baile' (Estrasburgo 1518), otra epidemia psicógena pero otro hecho.",
+    "Cifras: 95 de 159 alumnas, cierre a los ~48 días (18-mar), 217 en Nshamba, 57 más al reabrir (21-may) y 14 escuelas / ~1.000 afectados / 18 meses salen de Wikipedia EN; IFLScience da 'más de 1.000' y ~18 meses. 'Nadie murió' y los análisis negativos (punciones, sangre, maíz, agua) salen de IFLScience y Xataka.",
+    "Afuera por dudoso: los muertos (no hay ninguno en las fuentes serias), las chicas corriendo desnudas (solo 'algunos relatos'), los 16 días seguidos de risa, la teoría de las neuronas espejo y el pleito contra la escuela. El '¡Están jugando! ¡A estudiar!' es una reacción genérica dramatizada, no una cita documentada."
+  ],
+  "frases": [
+    "Tres alumnas se largan a reír en plena clase, y no pueden parar.",
+    "Y la risa empieza a saltar de banco en banco.",
+    "Se ríen y lloran a la vez, hasta desmayarse.",
+    "Pero los adultos no se lo toman en serio: ¡Están jugando! ¡A estudiar!",
+    "Así que siguen las clases. Pero en semanas, ya son noventa y cinco de ciento cincuenta y nueve.",
+    "Y lo más raro: a los maestros no les agarra.",
+    "Así que, a las siete semanas, cierran la escuela, y mandan a todas a su casa.",
+    "Pero la risa viaja con ellas: en un pueblo, se contagian doscientas diecisiete personas.",
+    "Así que reabren la escuela, y otras cincuenta y siete chicas se largan a reír.",
+    "La vuelven a cerrar. Y otras escuelas cierran también.",
+    "Así que llegan médicos: sacan sangre, revisan la comida y el agua.",
+    "Pero todo da normal: no hay veneno, ni infección.",
+    "Al final son catorce escuelas cerradas, y unas mil personas, en un año y medio.",
+    "La explicación más aceptada: era como un bostezo.",
+    "Uno bosteza, y el de al lado también, sin querer.",
+    "Se llama enfermedad psicógena masiva: el estrés se contagia, y el cuerpo lo larga de verdad.",
+    "Aunque nadie lo pudo probar del todo.",
+    "Pasó en Tanganica, hoy Tanzania, en mil novecientos sesenta y dos.",
+    "Y no: nadie murió de risa."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Sadachbia"
+}

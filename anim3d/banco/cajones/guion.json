@@ -1,0 +1,173 @@
+{
+  "canal": "misterios",
+  "titulo": "Los obreros que se enfermaban al subir",
+  "resumen": "en el siglo diecinueve los obreros que cavaban dentro de cajas de hierro con aire a presión bajo los ríos estaban bien abajo y se doblaban de dolor al subir; la pista era que volver a la presión los aliviaba, y la respuesta eran burbujas de gas en la sangre",
+  "pregunta": "¿Vos hubieras bajado a la caja?",
+  "fuente": "https://en.wikipedia.org/wiki/Eads_Bridge ; https://en.wikipedia.org/wiki/Decompression_sickness ; https://en.wikipedia.org/wiki/History_of_decompression_research_and_development ; https://en.wikipedia.org/wiki/Ernest_William_Moir ; https://www.pbs.org/wgbh/americanexperience/features/eads-st-louis-bridge-opening-and-disasters/ (leídas el 4-dic-2026)",
+  "rate": "+12%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Bajaban SANOS al fondo del río… y al subir se doblaban de dolor",
+    "resumen": "En el puente Eads (St. Louis) murieron 15 obreros de un 'mal misterioso' que aparecía al salir de los cajones de aire comprimido. La pista: volver a meterlos en presión los aliviaba; en 1889-90, en el túnel del Hudson, se usó la primera cámara de recompresión médica."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Eads: 15 muertos, 2 incapacitados y 77 graves (Wikipedia). Pol y Watelle describieron en 1847 que la recompresión aliviaba a los obreros (History of decompression). Paul Bert (1878): burbujas de nitrógeno.",
+    "'Casi uno de cada cuatro' = Moir notó que 'about 25%' de los obreros del túnel del Hudson se estaban muriendo (Wikipedia; cifra de segunda mano). Su cámara fue efectiva pero 'demasiado rápida para los estándares de hoy': por eso la voz no dice 'sacarlos despacio'.",
+    "Hay Shorts chicos del puente de Brooklyn con el mismo mal (Sapiens Explica, 22 mil); el ángulo acá es la pista de la recompresión y el puente sin nombre.",
+    "La burla del capataz ('es pereza') es genérica e inventada. Muertes reales: sin cuerpos."
+  ],
+  "frases": [
+    "Trabajaban sanos en el fondo de un río, y al subir se doblaban de dolor.",
+    "Y algunos, al rato, se morían.",
+    "El capataz se burla: ¡Es pereza, mañana bajan igual!",
+    "Para hacer las patas de un puente, bajaban dentro de una caja gigante de hierro, clavada en el fondo del río.",
+    "Adentro metían aire a presión, para que el agua no entrara.",
+    "Pero cuanto más hondo cavaban, más hombres caían enfermos al salir.",
+    "Y como caminaban doblados, le pusieron un apodo: los dobleces.",
+    "En un solo puente murieron quince obreros.",
+    "Pero había algo que nadie entendía: abajo estaban bien. El mal aparecía siempre al subir.",
+    "Así que acortan los turnos, y llaman a un médico.",
+    "Pero la pista más rara ya estaba anotada: si al enfermo lo volvían a meter en presión, el dolor se iba.",
+    "Años después, bajo otro río, casi uno de cada cuatro obreros se estaba muriendo.",
+    "Así que un ingeniero arma una cámara de hierro, para volver a meter a los enfermos en presión.",
+    "El porqué: con la presión, el aire se disuelve en la sangre. Si suben rápido, se vuelve burbujas adentro del cuerpo.",
+    "Es como una gaseosa: cerrada no se ve nada, pero si se destapa de golpe, explotan las burbujas.",
+    "En mil ochocientos noventa, en ese túnel, se usó la primera cámara para curarlos.",
+    "No era pereza. Eran burbujas."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: corte transversal de un río; un obrero (camiseta azul) sube por una escalera desde una caja de hierro en el fondo y al llegar arriba se dobla agarrándose la rodilla. Cartel grande 'AL SUBIR'.",
+      "suma": "la imagen más fuerte desde el cuadro 0"
+    },
+    {
+      "t": "2-4",
+      "accion": "Glide sobre el muelle: otros obreros sentados, doblados, con mantas.",
+      "suma": "no es uno solo"
+    },
+    {
+      "t": "4-6",
+      "accion": "El capataz (chaleco gris, reloj de bolsillo) se ríe y señala la escalera, '!' al costado.",
+      "suma": "la burla antes del seg 15 y el bando rival (gris)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Corte transversal grande: la caja de hierro sin fondo apoyada en el lecho, con hombres cavando adentro a la luz de faroles; encima crece la pata de piedra del puente.",
+      "suma": "eslabón 1: la caja; el objeto crece"
+    },
+    {
+      "t": "8-10",
+      "accion": "Una bomba de aire en la orilla empuja flechas blancas por un caño hacia la caja; el agua no entra.",
+      "suma": "aire a presión"
+    },
+    {
+      "t": "10-12",
+      "accion": "La caja baja más; una regla pintada en la pata de piedra marca la profundidad creciendo.",
+      "suma": "eslabón 2: más hondo, más enfermos"
+    },
+    {
+      "t": "12-14",
+      "accion": "Fila de obreros saliendo: uno se tambalea, otro se tapa los ojos, otro se dobla.",
+      "suma": "los síntomas, sin sangre"
+    },
+    {
+      "t": "14-16",
+      "accion": "Un obrero camina doblado como signo de pregunta por el muelle; los demás lo imitan sin querer.",
+      "suma": "el apodo"
+    },
+    {
+      "t": "16-18",
+      "accion": "Pared de la oficina con quince cascos colgados y una vela.",
+      "suma": "la cifra como objeto, con respeto"
+    },
+    {
+      "t": "18-20",
+      "accion": "Re-gancho: pantalla partida, abajo el obrero sonriente cavando, arriba el mismo obrero doblado.",
+      "suma": "el enigma central"
+    },
+    {
+      "t": "20-22",
+      "accion": "El capataz guarda el reloj, cambia un cartel de turnos de '8 H' a '4 H' y entra un médico (galera, maletín negro).",
+      "suma": "eslabón 3: turnos cortos y médico"
+    },
+    {
+      "t": "22-24",
+      "accion": "Silencio y un cuaderno viejo se abre solo: dibujo de un hombre que vuelve a la caja y se endereza.",
+      "suma": "LA pista (impacto)"
+    },
+    {
+      "t": "24-26",
+      "accion": "Corte a otro río con un túnel en construcción bajo el agua; obreros con cascos.",
+      "suma": "nuevo decorado"
+    },
+    {
+      "t": "26-28",
+      "accion": "Pizarrón en la entrada del túnel con cuatro cascos dibujados y uno tachado.",
+      "suma": "eslabón 4: uno de cada cuatro"
+    },
+    {
+      "t": "28-30",
+      "accion": "El ingeniero (traje verde, bigote) arma una cámara de hierro redonda con una puerta de submarino al lado del túnel.",
+      "suma": "eslabón 5: la cámara"
+    },
+    {
+      "t": "30-32",
+      "accion": "Meten a un obrero doblado; un manómetro sube; adentro el obrero se endereza de a poco.",
+      "suma": "la cura visible"
+    },
+    {
+      "t": "32-34",
+      "accion": "Corte transversal de una vena: puntitos de gas disueltos y tranquilos.",
+      "suma": "el porqué, primera parte"
+    },
+    {
+      "t": "34-36",
+      "accion": "La presión baja de golpe y los puntitos se vuelven burbujas que traban una rodilla.",
+      "suma": "el porqué, segunda parte"
+    },
+    {
+      "t": "36-38",
+      "accion": "Corte a una cocina: un chico (remera amarilla) destapa de golpe una botella de gaseosa y la espuma sale disparada.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "38-40",
+      "accion": "Pantalla partida: la botella y la rodilla con burbujas.",
+      "suma": "conecta la analogía"
+    },
+    {
+      "t": "40-43",
+      "accion": "La cámara de hierro con '1890' remachado en la puerta; cartel grande 'NUEVA YORK, 1890'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "43-46",
+      "accion": "El capataz gris mira la botella de gaseosa, se queda callado y se saca el sombrero; vuelve la escalera del cuadro 0 con el obrero subiendo derecho (loop).",
+      "suma": "remate y consecuencia para el que se burló"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "canal": "misterios",
+  "orden": 39,
+  "titulo": "Los pies del mar de Salish",
+  "resumen": "desde dos mil siete, en las costas del mar de Salish entre Canadá y Estados Unidos aparecieron más de veinte zapatillas con un pie humano adentro; hubo pánico y teorías de asesinos, pero los forenses no encontraron cortes, la mayoría se identificó y la explicación es natural: el tobillo se suelta bajo el agua y la zapatilla moderna flota como un corcho",
+  "pregunta": "¿Vos también pensaste en un asesino serial?",
+  "fuente": "https://en.wikipedia.org/wiki/Salish_Sea_human_foot_discoveries ; https://www.nationalgeographic.com/premium/article/how-science-solved-the-mystery-of-feet-washing-ashore-in-the-pacific-northwest-salish-sea ; https://globalnews.ca/news/2524692/coroner-says-disembodied-feet-sad-not-nefarious/ ; https://www.iflscience.com/health-and-medicine/the-mystery-of-why-human-feet-keep-washing-ashore-in-the-us-and-canada-has-been-solved/ ; https://www.nbcnews.com/news/amp/wbna25264140 (broma de 2008) ; https://www.fox13seattle.com/news/salish-sea-foot-mystery (leídas el 4-dic-2026)",
+  "rate": "+18%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Aparecieron 20 ZAPATILLAS con un pie adentro… y la culpable era la zapatilla",
+    "resumen": "Desde el 20 de agosto de 2007, en las costas del mar de Salish (Columbia Británica y Washington) aparecieron más de 20 zapatillas con un pie humano adentro. Los forenses no hallaron cortes: la mayoría se identificó por ADN, en Canadá ninguno fue un crimen, y la clave son las zapatillas modernas, que flotan."
+  },
+  "lote": "lote-4",
+  "variante": "compartir",
+  "notas": [
+    "Cifras: Wikipedia dice 'al menos 20' (15 en Columbia Británica y 5-6 en Washington); NatGeo, ~21. En la voz: 'más de veinte'. Identificados: 13 de 15 en Columbia Británica (2018) → 'la mayoría'.",
+    "'Ninguno fue un crimen' se limita a Canadá (Servicio Forense de C. B.); en EE. UU. un caso de 2019 no se pudo descartar, por eso la voz dice 'en Canadá'.",
+    "Afuera por dudosos: la teoría del tsunami/desastre (no la leí en las fuentes), la 'carne cruda' de 2011 (la policía solo 'sospechaba'), marcas de zapatillas. Ángulo propio: contado desde la zapatilla-corcho; en YouTube hay explicados largos pero ningún Short animado en español con esta mecánica.",
+    "Respeto: no se muestra ningún pie ni resto; solo zapatillas cerradas, gente que reacciona, policía y forenses."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Una chica levanta una zapatilla talle doce en una playa, la abre, y adentro hay un pie.",
+    "Y seis días después, en otra isla, aparece otra: otro pie derecho, otro talle doce.",
+    "Un policía no lo puede creer: ¿Dos en una semana? ¡Eso pasa una vez en un millón!",
+    "Pero siguen llegando. En menos de un año, la costa devuelve cinco zapatillas.",
+    "Así que explotan las teorías: ¡Es un asesino serial! ¡Es la mafia!",
+    "Pero los forenses revisan cada hueso con lupa, y no encuentran ni un solo corte.",
+    "Y ahí aparece lo más raro: una zapatilla con una pata de animal, rellena de algas. Era una broma.",
+    "Pero las de verdad no paran: más de veinte, entre Canadá y Estados Unidos.",
+    "Así que comparan el ADN con gente desaparecida, y la mayoría recupera su nombre.",
+    "Eran personas que murieron en el agua, por accidente o por suicidio.",
+    "Y en Canadá, ninguno fue un crimen.",
+    "Bajo el mar, el tobillo es casi puro ligamento, y es lo primero que se suelta.",
+    "Y la zapatilla moderna, con su suela de espuma y aire, flota y protege el pie.",
+    "Es como un corcho en una pileta: la corriente lo pasea, pero siempre vuelve a la orilla.",
+    "Así llegaron, una por una, desde dos mil siete.",
+    "No era un asesino. Eran zapatillas."
+  ],
+  "voz": "gemini:Sadachbia"
+}

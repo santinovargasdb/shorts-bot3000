@@ -1,0 +1,71 @@
+{
+  "canal": "historia",
+  "orden": 43,
+  "titulo": "El H. L. Hunley, el submarino a manivela",
+  "resumen": "ocho hombres movían a manivela un tubo de hierro que ya se había hundido dos veces; en mil ochocientos sesenta y cuatro fue el primer submarino en hundir un barco de guerra y esa misma noche desapareció; lo encontraron en mil novecientos noventa y cinco con los ocho en sus puestos",
+  "pregunta": "¿Vos te hubieras subido al tubo?",
+  "fuente": "https://en.wikipedia.org/wiki/H._L._Hunley_(submarine) ; https://en.wikipedia.org/wiki/Sinking_of_USS_Housatonic ; https://www.battlefields.org/learn/articles/hl-hunley (American Battlefield Trust) ; https://today.duke.edu/2017/08/confederate-submarine-crew-killed-their-own-weapon (Universidad de Duke) ; https://www.hunley.org/lost-hunley-crews-air-circulation-system-may-not-have-been-functioning-the-night-the-submarine-vanished/ (Friends of the Hunley) ; https://www.americanheritage.com/submarine-wouldnt-come (American Heritage: la vela y las manivelas) (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Metieron 8 hombres en un TUBO de hierro… y hundieron un barco de guerra",
+    "resumen": "Durante la Guerra Civil de EE. UU., el bando del sur armó en Charleston un submarino movido a manivela por 8 hombres. Se hundió 2 veces en pruebas (murieron 5 y después 8, entre ellos Horace Hunley), y el 17 de febrero de 1864 fue el primer submarino en hundir un barco de guerra, el USS Housatonic. Esa noche desapareció; lo encontraron en 1995 y lo sacaron en 2000, con los 8 tripulantes en sus puestos."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Discutido y dicho así en la voz: la causa de la pérdida. Duke (2017) dice que la onda de su propia bomba los mató al instante; un informe de la Marina de EE. UU. del mismo año lo discute (la pólvora negra da un pulso más lento).",
+    "Luz azul: un vigía del Housatonic dijo que vio una 'luz azul'; un fuerte informó señales sin decir cuáles y hay quien cree que no era del submarino. Por eso: 'nunca se supo de quién era'.",
+    "Afuera por dudosos: el largo de la vara (22 pies según Wikipedia, 16 según Duke), la carga exacta, la leyenda de que era una caldera vieja y llamar 'inventor' a Hunley (lo financió y le dio su nombre; el diseño fue de McClintock y otros).",
+    "Sin banderas: bandos por color de ropa (sur en gris, norte en azul). Ningún Short animado en español del nicho con este tema (yt-dlp, 4-dic).",
+    "Defectos que quedaron: 9 cortes en 68,6 s (7,9 por minuto); ~3 s: el primer tripulante de la fila en fuga queda grande y apenas cortado a la izquierda; 34 s: el capitán en la escotilla queda chico, cerca del borde izquierdo; 59 s: el contrapicado de la escotilla deja la cara del capitán abajo del cuadro."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "remate"
+  ],
+  "frases": [
+    "Ocho hombres se encerraron en un tubo de hierro, movido a manivela.",
+    "Y ese tubo ya se había hundido dos veces.",
+    "Un oficial se ríe: ¿Van a ir a la guerra en un tubo de hierro?",
+    "Es que barcos enemigos bloquean su puerto.",
+    "Así que arman un submarino: una lata de conserva con un remo a manivela.",
+    "Siete giran, uno maneja, y alumbran con una vela.",
+    "Para bajar, llenan tanques de agua; para subir, los vacían a mano.",
+    "Pero en una prueba se hunde, y mueren cinco. Así que lo sacan.",
+    "Se vuelve a hundir. Mueren los ocho, con el hombre que le dio su nombre.",
+    "Y lo vuelven a sacar.",
+    "Una noche sale con una bomba de pólvora en la punta de una vara.",
+    "Se la clava a un barco de guerra, retrocede, y la bomba explota.",
+    "El barco se hunde en minutos; mueren cinco marineros.",
+    "Es el primer submarino que hunde un barco de guerra.",
+    "Pero esa misma noche, desaparece con los ocho adentro.",
+    "Un vigía cree ver una luz azul. Nunca se supo de quién era.",
+    "Lo encuentran ciento treinta y un años después, bajo la arena.",
+    "Y adentro, los ocho siguen sentados en sus puestos.",
+    "Nadie intentó salir. Una hipótesis fuerte: la onda de su propia bomba los mató al instante. Otros lo dudan.",
+    "Ocho hombres, todavía sentados junto a la manivela."
+  ],
+  "voz": "gemini:Puck"
+}

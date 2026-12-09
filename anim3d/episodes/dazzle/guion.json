@@ -1,0 +1,68 @@
+{
+  "canal": "historia",
+  "orden": 42,
+  "titulo": "Los barcos cebra: el camuflaje dazzle",
+  "resumen": "en mil novecientos diecisiete un pintor de la marina británica propuso pintar los barcos con rayas y colores locos, no para esconderlos sino para que el submarino no entendiera para dónde iban; si funcionó todavía se discute",
+  "pregunta": "¿Vos te hubieras subido a un barco cebra?",
+  "fuente": "https://en.wikipedia.org/wiki/Dazzle_camouflage ; https://en.wikipedia.org/wiki/Ship_camouflage ; https://daily.jstor.org/the-camouflage-that-dazzled ; https://www.amusingplanet.com/2021/03/dazzle-camouflage-hiding-in-plain-sight.html ; https://arthistoryunstuffed.com/the-dazzle-camouflage-of-norman-wilkinson/ ; https://cimsec.org/the-advent-of-naval-dazzle-camouflage/ ; https://www.popsci.com/technology/wwi-dazzle-camo/ ; https://www.westernfrontassociation.com/news/2025/june/how-effective-was-dazzle-camouflage/ (leídas el 4-dic-2026)",
+  "rate": "+16%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Pintaron 4.000 BARCOS como cebras… y ni el rey supo para dónde iban",
+    "resumen": "En 1917, con los submarinos alemanes hundiendo barcos aliados a montones, el pintor Norman Wilkinson propuso lo contrario a esconderlos: rayas y colores para confundir el rumbo. Gran Bretaña pintó más de 4.000 barcos mercantes y unos 400 de guerra, pero si funcionó todavía se discute."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Ángulo: 'pintar para que lo vean' y la prueba con maquetas y periscopio. En yt-dlp hay explicativos largos (Fact Quickie, Smithsonian) pero ningún Short animado del nicho con esta mecánica.",
+    "Efectividad discutida y dicha así: el comité del Almirantazgo (1918) no halló pruebas claras; Aston (2024) dice que algo confundía pero se sobreestimó. La voz no afirma que funcionó.",
+    "Cifra: 'más de 4.000' = mercantes británicos 1917-1918 según Wikipedia (más unos 400 de guerra); otras fuentes dan 2.000-2.300. El rey: las fuentes difieren en el rumbo exacto que dijo, por eso solo digo que no adivinó.",
+    "Afuera por dudoso: la cita textual del rey, el 'menos del 1 % hundidos' de EE. UU. y las cifras 1,47 % vs 1,12 %. La burla del almirante es genérica (los críticos de la época hablaban de 'huevos de Pascua flotantes')."
+  ],
+  "frases": [
+    "Pintaron miles de barcos con rayas locas, en plena guerra, para que el enemigo los viera mejor.",
+    "Y lo hicieron cuando los submarinos los hundían a montones.",
+    "Un almirante se ríe: ¿Van a ir a la guerra disfrazados de cebra?",
+    "Pero un pintor de la marina insiste: un barco en el mar no se puede esconder.",
+    "Así que propone lo contrario: que se vea, pero que no se entienda.",
+    "Primero, rayas blancas y negras que le cortan la silueta en pedazos.",
+    "Después, manchas azules, verdes y hasta fucsias.",
+    "Y en la proa, una ola falsa, para que parezca más rápido.",
+    "Pero hay que probarlo sin perder barcos. Así que pintan maquetas y las miran por un periscopio.",
+    "Se la muestran al rey, que fue marino durante años.",
+    "Y el rey no adivina para dónde va el barco.",
+    "Porque el submarino no apunta adonde está el barco: apunta adonde va a estar.",
+    "Calcula su rumbo y su velocidad, y dispara por delante.",
+    "Es como el palo de una peluquería: gira, y las rayas parecen subir.",
+    "Si las rayas mienten el rumbo, el torpedo pasa de largo.",
+    "Si funcionaba, todavía se discute: los estudios de la época no fueron claros.",
+    "Y uno reciente dice que confundía algo, pero menos de lo creído.",
+    "Igual, Gran Bretaña pintó más de cuatro mil.",
+    "Cebras, sí. Pero difíciles de apuntar."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

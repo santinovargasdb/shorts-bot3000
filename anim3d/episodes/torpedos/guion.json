@@ -1,0 +1,180 @@
+{
+  "canal": "misterios",
+  "orden": 45,
+  "variante": "control",
+  "voz": "gemini:Sadachbia",
+  "titulo": "Los torpedos que fallaban justo en el tiro perfecto",
+  "resumen": "en mil novecientos cuarenta y tres un submarino de estados unidos le disparó quince torpedos a un petrolero detenido y solo dos explotaron; la marina culpaba a los capitanes, hasta que unas pruebas contra un acantilado y desde una grúa mostraron que el golpe de frente trababa el percutor",
+  "pregunta": "¿Le creías al capitán o a los expertos?",
+  "fuente": "https://en.wikipedia.org/wiki/Mark_14_torpedo ; https://warfarehistorynetwork.com/article/the-defective-mark-14-torpedo/ ; https://en.wikipedia.org/wiki/USS_Tinosa_(SS-283) (leídas el 4-dic-2026)",
+  "rate": "+12%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Le disparó 15 TORPEDOS a un barco quieto… y solo explotaron 2",
+    "resumen": "En julio de 1943 el submarino Tinosa le disparó 15 torpedos Mark 14 al petrolero Tonan Maru No. 3 y solo 2 explotaron. Pruebas contra los acantilados de Kahoolawe y soltando cabezas desde una grúa de 27 m mostraron que de frente fallaba el 70 %: el golpe trababa el percutor."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "15 disparados y 2 que explotaron: Wikipedia de Tinosa y Warfare History Network (que dice 15 pero sus cuentas suman 14). El 'barco detenido' quedó parado tras los primeros impactos.",
+    "Los tres metros de más de profundidad (prueba con red en Albany, junio de 1942) y que los capitanes desactivaban espoletas y cambiaban informes: Wikipedia.",
+    "Pruebas: acantilados de Kahoolawe desde el 31-ago-1943 (el tercero no explotó y se recuperó partido); grúa de 90 pies (27 m), 70 % de fallas a 90 grados. Primeros torpedos corregidos: septiembre de 1943 (Wikipedia).",
+    "Hay un Short en español (43 mil) de los torpedos ALEMANES que no explotaban (Noruega 1940): misma categoría, distinto hecho; acá el ángulo es la paradoja del tiro perfecto y la prueba de la grúa. La burla de 'los cuarteles' es genérica (la Oficina de Armamento culpaba a las tripulaciones).",
+    "Voz: Sadachbia por el modelo de respaldo (el principal sin cuota); no se suavizó ninguna palabra (un primer intento vino sin audio y el reintento salió con el guion igual). La analogía del cajón se hizo en un banco del muelle de pruebas (no en una cocina) para ahorrar un corte.",
+    "Defectos: ~19,6 s el viaje del muelle al galpón pasa un instante con un experto cortado en el borde; ~55,0 s el marinero queda muy cerca al llegar al banco; 9 cortes fuertes en 67,7 s (8 por minuto)."
+  ],
+  "frases": [
+    "Le disparó quince torpedos a un barco detenido, y solo dos explotaron.",
+    "Y los demás le pegaban, hacían un ruido sordo, y nada.",
+    "En los cuarteles lo culpan: ¡Los capitanes no saben apuntar!",
+    "Pero los tiros fallaban justo cuando eran perfectos: de frente, en ángulo recto.",
+    "Así que el capitán guarda su último torpedo, y lo lleva de vuelta a la base.",
+    "Los expertos lo desarman, y no le encuentran nada raro.",
+    "Y no era la primera falla: un año antes, con una red, vieron que iban tres metros más hondo.",
+    "Así que los capitanes los arreglaban por su cuenta, y hasta cambiaban los informes.",
+    "Pero el ruido sordo seguía.",
+    "Así que hacen algo que casi nadie había probado: disparan torpedos de verdad contra un acantilado.",
+    "Los dos primeros explotan. El tercero no, y lo recuperan partido.",
+    "Después sueltan cabezas llenas de arena desde una grúa de veintisiete metros.",
+    "De frente, siete de cada diez fallan. De costado, funcionan.",
+    "El porqué: el golpe de frente era tan brusco, que trababa la aguja que tenía que pegarle al detonador.",
+    "Es como un cajón que se traba si se lo empuja de golpe: cuanto más fuerte, menos se mueve.",
+    "Así que el tiro perfecto era el que menos explotaba.",
+    "En septiembre de mil novecientos cuarenta y tres salieron los primeros torpedos arreglados.",
+    "Los capitanes sí sabían apuntar."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: vista submarina; un torpedo gris choca de frente el casco de un petrolero enorme y rebota con un 'clonc', sin explosión. Cartel grande '15 TORPEDOS'.",
+      "suma": "la imagen más fuerte desde el cuadro 0"
+    },
+    {
+      "t": "2-4",
+      "accion": "Periscopio: el capitán (gorra azul, barba) mira con los dientes apretados; otro torpedo pega y nada.",
+      "suma": "el ruido sordo"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte a un cuartel: oficial de escritorio (uniforme blanco) golpea la mesa y señala un blanco de tiro, '!' al costado.",
+      "suma": "la burla y el bando rival (blanco)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Diagrama en el periscopio: la línea del torpedo llega a 90 grados exactos contra el casco, en verde 'PERFECTO'.",
+      "suma": "eslabón 1: la paradoja"
+    },
+    {
+      "t": "8-10",
+      "accion": "El capitán palmea el último torpedo en su tubo y cierra la escotilla.",
+      "suma": "eslabón 2: lo guarda"
+    },
+    {
+      "t": "10-12",
+      "accion": "Muelle de la base: el submarino llega; grúa baja el torpedo a un galpón.",
+      "suma": "nuevo decorado"
+    },
+    {
+      "t": "12-14",
+      "accion": "Expertos de blanco desarman el torpedo sobre una mesa larga y levantan los hombros: todo en orden.",
+      "suma": "nada raro"
+    },
+    {
+      "t": "14-16",
+      "accion": "Flashback: una red de pesca bajo el agua, un torpedo de práctica la atraviesa más abajo que una boya roja marcada '3 m'.",
+      "suma": "eslabón 3: la falla anterior"
+    },
+    {
+      "t": "16-18",
+      "accion": "En un camarote, el capitán desenrosca algo del torpedo con un destornillador y tacha una línea en un informe.",
+      "suma": "eslabón 4: lo arreglan solos"
+    },
+    {
+      "t": "18-20",
+      "accion": "Otro torpedo vuelve a hacer 'clonc' contra un casco.",
+      "suma": "re-gancho: sigue fallando"
+    },
+    {
+      "t": "20-22",
+      "accion": "Corte a una isla con acantilados rojos: un submarino en superficie dispara al acantilado.",
+      "suma": "eslabón 5: la prueba real"
+    },
+    {
+      "t": "22-24",
+      "accion": "Dos explosiones en la roca; el tercero se clava sin explotar.",
+      "suma": "el tercero falla"
+    },
+    {
+      "t": "24-26",
+      "accion": "Buzos sacan el tercer torpedo con la cabeza partida, sobre una lancha.",
+      "suma": "la prueba física"
+    },
+    {
+      "t": "26-28",
+      "accion": "Grúa altísima con '27 m' pintado en el brazo; suelta una cabeza de torpedo sobre una placa de acero.",
+      "suma": "eslabón 6: la grúa, cifra como objeto"
+    },
+    {
+      "t": "28-30",
+      "accion": "Pizarra con palitos: de frente, siete X rojas y tres tildes; de costado, casi todo tildes.",
+      "suma": "el resultado"
+    },
+    {
+      "t": "30-32",
+      "accion": "Silencio y corte transversal de la cabeza: la aguja se dobla y se traba antes de llegar al detonador.",
+      "suma": "LA revelación (impacto)"
+    },
+    {
+      "t": "32-34",
+      "accion": "Zoom de un tirón al detonador: apenas una marquita, sin abolladura.",
+      "suma": "el porqué visible"
+    },
+    {
+      "t": "34-36",
+      "accion": "Corte a una cocina: una señora (delantal verde) empuja de golpe un cajón torcido y se traba; despacito, se abre.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "36-38",
+      "accion": "Pantalla partida: el cajón trabado y la aguja trabada.",
+      "suma": "conecta la analogía"
+    },
+    {
+      "t": "38-40",
+      "accion": "El oficial de blanco mira el diagrama del tiro perfecto y se le cae el lápiz.",
+      "suma": "consecuencia para el que culpó"
+    },
+    {
+      "t": "40-43",
+      "accion": "Fila de torpedos nuevos con una etiqueta 'SEPT. 1943' cargándose en un submarino; cartel grande 'SEPTIEMBRE 1943'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "43-46",
+      "accion": "Vuelta al periscopio: el capitán dispara de frente y esta vez hay explosión (loop con el cuadro 0).",
+      "suma": "remate"
+    }
+  ]
+}

@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import json
 import re
-import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -23,6 +22,28 @@ from src.faceless import _slug
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+
+# Acabado final, medido contra 12 outliers del nicho el 7-dic-2026 (matriz/primer-segundo-2026-12-07.md):
+# ellos suenan a -14 LUFS y tienen ~49 % de saturación; nosotros salíamos a -15 LUFS y 38-40 %.
+SATURACION = 1.2
+LUFS = -14
+
+
+def titulo_publicado(guion: dict) -> str:
+    """Título de la plataforma: el gancho solo (ninguno de los outliers lleva '| Canal'), máx. 100."""
+    return ((guion.get("publicar") or {}).get("titulo") or guion["titulo"])[:100]
+
+
+def acabado(src: Path, dst: Path) -> None:
+    """Copia final.mp4 a la carpeta del canal con más color y el volumen a -14 LUFS."""
+    import os
+    import subprocess
+    tmp = dst.with_name(dst.stem + ".tmp.mp4")       # se reemplaza de una: un posteo nunca lee un mp4 a medias
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src),
+                    "-vf", f"eq=saturation={SATURACION}", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                    "-pix_fmt", "yuv420p", "-af", f"loudnorm=I={LUFS}:TP=-1.5:LRA=11", "-ar", "48000",
+                    "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(tmp)], check=True)
+    os.replace(tmp, dst)
 
 
 def preparar(episode: str) -> tuple[Path, str, dict, object]:
@@ -36,17 +57,21 @@ def preparar(episode: str) -> tuple[Path, str, dict, object]:
     if not final.exists():
         raise FileNotFoundError(f"Falta {final}: renderizar y correr anim3d.armar antes")
     pub = guion.get("publicar", {})
-    titulo = f"{pub.get('titulo') or guion['titulo']} | {ctx['display']}"[:100]
+    titulo = titulo_publicado(guion)
     partes = series.descripcion(0, "@@").split("\n\n")            # mismo bloque del canal, con nuestro resumen
     # fuera el renglón del número de episodio y los que nombran otra parte ("no te pierdas la Parte 1")
     partes = [p for p in partes if "@@" not in p and not re.search(r"\b(Parte|Episodio) \d", p)]
     cuerpo = [partes[0], f"📌 {pub.get('resumen') or guion['resumen']}", *partes[1:]]
     if guion.get("fuente"):
         cuerpo.insert(2, "📚 Fuente: " + guion["fuente"].split(" (")[0])
+    # La pregunta va PRIMERA: es la línea que IG muestra bajo el título (4-dic-2026: 0 comentarios de audiencia en
+    # 21 reels animados; la pregunta no aparecía en ningún lado y en la voz no va, porque cierra con remate).
+    if guion.get("pregunta"):
+        cuerpo.insert(0, f"💬 {guion['pregunta']} Te leo en los comentarios 👇")
     # Copia con nombre propio en la carpeta del canal + su .json: de ahí leen título y descripción los subidores.
     video = ROOT / "output" / ctx["engine_channel"] / f"{_slug(pub.get('titulo') or guion['titulo'])}.mp4"
     video.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(final, video)
+    acabado(final, video)
     video.with_suffix(".json").write_text(json.dumps({"title": titulo, "description": "\n\n".join(cuerpo),
         "hashtags": list(series.KEYWORDS), "language": getattr(series, "LANGUAGE", "es")}, ensure_ascii=False), encoding="utf-8")
     return video, titulo, ctx, series

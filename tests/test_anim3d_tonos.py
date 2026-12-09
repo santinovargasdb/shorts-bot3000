@@ -1,7 +1,7 @@
 """Sube y baja de la voz de los animados: `tonos` en el guion -> velocidad/tono/volumen por frase."""
 import pytest
 
-from anim3d.narrar import TONOS, prosodia, tonos_de
+from anim3d.narrar import TONOS, cola_de, prosodia, tonos_de
 
 
 def test_prosodia_suma_al_rate_del_guion():
@@ -41,3 +41,15 @@ def test_todos_los_tonos_dan_parametros_validos_para_edge_tts():
     for t in TONOS:
         p = prosodia("+0%", t)
         assert p["rate"].endswith("%") and p["pitch"].endswith("Hz") and p["volume"].endswith("%")
+
+
+def test_variante_compartir_deja_cola_para_el_cartel():
+    assert cola_de({"variante": "compartir"}) == 1.8
+
+
+def test_sin_variante_no_hay_cola():
+    assert cola_de({}) == 0.0 and cola_de({"variante": "control"}) == 0.0
+
+
+def test_cola_s_del_guion_manda():
+    assert cola_de({"variante": "compartir", "cola_s": 1.6}) == 1.6

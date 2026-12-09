@@ -44,5 +44,6 @@
     "tension",
     "impacto",
     "remate"
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

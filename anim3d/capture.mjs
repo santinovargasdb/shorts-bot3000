@@ -38,7 +38,7 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 page.on('pageerror', e => console.error('error en la página:', e.message));
-await page.goto(`http://127.0.0.1:${port}/${PAGE}`);
+await page.goto(`http://127.0.0.1:${port}/${PAGE}`, { timeout: 180000 });   // 30 s por defecto: con la PC cargada se cortó (mincemeat, 8-dic)
 await page.waitForFunction('window.ready === true', { timeout: 180000 });
 const { dur, gl } = await page.evaluate(() => ({ dur: window.DURATION, gl: window.GL_RENDERER }));
 console.log('render con:', gl);

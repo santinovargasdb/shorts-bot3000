@@ -198,7 +198,7 @@ def _tt_caption(video: Path) -> str:
     return f"{title}\n\n{hashtags}" if hashtags else title
 
 
-def _next_available_part(next_part: int, series, posted=()) -> int | None:
+def _next_available_part(next_part: int, series, posted=(), solo_prio: bool = False) -> int | None:
     """Primera parte DISPONIBLE >= next_part. Los backlogs de clips (streamers) tienen HUECOS en
     los seq aprobados (los rechazados por el QC consumen número), así que no alcanza con next_part
     exacto: hay que saltar al siguiente disponible. Para numeración contigua (faceless/historia/
@@ -206,14 +206,27 @@ def _next_available_part(next_part: int, series, posted=()) -> int | None:
 
     Las partes PRIORITARIAS (clips del juego del momento, PARTS[k]['priority']) saltean la fila:
     si hay alguna sin postear en esta plataforma (`posted` = historial del estado) sale primero, y
-    cuando la fila normal llega a su número ya está posteada y se la saltea."""
+    cuando la fila normal llega a su número ya está posteada y se la saltea. Entre prioritarias manda
+    `prio_rank` (menor primero; los animados "adelantados" van en 0) y después el número.
+
+    `solo_prio` (canales con `solo_animados`, 7-dic-2026): sin prioritaria pendiente devuelve None
+    en vez de caer a la fila del formato viejo."""
     ya = {p.get("part") for p in posted}
     prio = {k for k, v in series.PARTS.items() if v.get("priority")}
     pendientes = prio - ya
     if pendientes:
-        return min(pendientes)
+        return min(pendientes, key=lambda k: (series.PARTS[k].get("prio_rank", 1), k))
+    if solo_prio:
+        return None
     disponibles = [k for k in series.PARTS if k >= next_part and not (k in prio and k in ya)]
     return min(disponibles) if disponibles else None
+
+
+def _sin_parte(plat: str, want: int, ctx: dict) -> str:
+    if ctx.get("solo_animados"):
+        return (f"[{plat}] ⚠️ Cola animada vacía: salteo el turno (el formato viejo está apagado en este canal). "
+                f"Hay que encolar más animados (python -m anim3d.cola agregar <ep>).")
+    return f"[{plat}] No hay parte {want} o posterior en el backlog. Agregá más partes."
 
 
 def _advance(next_part: int, part: int, series) -> int:
@@ -227,9 +240,9 @@ def do_youtube(st: dict, ctx: dict, series) -> None:
         _log(ctx, "[YT] No configurado (sin token), lo salteo.")
         return
     want = st["youtube"]["next_part"]
-    part = _next_available_part(want, series, st["youtube"]["posted"])
+    part = _next_available_part(want, series, st["youtube"]["posted"], solo_prio=ctx.get("solo_animados", False))
     if part is None:
-        _log(ctx, f"[YT] No hay parte {want} o posterior en el backlog. Agregá más partes.")
+        _log(ctx, _sin_parte("YT", want, ctx))
         return
     video = _ensure_video(part, ctx, series)
     from uploaders.youtube_upload import upload_from_folder
@@ -332,9 +345,9 @@ def do_instagram(st: dict, ctx: dict, series) -> None:
     want = st["instagram"]["next_part"]
     # IG postea INDEPENDIENTE de YouTube: un fallo/traba de YT (ej. token vencido)
     # no debe frenar Instagram. Cada plataforma avanza su propio contador.
-    part = _next_available_part(want, series, st["instagram"]["posted"])
+    part = _next_available_part(want, series, st["instagram"]["posted"], solo_prio=ctx.get("solo_animados", False))
     if part is None:
-        _log(ctx, f"[IG] No hay parte {want} o posterior en el backlog. Agregá más partes.")
+        _log(ctx, _sin_parte("IG", want, ctx))
         return
     video = _ensure_video(part, ctx, series)
     try:
@@ -401,9 +414,9 @@ def do_tiktok(st: dict, ctx: dict, series) -> None:
         return
     want = st["tiktok"]["next_part"]
     # TikTok postea INDEPENDIENTE de YouTube (igual que IG): un fallo de YT no lo frena.
-    part = _next_available_part(want, series, st["tiktok"]["posted"])
+    part = _next_available_part(want, series, st["tiktok"]["posted"], solo_prio=ctx.get("solo_animados", False))
     if part is None:
-        _log(ctx, f"[TT] No hay parte {want} o posterior en el backlog. Agregá más partes.")
+        _log(ctx, _sin_parte("TT", want, ctx))
         return
     video = _ensure_video(part, ctx, series)
     try:

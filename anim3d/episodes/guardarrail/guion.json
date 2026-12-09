@@ -1,0 +1,163 @@
+{
+  "canal": "faceless",
+  "orden": 43,
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "La punta del guardarraíl que se aplasta a propósito",
+  "resumen": "las primeras puntas de guardarraíl eran romas y atravesaban los autos como lanzas; las doblaron y enterraron, pero se volvieron rampas que hacían volcar; hoy llevan una cabeza de acero que aplasta la chapa y la saca de costado mientras frena el auto",
+  "pregunta": "¿Alguna vez te fijaste en la punta del guardarraíl?",
+  "fuente": "https://www.fhwa.dot.gov/guardrailsafety/safetyanalysis ; https://en.wikipedia.org/wiki/Guard_rail ; https://www.fhwa.dot.gov/guardrailsafety/history.cfm (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Doblaron la PUNTA del guardarraíl… y los autos empezaron a volar",
+    "resumen": "Antes de los años 50 las puntas romas de los guardarraíles atravesaban los autos. Las bajaron y enterraron, pero se volvieron rampas que hacían volcar; la solución fue una cabeza de acero que aplasta la chapa y la saca de costado (la ET-2000 fue la primera que absorbía el choque)."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "FHWA: antes de los 50 muchas puntas eran 'blunt end' y atravesaban vehículos; las 'turned-down' evitaron eso pero aumentaron los vuelcos. Kentucky probó una versión 'debilitada' que redujo los vuelcos (estudio de 1992, visto en resumen de búsqueda).",
+    "La ET-2000 'fue la primera que absorbía energía' (FHWA). Fecha discutida: un plano dice 1989, otra fuente dice principios de los 90; la voz no da año.",
+    "Discutido y afuera de la voz: las denuncias contra la ET-Plus (sucesora) de que la chapa se traba y vuelve a hacer lanza; FHWA la siguió aprobando tras nuevas pruebas.",
+    "Burla del jefe de obra: genérica e inventada. Choques sin sangre: auto con muñeco de prueba.",
+    "Lote 5 (voz gemini:Puck): 'fierro' pasó a 'acero' (español neutro). Defectos que quedaron: el letrero 'ANTES DE 1950' asoma cortado contra el borde en el plano cercano (~9-10 s); el corte transversal (35-39 s) se lee como un esquema y no como un corte limpio; la ingeniera queda chica detrás del riel (15-19 s); la maqueta del estante (42,5-43,3 s) sale chica."
+  ],
+  "frases": [
+    "Un auto choca de frente contra la punta de un guardarraíl, y el acero se enrolla como una cinta.",
+    "Y eso le salva la vida al que maneja.",
+    "Pero al principio las puntas eran romas, y en un choque se metían en el auto como lanzas.",
+    "Un jefe de obra se encoge de hombros: ¡Es solo una baranda!",
+    "Así que doblan la punta hacia abajo, y la entierran en el piso. Ya no hay lanza.",
+    "Pero ahora la punta es una rampa.",
+    "El auto se sube, sale volando, y da vueltas en el aire.",
+    "Así que la ablandan, y vuelcan menos. Pero los autos chicos siguen en peligro.",
+    "Así que inventan otra cosa: una cabeza de acero en la punta.",
+    "Cuando el auto la golpea, la empuja por la baranda.",
+    "Y la cabeza aplasta la chapa, y la escupe de costado, lejos del auto.",
+    "Es como un sacapuntas: el lápiz entra, y la viruta sale para el costado.",
+    "Cada metro de chapa aplastada se come velocidad, y el auto frena de a poco, no de golpe.",
+    "Se llamó E T dos mil: la primera punta que absorbía el choque.",
+    "La lanza ahora es una cinta."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: auto rojo con muñeco de prueba choca la punta del guardarraíl; la chapa sale de costado enrollada como cinta. Cartel grande 'CHOQUE DE FRENTE'.",
+      "suma": "la imagen más fuerte en movimiento"
+    },
+    {
+      "t": "2-4",
+      "accion": "Zoom de un tirón al muñeco: el cinturón lo sostiene y levanta el pulgar.",
+      "suma": "le salva la vida"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte a una ruta vieja en sepia: guardarraíl con punta roma y chata; cartel de madera 'ANTES DE 1950'.",
+      "suma": "eslabón 1: la punta roma"
+    },
+    {
+      "t": "6-8",
+      "accion": "Un auto viejo choca de frente y la chapa entra por el parabrisas como lanza (sin personas visibles: el asiento vacío).",
+      "suma": "el peligro, sin sangre"
+    },
+    {
+      "t": "8-10",
+      "accion": "Jefe de obra (casco blanco, chaleco gris) se encoge de hombros con un café en la mano, '!' al costado.",
+      "suma": "la burla antes del seg 15 y el bando rival (gris)"
+    },
+    {
+      "t": "10-12",
+      "accion": "La ingeniera (mameluco naranja) dobla la punta hacia abajo con una prensa y la entierra en el pasto.",
+      "suma": "eslabón 2: la punta enterrada"
+    },
+    {
+      "t": "12-14",
+      "accion": "Glide de costado: la punta enterrada forma una rampa perfecta; un cono de luz la marca.",
+      "suma": "re-gancho: ahora es rampa"
+    },
+    {
+      "t": "14-16",
+      "accion": "Un auto chico pisa la rampa y sale volando, girando en el aire en cámara lenta.",
+      "suma": "eslabón 3: el vuelco"
+    },
+    {
+      "t": "16-18",
+      "accion": "El auto cae del otro lado de la baranda, panza arriba, rueditas girando.",
+      "suma": "consecuencia visible"
+    },
+    {
+      "t": "18-20",
+      "accion": "La ingeniera serrucha la rampa más finita; un auto grande la aplasta sin volar, pero un autito chiquito todavía rebota.",
+      "suma": "eslabón 4: mejora a medias"
+    },
+    {
+      "t": "20-22",
+      "accion": "Taller: la ingeniera suelda una caja de acero amarilla en la punta de la baranda.",
+      "suma": "eslabón 5: la cabeza de acero"
+    },
+    {
+      "t": "22-24",
+      "accion": "Plano lateral: el auto golpea la caja amarilla y la empuja a lo largo de la baranda.",
+      "suma": "la cabeza avanza"
+    },
+    {
+      "t": "24-26",
+      "accion": "Corte transversal de la caja: la chapa ondulada entra, se aplasta plana y sale por el costado.",
+      "suma": "LA revelación (impacto)"
+    },
+    {
+      "t": "26-28",
+      "accion": "La cinta de chapa se enrolla al costado del pasto, lejos del auto.",
+      "suma": "lejos del auto"
+    },
+    {
+      "t": "28-30",
+      "accion": "Corte a un escritorio: un nene (remera verde) saca punta a un lápiz y la viruta sale de costado.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "30-32",
+      "accion": "Pantalla partida: sacapuntas y cabeza de acero hacen el mismo movimiento.",
+      "suma": "conecta la analogía"
+    },
+    {
+      "t": "32-34",
+      "accion": "Velocímetro grande del auto bajando de a poco (80, 60, 40…) mientras la cinta crece.",
+      "suma": "el porqué: cada metro come velocidad"
+    },
+    {
+      "t": "34-36",
+      "accion": "Contraste: el auto viejo contra la punta roma frena en seco.",
+      "suma": "de a poco contra de golpe"
+    },
+    {
+      "t": "36-39",
+      "accion": "La caja amarilla con 'ET-2000' pintado en el costado; cartel grande 'LA PRIMERA QUE ABSORBÍA EL CHOQUE'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "39-42",
+      "accion": "El jefe de obra mira la cinta enrollada, la levanta con dos dedos, boca abierta (loop con el cuadro 0).",
+      "suma": "remate y consecuencia para el que se burló"
+    }
+  ]
+}

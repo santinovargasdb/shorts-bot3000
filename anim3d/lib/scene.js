@@ -73,7 +73,14 @@ export async function setup(ep, { sky = [[0, '#5fb0ea'], [0.55, '#bfe6f7'], [1, 
   const sfx = (t, name, vol = 0.6) => SFX.push([+Math.max(t, 0).toFixed(3), name, vol]);
   const tags = makeTags(camera);
   /** Cartel: { text, big?, at?: Vector3|() => Vector3, off: [dx, dy] px (o posición en pantalla si no hay `at`), from, to }. */
-  const tag = o => { tags.add(o); sfx(o.from, 'pop', o.big ? 0.5 : 0.35); return o; };
+  // PAUTAS §9: ningún cartel grande antes de 2,5 s (los episodios viejos lo ponían en el cuadro 0; outliers 0/12)
+  const tag = o => {
+    if (o.big && typeof o.from === 'number' && o.from < 2.5) {
+      const dur = (typeof o.to === 'number' ? o.to : 2.5) - o.from;
+      o.from = 2.5; o.to = Math.max(o.to ?? 0, 2.5 + Math.min(Math.max(dur, 1.6), 2.4));
+    }
+    tags.add(o); sfx(o.from, 'pop', o.big ? 0.5 : 0.35); return o;
+  };
   const BIG = [540, 400];                               // centro arriba, para carteles grandes
 
   // --- piezas planas ---

@@ -1,0 +1,62 @@
+{
+  "canal": "misterios",
+  "orden": 42,
+  "titulo": "UVB-76, la radio que zumba",
+  "resumen": "una frecuencia rusa de onda corta, el cuatro mil seiscientos veinticinco, emite un zumbido todo el día desde los años setenta; a veces una voz lee palabras sueltas y números, y nadie confirmó nunca para qué sirve",
+  "pregunta": "¿Canal del ejército o alarma nuclear?",
+  "fuente": "https://en.wikipedia.org/wiki/UVB-76 ; https://meduza.io/en/feature/2024/12/17/stay-tuned ; https://www.iflscience.com/explorers-found-their-way-into-the-abandoned-uvb76-numbers-station-this-is-what-they-saw-59589 ; https://hackaday.com/2023/04/08/russias-new-mystery-shortwave-station (leídas el 4-dic-2026)",
+  "rate": "+22%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Sintonizó una radio en 4625… y el ZUMBIDO nunca se cortó",
+    "resumen": "Desde los años 70, la frecuencia rusa de 4625 kHz transmite un zumbido unas 25 veces por minuto, todo el día. A veces una voz lee palabras sueltas y números; la señal se mudó en 2010, y nadie confirmó nunca para qué sirve."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Desde cuándo: la grabación más vieja que se conserva es de 1982; Wikipedia dice que se la notó a fines de los 70 y Meduza 'desde mediados de los 70'. La voz dice 'casi cincuenta años' y el cartel 'desde los 70'.",
+    "Exploradores en Povarovo: Wikipedia los ubica en 2011 (no 2010) y marca la fuente como floja; IFLScience solo dice que un cuaderno militar 'parecía confirmar' la estación. Por eso la voz no da año. Afuera por dudosos: el perro guardián, el olor químico del sótano y el cuaderno marcado 'muestra' (de 2005).",
+    "Afuera: 'ZHUOGVOTI' (no lo encontré en ninguna fuente); se usó BROMAL (mensaje de 1997, en Wikipedia e IFLScience) y palabras de Meduza (azbuka=alfabeto, bilyard=billar 2024; chaykhana=casa de té 2022). La 'mano muerta' va como teoría sin pruebas (Wikipedia la ve improbable).",
+    "Búsqueda yt-dlp: hay un informe de RTVE y explicativos chicos, ningún Short animado del nicho con esta cadena (zumbido → voz → mudanza → cuaderno)."
+  ],
+  "frases": [
+    "Sintonizó una radio vieja en el cuatro mil seiscientos veinticinco, y escuchó un zumbido que no se cortaba.",
+    "Y ese zumbido suena todo el día, desde hace casi cincuenta años.",
+    "Un radioaficionado veterano se ríe: ¡Es una radio rota!",
+    "Pero no falla: unas veinticinco veces por minuto, siempre igual.",
+    "Pero un día el zumbido se corta. Y una voz, en ruso, lee números y una palabra rara: bromal.",
+    "Así que lo graban día y noche. Y aparecen más palabras: alfabeto, billar, casa de té.",
+    "Pero una vez, detrás del zumbido, se cuela una charla: alguien dice que no le llega el generador.",
+    "Así que hay gente ahí. Y la señal sale de una base militar cerca de Moscú.",
+    "Pero de golpe, la transmisora se muda, y la base queda vacía.",
+    "Así que unos exploradores entran al edificio abandonado, entre escritorios rotos.",
+    "Y en un cuaderno de guardia encuentran anotada la frecuencia: cuatro mil seiscientos veinticinco.",
+    "Pero ningún papel dice para qué sirve.",
+    "Unos creen que es un canal de mando del ejército. Otros, sin pruebas, hablan de una mano muerta nuclear.",
+    "La idea más simple: es como dejar la tele prendida para decir estoy acá. Así nadie más usa ese canal.",
+    "Nadie lo confirmó oficialmente. Y la señal sigue en el aire.",
+    "La radio nunca estuvo rota."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Sadachbia"
+}

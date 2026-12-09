@@ -11,10 +11,11 @@ def test_refill_table_shape():
     for channel, cfg in REFILL.items():
         assert required <= set(cfg), f"{channel} le faltan claves"
         assert cfg["gen"] in {"clips", "whatonearth", "reddit", "script"}
-    # 2 streamers (streamers_b pausado) + whatonearth + soyelmalo + los 3 de guiones (placeholder)
-    assert {"streamers_a", "streamers_c", "whatonearth",
-            "soyelmalo", "faceless", "historia", "misterios"} <= set(REFILL)
+    # 2 streamers (streamers_b pausado) + whatonearth + soyelmalo. Los 3 canales seguros salieron el
+    # 7-dic-2026: publican solo animados (channels_registry "solo_animados").
+    assert {"streamers_a", "streamers_c", "whatonearth", "soyelmalo"} <= set(REFILL)
     assert "streamers_b" not in REFILL
+    assert not {"faceless", "historia", "misterios"} & set(REFILL)
 
 
 def test_refill_clips_llama_build_backlog(monkeypatch):

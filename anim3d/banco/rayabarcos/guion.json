@@ -1,0 +1,168 @@
+{
+  "canal": "historia",
+  "titulo": "La raya pintada que los dueños de barcos no querían",
+  "resumen": "en el siglo diecinueve los barcos salían sobrecargados y asegurados de más, y valían más hundidos que a flote; un diputado peleó años contra los armadores hasta que en mil ochocientos setenta y seis la raya de carga se volvió obligatoria, y después hubo que fijar por ley dónde iba",
+  "pregunta": "¿Te subías a un barco sin esa raya?",
+  "fuente": "https://en.wikipedia.org/wiki/Samuel_Plimsoll ; https://en.wikipedia.org/wiki/Load_line_(watercraft) ; https://www.rmg.co.uk/stories/maritime-history/samuel-plimsoll-ship-safety ; https://www.historyhit.com/the-plimsoll-line-how-samuel-plimsoll-made-sailing-safer/ (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Pidió una RAYA pintada en cada barco… y los dueños le hicieron la guerra",
+    "resumen": "Los 'barcos ataúd' salían sobrecargados y sobreasegurados: valían más hundidos que a flote, y los marineros que se negaban a embarcar iban presos. Samuel Plimsoll peleó hasta que la ley de 1876 hizo obligatoria la línea de carga; la altura recién se fijó por ley después."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Presos: 'nueve de cada doce presos de las cárceles del suroeste de Inglaterra eran marineros', presos 12 semanas por negarse a zarpar (RMG). HistoryHit: más de 2.000 juzgados.",
+    "La altura la elegía cada dueño hasta que se fijó por ley: 1890 según HistoryHit, 1894 según RMG y Wikipedia. La voz no da año.",
+    "El grito de 'villanos' y el puño en la cara del Speaker son reales (Wikipedia, HistoryHit), 1875. Afuera por no confirmarlo: el número de ahogados por año y la leyenda de que pintaban la raya en la chimenea.",
+    "La burla del Parlamento es genérica e inventada; en la voz no va el nombre de Plimsoll."
+  ],
+  "frases": [
+    "Pidió una raya pintada al costado de cada barco, y los dueños de barcos le hicieron la guerra.",
+    "Esa raya les arruinaba un negocio: barcos que valían más hundidos que a flote.",
+    "En el Parlamento se ríen: ¡Una raya de pintura no salva a nadie!",
+    "Pero los barcos salían viejos, cargados hasta el borde y asegurados de más.",
+    "Y si se hundían, el dueño cobraba.",
+    "Los marineros que se negaban a subir a un barco podrido iban presos.",
+    "Así que un diputado que vendía carbón escribe un libro y lo denuncia todo.",
+    "Pero en el Parlamento hay muchos dueños de barcos, y le frenan la ley.",
+    "Cuando anuncian que la ley se cae, les grita villanos y le sacude el puño al presidente de la cámara.",
+    "Así que, con la gente de su lado, la raya se vuelve obligatoria.",
+    "Pero había trampa: cada dueño la podía pintar donde quisiera.",
+    "Así que hubo que fijar por ley a qué altura va.",
+    "Es como un vaso flotando en la pileta: cuanto más se carga, más se hunde.",
+    "Si el agua tapa la raya, el barco va cargado de más.",
+    "Por eso hay varias rayas: en agua dulce, el barco flota más hundido.",
+    "La ley de mil ochocientos setenta y seis la hizo obligatoria. Hoy se reconoce en todo el mundo.",
+    "Una raya. La que los dueños no querían."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: el diputado (levita verde) pinta con brocha un círculo con una raya en el casco de un barco en el muelle, mientras tres armadores (galera negra) lo empujan. Cartel grande 'UNA RAYA'.",
+      "suma": "el protagonista y el objeto clave en acción"
+    },
+    {
+      "t": "2-4",
+      "accion": "Zoom out: un barco viejo, hundido hasta la cubierta por la carga; un armador abraza un cofre de monedas con 'SEGURO' escrito.",
+      "suma": "el negocio: vale más hundido"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte al Parlamento: bancas de diputados de galera negra riéndose, uno levanta un tarro de pintura, '!' al costado.",
+      "suma": "la burla y el bando rival (negro)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Muelle: grúas cargan cajones encima de cajones en un barco con parches en el casco.",
+      "suma": "eslabón 1: sobrecarga visible"
+    },
+    {
+      "t": "8-10",
+      "accion": "El barco se hunde en el horizonte (sin gente visible); en la oficina el armador recibe una bolsa de monedas.",
+      "suma": "el dueño cobra"
+    },
+    {
+      "t": "10-12",
+      "accion": "Un marinero (gorro de lana azul) se cruza de brazos frente a la planchada; un policía lo agarra del brazo.",
+      "suma": "eslabón 2: presos por no embarcar"
+    },
+    {
+      "t": "12-14",
+      "accion": "Celda con doce camastros: nueve con gorros de marinero colgados, pintados en la pared '9 DE 12'.",
+      "suma": "la cifra como objeto de la escena"
+    },
+    {
+      "t": "14-16",
+      "accion": "El diputado, entre bolsas de carbón, escribe un libro gordo a la luz de una vela.",
+      "suma": "eslabón 3: la denuncia"
+    },
+    {
+      "t": "16-18",
+      "accion": "El libro aparece en vidrieras y en manos de gente en la calle.",
+      "suma": "el libro crece"
+    },
+    {
+      "t": "18-20",
+      "accion": "Parlamento: armadores de galera negra levantan la mano todos juntos y bloquean una puerta con 'LEY'.",
+      "suma": "eslabón 4: le frenan la ley"
+    },
+    {
+      "t": "20-22",
+      "accion": "Silencio y el diputado se para y sacude el puño frente al presidente de la cámara (peluca blanca); papeles vuelan.",
+      "suma": "LA revelación de carácter (impacto)"
+    },
+    {
+      "t": "22-24",
+      "accion": "Calle: multitud con carteles de un círculo con raya, aplaudiendo.",
+      "suma": "la gente de su lado"
+    },
+    {
+      "t": "24-26",
+      "accion": "Sello de 'OBLIGATORIA' cae sobre un papel con el dibujo de la raya.",
+      "suma": "eslabón 5: la ley"
+    },
+    {
+      "t": "26-28",
+      "accion": "Re-gancho: un armador pinta la raya bien arriba, casi en la borda, guiñando un ojo.",
+      "suma": "la trampa"
+    },
+    {
+      "t": "28-30",
+      "accion": "Un inspector (uniforme azul) mide con una regla desde la cubierta y corre la raya hacia abajo.",
+      "suma": "eslabón 6: altura fija por ley"
+    },
+    {
+      "t": "30-32",
+      "accion": "Corte a una cocina: un nene (remera amarilla) mete bolitas en un vaso que flota en una palangana; el vaso baja.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "32-34",
+      "accion": "El borde del vaso toca el agua y se hunde de golpe.",
+      "suma": "el porqué visible"
+    },
+    {
+      "t": "34-36",
+      "accion": "El barco en el puerto: el agua sube hasta tapar la raya; el inspector levanta una mano: no sale.",
+      "suma": "para qué sirve la raya"
+    },
+    {
+      "t": "36-38",
+      "accion": "Primer plano del casco con la escalerita de rayas (dulce, verano, invierno); el barco pasa de río a mar y sube un poquito.",
+      "suma": "por qué hay varias rayas"
+    },
+    {
+      "t": "38-41",
+      "accion": "Barco moderno gigante con el círculo y la raya bien visibles; cartel grande 'LEY DE 1876'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "41-44",
+      "accion": "Los armadores de galera negra, viejos, miran pasar el barco moderno; el diputado pinta la última raya (loop con el cuadro 0).",
+      "suma": "remate"
+    }
+  ]
+}

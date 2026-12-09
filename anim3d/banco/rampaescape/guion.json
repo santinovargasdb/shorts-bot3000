@@ -1,0 +1,61 @@
+{
+  "canal": "faceless",
+  "titulo": "La rampa de grava que frena camiones sin frenos",
+  "resumen": "en las bajadas largas los frenos de un camión se recalientan y dejan de agarrar; antes de la curva o del cruce hay un carril lateral de grava suelta cada vez más honda, donde las ruedas se entierran y el camión se clava en pocos metros",
+  "pregunta": "¿Vos te meterías en la rampa o probarías frenar?",
+  "fuente": "https://en.wikipedia.org/wiki/Runaway_truck_ramp ; https://www.mentalfloss.com/transportation/cars-trucks/how-trucks-use-runaway-ramps (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Metió su CAMIÓN de 40 toneladas en la grava… y se salvó",
+    "resumen": "En las bajadas largas los frenos se recalientan y fallan. Las rampas de escape son carriles de grava suelta que llega a 1,2 m de profundidad: las ruedas se entierran y un camión fuera de control puede frenar en unos 26 m (85 pies, con 10 % de pendiente)."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "'Cuarenta toneladas' = 'semi-trucks can weigh up to 40 tons' (Mental Floss).",
+    "'Menos de treinta metros' = 85 pies (26 m) en una rampa con 10 % de pendiente según Mental Floss; depende de pendiente, peso y velocidad.",
+    "Profundidad 'hasta un metro y veinte' = 'up to 4 feet deep near the end' (Mental Floss). Afuera por discutido: los 36 pulgadas mínimas de Colorado (Arizona dice que no hay profundidad establecida) y lo de la grava redonda.",
+    "Primera rampa en bajada de EE. UU.: 1977, I-5 cerca de Siskiyou Summit, Oregón (Wikipedia). Reacción del compañero por radio: genérica e inventada."
+  ],
+  "frases": [
+    "Un camión de cuarenta toneladas, sin frenos, se mete a propósito en un pozo de piedritas.",
+    "Y es lo mejor que puede hacer.",
+    "Su compañero le grita por radio: ¡Ahí adentro vas a destrozar el camión!",
+    "Pero viene bajando una cuesta larguísima, y frenó todo el camino.",
+    "Así que los frenos se recalentaron, y ya casi no agarran.",
+    "Y abajo hay una curva cerrada, y después un cruce lleno de autos.",
+    "Pero antes de la curva aparece un carril que sale para el costado, lleno de grava.",
+    "El camión se mete, y las ruedas empiezan a hundirse.",
+    "Pero la grava no es pareja: al principio es finita, y cada vez es más honda.",
+    "Así que las ruedas se entierran, hasta un metro y veinte.",
+    "Y el camión de cuarenta toneladas se clava en menos de treinta metros.",
+    "Es como correr en la arena seca de la playa: cada paso se hunde, y cuesta el doble.",
+    "Para avanzar, cada rueda tiene que empujar piedras, y esa fuerza se come la velocidad.",
+    "La primera rampa así, en una bajada de Estados Unidos, se probó en Oregón en mil novecientos setenta y siete.",
+    "El camión quedó enterrado. El cruce, intacto."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "tension", "intriga", "normal", "tension", "normal", "intriga", "impacto", "normal", "tension", "normal", "remate"],
+  "tomas": [
+    { "t": "0-2", "accion": "Cuadro 0: camión azul con '40 t' pintado en la caja dobla y se mete en un carril de grava; las piedritas saltan. Cartel grande 'SIN FRENOS'.", "suma": "la acción más fuerte desde el cuadro 0" },
+    { "t": "2-4", "accion": "Zoom de un tirón al camionero (camisa azul) apretando el volante, decidido.", "suma": "es a propósito" },
+    { "t": "4-6", "accion": "Corte a otro camión atrás: el compañero (gorra roja) grita por la radio, '!' al costado.", "suma": "la reacción antes del seg 15" },
+    { "t": "6-8", "accion": "Flashback: plano general de una cuesta larguísima en zigzag con el camión bajando.", "suma": "eslabón 1: la cuesta" },
+    { "t": "8-10", "accion": "Primer plano de la rueda: el disco de freno se pone rojo y sale humo.", "suma": "eslabón 2: frenos recalentados" },
+    { "t": "10-12", "accion": "El pie aprieta el pedal hasta el fondo; el velocímetro sigue subiendo.", "suma": "ya no agarran" },
+    { "t": "12-14", "accion": "Glide hacia adelante: curva cerrada con cartel de peligro y, más abajo, un cruce con autitos y un semáforo.", "suma": "el peligro que se acerca" },
+    { "t": "14-16", "accion": "Aparece el cartel verde 'RAMPA DE ESCAPE' y el carril de grava que sale de costado.", "suma": "eslabón 3: la salida" },
+    { "t": "16-18", "accion": "El camión se mete; las ruedas levantan grava y se hunden un poco.", "suma": "empiezan a hundirse" },
+    { "t": "18-20", "accion": "Corte transversal de la rampa: la capa de grava es finita al entrar y se vuelve gruesa; una regla con '1,2 m' clavada al final.", "suma": "la cifra como objeto de la escena" },
+    { "t": "20-22", "accion": "Las ruedas se entierran hasta el eje; la grava sube en olas.", "suma": "eslabón 4: se entierran" },
+    { "t": "22-24", "accion": "Silencio y el camión se clava; una cinta métrica en el piso marca '26 m'.", "suma": "LA revelación (impacto)" },
+    { "t": "24-26", "accion": "El camionero suelta el volante y respira; humo de los frenos.", "suma": "se salvó" },
+    { "t": "26-28", "accion": "Corte a una playa: un chico (malla amarilla) corre en la arena seca y cada paso se hunde.", "suma": "la analogía casera" },
+    { "t": "28-30", "accion": "Al lado, el mismo chico corre fácil sobre la arena mojada y dura.", "suma": "contraste de la analogía" },
+    { "t": "30-32", "accion": "Corte transversal de una rueda empujando piedras hacia adelante; flechas de fuerza contra la marcha.", "suma": "el porqué" },
+    { "t": "32-34", "accion": "El velocímetro cae de golpe a cero.", "suma": "la velocidad se la come la grava" },
+    { "t": "34-37", "accion": "Cartel verde de ruta con 'OREGÓN 1977' en una bajada; cartel grande '1977'.", "suma": "el anclaje real" },
+    { "t": "37-40", "accion": "El compañero de gorra roja llega, mira el camión enterrado y se rasca la cabeza.", "suma": "consecuencia para el que dudó" },
+    { "t": "40-43", "accion": "Glide al cruce de abajo: los autitos pasan tranquilos con el semáforo; vuelve al camión enterrado (loop).", "suma": "remate: el cruce intacto" }
+  ]
+}

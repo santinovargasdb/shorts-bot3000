@@ -1,0 +1,197 @@
+{
+  "canal": "historia",
+  "titulo": "El médico que se metió un tubo hasta el corazón",
+  "resumen": "en mil novecientos veintinueve un médico joven, sin permiso, engañó a la enfermera que tenía los tubos, se metió un catéter por la vena del brazo hasta el corazón y lo fotografió con rayos x; lo echaron, y veintisiete años después ganó el premio nobel",
+  "pregunta": "¿Vos lo hubieras ayudado?",
+  "fuente": "https://en.wikipedia.org/wiki/Werner_Forssmann ; https://www.medmuseum.siemens-healthineers.com/en/stories-from-the-museum/cardiac-catheterization ; https://www.scientificamerican.com/blog/guest-blog/why-a-doctor-fed-a-tube-into-his-own-heart-video/ (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Se metió un TUBO de 60 cm hasta el corazón… y lo echaron del hospital",
+    "resumen": "En 1929, en Eberswalde (Alemania), Werner Forssmann se pasó un catéter por la vena del brazo hasta la aurícula derecha y lo documentó con rayos X. Lo trataron de loco y lo echaron; en 1956 compartió el Nobel de Medicina por el cateterismo cardíaco."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Largo del tubo: Wikipedia dice 60 cm; la biografía del Nobel (vista solo en resumen de búsqueda) dice 65. La voz usa 60.",
+    "La frase del 'circo' la atribuye a Sauerbruch el museo de Siemens; Wikipedia le atribuye otra ('así no se empieza una cirugía'). La voz no da el nombre ni la cita textual.",
+    "La enfermera (Gerda Ditzen) pidió que el experimento fuera en ella; él la sujetó a la camilla y fingió operarla (Wikipedia). El 'jefe se niega' es la negativa del director (Siemens).",
+    "OJO para revisar: Forssmann fue afiliado al partido nazi de 1932 a 1945 (Wikipedia). La voz no lo dice; decidí no usar su nombre en la voz."
+  ],
+  "frases": [
+    "Se metió un tubo de sesenta centímetros por una vena del brazo, y lo empujó hasta el corazón.",
+    "Y nadie le había dado permiso.",
+    "El director del hospital se niega: no le va a dar ningún paciente para eso.",
+    "Nadie lo había intentado nunca en una persona viva.",
+    "Así que decide hacerlo en él mismo.",
+    "Pero los tubos largos están guardados, y los cuida una enfermera.",
+    "Ella acepta ayudar, con una condición: que el experimento sea en ella.",
+    "Así que la acuesta en la camilla, la sujeta, y le limpia el brazo.",
+    "Pero el corte se lo hace en su propio brazo.",
+    "Mete el tubo por la vena, y recién ahí la suelta.",
+    "Pero falta ver dónde está la punta. Así que bajan juntos a rayos.",
+    "Frente a la pantalla, sigue empujando, hasta los sesenta centímetros.",
+    "Y en la placa aparece el tubo, adentro del corazón.",
+    "Pero en vez de aplausos, lo echan. Un cirujano famoso dice que es cosa de circo.",
+    "Así que deja el corazón, y se dedica a otra especialidad.",
+    "Probó que las venas son un camino directo al corazón, como el caño de la pared que lleva un cable de un enchufe a otro.",
+    "Dos médicos leen su trabajo, y lo usan con enfermos del corazón.",
+    "En mil novecientos cincuenta y seis, los tres comparten el Premio Nobel.",
+    "El del circo terminó con un Nobel."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: el médico joven (guardapolvo blanco, corbata verde) empuja un tubo fino por su antebrazo; en una pantalla de rayos detrás se ve el tubo llegando a un corazón dibujado. Cartel grande '60 cm'.",
+      "suma": "la imagen más fuerte desde el cuadro 0"
+    },
+    {
+      "t": "2-4",
+      "accion": "Zoom de un tirón a la puerta del quirófano con un cartel 'PROHIBIDO'.",
+      "suma": "nadie le dio permiso"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte al despacho: el director (traje negro, bigote) cruza los brazos y niega con el dedo, '!' al costado.",
+      "suma": "la negativa de la autoridad y su color (negro)"
+    },
+    {
+      "t": "6-8",
+      "accion": "El médico sale del despacho mirando su propio brazo, gesto sly.",
+      "suma": "la idea loca"
+    },
+    {
+      "t": "8-10",
+      "accion": "Pasillo: un armario de vidrio con tubos enrollados y un candado; la enfermera (uniforme celeste) con el llavero.",
+      "suma": "eslabón 1: los tubos guardados"
+    },
+    {
+      "t": "10-12",
+      "accion": "La enfermera se señala el brazo, decidida; el médico asiente.",
+      "suma": "la condición"
+    },
+    {
+      "t": "12-14",
+      "accion": "Quirófano: ella acostada en la camilla, él le ajusta una correa en la muñeca.",
+      "suma": "eslabón 2: la sujeta"
+    },
+    {
+      "t": "14-16",
+      "accion": "Él frota algodón en el brazo de ella con mucha ceremonia.",
+      "suma": "el engaño en marcha"
+    },
+    {
+      "t": "16-18",
+      "accion": "Silencio y el plano se abre: él está de espaldas a ella, con el bisturí sobre SU propio brazo.",
+      "suma": "LA primera revelación (impacto)"
+    },
+    {
+      "t": "18-20",
+      "accion": "El tubo entra por la vena del antebrazo; un rollo de tubo se desenrolla en la mesa.",
+      "suma": "eslabón 3: el tubo entra"
+    },
+    {
+      "t": "20-22",
+      "accion": "Desata la correa; ella se incorpora y mira el tubo colgando del brazo de él, ojos grandes, '!' al costado.",
+      "suma": "la reacción"
+    },
+    {
+      "t": "22-24",
+      "accion": "Escalera: bajan juntos, él con el brazo en alto y el tubo colgando, ella detrás.",
+      "suma": "eslabón 4: van a rayos"
+    },
+    {
+      "t": "24-26",
+      "accion": "Sala de rayos: una pantalla verde fosforescente; él se para delante.",
+      "suma": "nuevo decorado"
+    },
+    {
+      "t": "26-28",
+      "accion": "En la pantalla, una línea avanza por el brazo, el hombro, hacia el pecho; regla pintada al costado del tubo con marcas hasta 60.",
+      "suma": "el tubo crece a la vista"
+    },
+    {
+      "t": "28-30",
+      "accion": "Silencio y la línea entra en el contorno del corazón; él sonríe.",
+      "suma": "la revelación central (impacto)"
+    },
+    {
+      "t": "30-32",
+      "accion": "Primer plano de la placa de rayos colgada a contraluz con el tubo adentro del corazón.",
+      "suma": "la prueba física"
+    },
+    {
+      "t": "32-34",
+      "accion": "Corte a un aula de hospital: un cirujano de traje negro tira la placa sobre la mesa y lo señala hacia la puerta.",
+      "suma": "eslabón 5: lo echan"
+    },
+    {
+      "t": "34-36",
+      "accion": "Una carpa de circo de juguete aparece al lado del cirujano, como globito de pensamiento.",
+      "suma": "la burla del 'circo'"
+    },
+    {
+      "t": "36-38",
+      "accion": "El médico sale con una caja de cartón con sus cosas, bajo la lluvia.",
+      "suma": "consecuencia"
+    },
+    {
+      "t": "38-40",
+      "accion": "Glide a otro consultorio: cambia el cartel de la puerta, deja el dibujo del corazón en un cajón.",
+      "suma": "eslabón 6: deja el corazón"
+    },
+    {
+      "t": "40-42",
+      "accion": "Corte a una pared en corte transversal: un electricista (overol amarillo) pasa un cable por un caño de un enchufe a otro.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "42-44",
+      "accion": "Pantalla partida: el caño de la pared y una vena dibujada llevando el tubo al corazón.",
+      "suma": "el porqué"
+    },
+    {
+      "t": "44-46",
+      "accion": "Dos médicos con anteojos leen una revista con la placa impresa en la tapa.",
+      "suma": "otros lo usan"
+    },
+    {
+      "t": "46-48",
+      "accion": "Hospital moderno: monitor con un corazón y un catéter guiado, en color.",
+      "suma": "el invento crece"
+    },
+    {
+      "t": "48-51",
+      "accion": "El médico, ya canoso, recibe una medalla dorada; cartel grande 'NOBEL 1956'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "51-54",
+      "accion": "Detrás de él, la carpa de circo de juguete se desinfla; él levanta la medalla (loop: mismo gesto del brazo del cuadro 0).",
+      "suma": "remate"
+    }
+  ]
+}

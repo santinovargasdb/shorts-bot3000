@@ -42,3 +42,33 @@ def test_animado_sale_primero_y_no_mueve_la_fila(tmp_path, monkeypatch):
     assert daily_post._next_available_part(3, serie, []) == 9001                       # sale antes que la parte 3
     assert daily_post._advance(3, 9001, serie) == 3                                    # la fila no se mueve
     assert daily_post._next_available_part(3, serie, [{"part": 9001}]) == 3            # ya subido: vuelve la fila
+
+
+def test_solo_animados_no_cae_a_la_fila_vieja():
+    # 7-dic-2026: los 3 canales seguros ya no publican el formato viejo; sin animado pendiente, se saltea el turno.
+    serie = _serie()
+    serie.PARTS[9001] = {"priority": True, "video": "x.mp4"}
+    assert daily_post._next_available_part(3, serie, [], solo_prio=True) == 9001
+    assert daily_post._next_available_part(3, serie, [{"part": 9001}], solo_prio=True) is None
+    assert daily_post._next_available_part(3, serie, [{"part": 9001}]) == 3            # otros canales: igual que antes
+
+
+def test_adelantados_salen_antes_aunque_tengan_numero_mayor(tmp_path, monkeypatch):
+    video = tmp_path / "a.mp4"; video.write_bytes(b"x")
+    aprob = tmp_path / "aprobados.json"
+    aprob.write_text(json.dumps({"historia": [
+        {"ep": "viejo", "parte": 9021, "video": str(video), "titulo": "A"},
+        {"ep": "nuevo", "parte": 9105, "video": str(video), "titulo": "B", "adelantar": True},
+    ]}), encoding="utf-8")
+    monkeypatch.setattr(cola, "APROBADOS", aprob)
+    serie = _serie()
+    cola.inyectar(serie, "historia")
+    assert daily_post._next_available_part(3, serie, []) == 9105
+    assert daily_post._next_available_part(3, serie, [{"part": 9105}]) == 9021
+
+
+def test_titulo_publicado_sin_sufijo_del_canal():
+    # 7-dic-2026: ninguno de los outliers del nicho lleva "| Canal" en el título.
+    from anim3d.publicar import titulo_publicado
+    assert titulo_publicado({"titulo": "interno", "publicar": {"titulo": "Pintaron BARCOS… y nadie sabía"}}) == "Pintaron BARCOS… y nadie sabía"
+    assert titulo_publicado({"titulo": "x" * 150}) == "x" * 100

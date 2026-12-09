@@ -1,0 +1,61 @@
+{
+  "canal": "faceless",
+  "orden": 40,
+  "titulo": "Por qué las ruedas de avión llevan nitrógeno",
+  "resumen": "las ruedas de los aviones se inflan con nitrógeno porque el aire trae oxígeno y humedad; en mil novecientos ochenta y seis un freno trabado recalentó una rueda inflada con aire, explotó en vuelo y murieron ciento sesenta y siete personas",
+  "pregunta": "¿Sabías que las ruedas de avión llevan nitrógeno?",
+  "fuente": "https://en.wikipedia.org/wiki/Mexicana_de_Aviación_Flight_940 ; https://planecrashinfo.com/w19860331.htm ; https://physicstoday.aip.org/opinion/nitrogen-in-your-car-tires ; https://thepointsguy.com/news/all-about-aircraft-tires/ ; Boeing AERO 'Brake temperatures during short flights' (https://www.leonardo-in-flight.nl/PDF/Boeing AERO Brakes.pdf) ; https://www.pprune.org/tech-log/printthread-365043-nitrogen-tyre-inflation.html (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Inflaron una rueda de avión con AIRE… y explotó a 9.000 metros",
+    "resumen": "Las ruedas de avión van a unos 200 psi (6 veces un auto) y se inflan con nitrógeno seco: el aire trae oxígeno, que alimenta el fuego con la goma recalentada, y humedad, que con el calor se hace vapor. El 31 de marzo de 1986, en el vuelo 940 de Mexicana, un freno trabado recalentó una rueda inflada con aire; explotó en vuelo y murieron las 167 personas a bordo. En 1987 la FAA hizo obligatorio el nitrógeno en las ruedas con freno."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Vuelo 940 de Mexicana (Boeing 727, 31-mar-1986): 167 muertos (159 pasajeros + 8 tripulantes). Causa oficial: freno n.º 1 trabado que recalentó la rueda inflada con aire; según los investigadores, el oxígeno del aire alimentó la ignición. Hubo reclamos de sabotaje que la investigación descartó; en la voz no van nombres ni sabotaje.",
+    "'Cuatrocientos grados': Boeing AERO pone el umbral de la alarma de freno caliente entre 371 y 550 °C según el modelo; no es la temperatura de TODO aterrizaje, por eso la voz dice 'pueden pasar'. La norma: AD de la FAA de abril de 1987 (ruedas con freno de casi todos los aviones de línea); México recomendó lo mismo.",
+    "Afuera por dudoso: que el nitrógeno 'se dilata menos' que el aire (Physics Today: ambos son gas ideal; lo que cambia es el agua), cifras de toneladas o velocidad al frenar, y quién infló esa rueda.",
+    "Defectos chicos: durante los zooms de un tirón algún letrero pasa cortado un instante (~2,3 s '35 PSI'); el operario de fondo cruza el borde izquierdo (~1 s); la cruz roja tapa casi todo 'AIRE GRATIS' (57-58 s, a propósito); en el plano cercano de la explicación (41-45 s) llamitas y gotas se ven grandes.",
+    "Tema ya tratado en Shorts explicativos (no animados del nicho); el ángulo propio es contarlo como cadena con el caso real y la burla del 'aire gratis'."
+  ],
+  "frases": [
+    "Infla una rueda de avión a seis veces la presión de un auto, y no usa aire: usa nitrógeno.",
+    "Y equivocarse de tanque ya hizo caer un avión.",
+    "El jefe se burla: ¿Para qué gastar en nitrógeno, si el aire es gratis?",
+    "Pero al aterrizar, toda esa velocidad se vuelve calor en los frenos.",
+    "Así que los discos pueden pasar los cuatrocientos grados, pegados a la goma.",
+    "Y una vez, un freno se quedó trabado justo en el despegue.",
+    "Así que la rueda, recalentada, se guardó en la panza del avión.",
+    "Pero esa rueda tenía aire, no nitrógeno.",
+    "Quince minutos después, reventó adentro, rompió caños de combustible, y empezó un incendio.",
+    "En la cabina, los pilotos pelearon con los controles dañados, pero no llegaron.",
+    "El culpable: el oxígeno del aire; con la goma recalentada, alimenta el fuego.",
+    "Y la humedad se hace vapor, y la presión se dispara, como en una olla a presión.",
+    "El nitrógeno no alimenta el fuego, y viene seco.",
+    "Por ese vuelo, con ciento sesenta y siete víctimas, el nitrógeno se volvió obligatorio.",
+    "Por eso, el aire gratis no entra."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

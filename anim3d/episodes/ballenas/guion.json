@@ -1,0 +1,65 @@
+{
+  "canal": "faceless",
+  "orden": 37,
+  "titulo": "La ballena que salvó a una foca de las orcas",
+  "resumen": "una ballena jorobada se subió al pecho a una foca que cazaban diez orcas en la antártida, y un estudio juntó ciento quince encuentros entre jorobadas y orcas: casi nueve de cada diez presas eran de otras especies",
+  "pregunta": "¿Vos te metías o mirabas de lejos?",
+  "fuente": "https://www.nationalgeographic.com/animals/article/humpback-whales-save-animals-killer-whales-explained ; https://research.cumbria.ac.uk/en/publications/humpback-whales-interfering-when-mammal-eating-killer-whales-atta/ (resumen de Pitman et al., Marine Mammal Science 33(1), 2017, publicado en línea en 2016) ; https://weather.com/science/nature/news/humpback-whales-killer-seal-rescue-antarctic (relato de Pitman y Durban, Natural History, 2009) ; https://en.wikipedia.org/wiki/Humpback_whale (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Se subió una FOCA al pecho… y la salvó de 10 orcas",
+    "resumen": "En 2009, cerca de la Península Antártica, diez orcas tiraron a una foca de Weddell de su témpano y una ballena jorobada se la subió al pecho hasta que pudo escapar. Un estudio de 2016 juntó 115 encuentros entre jorobadas y orcas: en el 89 % la presa era de otra especie, y por qué lo hacen todavía se discute."
+  },
+  "lote": "lote-4",
+  "variante": "compartir",
+  "notas": [
+    "Porqué DISCUTIDO: el estudio propone que las jorobadas acuden al oír a las orcas atacar (que también cazan sus crías) sin saber a quién; el altruismo 'no se puede descartar', no está probado. Así lo dice la voz",
+    "89 % = las orcas atacaban a otra especie (11 % jorobadas), según National Geographic y el resumen del estudio; 'focas, lobos marinos, marsopas' sale de NatGeo",
+    "Afuera por dudoso: que fueran dos jorobadas (las fuentes difieren; la voz habla de una), los bramidos y aletazos en el caso de la foca (son de otros casos del estudio) y el peso o largo de la ballena (no lo verifiqué)",
+    "Defectos chicos: 0,8 s la orca que salta roza el borde derecho; en tomas del pecho (13-23 s) una orca en primer plano corta el borde de abajo; en la cabina (32-35 s) el tablero se corta a la derecha",
+    "Repetido: hay un Short no animado 'Ballena salva foca increíble' (13,8 mil vistas); ningún animado del nicho. Ángulo propio: la cadena del rescate + el estudio y la duda del porqué"
+  ],
+  "frases": [
+    "Una ballena se subió una foca al pecho para que no se la comieran diez orcas.",
+    "Y ni siquiera era de su especie.",
+    "Las orcas hicieron una ola para tirarla del témpano.",
+    "Un científico, desde un barco: ¡Eso no le conviene a nadie!",
+    "Pero la ballena se pone panza arriba, y la foca queda en su pecho.",
+    "Las orcas se acercan, así que levanta el pecho fuera del agua.",
+    "Pero el agua que chorrea arrastra a la foca al borde.",
+    "Así que la ballena la empuja con la aleta, al medio.",
+    "Al rato, la foca escapa nadando a otro témpano.",
+    "Y no fue la única: un estudio juntó ciento quince encuentros de jorobadas con orcas.",
+    "Y en casi nueve de cada diez, la presa no era jorobada: focas, lobos marinos, marsopas.",
+    "Por qué lo hacen, todavía se discute.",
+    "Una idea: las orcas también cazan sus crías, así que acuden apenas las oyen, sin saber a quién.",
+    "Como el vecino que le grita al ladrón, aunque no sea su casa.",
+    "De rebote, salvan a otros. Si es bondad, nadie lo sabe.",
+    "Fue en la Antártida, en dos mil nueve.",
+    "Ese día, su témpano fue una ballena."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

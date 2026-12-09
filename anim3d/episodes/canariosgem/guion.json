@@ -1,0 +1,62 @@
+{
+  "canal": "faceless",
+  "orden": 36,
+  "titulo": "El canario que avisaba del gas en la mina",
+  "resumen": "los mineros bajaban canarios en jaulas porque el monóxido de carbono no se ve ni se huele, y el pájaro se afecta mucho antes que una persona; si se caía, salían corriendo y lo reanimaban con oxígeno",
+  "pregunta": "¿Vos hubieras bajado sin el canario?",
+  "fuente": "https://en.wikipedia.org/wiki/Animal_sentinel ; https://en.wikipedia.org/wiki/Carbon_monoxide_poisoning ; https://collection.sciencemuseumgroup.org.uk/objects/co8412250/cage-for-reviving-canary-resuscitation-equipment ; https://nautil.us/when-canaries-actually-worked-in-coal-mines-1258467/ ; https://www.amusingplanet.com/2018/05/canaries-as-poisonous-gas-detectors.html (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Bajaban un PÁJARO en una jaula a la mina… y les salvaba la vida",
+    "resumen": "El monóxido de carbono no se ve ni se huele, así que los mineros bajaban canarios: el pájaro se descompone mucho antes que una persona, y si se caía de su palito, todos salían. Había jaulas con un tanque de oxígeno para reanimarlo; Gran Bretaña anunció en 1986 que los reemplazaba por detectores electrónicos."
+  },
+  "lote": "prueba-voz",
+  "variante": "compartir",
+  "notas": [
+    "Idea atribuida a John Scott Haldane (1895-96, tras investigar explosiones como la de Tylorstown); en la voz no va el nombre",
+    "1986 = el gobierno británico ANUNCIÓ (30-dic-1986) el reemplazo de unos 200 canarios por detectores electrónicos; alguna fuente dice que el último salió en 1987. Por eso la voz dice 'anunció'",
+    "Afuera por dudoso: que 'dejaba de cantar' fuera la señal (las fuentes hablan de que se tambaleaba y se caía del palito) y que los mineros le silbaran; la jaula de oxígeno existió (Science Museum, Siebe Gorman) pero no se sabe si se usaba en todas las minas",
+    "Analogía de la tinta = simplificación: el canario se afecta antes por su tamaño, su respiración rápida y porque el aire le pasa por los pulmones al inhalar y al exhalar.",
+    "Cola de 1,6 s de silencio agregada a narration.m4a a mano (después de narrar) para el cartel de compartir: si se vuelve a correr narrar, hay que volver a agregarla",
+    "Defectos chicos: en la salida corriendo (27-29 s) el capataz pasa por delante del minero un instante; en algunos primeros planos (1-6 s, 32 s) se ve parte del minero en el borde"
+  ],
+  "frases": [
+    "Bajó a la mina con una jaula, y adentro llevaba un pajarito amarillo para que le salvara la vida.",
+    "Y lo que lo podía matar no se veía, ni tenía olor.",
+    "El capataz se ríe: ¿Un pajarito nos va a salvar?",
+    "Pero él cuelga la jaula al lado de la veta, y sigue picando carbón.",
+    "Mientras tanto, del fondo del túnel sale un gas que se va juntando en el aire.",
+    "Nadie se da cuenta: no pica en la garganta, ni hace toser.",
+    "Pero el canario sí: se empieza a tambalear en su palito.",
+    "Y se cae.",
+    "Así que todos sueltan las herramientas, y corren hacia la salida.",
+    "Pero el pajarito no se queda atrás: cierran la jaula y le abren un tanquecito de oxígeno.",
+    "Y de a poco, el canario vuelve a pararse.",
+    "El truco: el aire le pasa por los pulmones al inhalar, y también al exhalar.",
+    "Y como es chiquito, el gas le pega antes. Es como una gota de tinta: en un vaso se nota enseguida; en un balde, ni se ve.",
+    "En Gran Bretaña los usaron hasta que, en mil novecientos ochenta y seis, el gobierno anunció detectores electrónicos.",
+    "Al final, sí: un pajarito los salvaba."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

@@ -1,0 +1,63 @@
+{
+  "canal": "faceless",
+  "titulo": "El rociador: una ampolla que apaga incendios sola",
+  "resumen": "el rociador automático lleva una ampollita de vidrio con líquido que se dilata con el calor y la revienta a unos sesenta y ocho grados; solo se abre el que tiene el fuego abajo, no todos como en las películas",
+  "pregunta": "¿Sabías que se abre uno solo?",
+  "fuente": "https://en.wikipedia.org/wiki/Fire_sprinkler ; https://homefiresprinkler.org/fire-sprinkler-myths/ ; https://patents.google.com/patent/US4938294 (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Colgó una AMPOLLA de 68 °C del techo… y apagó el incendio sola",
+    "resumen": "La ampollita de un rociador tiene un líquido que se dilata con el calor: a 68 °C (la roja) revienta y suelta el agua. Cada rociador se abre solo, así que se moja nada más donde hay fuego, no todo el edificio como en las películas."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Colores y temperaturas (Wikipedia): naranja 57 °C, rojo 68 °C, amarillo 79 °C, verde 93 °C. La voz solo dice 68 (la roja, la más común).",
+    "'Más del 99 %' = en edificios con rociadores bien diseñados y mantenidos (Wikipedia). Afuera por no leerlo en fuente directa: el '90 % de las veces alcanza con uno' de la NFPA.",
+    "La burbuja que se achica dentro de la ampolla sale de una patente (US4938294 / descripciones de patentes de ampollas); es el funcionamiento estándar.",
+    "Burla del dueño: genérica e inventada, sin nombre."
+  ],
+  "frases": [
+    "Colgó del techo una ampollita de vidrio con líquido rojo, y esa ampolla apaga incendios sola.",
+    "Y nadie tiene que tocarla.",
+    "El dueño de la fábrica se ríe: ¡Con eso no apagan ni una vela!",
+    "Pero esa noche, en un rincón, se prende fuego una pila de cajas.",
+    "El humo llena el techo, y la ampolla ni se mueve.",
+    "Pero el aire caliente sube, y el líquido de adentro empieza a hincharse.",
+    "Hasta que no le queda lugar, y a los sesenta y ocho grados, revienta.",
+    "Así que el tapón cae, y el agua sale en lluvia, justo encima del fuego.",
+    "Pero en las películas, se abren todos los del techo a la vez.",
+    "En la vida real, no: cada ampolla espera su propio calor.",
+    "Así que solo se abre la que tiene el fuego abajo, y las demás siguen secas.",
+    "Y toda la fuerza del agua va a ese punto.",
+    "Es como el termómetro de la abuela: el líquido sube con el calor. Pero acá está encerrado, y no tiene para dónde ir.",
+    "Con rociadores bien puestos, más del noventa y nueve por ciento de los incendios se controlan solo con ellos.",
+    "La vela la apagó la ampollita."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "intriga", "tension", "impacto", "normal", "tension", "normal", "normal", "intriga", "tension", "normal", "remate"],
+  "tomas": [
+    { "t": "0-2", "accion": "Cuadro 0: el protagonista (overol azul) en una escalera atornilla la ampollita roja al caño del techo; abajo, cajas apiladas. Cartel grande '68 °C'.", "suma": "el objeto clave en acción desde el cuadro 0" },
+    { "t": "2-4", "accion": "Zoom de un tirón a la ampolla: el líquido rojo brilla y tiembla, con su burbujita adentro.", "suma": "se ve la burbuja que después desaparece" },
+    { "t": "4-6", "accion": "Corte a la oficina: el dueño (traje gris) se ríe con una vela encendida en la mano, '!' al costado de la cabeza.", "suma": "la burla y el bando rival (gris)" },
+    { "t": "6-8", "accion": "Glide de vuelta al depósito de noche: el dueño se va, apaga la luz; la ampolla queda sola en el techo.", "suma": "el escenario de noche, con el peligro por venir" },
+    { "t": "8-10", "accion": "Primer plano de la pila de cajas: una chispa y aparece la primera llama.", "suma": "eslabón 1: el fuego aparece" },
+    { "t": "10-12", "accion": "El humo sube y forma una capa gris bajo el techo; la ampolla quieta en medio del humo.", "suma": "el humo no la activa" },
+    { "t": "12-14", "accion": "Flechas naranjas de aire caliente suben desde la llama hacia la ampolla.", "suma": "eslabón 2: el calor llega" },
+    { "t": "14-16", "accion": "Corte transversal de la ampolla: el líquido se hincha y la burbuja se achica; termómetro chico al lado marcando 50, 60…", "suma": "la cifra como objeto de la escena" },
+    { "t": "16-18", "accion": "Silencio y la ampolla revienta en trocitos chicos (no gigantes); el termómetro clava 68.", "suma": "LA revelación (impacto)" },
+    { "t": "18-20", "accion": "El tapón cae y el agua sale en abanico de lluvia sobre la llama.", "suma": "eslabón 3: el agua sale" },
+    { "t": "20-22", "accion": "Corte a un cine: en una pantalla de película, todos los rociadores de un techo largo se abren a la vez, gente empapada.", "suma": "el mito de las películas" },
+    { "t": "22-24", "accion": "Gran X roja sobre la pantalla; glide al techo del depósito con una fila de cinco ampollas.", "suma": "contradice lo esperado" },
+    { "t": "24-26", "accion": "Las cuatro ampollas lejanas quietas y secas; solo la de arriba del fuego tira agua.", "suma": "eslabón 4: se abre una sola" },
+    { "t": "26-28", "accion": "Mapa de calor sobre el techo: rojo solo encima del fuego, azul en el resto.", "suma": "por qué cada una espera su calor" },
+    { "t": "28-30", "accion": "El chorro se concentra con fuerza sobre la llama, que se achica.", "suma": "eslabón 5: toda la fuerza en un punto" },
+    { "t": "30-32", "accion": "La llama se apaga en humo blanco; las cajas de al lado, secas.", "suma": "el resultado visible" },
+    { "t": "32-34", "accion": "Corte a una cocina: la abuela (delantal verde) mira un termómetro de vidrio en una olla; el líquido sube.", "suma": "la analogía casera" },
+    { "t": "34-36", "accion": "Pantalla partida: termómetro abierto arriba, ampolla cerrada; en la ampolla el líquido choca contra el vidrio.", "suma": "el porqué: no tiene para dónde ir" },
+    { "t": "36-38", "accion": "Las cuatro ampollas de colores en fila (naranja, roja, amarilla, verde) con su temperatura pintada en la base.", "suma": "cifras como objetos" },
+    { "t": "38-41", "accion": "Plano general de un edificio en corte con rociadores en cada piso; cartel grande '+99 %'.", "suma": "el anclaje real" },
+    { "t": "41-44", "accion": "A la mañana, el dueño entra con su vela apagada en la mano, mira el techo mojado, boca abierta.", "suma": "consecuencia para el que se burló" },
+    { "t": "44-47", "accion": "Glide al techo: el protagonista vuelve a la escalera y atornilla una ampolla nueva (loop con el cuadro 0).", "suma": "remate y loop" }
+  ]
+}

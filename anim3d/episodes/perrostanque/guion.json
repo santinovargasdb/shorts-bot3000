@@ -1,0 +1,62 @@
+{
+  "canal": "historia",
+  "orden": 40,
+  "titulo": "Los perros antitanque soviéticos",
+  "resumen": "el ejército soviético entrenó perros con comida debajo de tanques para que llevaran explosivos, pero se asustaban y volvían a sus trincheras, y algunos buscaban los tanques propios porque olían a diésel",
+  "pregunta": "¿Vos hubieras confiado en el plan?",
+  "fuente": "https://en.wikipedia.org/wiki/Anti-tank_dog ; https://www.rbth.com/history/329005-soviets-used-suicide-dogs ; https://en.wikipedia.org/wiki/Patron_(dog) (leídas el 4-dic-2026)",
+  "rate": "+17%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Le ataron 12 KILOS de explosivos a un perro… y volvió a su propia trinchera",
+    "resumen": "La URSS entrenó perros con la comida debajo de tanques quietos para que llevaran una carga de 10-12 kg. En combate muchos se asustaban y volvían a sus trincheras, y algunos buscaban los tanques soviéticos (diésel) en vez de los alemanes (nafta). La cifra soviética de unos 300 tanques dañados está muy discutida; después de 1942 casi dejaron de usarlos y las escuelas pasaron a entrenar perros que buscan minas."
+  },
+  "lote": "lote-4",
+  "variante": "compartir",
+  "notas": [
+    "Cifra de ~300 tanques: es la soviética (RBTH dice 304); Wikipedia aclara que muchos historiadores rusos la consideran propaganda. Los casos documentados son de una docena (ej. 16 perros, 12 tanques en Kursk).",
+    "'De los primeros treinta, solo cuatro llegan': Wikipedia (primer grupo, fin del verano de 1941: 4 detonaron cerca de tanques alemanes y 6 al volver a las trincheras soviéticas). En pantalla no se muestra ninguna explosión ni perro herido.",
+    "Afuera por dudoso o por respeto: que a los que volvían los mataban, el 'hambre de días' (RBTH) frente al 'los tenían con hambre' (Wikipedia), que los alemanes usaran lanzallamas. Patron (Ucrania) leído pero no usado: el anclaje es el giro de 1942 a perros que buscan minas (Wikipedia + RBTH).",
+    "Ángulo: ya hay Shorts no animados sobre el tema (Into the Shadows, TopMisterios); el nuestro es la cadena de 'el plan sale al revés'."
+  ],
+  "frases": [
+    "Le ataron doce kilos de explosivos a un perro, y lo mandaron corriendo hacia un tanque.",
+    "Y el plan les salió al revés.",
+    "Un oficial se burla: ¿Vamos a frenar tanques con perros?",
+    "Pero el ejército va en serio: los deja con hambre, y les pone la comida debajo de un tanque.",
+    "Como cualquier perro que corre al rincón donde siempre le dejan el plato.",
+    "Así que aprenden una sola cosa: debajo del tanque, hay comida.",
+    "Les cuelgan la carga, con un palito de madera: si toca la panza del tanque, se activa.",
+    "Pero en la práctica, los tanques estaban quietos. En la batalla, se mueven, rugen y disparan.",
+    "Así que muchos perros se asustan, y vuelven corriendo a sus propias trincheras. Con la carga puesta.",
+    "De los primeros treinta, solo cuatro llegan hasta los tanques alemanes.",
+    "Pero lo más raro es adónde van los que no se asustan.",
+    "Los tanques de práctica eran soviéticos, a diésel. Los alemanes, a nafta: olían distinto.",
+    "Así que algunos perros pasan de largo, y buscan los tanques de su propio ejército.",
+    "Según los soviéticos, dañaron unos trescientos tanques. Muchos historiadores rusos lo llaman propaganda.",
+    "Después de mil novecientos cuarenta y dos casi no los usan más, y pasan a entrenar perros que buscan minas.",
+    "Hacían exactamente lo que les habían enseñado."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

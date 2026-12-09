@@ -31,6 +31,9 @@ PAUSE = 0.16            # aire entre una frase y la siguiente
 # todo lo demás). edge-tts no acepta SSML, pero sí velocidad/tono/volumen por llamada, y cada frase es una
 # llamada: el guion puede marcar `tonos` (lista alineada con `frases`; lo que falta es "normal").
 # rate y volume en %, pitch en Hz (sobre la voz del canal), antes = silencio dramático previo en segundos.
+# 7-dic-2026: se probó AMPLIAR el pitch (±12-20 Hz) para imitar el rango de los outliers y el usuario lo rechazó:
+# "suena a slowed, antinatural, como si el video estuviera roto". Forzar el tono de una voz plana no sirve; lo que
+# tienen los outliers es una voz de IA que ya es expresiva. No volver a subir estos valores.
 TONOS = {
     "normal":  {"rate": 0,   "pitch": 0,  "volume": 0,  "antes": 0.0},
     "intriga": {"rate": -8,  "pitch": -6, "volume": -4, "antes": 0.12},   # suspenso: más lenta y grave
@@ -60,6 +63,16 @@ def tonos_de(guion: dict) -> list[str]:
     if len(tonos) > n:
         raise ValueError(f"`tonos` tiene {len(tonos)} elementos y hay {n} frases")
     return [t or "normal" for t in tonos] + ["normal"] * (n - len(tonos))
+
+
+def cola_de(guion: dict) -> float:
+    """Silencio al final (segundos) para el cartel de cierre sin voz: `cola_s` del guion, o 1,8 s si el
+    episodio es de la prueba "compartir" (4-dic-2026; antes había que pegarlo a mano tras cada narrar)."""
+    if "cola_s" in guion:
+        return float(guion["cola_s"])
+    return 1.8 if guion.get("variante") == "compartir" else 0.0
+
+
 CAPTION = {"font": "Montserrat Black", "font_size": 84, "margin_v": 720, "outline": 6, "shadow": 2,
            "uppercase": False, "highlight_color": "&H00FFFFFF"}
 
@@ -112,6 +125,46 @@ def tighten(words: list[Word], max_gap: float = MAX_GAP) -> tuple[list[tuple[flo
     return keep, out
 
 
+PPS_OBJETIVO = 3.35    # palabras/s a las que se lleva la voz de Gemini (habla más lento que edge-tts)
+ATEMPO_MAX = 1.25      # más rápido que esto ya se nota acelerado
+
+
+def _narrar_gemini(guion: dict, out: Path, cola: float) -> tuple[list[dict], list[Word]]:
+    """Voz de Gemini ("voz": "gemini:Puck"): todo el guion en una llamada, tiempos por Whisper alineados al guion,
+    pausas largas recortadas como con edge-tts y ritmo llevado a ~3,35 palabras/s. Deja out/narration.m4a."""
+    from anim3d.render import candado
+    from anim3d.voz_gemini import alinear, sintetizar
+    from src.transcribe import transcribe_words
+
+    textos = guion["frases"]
+    crudo = sintetizar(" ".join(textos), guion["voz"].split(":", 1)[1], out / "gemini.wav")
+    tokens = [t for f in textos for t in f.split()]
+    with candado("whisper"):                         # dos Whisper a la vez + un render revientan los 8 GB
+        asr = transcribe_words(crudo, language="es")
+    tiempos = alinear(tokens, asr)
+    keep, ws = tighten([Word(start=s, end=e, text=t) for t, (s, e) in zip(tokens, tiempos)])
+    habla = ws[-1].end - ws[0].start
+    sel = "+".join(f"between(t\\,{a:.3f}\\,{b:.3f})" for a, b in keep)
+    # atempo multiplica la velocidad: si habla a 2,8 palabras/s, 3,35/2,8 = 1,2. Nunca más lento, tope 1,25.
+    tempo = min(max(PPS_OBJETIVO * habla / len(ws), 1.0), ATEMPO_MAX) if habla > 0 else 1.0
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(crudo), "-af",
+                    f"aselect='{sel}',asetpts=N/SR/TB,atempo={tempo:.4f},apad=pad_dur={cola + 0.1}",
+                    "-ar", "44100", "-ac", "2", "-c:a", "aac", "-b:a", "160k", str(out / "narration.m4a")], check=True)
+    crudo.unlink(missing_ok=True)
+    words = [Word(start=w.start / tempo, end=w.end / tempo, text=w.text) for w in ws]
+    duracion = _dur(out / "narration.m4a")
+    frases, k = [], 0
+    tonos = tonos_de(guion)
+    for i, texto in enumerate(textos):
+        n = len(texto.split())
+        ini = 0.0 if i == 0 else words[k].start - 0.05
+        frases.append({"start": round(max(ini, 0.0), 3), "text": texto, "tono": tonos[i]})
+        k += n
+    for i, f in enumerate(frases):
+        f["end"] = frases[i + 1]["start"] if i + 1 < len(frases) else round(duracion, 3)
+    return frases, words
+
+
 def narrar(episode: str) -> dict:
     guion = json.loads((HERE / "episodes" / episode / "guion.json").read_text(encoding="utf-8"))
     channel = cfg.load_channel(guion["canal"])
@@ -119,8 +172,12 @@ def narrar(episode: str) -> dict:
     out = HERE / "out" / episode
     out.mkdir(parents=True, exist_ok=True)
 
+    cola = cola_de(guion)
     frases, words, wavs, t = [], [], [], 0.0
-    for i, (text, tono) in enumerate(zip(guion["frases"], tonos_de(guion))):
+    n = len(guion["frases"])
+    if str(guion.get("voz", "")).startswith("gemini:"):
+        frases, words = _narrar_gemini(guion, out, cola)
+    for i, (text, tono) in enumerate(zip(guion["frases"], tonos_de(guion)) if not frases else ()):
         p = prosodia(rate, tono)
         mp3 = out / f"f{i:02d}.mp3"
         raw = _synth_words(text, mp3, voice=channel["tts_voice"], rate=p["rate"], pitch=p["pitch"], volume=p["volume"])
@@ -132,7 +189,8 @@ def narrar(episode: str) -> dict:
         antes = p["antes"] if i else 0.0           # el gancho arranca sin silencio
         delay = f"adelay=delays={int(antes * 1000)}:all=1," if antes else ""
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-af",
-                        f"aselect='{sel}',asetpts=N/SR/TB,{delay}apad=pad_dur={PAUSE}", "-ar", "44100", "-ac", "2", str(wav)], check=True)
+                        f"aselect='{sel}',asetpts=N/SR/TB,{delay}apad=pad_dur={PAUSE + (cola if i == n - 1 else 0)}",
+                        "-ar", "44100", "-ac", "2", str(wav)], check=True)
         d = _dur(wav)
         # La frase arranca con su silencio (la escena puede usarlo para el "riser" antes de la revelación).
         frases.append({"start": round(t, 3), "end": round(t + d, 3), "text": text, "tono": tono})
@@ -140,9 +198,10 @@ def narrar(episode: str) -> dict:
         wavs.append(wav)
         t += d
 
-    (out / "alist.txt").write_text("".join(f"file '{w.name}'\n" for w in wavs), encoding="utf-8")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "alist.txt",
-                    "-c:a", "aac", "-b:a", "160k", "narration.m4a"], cwd=str(out), check=True)
+    if wavs:                                        # edge-tts: una pista por frase; Gemini ya dejó narration.m4a
+        (out / "alist.txt").write_text("".join(f"file '{w.name}'\n" for w in wavs), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "alist.txt",
+                        "-c:a", "aac", "-b:a", "160k", "narration.m4a"], cwd=str(out), check=True)
     duration = _dur(out / "narration.m4a")
 
     # Una palabra por vez, con mayúscula inicial (el guion va en minúsculas salvo nombres).
@@ -153,6 +212,8 @@ def narrar(episode: str) -> dict:
 
     timing = {"duration": round(duration, 3), "frases": frases,
               "words": [{"start": round(w.start, 3), "end": round(w.end, 3), "text": w.text} for w in words]}
+    if cola:                                        # fin de la voz: ahí entra el cartel sin voz (variante "compartir")
+        timing["voz_fin"] = round(min(words[-1].end + 0.15, duration), 3)
     (out / "timing.json").write_text(json.dumps(timing, ensure_ascii=False, indent=1), encoding="utf-8")
     for f in [*out.glob("f*.mp3"), *wavs, out / "alist.txt"]:
         f.unlink(missing_ok=True)

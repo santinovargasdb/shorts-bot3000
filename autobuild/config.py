@@ -19,11 +19,10 @@ REFILL: dict[str, dict] = {
                     "yield": 0.40, "max_attempts": 25, "batch": 3, "gen": "whatonearth"},
     "soyelmalo":   {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
                     "yield": 0.80, "max_attempts": 20, "batch": 3, "gen": "reddit"},
-    # Guiones por LLM (Pieza 2 + 2.x): faceless genera datos; historia/misterios, relatos narrados.
-    "faceless":  {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
-                  "yield": 0.25, "max_attempts": 15, "batch": 3, "gen": "script"},
-    "historia":  {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
-                  "yield": 1.0, "max_attempts": 5, "batch": 1, "gen": "script"},
-    "misterios": {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
-                  "yield": 1.0, "max_attempts": 5, "batch": 1, "gen": "script"},
+    # faceless/historia/misterios FUERA del refill desde el 7-dic-2026: publican solo animados
+    # (channels_registry "solo_animados") y el formato viejo ya no se usa. Para reactivar el generador
+    # LLM, volver a poner sus entradas:
+    #   "faceless":  {"target_days": 14, "critical_days": 2, "posts_per_day": 2, "yield": 0.25, "max_attempts": 15, "batch": 3, "gen": "script"},
+    #   "historia":  {"target_days": 14, "critical_days": 2, "posts_per_day": 2, "yield": 1.0, "max_attempts": 5, "batch": 1, "gen": "script"},
+    #   "misterios": {"target_days": 14, "critical_days": 2, "posts_per_day": 2, "yield": 1.0, "max_attempts": 5, "batch": 1, "gen": "script"},
 }

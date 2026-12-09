@@ -1,0 +1,58 @@
+{
+  "canal": "faceless",
+  "orden": 38,
+  "titulo": "La lámpara con colador que no hacía explotar la mina",
+  "resumen": "en las minas de carbón se junta grisú, un gas que no se ve ni tiene olor; en mil ochocientos quince encerraron la llama en una malla de alambre que le roba el calor, así el fuego no sale aunque haya gas, y la llama se estira y se pone azul para avisar",
+  "pregunta": "¿Vos hubieras bajado con el colador o con la vela?",
+  "fuente": "https://en.wikipedia.org/wiki/Davy_lamp ; https://en.wikipedia.org/wiki/Felling_mine_disasters ; https://en.wikipedia.org/wiki/Safety_lamp ; https://www.rigb.org/node/4985 (Royal Institution) ; https://collection.sciencemuseumgroup.org.uk/objects/co509748/davy-lamps ; https://archive.cdc.gov/www_cdc_gov/niosh/mining/topics/MethaneDrainageandMigration.html (NIOSH) (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Le pusieron un COLADOR a una llama… y la mina no explotó",
+    "resumen": "En 1815 encerraron la llama de la lámpara del minero en una malla de alambre fino: cada alambre le roba el calor, así el fuego no sale aunque haya grisú, y la llama se estira y se pone azul para avisar. No era infalible: con corrientes de aire fuertes, la malla rota o mineros que la abrían, hubo explosiones igual."
+  },
+  "lote": "lote-4",
+  "variante": "compartir",
+  "notas": [
+    "Felling, 25-may-1812: Wikipedia da 92 muertos y el memorial lista 91; por eso la voz dice 'más de noventa'. Fue uno de los motivos del invento (Sunderland Society, oct-1812)",
+    "Disputa: Stephenson mostró su lámpara (chapa perforada, no malla) un mes antes que Davy; en 1833 una comisión dijo que tenían 'igual derecho'. En la voz no va: no hay nombres",
+    "Afuera por dudoso/excesivo: que el comité de 1835 dijera que los accidentes AUMENTARON con la lámpara (porque se abrieron minas más peligrosas); cifras de corrientes de aire (4-6 pies/s)",
+    "La prueba 'en un frasco' resume las pruebas de laboratorio de Davy con mezclas de grisú (el gas ardía dentro de la malla y no salía)"
+  ],
+  "frases": [
+    "Le pusieron un colador de alambre a una llama, y la bajaron a una mina llena de gas explosivo.",
+    "Pero hasta ese día, una sola vela podía volar la mina entera.",
+    "El capataz se ríe: ¿Un colador va a frenar una explosión?",
+    "Pero el gas del carbón no se ve, ni tiene olor, y se junta arriba, contra el techo.",
+    "Así que lo prueban: meten la lámpara en un frasco lleno de gas.",
+    "Adentro de la malla, el gas se prende y llena la jaula de fuego.",
+    "Pero afuera, no pasa nada.",
+    "Así que bajan con ella. Y cuando hay gas, la llama se estira y se pone azul: avisa.",
+    "Pero no era magia: con una corriente de aire fuerte, o un alambre roto, la llama pasaba igual.",
+    "Y había mineros que la abrían para prender la pipa.",
+    "El truco: cada alambre se roba el calor de la llama, y sin calor, el fuego no sigue.",
+    "Es como un colador: deja pasar el aire, pero no el fuego.",
+    "Se inventó en mil ochocientos quince, tres años después de una explosión que mató a más de noventa mineros.",
+    "Y el colador ganaba. Casi siempre."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

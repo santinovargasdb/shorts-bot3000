@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Great_Molasses_Flood ; https://www.boston.gov/news/100-years-ago-today-molasses-crashes-through-bostons-north-end ; https://www.nbcnews.com/news/us-news/great-boston-molasses-flood-1919-killed-21-after-2-million-n958326 (leídas el 1-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-2",
   "notas": [
@@ -19,7 +21,20 @@
     "El fallo lo dio un auditor del tribunal (Hugh Ogden) tras unos 3 años de audiencias (fallo en 1925); el guion dice 'tras años de juicio'.",
     "Visual: tanque y ola a escala de caricatura (no 15 m reales frente a la gente); el tribunal es una escena simplificada del juicio. Medición: movimiento 12,8, 0 % quieto, cambio cada 1,6 s, 9 cortes fuertes en 58 s (apenas sobre el tope: 7 cambios de lugar + zooms rápidos)."
   ],
-  "tonos": ["tension", "intriga", "tension", "normal", "intriga", "impacto", "tension", "normal", "impacto", "tension", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Una ola gigante arrasa un barrio de Boston. Y no es de agua: es de melaza.",
     "Todo sale de un tanque de quince metros, que hacía ruidos raros al llenarse.",
@@ -33,5 +48,6 @@
     "La empresa culpa a una bomba anarquista. Pero tras años de juicio, la declaran responsable: paga seiscientos veintiocho mil dólares.",
     "Los bomberos limpian con agua de mar, y el puerto queda marrón hasta el verano.",
     "Y durante décadas, los vecinos dicen que en días de calor el barrio todavía huele a melaza."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

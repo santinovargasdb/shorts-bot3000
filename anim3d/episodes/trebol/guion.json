@@ -1,0 +1,175 @@
+{
+  "canal": "misterios",
+  "orden": 46,
+  "variante": "control",
+  "voz": "gemini:Sadachbia",
+  "titulo": "Las vacas que se desangraban: el trébol que terminó en remedio",
+  "resumen": "en mil novecientos treinta y tres un granjero manejó más de doscientos kilómetros en la nieve con una vaca muerta, un tarro de sangre que no coagulaba y heno de trébol dulce con moho; un químico de wisconsin encontró la sustancia, que se vendió como veneno para ratas y después se le dio a un presidente",
+  "pregunta": "¿Habrías manejado 200 km en la nieve?",
+  "fuente": "https://en.wikipedia.org/wiki/Warfarin ; https://laskerfoundation.org/?p=9059 ; https://www.wlrn.org/2017-08-29/how-moldy-hay-and-sick-cows-led-to-a-lifesaving-drug (leídas el 4-dic-2026)",
+  "rate": "+12%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Llevó una VACA muerta y un tarro de sangre… y nació un remedio",
+    "resumen": "En febrero de 1933 un granjero manejó más de 200 km en la nieve hasta Madison con una vaca muerta, un tarro de sangre que no coagulaba y 45 kg de trébol con moho. De ahí salió el dicumarol y después la warfarina: primero veneno para ratas (1948) y en 1955 remedio para Eisenhower."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Nombre del granjero: Ed Carlson según algunas fuentes (resumen de búsqueda), pero ni Lasker ni WLRN lo nombran; la voz no lo dice. Distancia: 'más de 200 km' (Lasker); otras dicen 190 o 200 millas.",
+    "'Veintidós vacas descornadas, veintiuna muertas' = datos de los años 20 (Wikipedia), no de su campo: la voz dice 'en esa zona'. El trébol con moho ya era sospechoso desde 1921 (Schofield).",
+    "'Más de seis años' y 'seis miligramos' = Lasker; Wikipedia dice 'cinco años después' del inicio en 1933. El sábado y la oficina cerrada: Lasker ('cold, snowy Saturday'); la tormenta: WLRN cita a un historiador ('apparently').",
+    "Lote 5: texto pasado a neutro ('vendé' -> 'vende', pregunta sin voseo) y 'el químico no tiene remedio' -> 'no tiene una cura' (para que no suene al dicho). Ningún dato cambió.",
+    "Defectos visuales: ~19,5 s el veterinario queda cortado arriba en el primer plano del fardo; ~63-64 s el cartel 'EE. UU., 1955' pisa la bandera; ~50,6 s viaje de la sangre al baño con un cuadro casi vacío.",
+    "Afuera por delicado: el soldado que sobrevivió en 1951 a un intento de suicidio con warfarina. La reacción del vecino es genérica e inventada."
+  ],
+  "frases": [
+    "Manejó más de doscientos kilómetros en la nieve, con una vaca muerta y un tarro de sangre.",
+    "Y la sangre del tarro seguía líquida.",
+    "Un vecino se ríe: ¡Para eso no hay remedio, vende las vacas!",
+    "Pero en esa zona, las vacas se desangraban por un corte chiquito.",
+    "A veintidós les cortaron los cuernos, y murieron veintiuna.",
+    "Algunos veterinarios ya sospechaban del trébol dulce con moho.",
+    "Así que el granjero carga todo en la camioneta: la vaca, la sangre y un fardo de trébol.",
+    "Pero llega un sábado, y la oficina del veterinario del estado está cerrada.",
+    "Así que termina en el laboratorio de un químico de la universidad.",
+    "El químico no tiene una cura: le dice que deje ese pasto y haga transfusiones.",
+    "Pero esa sangre que no coagula le cambia el rumbo: se pone a buscar qué tiene ese trébol.",
+    "Tardan más de seis años en sacar seis miligramos de un polvo blanco.",
+    "El porqué: el moho transforma una sustancia del trébol en algo que no deja coagular la sangre.",
+    "Es como sacarle el pegamento a una curita: la herida queda abierta.",
+    "Después lo hacen más fuerte, y lo venden como veneno para ratas.",
+    "Pero en dosis chiquitas, evita los coágulos que tapan el corazón.",
+    "En mil novecientos cincuenta y cinco, tras un infarto, se lo dan a un presidente de Estados Unidos.",
+    "Veneno de ratas. Remedio de presidente."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: camioneta vieja patinando en una ruta nevada; en la caja, una vaca acostada tapada con lona, un tarro de leche y un fardo de pasto. Cartel grande '+200 KM'.",
+      "suma": "la imagen más fuerte desde el cuadro 0"
+    },
+    {
+      "t": "2-4",
+      "accion": "Primer plano del tarro: el granjero (camisa a cuadros roja) lo inclina y la sangre se mueve líquida.",
+      "suma": "el enigma visible"
+    },
+    {
+      "t": "4-6",
+      "accion": "Flashback al campo: un vecino (sombrero de paja, campera marrón) se ríe apoyado en la tranquera, '!' al costado.",
+      "suma": "la burla antes del seg 15 y el bando rival (marrón)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Establo: una vaca con un raspón chiquito en la pata y gotas que no paran (sin charcos).",
+      "suma": "eslabón 1: el peligro"
+    },
+    {
+      "t": "8-10",
+      "accion": "Corral con veintidós vacas sin cuernos; una a una se apagan como siluetas grises hasta quedar una sola marrón.",
+      "suma": "la cifra como objeto (22 → 1)"
+    },
+    {
+      "t": "10-12",
+      "accion": "Granero: fardos de trébol con manchas verdes de moho; un veterinario (guardapolvo) lo huele y frunce la nariz.",
+      "suma": "la sospecha"
+    },
+    {
+      "t": "12-14",
+      "accion": "El granjero sube la vaca a la camioneta con una rampa de tablas, el tarro y el fardo.",
+      "suma": "eslabón 2: carga todo"
+    },
+    {
+      "t": "14-16",
+      "accion": "Glide por la ruta nevada; carteles de kilómetros pasan (50, 100, 150, 200).",
+      "suma": "el viaje crece"
+    },
+    {
+      "t": "16-18",
+      "accion": "Puerta de la oficina del veterinario con cartel 'CERRADO - SÁBADO'; el granjero golpea y nadie abre.",
+      "suma": "eslabón 3: cerrado"
+    },
+    {
+      "t": "18-20",
+      "accion": "Glide por el pasillo de la universidad hasta un laboratorio con frascos; el químico (bata blanca, anteojos) abre la puerta.",
+      "suma": "eslabón 4: el químico"
+    },
+    {
+      "t": "20-22",
+      "accion": "El químico mira el tarro, niega con la cabeza y señala el fardo con cara de 'no les des eso'.",
+      "suma": "no hay remedio"
+    },
+    {
+      "t": "22-24",
+      "accion": "Re-gancho: de noche, el químico solo, mirando el tarro bajo la lámpara.",
+      "suma": "le cambia el rumbo"
+    },
+    {
+      "t": "24-26",
+      "accion": "El laboratorio se llena de alambiques y ayudantes; un calendario arranca hojas año tras año.",
+      "suma": "eslabón 5: el laboratorio crece"
+    },
+    {
+      "t": "26-28",
+      "accion": "Una balanza de precisión con una pizca de polvo blanco y '6 mg' en la pantalla.",
+      "suma": "la cifra como objeto"
+    },
+    {
+      "t": "28-30",
+      "accion": "Silencio y corte microscópico: el moho verde toca una molécula del trébol y la convierte en una pieza roja que se mete entre glóbulos.",
+      "suma": "LA revelación (impacto)"
+    },
+    {
+      "t": "30-32",
+      "accion": "Corte a un baño: un nene (remera celeste) se pone una curita sin pegamento y se le cae.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "32-34",
+      "accion": "Pantalla partida: la curita que no pega y la sangre que no tapa la herida.",
+      "suma": "conecta la analogía"
+    },
+    {
+      "t": "34-36",
+      "accion": "Caja de veneno con dibujo de rata en una góndola de almacén.",
+      "suma": "eslabón 6: veneno para ratas"
+    },
+    {
+      "t": "36-38",
+      "accion": "Un gotero pone una gota chiquita en un vaso de agua; al lado un corazón dibujado con una arteria que se destapa.",
+      "suma": "dosis chiquita, remedio"
+    },
+    {
+      "t": "38-41",
+      "accion": "Pastillero sobre una mesa de la Casa Blanca con una bandera; cartel grande '1955'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "41-44",
+      "accion": "El vecino de sombrero de paja lee el diario con la noticia, boca abierta; vuelve la camioneta en la nieve (loop).",
+      "suma": "remate y consecuencia para el que se burló"
+    }
+  ]
+}

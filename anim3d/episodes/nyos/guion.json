@@ -1,0 +1,66 @@
+{
+  "canal": "misterios",
+  "orden": 38,
+  "titulo": "El lago que mató a un pueblo dormido (Nyos, 1986)",
+  "resumen": "la noche de mil novecientos ochenta y seis en que el lago nyos, en camerún, largó una nube de dióxido de carbono que bajó por los valles y mató a más de mil setecientas personas y tres mil quinientos animales mientras dormían",
+  "pregunta": "¿Vos dormirías al lado de ese lago?",
+  "fuente": "https://en.wikipedia.org/wiki/Lake_Nyos_disaster ; https://es.wikipedia.org/wiki/Desastre_del_lago_Nyos ; https://en.wikipedia.org/wiki/Lake_Monoun ; https://www.iflscience.com/in-1986-something-at-lake-nyos-killed-1800-people-in-one-night-it-took-months-to-figure-out-what-83303 ; https://www.sciencealert.com/how-this-small-lake-in-africa-once-killed-1-700-people-overnight-and-we-still-don-t-know-why ; https://hipertextual.com/ciencia/el-perturbador-incidente-del-lago-nyos-en-el-que-una-nube-mato-a-mas-de-1700-personas/ (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Mató a 1.746 personas en una noche… y era un LAGO",
+    "resumen": "El 21 de agosto de 1986, el lago Nyos (Camerún) largó de golpe más de 1 km³ de dióxido de carbono: la nube, más pesada que el aire, bajó por los valles y mató a 1.746 personas y 3.500 animales mientras dormían. El agua se puso roja por el hierro del fondo que subió y se oxidó, y desde 2001 unos caños le sacan el gas de a poco."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Ángulo: el enigma del pueblo intacto y el rumor del arma, y el porqué al final. Hay Shorts del tema en español pero chicos (≤171 vistas, ninguno animado 3D del nicho con esta cadena).",
+    "Cifras discutidas: Wikipedia da 1.746 muertos y 3.500 animales (otras fuentes, 'más de 1.700' y 'más de 3.000'); CO2 entre 100.000 y 300.000 t (alguna fuente, 1,6 Mt); la velocidad es 'casi 100 km/h' al salir y 20-50 km/h al bajar por los valles: el cartelito dice 20-50 km/h.",
+    "Afuera por dudoso: la hora exacta de la noche, la altura del chorro del caño (IFLScience da ~50 m, no lo confirmé en otra fuente), qué disparó la erupción (derrumbe, sismo chico, lluvia fría: no se sabe) y dónde estaba cada sobreviviente.",
+    "El rumor de arma química o bomba secreta sale de IFLScience y ScienceAlert; en Monoun (1984, 37 muertos) se sospechó de terrorismo (Wikipedia). El soldado es genérico. Caños: el primero en 2001 y dos más en 2011. La maqueta ubica las 4 aldeas a ojo, no a escala."
+  ],
+  "frases": [
+    "Un pueblo entero se fue a dormir junto a un lago, y casi nadie despertó.",
+    "Y en el pueblo no había nada roto.",
+    "Un hombre sale de su casa, y no se escucha nada.",
+    "Ni un perro. Ni una mosca: también murieron.",
+    "Y corre el rumor: ¡Esto fue un arma química!",
+    "Pero en las aldeas de al lado, pasa lo mismo.",
+    "Y los que llegan a ayudar no se enferman, así que no es un contagio.",
+    "Así que unos científicos suben al cerro, hasta el lago.",
+    "Y el agua, que siempre fue azul, ahora está roja.",
+    "Pero hay más: una ola de más de veinte metros tumbó los árboles de una orilla.",
+    "Así que sacan agua del fondo, y viene cargada de gas.",
+    "Y no es la primera vez: dos años antes, en otro lago, murieron treinta y siete personas.",
+    "Ahí también se habló de un atentado.",
+    "Hasta que lo entienden: el lago era una gaseosa agitada.",
+    "En el fondo guardaba dióxido de carbono, y esa noche se destapó de golpe.",
+    "La nube pesaba más que el aire: bajó por los valles, y les robó el oxígeno a los que dormían.",
+    "Desde dos mil uno, unos caños le sacan el gas de a poco.",
+    "Hoy el lago parece tranquilo. Como esa noche."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "voz": "gemini:Sadachbia"
+}

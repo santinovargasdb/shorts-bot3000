@@ -271,6 +271,91 @@
    "titulo": "El DELFÍN duerme con medio cerebro… y un ojo abierto | En 60 Segundos",
    "resumen": "Los delfines duermen con una mitad del cerebro por vez: la otra queda despierta, con el ojo opuesto abierto, para subir a respirar (para ellos respirar es voluntario) y vigilar peligros. Después cambian de lado. En un experimento de 2012, una delfín mantuvo la atención 15 días seguidos sin bajar el rendimiento.",
    "aprobado": "2026-12-04"
+  },
+  {
+   "ep": "canarios",
+   "parte": 9105,
+   "video": "output/faceless/bajaban_un_p_jaro_en_una_jaula_a_la_mina.mp4",
+   "titulo": "Bajaban un PÁJARO en una jaula a la mina… y les salvaba la vida | En 60 Segundos",
+   "resumen": "El monóxido de carbono no se ve ni se huele, así que los mineros bajaban canarios: el pájaro se descompone mucho antes que una persona, y si se caía de su palito, todos salían. Había jaulas con un tanque de oxígeno para reanimarlo; Gran Bretaña anunció en 1986 que los reemplazaba por detectores electrónicos.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "ballenas",
+   "parte": 9107,
+   "video": "output/faceless/se_subi_una_foca_al_pecho_y_la_salv_de_1.mp4",
+   "titulo": "Se subió una FOCA al pecho… y la salvó de 10 orcas | En 60 Segundos",
+   "resumen": "En 2009, cerca de la Península Antártica, diez orcas tiraron a una foca de Weddell de su témpano y una ballena jorobada se la subió al pecho hasta que pudo escapar. Un estudio de 2016 juntó 115 encuentros entre jorobadas y orcas: en el 89 % la presa era de otra especie, y por qué lo hacen todavía se discute.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "harina",
+   "parte": 9112,
+   "video": "output/faceless/lo_oyeron_explotar_a_16_km_y_era_solo_ha.mp4",
+   "titulo": "Lo oyeron explotar a 16 km… y era solo HARINA | En 60 Segundos",
+   "resumen": "El 2 de mayo de 1878, el molino Washburn A de Minneapolis, el más grande del mundo, explotó por el polvo de harina suspendido en el aire: murieron 18 trabajadores y el fuego destruyó otros molinos vecinos. Después se sumaron colectores de polvo y mejor ventilación; aun así, en 2008 el polvo de azúcar hizo volar la refinería Imperial Sugar, en Georgia (14 muertos).",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "davy",
+   "parte": 9113,
+   "video": "output/faceless/le_pusieron_un_colador_a_una_llama_y_la.mp4",
+   "titulo": "Le pusieron un COLADOR a una llama… y la mina no explotó | En 60 Segundos",
+   "resumen": "En 1815 encerraron la llama de la lámpara del minero en una malla de alambre fino: cada alambre le roba el calor, así el fuego no sale aunque haya grisú, y la llama se estira y se pone azul para avisar. No era infalible: con corrientes de aire fuertes, la malla rota o mineros que la abrían, hubo explosiones igual.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "nitrogeno",
+   "parte": 9114,
+   "video": "output/faceless/inflaron_una_rueda_de_avi_n_con_aire_y_e.mp4",
+   "titulo": "Inflaron una rueda de avión con AIRE… y explotó a 9.000 metros | En 60 Segundos",
+   "resumen": "Las ruedas de avión van a unos 200 psi (6 veces un auto) y se inflan con nitrógeno seco: el aire trae oxígeno, que alimenta el fuego con la goma recalentada, y humedad, que con el calor se hace vapor. El 31 de marzo de 1986, en el vuelo 940 de Mexicana, un freno trabado recalentó una rueda inflada con aire; explotó en vuelo y murieron las 167 personas a bordo. En 1987 la FAA hizo obligatorio el nitrógeno en las ruedas con freno.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "rociador",
+   "parte": 9120,
+   "video": "output/faceless/colg_una_ampolla_de_68_c_del_techo_y_apa.mp4",
+   "titulo": "Colgó una AMPOLLA de 68 °C del techo… y apagó el incendio sola",
+   "resumen": "La ampollita de un rociador tiene un líquido que se dilata con el calor: a 68 °C (la roja) revienta y suelta el agua. Cada rociador se abre solo, así que se moja nada más donde hay fuego, no todo el edificio como en las películas.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "canonnieve",
+   "parte": 9123,
+   "video": "output/faceless/le_dispararon_ca_onazos_a_una_monta_a_y.mp4",
+   "titulo": "Le dispararon CAÑONAZOS a una montaña… y la ruta quedó a salvo",
+   "resumen": "En Rogers Pass (Canadá), una avalancha mató a 58 trabajadores del ferrocarril en 1910. Desde 1958 el ejército canadiense prueba obuses para largar avalanchas chicas a propósito, con la ruta cerrada, y romper las capas flojas antes de que se forme una grande.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "guardarrail",
+   "parte": 9126,
+   "video": "output/faceless/doblaron_la_punta_del_guardarra_l_y_los.mp4",
+   "titulo": "Doblaron la PUNTA del guardarraíl… y los autos empezaron a volar",
+   "resumen": "Antes de los años 50 las puntas romas de los guardarraíles atravesaban los autos. Las bajaron y enterraron, pero se volvieron rampas que hacían volcar; la solución fue una cabeza de acero que aplasta la chapa y la saca de costado (la ET-2000 fue la primera que absorbía el choque).",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "rampaescape",
+   "parte": 9129,
+   "video": "output/faceless/meti_su_cami_n_de_40_toneladas_en_la_gra.mp4",
+   "titulo": "Metió su CAMIÓN de 40 toneladas en la grava… y se salvó",
+   "resumen": "En las bajadas largas los frenos se recalientan y fallan. Las rampas de escape son carriles de grava suelta que llega a 1,2 m de profundidad: las ruedas se entierran y un camión fuera de control puede frenar en unos 26 m (85 pies, con 10 % de pendiente).",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "combustible",
+   "parte": 9132,
+   "video": "output/faceless/roci_combustible_sobre_una_escuela_y_era.mp4",
+   "titulo": "Roció COMBUSTIBLE sobre una escuela… y era para poder aterrizar",
+   "resumen": "Un avión grande puede despegar mucho más pesado de lo que puede aterrizar: un Boeing 777-300ER despega con hasta 351 t, pero su límite para aterrizar es 251 t. Por eso, si vuelve de emergencia, suelta combustible por válvulas en las alas, alto (más de 1.800 m) y lejos de la gente, para que se disperse en el aire. El 14 de enero de 2020, el vuelo 89 de Delta (un 777 que volvía a Los Ángeles con un motor fallado) lo soltó bajo, sobre escuelas: más de 50 niños y adultos con irritaciones leves, ninguno al hospital. En 2025 la aerolínea pagó 78,75 millones de dólares para cerrar la demanda.",
+   "aprobado": "2026-12-08"
   }
  ],
  "historia": [
@@ -553,6 +638,91 @@
    "titulo": "Cinco MISILES en la pantalla… y un oficial soviético que dudó | Historia en 60 Segundos",
    "resumen": "En septiembre de 1983, el sistema de alerta soviético marcó cinco misiles estadounidenses. El oficial de guardia Stanislav Petrov juzgó que era una falsa alarma: los satélites habían confundido el sol reflejado en las nubes con lanzamientos. Pudo haber evitado algo mucho peor.",
    "aprobado": "2026-12-04"
+  },
+  {
+   "ep": "mincemeat",
+   "parte": 9106,
+   "video": "output/historia/soltaron_un_muerto_con_2_cartas_de_amor.mp4",
+   "titulo": "Soltaron un MUERTO con 2 cartas de amor falsas… y engañaron a Hitler | Historia en 60 Segundos",
+   "resumen": "En abril de 1943, un submarino británico soltó frente a Huelva el cuerpo de un vagabundo vestido de oficial, con foto de novia, cartas de amor, un recibo de anillo, entradas de teatro y un maletín con cartas falsas que apuntaban a Grecia y Cerdeña. Los alemanes mandaron tanques a Grecia, y el 9 de julio de 1943 los aliados desembarcaron en Sicilia.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "cherami",
+   "parte": 9108,
+   "video": "output/historia/le_ataron_un_papelito_a_una_paloma_y_era.mp4",
+   "titulo": "Le ataron un PAPELITO a una paloma… y era la última esperanza de 500 soldados | Historia en 60 Segun",
+   "resumen": "En octubre de 1918, en el bosque de Argonne (Francia), más de 500 soldados estadounidenses quedaron rodeados y encima su propia artillería los bombardeaba. La paloma Cher Ami llevó el último mensaje: le dispararon, perdió una pata y aun así voló 40 km en 25 minutos. Salieron 194. En 2021 el ADN del Smithsonian confirmó que era macho.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "perrostanque",
+   "parte": 9111,
+   "video": "output/historia/le_ataron_12_kilos_de_explosivos_a_un_pe.mp4",
+   "titulo": "Le ataron 12 KILOS de explosivos a un perro… y volvió a su propia trinchera | Historia en 60 Segundo",
+   "resumen": "La URSS entrenó perros con la comida debajo de tanques quietos para que llevaran una carga de 10-12 kg. En combate muchos se asustaban y volvían a sus trincheras, y algunos buscaban los tanques soviéticos (diésel) en vez de los alemanes (nafta). La cifra soviética de unos 300 tanques dañados está muy discutida; después de 1942 casi dejaron de usarlos y las escuelas pasaron a entrenar perros que buscan minas.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "dazzle",
+   "parte": 9115,
+   "video": "output/historia/pintaron_4_000_barcos_como_cebras_y_ni_e.mp4",
+   "titulo": "Pintaron 4.000 BARCOS como cebras… y ni el rey supo para dónde iban | Historia en 60 Segundos",
+   "resumen": "En 1917, con los submarinos alemanes hundiendo barcos aliados a montones, el pintor Norman Wilkinson propuso lo contrario a esconderlos: rayas y colores para confundir el rumbo. Gran Bretaña pintó más de 4.000 barcos mercantes y unos 400 de guerra, pero si funcionó todavía se discute.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "hunley",
+   "parte": 9118,
+   "video": "output/historia/metieron_8_hombres_en_un_tubo_de_hierro.mp4",
+   "titulo": "Metieron 8 hombres en un TUBO de hierro… y hundieron un barco de guerra | Historia en 60 Segundos",
+   "resumen": "Durante la Guerra Civil de EE. UU., el bando del sur armó en Charleston un submarino movido a manivela por 8 hombres. Se hundió 2 veces en pruebas (murieron 5 y después 8, entre ellos Horace Hunley), y el 17 de febrero de 1864 fue el primer submarino en hundir un barco de guerra, el USS Housatonic. Esa noche desapareció; lo encontraron en 1995 y lo sacaron en 2000, con los 8 tripulantes en sus puestos.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "cateter",
+   "parte": 9121,
+   "video": "output/historia/se_meti_un_tubo_de_60_cm_hasta_el_coraz.mp4",
+   "titulo": "Se metió un TUBO de 60 cm hasta el corazón… y lo echaron del hospital",
+   "resumen": "En 1929, en Eberswalde (Alemania), Werner Forssmann se pasó un catéter por la vena del brazo hasta la aurícula derecha y lo documentó con rayos X. Lo trataron de loco y lo echaron; en 1956 compartió el Nobel de Medicina por el cateterismo cardíaco.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "lagohielo",
+   "parte": 9124,
+   "video": "output/historia/midieron_el_hielo_del_lago_y_los_camione.mp4",
+   "titulo": "Midieron el HIELO del lago… y los camiones se hundían igual",
+   "resumen": "En 1941-42, la única ruta a Leningrado sitiada cruzaba el lago Ladoga congelado. Físicos del Instituto Ioffe descubrieron que el hielo no se rompía por el peso sino por resonancia: entre 20 y 40 km/h el camión empuja una ola bajo el hielo, y a 35 km/h casi seguro se hunde.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "murcielagos",
+   "parte": 9127,
+   "video": "output/historia/le_peg_bombas_a_1_000_murci_lagos_y_quem.mp4",
+   "titulo": "Le pegó BOMBAS a 1.000 murciélagos… y quemaron su propia base",
+   "resumen": "Un dentista le propuso a Roosevelt soltar murciélagos con bombitas incendiarias sobre Japón: cada bomba llevaba 26 bandejas con hasta 1.040 murciélagos. En 1943, en una prueba en Carlsbad (Nuevo México), se escaparon armados y quemaron la mayor parte de los edificios de la base.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "rayabarcos",
+   "parte": 9130,
+   "video": "output/historia/pidi_una_raya_pintada_en_cada_barco_y_lo.mp4",
+   "titulo": "Pidió una RAYA pintada en cada barco… y los dueños le hicieron la guerra",
+   "resumen": "Los 'barcos ataúd' salían sobrecargados y sobreasegurados: valían más hundidos que a flote, y los marineros que se negaban a embarcar iban presos. Samuel Plimsoll peleó hasta que la ley de 1876 hizo obligatoria la línea de carga; la altura recién se fijó por ley después.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "calendario",
+   "parte": 9133,
+   "video": "output/historia/borraron_11_d_as_del_calendario_y_el_mot.mp4",
+   "titulo": "Borraron 11 DÍAS del calendario… y el motín era un cuadro",
+   "resumen": "En 1752, Gran Bretaña y sus colonias pasaron al calendario gregoriano: al miércoles 2 de septiembre le siguió el jueves 14. España, Portugal, gran parte de Italia, Polonia y Francia lo habían adoptado en 1582, porque el calendario juliano contaba el año unos 11 minutos más largo y la Pascua se iba corriendo. Los famosos disturbios de '¡Devuélvannos nuestros 11 días!' casi seguro son un mito: no hay registros de la época y el lema sale de un cartel en 'An Election Entertainment', la sátira de Hogarth (c. 1755). El año fiscal británico, que arrancaba el 25 de marzo, pasó al 5 de abril para no perder días de impuestos, y desde 1800 arranca el 6 de abril.",
+   "aprobado": "2026-12-08"
   }
  ],
  "misterios": [
@@ -835,6 +1005,91 @@
    "titulo": "Unas LUCES flotan sobre el desierto de Texas… y los científicos no lo explican todo | Misterios en 6",
    "resumen": "En el desierto de Texas aparecen luces que flotan y se dividen. Un estudio de estudiantes de 2004 las atribuyó a faros de autos en la ruta 67, pero algunos reportes no encajan con esa explicación.",
    "aprobado": "2026-12-04"
+  },
+  {
+   "ep": "pies",
+   "parte": 9109,
+   "video": "output/misterios/aparecieron_20_zapatillas_con_un_pie_ade.mp4",
+   "titulo": "Aparecieron 20 ZAPATILLAS con un pie adentro… y la culpable era la zapatilla | Misterios en 60 Segun",
+   "resumen": "Desde el 20 de agosto de 2007, en las costas del mar de Salish (Columbia Británica y Washington) aparecieron más de 20 zapatillas con un pie humano adentro. Los forenses no hallaron cortes: la mayoría se identificó por ADN, en Canadá ninguno fue un crimen, y la clave son las zapatillas modernas, que flotan.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "nyos",
+   "parte": 9110,
+   "video": "output/misterios/mat_a_1_746_personas_en_una_noche_y_era.mp4",
+   "titulo": "Mató a 1.746 personas en una noche… y era un LAGO | Misterios en 60 Segundos",
+   "resumen": "El 21 de agosto de 1986, el lago Nyos (Camerún) largó de golpe más de 1 km³ de dióxido de carbono: la nube, más pesada que el aire, bajó por los valles y mató a 1.746 personas y 3.500 animales mientras dormían. El agua se puso roja por el hierro del fondo que subió y se oxidó, y desde 2001 unos caños le sacan el gas de a poco.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "uvb76",
+   "parte": 9116,
+   "video": "output/misterios/sintoniz_una_radio_en_4625_y_el_zumbido.mp4",
+   "titulo": "Sintonizó una radio en 4625… y el ZUMBIDO nunca se cortó | Misterios en 60 Segundos",
+   "resumen": "Desde los años 70, la frecuencia rusa de 4625 kHz transmite un zumbido unas 25 veces por minuto, todo el día. A veces una voz lee palabras sueltas y números; la señal se mudó en 2010, y nadie confirmó nunca para qué sirve.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "peigneur",
+   "parte": 9117,
+   "video": "output/misterios/perforaron_un_agujero_de_36_cm_en_un_lag.mp4",
+   "titulo": "Perforaron un agujero de 36 cm en un lago… y el LAGO desapareció | Misterios en 60 Segundos",
+   "resumen": "El 20 de noviembre de 1980, una plataforma que perforaba para Texaco en el lago Peigneur (Luisiana) pinchó sin saberlo una mina de sal de Diamond Crystal: el lago de 3 m de hondo se fue por el agujero en unas horas, con la plataforma, un remolcador y una decena de barcazas. El canal corrió al revés, se formó una cascada de unos 50 m y el lago volvió a llenarse con agua salada; no murió ninguna persona.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "risa",
+   "parte": 9119,
+   "video": "output/misterios/tres_chicas_se_rieron_en_clase_y_cerraro.mp4",
+   "titulo": "Tres chicas se RIERON en clase… y cerraron 14 escuelas | Misterios en 60 Segundos",
+   "resumen": "El 30 de enero de 1962, en un internado de chicas de Kashasha (Tanganica, hoy Tanzania), tres alumnas empezaron a reírse y llorar sin poder parar: se contagió a 95 de 159 alumnas, la escuela cerró y el brote siguió 18 meses por los pueblos, con unas 1.000 personas afectadas y 14 escuelas cerradas. Los análisis dieron normales y nadie murió; la explicación más aceptada es una enfermedad psicógena masiva bajo estrés (el país acababa de independizarse), aunque no hay una prueba definitiva.",
+   "aprobado": "2026-12-04",
+   "adelantar": true
+  },
+  {
+   "ep": "cajones",
+   "parte": 9122,
+   "video": "output/misterios/bajaban_sanos_al_fondo_del_r_o_y_al_subi.mp4",
+   "titulo": "Bajaban SANOS al fondo del río… y al subir se doblaban de dolor",
+   "resumen": "En el puente Eads (St. Louis) murieron 15 obreros de un 'mal misterioso' que aparecía al salir de los cajones de aire comprimido. La pista: volver a meterlos en presión los aliviaba; en 1889-90, en el túnel del Hudson, se usó la primera cámara de recompresión médica.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "olagigante",
+   "parte": 9125,
+   "video": "output/misterios/desapareci_un_buque_de_261_metros_y_la_p.mp4",
+   "titulo": "Desapareció un buque de 261 metros… y la pista colgaba a 20 metros",
+   "resumen": "En diciembre de 1978 el MS München se perdió en el Atlántico con sus 28 tripulantes. Su bote salvavidas, que colgaba a 20 m sobre el agua, apareció con los pernos doblados de proa a popa; en 1995 un láser en la plataforma Draupner midió una ola de 25,6 m en un mar de 12.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "torpedos",
+   "parte": 9128,
+   "video": "output/misterios/le_dispar_15_torpedos_a_un_barco_quieto.mp4",
+   "titulo": "Le disparó 15 TORPEDOS a un barco quieto… y solo explotaron 2",
+   "resumen": "En julio de 1943 el submarino Tinosa le disparó 15 torpedos Mark 14 al petrolero Tonan Maru No. 3 y solo 2 explotaron. Pruebas contra los acantilados de Kahoolawe y soltando cabezas desde una grúa de 27 m mostraron que de frente fallaba el 70 %: el golpe trababa el percutor.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "trebol",
+   "parte": 9131,
+   "video": "output/misterios/llev_una_vaca_muerta_y_un_tarro_de_sangr.mp4",
+   "titulo": "Llevó una VACA muerta y un tarro de sangre… y nació un remedio",
+   "resumen": "En febrero de 1933 un granjero manejó más de 200 km en la nieve hasta Madison con una vaca muerta, un tarro de sangre que no coagulaba y 45 kg de trébol con moho. De ahí salió el dicumarol y después la warfarina: primero veneno para ratas (1948) y en 1955 remedio para Eisenhower.",
+   "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "lluviacarne",
+   "parte": 9134,
+   "video": "output/misterios/llovi_carne_de_un_cielo_sin_nubes_y_el_c.mp4",
+   "titulo": "Llovió CARNE de un cielo sin nubes… y el culpable tenía alas",
+   "resumen": "El 3 de marzo de 1876, cerca de Olympia Springs (Bath County, Kentucky), cayeron trozos de carne de unos 5 cm durante varios minutos sobre una franja de unos 90 × 45 m, con el cielo despejado. Dos hombres la probaron y dijeron que parecía carnero o venado. Se habló de huevos de rana, de nostoc (una cianobacteria que se hincha con la lluvia, pero no había llovido) y, en broma, de un cinturón de carne en el espacio. Al microscopio aparecieron pulmón, músculo y cartílago, y la hipótesis más creíble, la del médico L. D. Kastenbine, es una bandada de buitres que devolvió la comida en vuelo, como hacen para aligerarse o cuando se asustan. Nadie dijo haber visto los pájaros. Un trozo se conserva en un frasco en un museo de Lexington.",
+   "aprobado": "2026-12-09"
   }
  ]
 }

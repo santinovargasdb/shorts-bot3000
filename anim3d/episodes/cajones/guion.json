@@ -1,0 +1,64 @@
+{
+  "canal": "misterios",
+  "orden": 43,
+  "titulo": "Los obreros que se enfermaban al subir",
+  "resumen": "en el siglo diecinueve los obreros que cavaban dentro de cajas de hierro con aire a presión bajo los ríos estaban bien abajo y se doblaban de dolor al subir; la pista era que volver a la presión los aliviaba, y la respuesta eran burbujas de gas en la sangre",
+  "pregunta": "¿Habrías bajado a la caja?",
+  "fuente": "https://en.wikipedia.org/wiki/Eads_Bridge ; https://en.wikipedia.org/wiki/Decompression_sickness ; https://en.wikipedia.org/wiki/History_of_decompression_research_and_development ; https://en.wikipedia.org/wiki/Ernest_William_Moir ; https://www.pbs.org/wgbh/americanexperience/features/eads-st-louis-bridge-opening-and-disasters/ (leídas el 4-dic-2026)",
+  "rate": "+12%",
+  "voz": "gemini:Sadachbia",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Bajaban SANOS al fondo del río… y al subir se doblaban de dolor",
+    "resumen": "En el puente Eads (St. Louis) murieron 15 obreros de un 'mal misterioso' que aparecía al salir de los cajones de aire comprimido. La pista: volver a meterlos en presión los aliviaba; en 1889-90, en el túnel del Hudson, se usó la primera cámara de recompresión médica."
+  },
+  "lote": "lote-5",
+  "variante": "control",
+  "notas": [
+    "Eads: 15 muertos, 2 incapacitados y 77 graves (Wikipedia). Pol y Watelle describieron en 1847 que la recompresión aliviaba a los obreros (History of decompression). Paul Bert (1878): burbujas de nitrógeno.",
+    "'Casi uno de cada cuatro' = Moir notó que 'about 25%' de los obreros del túnel del Hudson se estaban muriendo (Wikipedia; cifra de segunda mano). Su cámara fue efectiva pero 'demasiado rápida para los estándares de hoy': por eso la voz no dice 'sacarlos despacio'.",
+    "Hay Shorts chicos del puente de Brooklyn con el mismo mal (Sapiens Explica, 22 mil); el ángulo acá es la pista de la recompresión y el puente sin nombre.",
+    "La burla del capataz ('es pereza') es genérica e inventada. Muertes reales: sin cuerpos."
+  ],
+  "frases": [
+    "Trabajaban sanos en el fondo de un río, y al subir se doblaban de dolor.",
+    "Y algunos, al rato, se morían.",
+    "El capataz se burla: ¡Es pereza, mañana bajan igual!",
+    "Para hacer las patas de un puente, bajaban dentro de una caja gigante de hierro, clavada en el fondo del río.",
+    "Adentro metían aire a presión, para que el agua no entrara.",
+    "Pero cuanto más hondo cavaban, más hombres caían enfermos al salir.",
+    "Y como caminaban doblados, le pusieron un apodo: los dobleces.",
+    "En un solo puente murieron quince obreros.",
+    "Pero había algo que nadie entendía: abajo estaban bien. El mal aparecía siempre al subir.",
+    "Así que acortan los turnos, y llaman a un médico.",
+    "Pero la pista más rara ya estaba anotada: si al enfermo lo volvían a meter en presión, el dolor se iba.",
+    "Años después, bajo otro río, casi uno de cada cuatro obreros se estaba muriendo.",
+    "Así que un ingeniero arma una cámara de hierro, para volver a meter a los enfermos en presión.",
+    "El porqué: con la presión, el aire se disuelve en la sangre. Si suben rápido, se vuelve burbujas adentro del cuerpo.",
+    "Es como una gaseosa: cerrada no se ve nada, pero si se destapa de golpe, explotan las burbujas.",
+    "En mil ochocientos noventa, en ese túnel, se usó la primera cámara para curarlos.",
+    "No era pereza. Eran burbujas."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ]
+}

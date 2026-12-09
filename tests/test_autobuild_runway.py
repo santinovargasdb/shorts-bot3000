@@ -43,8 +43,9 @@ def test_parts_ahead_respects_posted_position(tmp_path, monkeypatch):
 
 def test_runway_days_divides_by_posts_per_day(tmp_path, monkeypatch):
     state = tmp_path / "state.json"
-    state.write_text(json.dumps({"faceless": {"youtube": {"next_part": 24},
+    # soyelmalo: faceless salió del REFILL el 7-dic-2026 (solo animados).
+    state.write_text(json.dumps({"soyelmalo": {"youtube": {"next_part": 24},
                      "instagram": {"next_part": 24}, "tiktok": {"next_part": 24}}}),
                      encoding="utf-8")
     monkeypatch.setattr(rw, "available_parts", lambda ch: set(range(1, 46)))
-    assert rw.runway_days("faceless", state) == 11.0   # 22 / 2
+    assert rw.runway_days("soyelmalo", state) == 11.0   # 22 / 2

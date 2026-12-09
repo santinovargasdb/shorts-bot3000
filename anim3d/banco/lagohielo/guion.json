@@ -1,0 +1,178 @@
+{
+  "canal": "historia",
+  "titulo": "Los camiones que se hundían en hielo de sobra",
+  "resumen": "en el sitio de leningrado los camiones cruzaban el lago ladoga congelado y se hundían aunque el hielo alcanzaba; unos físicos midieron cómo se doblaba el hielo y descubrieron que a cierta velocidad el camión empuja una ola bajo el hielo que crece hasta romperlo",
+  "pregunta": "¿Vos manejarías sobre ese hielo?",
+  "fuente": "https://en.wikipedia.org/wiki/Road_of_Life ; https://nashi.engineeringweek.org.ua/english/story/reynov.php ; https://gw2ru.com/history/3038-how-road-of-life-saved-leningrad (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Midieron el HIELO del lago… y los camiones se hundían igual",
+    "resumen": "En 1941-42, la única ruta a Leningrado sitiada cruzaba el lago Ladoga congelado. Físicos del Instituto Ioffe descubrieron que el hielo no se rompía por el peso sino por resonancia: entre 20 y 40 km/h el camión empuja una ola bajo el hielo, y a 35 km/h casi seguro se hunde."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Resonancia y '35 km/h casi asegura que el camión vaya al fondo': engineeringweek.org.ua (Instituto Ioffe, el estudiante Naum Reynov y su 'progibógrafo'); gw2ru confirma la resonancia. Wikipedia no la menciona.",
+    "Hundidos: 'más de cien en las dos primeras semanas' (engineeringweek), 'decenas en las primeras semanas, aun en zonas fiables' y 'más de 300 en dos inviernos' (gw2ru). La voz no da número.",
+    "Cifras del anclaje (Wikipedia): 356.000 t de carga en el invierno 1941-42 y 554.186 civiles evacuados del 22-ene al 15-abr-1942. Afuera por no confirmarlo: que los choferes manejaran con la puerta abierta.",
+    "Contexto de hambruna real: sin cuerpos ni humor sobre los civiles. La reacción del oficial es genérica e inventada."
+  ],
+  "frases": [
+    "Manejaban camiones sobre un lago congelado, y se hundían justo donde el hielo era grueso.",
+    "Y del otro lado, una ciudad entera se moría de hambre.",
+    "Un oficial se enoja: ¡Manejan mal, o cargan de más!",
+    "Pero medían el hielo, y aguantaba de sobra a un camión cargado.",
+    "Así que llaman a unos físicos de la ciudad sitiada.",
+    "Un estudiante arma un aparato que dibuja cuánto se dobla el hielo.",
+    "Lo ponen sobre el lago, y hacen pasar camiones a distintas velocidades.",
+    "Pero lo que aparece en el papel no es el peso.",
+    "A cierta velocidad, la raya empieza a subir y bajar, cada vez más alto.",
+    "A unos treinta y cinco kilómetros por hora, el camión casi seguro termina en el fondo.",
+    "Así que ponen reglas de velocidad, y de distancia entre camiones.",
+    "Pero hay más: en el camino ponen puestos con controladoras que vigilan el hielo.",
+    "El porqué: cada camión hunde un poquito el hielo, y abajo, en el agua, se arma una ola.",
+    "Si el camión va igual de rápido que la ola, la empuja, y la ola crece hasta romper el hielo.",
+    "Es como una hamaca: si alguien la empuja justo a su ritmo, cada vez sube más.",
+    "En un solo invierno entraron por ahí más de trescientas mil toneladas, y salieron más de medio millón de personas.",
+    "No era el peso. Era la velocidad."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "normal",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: camión verde con cajones de harina cruzando un lago blanco; la cabina se inclina y el hielo se parte adelante. Cartel grande 'HIELO GRUESO'.",
+      "suma": "la imagen más fuerte en movimiento"
+    },
+    {
+      "t": "2-4",
+      "accion": "Glide hacia la orilla opuesta: una ciudad gris con chimeneas apagadas y una fila de gente con bolsas vacías.",
+      "suma": "lo que está en juego"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte a un puesto en la orilla: oficial (gorro de piel, abrigo gris) señala a los choferes y grita, '!' al costado.",
+      "suma": "la reacción de la autoridad (gris)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Un chofer (campera verde) perfora el hielo con un taladro de mano y mete una regla: marca de sobra.",
+      "suma": "eslabón 1: el hielo alcanza"
+    },
+    {
+      "t": "8-10",
+      "accion": "Corte a un laboratorio helado: físicos con bufanda alrededor de una mesa con un aparato de engranajes y un rollo de papel.",
+      "suma": "eslabón 2: llaman a los físicos"
+    },
+    {
+      "t": "10-12",
+      "accion": "El estudiante (anteojos redondos, bufanda roja) ajusta una aguja que dibuja sobre el rollo.",
+      "suma": "el aparato"
+    },
+    {
+      "t": "12-14",
+      "accion": "Sobre el lago: el aparato en un trípode; camiones pasan uno a uno con números pintados de velocidad en la puerta (10, 20, 30).",
+      "suma": "eslabón 3: la prueba, cifras como objetos"
+    },
+    {
+      "t": "14-16",
+      "accion": "Primer plano del papel: con el camión lento la raya es casi recta.",
+      "suma": "no es el peso"
+    },
+    {
+      "t": "16-18",
+      "accion": "Pasa un camión más rápido: la raya empieza a ondular cada vez más alta.",
+      "suma": "eslabón 4: el patrón raro"
+    },
+    {
+      "t": "18-20",
+      "accion": "El estudiante mira el papel, ojos grandes, '!' al costado.",
+      "suma": "re-gancho"
+    },
+    {
+      "t": "20-22",
+      "accion": "Silencio y un camión con '35' en la puerta: el hielo se ondula adelante y se parte; el camión se inclina (sin gente visible: la cabina vacía con la puerta abierta).",
+      "suma": "LA revelación (impacto)"
+    },
+    {
+      "t": "22-24",
+      "accion": "Cartel de madera clavado en la nieve con un velocímetro dibujado y una zona tachada.",
+      "suma": "eslabón 5: reglas de velocidad"
+    },
+    {
+      "t": "24-26",
+      "accion": "Fila de camiones separados por banderines a distancia pareja.",
+      "suma": "distancia entre camiones"
+    },
+    {
+      "t": "26-28",
+      "accion": "Controladora (abrigo azul, banderín rojo) en una garita de nieve dirige la fila.",
+      "suma": "eslabón 6: los puestos"
+    },
+    {
+      "t": "28-30",
+      "accion": "Glide a lo largo del camino: una garita tras otra hasta el horizonte.",
+      "suma": "el camino crece a la vista"
+    },
+    {
+      "t": "30-32",
+      "accion": "Corte transversal del lago: el camión arriba, el hielo se hunde un poquito y abajo nace una ola azul.",
+      "suma": "el porqué, primera parte"
+    },
+    {
+      "t": "32-34",
+      "accion": "El camión y la ola avanzan juntos; la ola crece y empuja el hielo desde abajo.",
+      "suma": "la ola crece"
+    },
+    {
+      "t": "34-36",
+      "accion": "Corte a una plaza: una nena (campera amarilla) en hamaca; alguien la empuja justo a tiempo y sube cada vez más.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "36-38",
+      "accion": "Pantalla partida: la hamaca y la ola subiendo al mismo ritmo.",
+      "suma": "conecta la analogía"
+    },
+    {
+      "t": "38-40",
+      "accion": "Pila de bolsas de harina creciendo en la orilla con un cartel '356.000 t'.",
+      "suma": "cifra como objeto"
+    },
+    {
+      "t": "40-43",
+      "accion": "Fila de gente subiendo a camiones hacia afuera de la ciudad; cartel grande 'LAGO LADOGA, 1942'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "43-46",
+      "accion": "El oficial gris mira el papel del estudiante y se saca el gorro (consecuencia para el que culpó).",
+      "suma": "remate"
+    },
+    {
+      "t": "46-49",
+      "accion": "Vuelta al plano del cuadro 0: el mismo camión verde cruza despacio y el hielo aguanta (loop).",
+      "suma": "loop con la primera imagen"
+    }
+  ]
+}

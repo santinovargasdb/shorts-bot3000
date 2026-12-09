@@ -7,6 +7,75 @@ correcciones: no son sugerencias, son lo que el usuario pidió. Leé `eiffel.js`
 Referencia visual: el canal **@WeirdLittleFactsydk** (shorts en español de 5-10 M de vistas). Personajes de
 caricatura con contorno grueso, fondos con textura, sombras largas, cámara siempre en movimiento.
 
+## FORMATO DEFINITIVO (4-dic-2026) — manda sobre cualquier regla de abajo que lo contradiga
+
+Sale de dos estudios:
+- `matriz/competencia-animados-2026-12-04.md`: 10 canales del formato, ~520 Shorts y 20 outliers contra videos medianos del mismo canal.
+- `matriz/retro-animados-2026-12-04.md`: nuestros 21 animados con métricas de IG y de YT.
+
+Leé los dos antes de elegir un tema. La conclusión central: **dentro de un mismo canal y con la misma ejecución, lo que separa un video de 99x de uno de 0,3x es la PREMISA.** La ejecución (planos, carteles, voz) es el piso, y el nuestro ya está.
+
+### 1. Elegir el tema (es lo que más pesa)
+- **Peligro o apuesta física**: algo que puede matar, hundir, explotar, arruinar o perder una guerra. Si no, un "don nadie" que resuelve con ingenio lo que la autoridad no pudo. Pregunta de control: *¿qué pierde el protagonista si falla?* Si la respuesta es "nada grave", el tema se descarta. Ejemplos: búnker 99,6x contra sótano 0,3x, con la misma primera frase; supervivencia 6-99x contra comodidad 0,3-0,5x.
+- **Nada repetido.**
+  - No repetir un tema propio: `ls anim3d/episodes`.
+  - No copiar la premisa exacta de otro canal del nicho. La copia se desploma: "lo RECUPERABA" pasó de 18,5x a 0,5x y después a 0,1x.
+  - Antes de guionar, buscá el tema: `yt-dlp "ytsearch10:<tema> short" --flat-playlist -J`. Si ya hay un Short del nicho con la misma mecánica, cambiá el ángulo o el tema.
+- **Nada de "clásicos con nombre" contados como "cómo lo hicieron"** (Alcatraz 0,2x, la Gran Evasión 0,4x). Un lugar famoso vale solo con un ángulo que contradiga lo esperado: la torre de Pisa ENDEREZADA, 79x.
+- **Misterios**: preferí **enigmas que se RESUELVEN al final** ("nadie entendía por qué… hasta que"). Los 14 de 14 respaldos de competencia son así. Un caso abierto vale solo si el final deja una pista física concreta. Nuestro otzi retuvo 0,64, así que no está prohibido; es la minoría del lote.
+
+### 2. Primera frase (gancho)
+- Va **verbo en pasado (o presente narrativo) + acción concreta y rara + objeto, idealmente con un número**. Sin nombre propio y con **≤20 palabras**. Ejemplos: "Hizo 82 agujeros en una tabla mientras un ejército se acercaba." / "Le sacó tierra a la torre de Pisa y la torre se enderezó."
+- Lo medido en nuestros videos: los ganchos con una IMAGEN física retienen 0,57-0,66 (camarón, Ötzi, ventanas). Los abstractos o con dos ideas, 0,27-0,45 (piedras, hielo).
+- La frase 2 sube la apuesta con "Y…" o "Pero…". No explica.
+
+### 3. Desarrollo
+- **Cadena de "pero… así que…" con 5 a 9 eslabones.** Cada eslabón **SUMA ALGO VISIBLE** a la escena: una pieza nueva, un objeto que crece, un peligro que se acerca. El búnker de 37 M de vistas cambia de plano cada ~4,8 s, pero el búnker crece en cada paso.
+- **Una burla o reacción en diálogo** de alguien con autoridad antes del segundo 15 ("¿Vamos a luchar o a rallar queso?"). Está en todos los referentes: es el piso.
+- **Una analogía casera** para la explicación ("es como una mesa coja", "como apretar una esponja").
+- **El porqué va en el último 15-20 %.** Antes, solo acciones cada vez más raras.
+
+### 4. Cierre
+- **NUNCA una pregunta en la voz.** Ningún outlier de 20 cierra con pregunta ni con "comentá".
+- La última frase tiene **≤8 palabras** y es una de estas:
+  - un remate o revelación ("Burros.", "Ni siete días.");
+  - la consecuencia para el que se burló;
+  - un loop que vuelve a la primera imagen.
+- **Un hecho real de anclaje** justo antes del remate: el año, el lugar o la cifra real, en cartel. Ejemplo: "Así se salvaron casi todos los niños de Kamaishi en 2011."
+- La `pregunta` del guion SÍ se escribe, pero **va al texto del post**. `anim3d/publicar.py` la pone primera, con "Te leo en los comentarios 👇". Hacela **fácil de contestar**, de sí/no o elegir entre dos: "¿Vos hubieras avisado?", "¿Le creías al caballo?". Nada de preguntas abiertas de examen.
+
+### 5. Largo
+- **Historia y misterios: 55-70 s** (unas 180-230 palabras).
+- **Faceless: 45-60 s** (unas 150-200 palabras). Antes era 30-42 s.
+
+Por qué: los segundos vistos crecen con la duración (nuestro faceless de 40 s suma 15-27 s vistos; historia y misterios de 55 s, 25-37 s), y 11 de 13 outliers 3D duran 60-75 s. **No alargar con contexto**: el lugar extra es para 2-3 eslabones más de la cadena. Voz a 3,1-3,5 palabras/s.
+
+### 6. Pantalla
+- **Las cifras, como objetos de la escena**: "600 t" pintado en la caja, una regla con "1 m", un número en el cartel de una puerta.
+- **Máximo 4 carteles grandes por video**: el del cuadro 0 más hasta 3 para las cifras del remate. Los referentes que pegan usan 0-3; un mediano de HQF usa 7.
+- **Bandos por color fijo**: el protagonista de un color de ropa y el rival o la autoridad de otro, estables todo el video.
+- Lo de siempre se mantiene: el cuadro 0 con el protagonista y el objeto clave ya en acción, plano cada ≤2,5 s salvo que el plano largo muestre algo creciendo, y subtítulo de una palabra.
+
+### 7. Título (`publicar.titulo`)
+Va con este formato: **"[Verbo en pasado] [objeto con cifra]… y [consecuencia que contradice]"**. Ejemplos: "Pintó sus BARCOS como cebras… y los submarinos fallaban", "Le pusieron una MALLA a una llama… y dejaron de volar las minas".
+
+Lo medido en ~370 Shorts: el contraste ("…y", "pero", "hasta que") da 1,68x y el verbo en pasado 1,31x. La MAYÚSCULA casi no suma (1,06x); se puede mantener una.
+
+### 8. Prueba de compartir (lote 4, campo `"variante"`)
+- `"variante": "compartir"`: en los **últimos 1,5 s**, DESPUÉS del remate, aparece un cartel en pantalla, sin voz: "Mandáselo a alguien que…", completado según el tema ("…no le cree a los ingenieros", "…ama a los perros"). Tiene que ser grande, legible y sin tapar la cara del protagonista.
+- `"variante": "control"`: sin ese cartel.
+- Se mide con los compartidos y guardados de IG. Hoy los dos están en ~0.
+
+### 9. El primer segundo (7-dic-2026) — manda sobre §6 y sobre "Los primeros 10 segundos"
+Sale de comparar 12 outliers con 45 animados nuestros (`matriz/primer-segundo-2026-12-07.md`). El problema: en YouTube solo el **53 %** de las vistas "se queda a mirar"; la mitad desliza en el primer segundo o dos, antes del gancho. Faceless es el laboratorio: este paquete se prueba ahí primero.
+- **Ningún cartel superpuesto antes de los 2,5 s.** En el segundo 0 solo va el subtítulo, que dice lo mismo que la voz. Los outliers tienen 0 de 12 carteles en el cuadro 0; nosotros teníamos cartel en 26 de 30. El cartel del gancho (si va) aparece desde los 2,5 s; la fecha y el lugar, nunca al principio.
+- **Cámara y acción YA en movimiento en el cuadro 0**: la toma arranca con la cámara viajando o con el personaje en plena acción, nunca desde el reposo. Medido: los outliers tienen movimiento 5,8 en 0-1 s, nosotros 3,5 (2,8 en el lote 4).
+- **Voz:** desde el 8-dic el guion lleva `"voz": "gemini:Puck"` en faceless e historia, y `"voz": "gemini:Sadachbia"` en misterios. Son voces de Google elegidas por el usuario, con acento neutro y expresivas (la indicación de cómo hablar está en `voz_gemini.DIRECCION`; no la pases a voseo). `narrar` se encarga de todo (ver `anim3d/voz_gemini.py`). `tonos` puede quedar, pero con Gemini no se usa. NO fuerces el tono de edge-tts: el 7-dic sonó a video roto.
+- **Gancho a velocidad normal:** el `rate` del guion va en +8 a +12 %, no +20 %.
+- **Música: SIEMPRE `music/explicativo/numbers_temporex_instrumental.mp3`.** Es decisión del usuario (8-dic): probó otra pista y dijo "la música fue un error terrible, necesito que esté con numbers sí o sí". NO la rotes. Nunca Kevin MacLeod.
+- **Premisa "mandable":** que el que lo reenvía tenga una frase para decir ("mirá lo que hacían con los canarios", "esto es lo que te decía"). Gustan la admiración por el ingenio, un plan que uno se imagina haciendo y las ganas de corregir.
+- **Color y volumen** los pone `anim3d/publicar.py` al preparar el video: saturación ×1,2 y -14 LUFS. No hace falta hacer nada en la escena.
+
 ## Qué NO hacer (cada punto fue una queja concreta del usuario)
 
 - **Nada de cortinillas ni transiciones que tapen la pantalla** ("molestan y son al pedo"). Cambio de lugar = corte directo.
@@ -55,7 +124,7 @@ caricatura con contorno grueso, fondos con textura, sombras largas, cámara siem
   supo"). Si no pudiste confirmar un dato, sacalo. NO uses el navegador Playwright (lo comparten varios agentes).
 - **Estructura**: primera frase = gancho fuerte que resume lo increíble (ej. "En 1925, un estafador vendió la Torre
   Eiffel. Y no era suya."). Después pasos cortos encadenados con "pero… así que…", cada frase una acción que se
-  pueda dibujar. Cierre con remate y la `pregunta`.
+  pueda dibujar. Cierre con remate (la `pregunta` NO va en la voz: ver FORMATO DEFINITIVO §4).
 - **Los primeros 10 segundos (MEDIDO, 2-dic-2026)**: la curva de retención de YouTube del primer animado
   ("ventanas") muestra que el gancho funciona (la gente lo vuelve a ver) pero se pierde casi un tercio entre el seg 4 y
   el 13, justo cuando el guion frena a dar contexto ("El Comet es el primer avión…", "la cabina se presuriza…"). Reglas:
@@ -89,8 +158,8 @@ caricatura con contorno grueso, fondos con textura, sombras largas, cámara siem
 - **Tercera persona**, frases cortas, verbos en presente, tono de contar algo increíble a un amigo.
 - **Números en palabras** en `frases` (la voz los lee mejor): "mil novecientos once", "veintisiete horas". En carteles
   y en `publicar` van en dígitos.
-- **Largo**: historia y misterios 45-58 s (unas 150-180 palabras). En 60 Segundos (`faceless`) 30-42 s (unas 95-130
-  palabras), UN solo dato curioso explicado paso a paso, al estilo ZackDFilms.
+- **Largo** (actualizado 4-dic-2026, ver FORMATO DEFINITIVO §5): historia y misterios 55-70 s (unas 180-230
+  palabras). En 60 Segundos (`faceless`) 45-60 s (unas 150-200 palabras), UN solo dato explicado paso a paso.
 - **Sube y baja de la voz (`tonos`, desde el 2-dic-2026)**: vidIQ marcó que la voz suena igual en "se partieron en el
   aire" que en todo lo demás. El guion lleva `"tonos": [...]`, alineado con `frases` (lo que falta es "normal"):
   `tension` (se acelera: el gancho, los "pero…", la amenaza), `intriga` (más lenta y grave: "Nadie entendía qué

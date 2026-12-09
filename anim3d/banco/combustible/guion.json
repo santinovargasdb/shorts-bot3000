@@ -1,0 +1,63 @@
+{
+  "canal": "faceless",
+  "orden": 45,
+  "titulo": "Por qué los aviones tiran combustible antes de aterrizar",
+  "resumen": "un avión que vuelve de emergencia puede pesar demasiado para aterrizar: un siete siete siete grande despega con trescientas cincuenta toneladas pero aterriza con doscientas cincuenta como máximo; los grandes sueltan combustible por válvulas en las alas, alto y lejos de la gente; en dos mil veinte un vuelo lo soltó bajo sobre escuelas de Los Ángeles",
+  "pregunta": "¿Sabías que un avión no puede aterrizar tan pesado como despega?",
+  "fuente": "https://en.wikipedia.org/wiki/Fuel_dumping ; https://en.wikipedia.org/wiki/Delta_Air_Lines_Flight_89 ; https://wtop.com/national/2020/01/faa-investigating-delta-jet-fuel-dumping-on-schoolkids/ (AP) ; https://laist.com/news/airplane-fuel-dump-lax-playground ; https://www.boldmethod.com/learn-to-fly/performance/how-airline-pilots-manage-maximum-landing-weight/ ; https://en.wikipedia.org/wiki/Maximum_landing_weight (leídas el 8-dic-2026)",
+  "rate": "+10%",
+  "voz": "gemini:Puck",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Roció COMBUSTIBLE sobre una escuela… y era para poder aterrizar",
+    "resumen": "Un avión grande puede despegar mucho más pesado de lo que puede aterrizar: un Boeing 777-300ER despega con hasta 351 t, pero su límite para aterrizar es 251 t. Por eso, si vuelve de emergencia, suelta combustible por válvulas en las alas, alto (más de 1.800 m) y lejos de la gente, para que se disperse en el aire. El 14 de enero de 2020, el vuelo 89 de Delta (un 777 que volvía a Los Ángeles con un motor fallado) lo soltó bajo, sobre escuelas: más de 50 niños y adultos con irritaciones leves, ninguno al hospital. En 2025 la aerolínea pagó 78,75 millones de dólares para cerrar la demanda."
+  },
+  "lote": "lote-5",
+  "variante": "control",
+  "notas": [
+    "Caso real: Delta 89, 14-ene-2020, Boeing 777-200ER a Shanghái, falla (pérdida de compresor) en el motor derecho y vuelta a LAX. Afectados: 56 según AP/Wikipedia, ~67 sumando LAist: la voz dice 'más de cincuenta'. Nadie al hospital. Acuerdo de 78,75 M USD (ago-2025, Wikipedia): la voz dice 'casi setenta y nueve millones'.",
+    "'Negativo': cita real de la tripulación cuando control preguntó si necesitaban esperar o tirar combustible (Wikipedia). La FAA dijo que no avisaron antes; Wikipedia no recoge una sanción formal, así que la voz no habla de multa.",
+    "Pesos: son del 777-300ER (boldmethod: 775.000 lb al despegar, 554.000 lb al aterrizar = 351/251 t), no del 777-200ER del caso; la voz dice 'un siete siete siete grande'. Afuera por no poder leer la ficha de Boeing: el peso de aterrizaje exacto del 200ER.",
+    "'Más de mil ochocientos metros' = el mínimo usual de 6.000 pies sobre el suelo (Wikipedia); el combustible se dispersa antes de llegar abajo (Wikipedia + FAA citada por AP). Afuera: si se evapora del todo y el caudal (1-2 t/min del 747, sin buena cita). Ya hay Shorts explicativos del tema (GENIAL, 1,7 M); el ángulo propio es la cadena con el caso de la escuela.",
+    "Largo: 73 s y 229 palabras (pedido: 190-230 palabras), más que los 45-60 s de faceless. Recorté 11 palabras y re-narré una vez; Gemini sin bloqueos.",
+    "Defectos chicos: cuadro 0 con la cola del avión y el niño violeta tocando el borde izquierdo; ~57,6 s el cartel '350 t' pasa cortado durante el zoom; ~13 s las gorras de los pilotos cortadas abajo; el chorro de combustible se ve más como humo amarillo que como líquido."
+  ],
+  "frases": [
+    "Un avión de pasajeros roció combustible sobre el patio de una escuela, con los niños afuera.",
+    "Y no fue una fuga: lo soltó a propósito.",
+    "Al despegar, un motor falla, y el avión da la vuelta.",
+    "Control le pregunta si necesita esperar o tirar combustible. El piloto contesta: Negativo.",
+    "Pero va cargado para cruzar el océano, y así pesa demasiado para aterrizar.",
+    "Un avión de un solo pasillo no podría tirarlo: tendría que quemarlo dando vueltas.",
+    "Pero este es un gigante, y tiene un truco.",
+    "Abre unas válvulas cerca de las puntas de las alas, y el combustible sale en chorros.",
+    "La regla es tirarlo lejos de la gente, a más de mil ochocientos metros.",
+    "Ahí arriba, se dispersa en el aire antes de llegar al suelo.",
+    "Pero este avión lo suelta bajo, encima de la ciudad.",
+    "Más de cincuenta personas terminan con irritaciones leves.",
+    "Nadie fue al hospital. Y el motivo estaba en las ruedas.",
+    "Un siete siete siete grande despega con trescientas cincuenta toneladas, pero aterriza con doscientas cincuenta como máximo.",
+    "Cien toneladas de diferencia.",
+    "Al despegar, las ruedas solo ruedan; al aterrizar, reciben el golpe de todo ese peso.",
+    "Es como saltar de una mesa con una mochila de piedras: las rodillas sufren al caer.",
+    "Por esa lluvia, la aerolínea pagó casi setenta y nueve millones de dólares.",
+    "La lluvia del patio era peso de sobra."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "tension", "normal", "intriga", "normal", "tension", "normal", "tension", "intriga", "normal", "tension", "impacto", "normal", "intriga", "normal", "remate"],
+  "tomas": [
+    { "t": "0-2", "accion": "Cuadro 0: la cámara ya viaja; el avión (franja roja) pasa bajo sobre el patio, dos chorros blancos de las alas caen hacia la escuela; niños con mochila miran arriba. Sin cartel.", "suma": "la imagen más fuerte en movimiento" },
+    { "t": "2-4", "accion": "Zoom de un tirón a las puntas de las alas: chorros saliendo; cartel grande desde 2,5 s.", "suma": "es a propósito" },
+    { "t": "4-6", "accion": "Corte al cielo: el avión subiendo, un motor echa humo y chispa; el avión gira.", "suma": "eslabón 1: motor falla" },
+    { "t": "6-9", "accion": "Corte a la cabina: el piloto (camisa blanca, gorra azul) con auriculares, '!' al costado; globo de radio 'NEGATIVO'.", "suma": "la reacción en diálogo" },
+    { "t": "9-12", "accion": "Corte al cielo: el avión con alas llenas de combustible (tanques amarillos transparentes) y una flecha al océano.", "suma": "eslabón 2: demasiado pesado" },
+    { "t": "12-15", "accion": "Avión chico de un pasillo dando vueltas en círculo, con '?'.", "suma": "no todos pueden" },
+    { "t": "15-20", "accion": "El 777 abre válvulas en las puntas de las alas: chorros.", "suma": "el truco" },
+    { "t": "20-25", "accion": "Regla gigante vertical '1.800 m', el combustible se deshace en gotitas que desaparecen.", "suma": "la regla" },
+    { "t": "25-31", "accion": "El avión baja sobre la ciudad; gotas sobre el patio; niños se tapan, maestra (cardigan verde) los lleva adentro.", "suma": "el peligro" },
+    { "t": "31-35", "accion": "Zoom a las ruedas del tren.", "suma": "re-gancho" },
+    { "t": "35-45", "accion": "Balanza gigante: '350 t' en un platillo, '250 t' en la marca de la pista; cartel '100 TONELADAS'; tren que se aplasta.", "suma": "el porqué" },
+    { "t": "45-52", "accion": "Patio: un niño salta de una mesa con mochila de piedras, rodillas se doblan.", "suma": "la analogía" },
+    { "t": "52-60", "accion": "Cartel 'LOS ÁNGELES, 2020'; vuelve el cuadro 0 (loop).", "suma": "anclaje y remate" }
+  ]
+}

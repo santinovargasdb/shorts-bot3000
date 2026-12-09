@@ -22,6 +22,9 @@ CHANNELS = {
         # YT/IG. Re-agregar "tt" cuando TikTok apruebe prod. Ver [[tiktok-auth-estado]].
         "platforms": ("yt", "ig"),
         "first_comment": "Tirá un dato que sepas vos que nadie conozca 👇",
+        # 7-dic-2026: solo animados (anim3d). Con la cola vacía se saltea el turno: el formato viejo rendía
+        # ~1.000 en YT y ~150 en IG contra ~2.000 y ~2.700 de los animados. Ver daily_post._next_available_part.
+        "solo_animados": True,
         "sfx_style": "datos",       # whoosh entre datos + pop en el swap de imagen
     },
     "historia": {
@@ -34,6 +37,7 @@ CHANNELS = {
         "tt_token": "secrets/historia/tiktok_token.json",
         "platforms": ("yt", "ig"),   # TikTok PAUSADO 2026-10-28 hasta aprobación de prod; ver [[tiktok-auth-estado]]
         "first_comment": "¿Vos qué hubieras hecho en su lugar? 👇",
+        "solo_animados": True,       # 7-dic-2026, ver faceless
         "sfx_style": "historia",     # boom en el giro del relato
         "pixabay": False,            # hechos reales: sin foto de Wikipedia, mejor sin imagen que una cualquiera
     },
@@ -47,6 +51,7 @@ CHANNELS = {
         "tt_token": "secrets/misterios/tiktok_token.json",
         "platforms": ("yt", "ig"),   # TikTok PAUSADO 2026-10-28 hasta aprobación de prod; ver [[tiktok-auth-estado]]
         "first_comment": "Dejá tu teoría abajo 👇 ¿qué creés que pasó de verdad?",
+        "solo_animados": True,       # 7-dic-2026, ver faceless
         "sfx_style": "misterios",    # riser hacia el remate + corte de música
         "pixabay": False,            # casos reales: "Tara Calico" traía un gatito de Pixabay
     },

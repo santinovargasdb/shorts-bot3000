@@ -1,0 +1,187 @@
+{
+  "canal": "historia",
+  "orden": 46,
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "La bomba de murciélagos que quemó su propia base",
+  "resumen": "en la segunda guerra un dentista propuso pegarle bombitas incendiarias a murciélagos y soltarlos sobre ciudades de madera; en una prueba de mil novecientos cuarenta y tres los murciélagos armados se escaparon y quemaron casi toda la base de estados unidos en nuevo méxico",
+  "pregunta": "¿Le habrías dado el sí al dentista?",
+  "fuente": "https://en.wikipedia.org/wiki/Bat_bomb ; https://www.nps.gov/articles/batbombsandballoons.htm ; https://www.army.mil/article/6993/bats_over_tokyo (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Le pegó BOMBAS a 1.000 murciélagos… y quemaron su propia base",
+    "resumen": "Un dentista le propuso a Roosevelt soltar murciélagos con bombitas incendiarias sobre Japón: cada bomba llevaba 26 bandejas con hasta 1.040 murciélagos. En 1943, en una prueba en Carlsbad (Nuevo México), se escaparon armados y quemaron la mayor parte de los edificios de la base."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "'Este hombre no está loco': army.mil se lo atribuye a Roosevelt y Wikipedia a William Donovan; la voz dice 'alguien anota' sin nombre.",
+    "Fecha del incendio: Wikipedia dice 15-may-1943 (otra fuente, marzo). Qué se quemó: NPS dice torre de control, hangares, oficinas y barracas; Wikipedia, que se metieron bajo un tanque de combustible. Afuera por no confirmarlo: el 'auto del general'.",
+    "'Para una filmación': army.mil (película de entrenamiento); NPS dice que los fotografiaban. Cancelación: motivos discutidos (Navy 1944, 'incertidumbres'; Wikipedia sugiere la bomba atómica); la voz no lo trata.",
+    "Ataque a ciudades: se dice 'ciudad enemiga' y 'casas de madera y papel', sin víctimas. Burla de los militares: genérica e inventada.",
+    "Lote 5: voz Gemini Puck (modelo 3.1-preview; la cuota diaria del 3.8 estaba agotada en las dos claves). 'Pastillita de napalm' pasó a 'cápsula incendiaria chiquita' porque Gemini bloqueaba la voz por seguridad (el dato sigue siendo cierto: eran bombitas incendiarias de napalm). 68,3 s a 3,34 palabras/s.",
+    "Defectos chicos: ~12,3 s viaje con la carta sobre la pared casi vacía; ~25 s el dentista gira la cabeza y casi no se le ve la cara; ~22,8 s el dentista roza el borde derecho; en el plano general de la base (~53 s) las llamas se ven chicas."
+  ],
+  "frases": [
+    "Le pegó una bombita incendiaria a un murciélago, y quería soltar mil como ese sobre una ciudad enemiga.",
+    "Y no era militar: era dentista.",
+    "Los militares se ríen: ¡Vamos a ganar la guerra con ratones voladores!",
+    "Pero su carta llega a la Casa Blanca, y alguien anota: este hombre no está loco.",
+    "Así que el ejército junta murciélagos de una cueva.",
+    "Pero un murciélago pesa catorce gramos. Así que la bomba es una cápsula incendiaria chiquita, pegada al pecho.",
+    "Y para que no se escapen, los duermen en frío, en bandejas de hielo.",
+    "Los meten en un tubo con veintiséis bandejas: más de mil murciélagos por bomba.",
+    "El plan: soltarla con paracaídas al amanecer, y que se escondan en los techos.",
+    "Pero las casas de esas ciudades eran de madera y papel.",
+    "Así que cada murciélago iba a prender un incendio donde nadie llegaba.",
+    "Pero en una prueba, para una filmación, el sol del desierto los despierta.",
+    "Y se van volando, con las bombitas armadas.",
+    "Se meten en la torre de control y en los hangares.",
+    "Y queman casi toda la base.",
+    "El truco era bueno: un murciélago busca un rincón oscuro, como un gato que se mete debajo de la cama.",
+    "Justo donde una bomba común no llega.",
+    "En mil novecientos cuarenta y tres, en Nuevo México, quemaron una base de Estados Unidos.",
+    "Funcionó. Del lado equivocado."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: el dentista (guardapolvo celeste) le pega con pinza una cápsula roja al pecho de un murciélago que aletea; atrás un mapa con una ciudad marcada. Cartel grande '1.000 MURCIÉLAGOS'.",
+      "suma": "el protagonista y el objeto clave en acción"
+    },
+    {
+      "t": "2-4",
+      "accion": "Zoom out: está en su consultorio, con el sillón de dentista y un torno.",
+      "suma": "no era militar"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte a un cuartel: dos generales (uniforme caqui) se ríen a carcajadas, uno imita alas con las manos, '!' al costado.",
+      "suma": "la burla antes del seg 15 y el bando rival (caqui)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Una carta vuela hasta un escritorio con la bandera; una mano anota en el margen.",
+      "suma": "eslabón 1: la carta llega arriba"
+    },
+    {
+      "t": "8-10",
+      "accion": "Corte a la boca de una cueva enorme: soldados con redes atrapan murciélagos.",
+      "suma": "eslabón 2: arranca la prueba"
+    },
+    {
+      "t": "10-12",
+      "accion": "Balanza de cocina con un murciélago encima marcando '14 g'.",
+      "suma": "la cifra como objeto"
+    },
+    {
+      "t": "12-14",
+      "accion": "El dentista pega la pastillita de napalm al pecho del murciélago con un pincel de pegamento.",
+      "suma": "eslabón 3: la bomba chiquita"
+    },
+    {
+      "t": "14-16",
+      "accion": "Heladera abierta: bandejas de cubitos con murciélagos dormidos, escarcha.",
+      "suma": "los duermen en frío"
+    },
+    {
+      "t": "16-18",
+      "accion": "Las bandejas se apilan dentro de un tubo de chapa; contador pintado '26 BANDEJAS'.",
+      "suma": "el objeto crece"
+    },
+    {
+      "t": "18-20",
+      "accion": "Animación del plan en un pizarrón: avión, tubo, paracaídas, murciélagos dispersos hacia techos.",
+      "suma": "el plan"
+    },
+    {
+      "t": "20-22",
+      "accion": "Maqueta de una ciudad de casitas de madera y papel en el pizarrón.",
+      "suma": "eslabón 4: por qué ese blanco"
+    },
+    {
+      "t": "22-24",
+      "accion": "Flechitas rojas desde cada murciélago a un rincón de techo distinto.",
+      "suma": "incendio donde nadie llega"
+    },
+    {
+      "t": "24-26",
+      "accion": "Corte al desierto de día: un fotógrafo con cámara de fuelle frente a una bandeja de murciélagos dormidos al sol.",
+      "suma": "re-gancho: la prueba"
+    },
+    {
+      "t": "26-28",
+      "accion": "Un murciélago abre un ojo, después todos; empiezan a aletear.",
+      "suma": "eslabón 5: se despiertan"
+    },
+    {
+      "t": "28-30",
+      "accion": "La nube de murciélagos se va volando con sus cápsulas rojas; el dentista corre detrás con una red.",
+      "suma": "se escapan armados"
+    },
+    {
+      "t": "30-32",
+      "accion": "Glide sobre la base: murciélagos entran por ventanas de la torre de control y los hangares.",
+      "suma": "se esconden donde pensaban"
+    },
+    {
+      "t": "32-34",
+      "accion": "Silencio y llamas salen de los techos de la base, una tras otra.",
+      "suma": "LA revelación (impacto)"
+    },
+    {
+      "t": "34-36",
+      "accion": "Soldados detrás de un portón con candado miran el humo con la boca abierta; los generales caqui entre ellos.",
+      "suma": "consecuencia para los que se rieron"
+    },
+    {
+      "t": "36-38",
+      "accion": "Corte a un dormitorio: un gato naranja se mete abajo de la cama a dormir.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "38-40",
+      "accion": "Pantalla partida: el gato bajo la cama y el murciélago colgado bajo un alero.",
+      "suma": "el porqué"
+    },
+    {
+      "t": "40-42",
+      "accion": "Una bomba común rebota en un techo y no entra al rincón donde está el murciélago.",
+      "suma": "donde una bomba común no llega"
+    },
+    {
+      "t": "42-45",
+      "accion": "Plano general de la base humeante en el desierto; cartel grande 'NUEVO MÉXICO, 1943'.",
+      "suma": "el anclaje real"
+    },
+    {
+      "t": "45-48",
+      "accion": "El dentista con la cara tiznada y un murciélago colgado de la oreja, sonrisa incómoda (loop con el cuadro 0).",
+      "suma": "remate"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "canal": "historia",
+  "orden": 39,
+  "titulo": "Cher Ami, la paloma del Batallón Perdido",
+  "resumen": "en mil novecientos dieciocho, más de quinientos soldados rodeados en el bosque de Argonne y bombardeados por su propia artillería mandaron un último mensaje con una paloma; le dispararon, perdió una pata y aun así llegó, y en dos mil veintiuno el ADN reveló que era macho",
+  "pregunta": "¿Vos le hubieras confiado tu vida a una paloma?",
+  "fuente": "https://en.wikipedia.org/wiki/Cher_Ami ; https://en.wikipedia.org/wiki/Lost_Battalion_(World_War_I) ; https://prologue.blogs.archives.gov/2023/04/05/unsung-heroes-of-world-war-i-the-carrier-pigeons-2/ (Archivo Nacional de EE. UU.) ; https://www.army.mil/article/249782/century_old_mystery_solved_cher_ami (Ejército de EE. UU., ADN 2021) (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Le ataron un PAPELITO a una paloma… y era la última esperanza de 500 soldados",
+    "resumen": "En octubre de 1918, en el bosque de Argonne (Francia), más de 500 soldados estadounidenses quedaron rodeados y encima su propia artillería los bombardeaba. La paloma Cher Ami llevó el último mensaje: le dispararon, perdió una pata y aun así voló 40 km en 25 minutos. Salieron 194. En 2021 el ADN del Smithsonian confirmó que era macho."
+  },
+  "lote": "lote-4",
+  "variante": "compartir",
+  "notas": [
+    "Discutido y dicho así en la voz: que el mensaje frenó el bombardeo es la 'historia oficial'; Wikipedia dice que llegó ~5 min después de que paró el fuego y el historiador Frank Blazich (Smithsonian, 2021) duda del vínculo con el Batallón Perdido.",
+    "Afuera por dudosos: el ojo perdido (las fotos de abril de 1919 no lo muestran), que el mensaje colgara de los tendones de la pata, que las palomas anteriores fueran 'derribadas' (la fuente solo dice que los mensajes no llegaron) y que la Cruz de Guerra fuera por este vuelo (Wikipedia la atribuye a 12 mensajes en Verdún).",
+    "Cifras: 554 hombres según Wikipedia (otra sección dice ~545; 'más de quinientos' en la voz); 194 salieron caminando. El ejército la anotó como hembra y el Smithsonian como macho; el ADN de 2021 dio macho."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "frases": [
+    "Ataron un papelito a la pata de una paloma, y era la última esperanza de más de quinientos soldados.",
+    "Y las bombas que les caían encima eran de su propio ejército.",
+    "Un sargento no lo puede creer: ¿Nuestra vida depende de una paloma?",
+    "Estaban rodeados en un bosque de Francia, y pedían ayuda con palomas.",
+    "Pero los mensajes no llegan. Y los cañones de su propio lado no paran.",
+    "Así que el comandante escribe: ¡Nuestra artillería nos bombardea! ¡Por el amor de Dios, que paren!",
+    "Y se lo atan a la última paloma que les queda.",
+    "La sueltan, pero el enemigo la ve subir entre los árboles, y le dispara.",
+    "Y cae.",
+    "Pero vuelve a levantar vuelo.",
+    "Vuela cuarenta kilómetros en veinticinco minutos, rápido como un auto en la ruta.",
+    "Llega al palomar sin una pata y con el pecho atravesado. Pero trae el mensaje.",
+    "Una paloma mensajera siempre vuelve a su casa. Y su casa estaba en el cuartel.",
+    "Según la historia oficial, eso frenó el bombardeo. Aunque hay historiadores que lo dudan.",
+    "De más de quinientos, salieron caminando ciento noventa y cuatro.",
+    "Le dieron la Cruz de Guerra francesa, y hoy está disecada en un museo.",
+    "Cien años discutieron si era macho o hembra, hasta que en dos mil veintiuno habló el ADN.",
+    "Era macho. La heroína era un héroe."
+  ],
+  "voz": "gemini:Puck"
+}

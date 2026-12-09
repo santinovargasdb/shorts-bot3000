@@ -1,0 +1,170 @@
+{
+  "canal": "misterios",
+  "titulo": "El bote doblado a veinte metros: el buque que se tragó una ola",
+  "resumen": "en mil novecientos setenta y ocho un buque alemán de doscientos sesenta metros desapareció en el atlántico con veintiocho tripulantes; la única pista fue un bote salvavidas que colgaba a veinte metros con los pernos doblados de adelante hacia atrás, y en mil novecientos noventa y cinco un láser midió por primera vez una ola gigante",
+  "pregunta": "¿Vos le creías a los marineros?",
+  "fuente": "https://en.wikipedia.org/wiki/MS_M%C3%BCnchen ; https://en.wikipedia.org/wiki/Rogue_wave ; https://en.wikipedia.org/wiki/Draupner_wave (leídas el 4-dic-2026)",
+  "rate": "+12%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Desapareció un buque de 261 metros… y la pista colgaba a 20 metros de altura",
+    "resumen": "En diciembre de 1978 el MS München se perdió en el Atlántico con sus 28 tripulantes. Su bote salvavidas, que colgaba a 20 m sobre el agua, apareció con los pernos doblados de proa a popa; en 1995 un láser en la plataforma Draupner midió una ola de 25,6 m en un mar de 12."
+  },
+  "lote": "lote-5",
+  "notas": [
+    "Discutido, y así lo dice la voz: nunca encontraron el casco y la causa no está confirmada; la teoría más aceptada es una o varias olas gigantes (Wikipedia).",
+    "Ángulo elegido: la pista física del bote (los pernos doblados). Draupner ya tiene Shorts enormes (7,5 M, Pol Bertran) contado como 'leyenda o realidad'; por eso la ola de 1995 entra recién como resolución.",
+    "'Una vez cada diez mil años' = el modelo gaussiano para una ola de 30 m en mar de 12 m (Wikipedia, Rogue wave). 'Más de diez olas de más de 25 m en tres semanas' = proyecto MaxWave de la ESA (2004).",
+    "La burla de los expertos es genérica e inventada; la investigación oficial habló de un 'hecho inusual'. Tragedia con 28 muertos: sin cuerpos ni humor."
+  ],
+  "frases": [
+    "Un buque de carga de doscientos sesenta metros desapareció en el Atlántico, con sus veintiocho tripulantes.",
+    "Y la única pista fue un bote salvavidas con los ganchos doblados.",
+    "Los expertos lo descartan: ¡Una ola así no existe, es cuento de marineros!",
+    "Pero el barco era enorme, y antes de perderse avisó mal tiempo y algunos daños.",
+    "Después, llamadas de auxilio cortadas. Y silencio.",
+    "Así que lo buscan: aparecen balsas vacías, chalecos y un barril amarillo.",
+    "Pero dos meses después, sacan del agua uno de sus botes salvavidas.",
+    "Ese bote iba colgado a veinte metros por encima del agua.",
+    "Y los pernos que lo sostenían estaban doblados de adelante hacia atrás.",
+    "Algo le había pegado de frente, a más de veinte metros de altura.",
+    "Pero para los científicos, una ola así pasaba una vez cada diez mil años.",
+    "Así que el caso se cierra como un hecho inusual.",
+    "Dieciséis años después, un láser en una plataforma del mar del Norte apunta al agua.",
+    "Las olas de alrededor miden unos doce metros. Y de golpe pasa una de veinticinco y medio.",
+    "Es como en la bañadera: varias olitas se juntan en un punto, y una salta más alta que todas.",
+    "Después, satélites encontraron más de diez olas de más de veinticinco metros en tres semanas.",
+    "Nunca encontraron el barco. La explicación más aceptada: una ola gigante.",
+    "El cuento de marineros era verdad."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "intriga",
+    "normal",
+    "normal",
+    "remate"
+  ],
+  "tomas": [
+    {
+      "t": "0-2",
+      "accion": "Cuadro 0: buque de carga rojo enorme en una tormenta nocturna; una pared de agua gris se levanta delante de la proa. Cartel grande '261 m'.",
+      "suma": "la imagen más fuerte en movimiento"
+    },
+    {
+      "t": "2-4",
+      "accion": "Glide a la banda del barco: el bote salvavidas naranja colgado, con los ganchos brillando.",
+      "suma": "la pista desde el arranque"
+    },
+    {
+      "t": "4-6",
+      "accion": "Corte a una oficina con mapa: dos expertos (saco marrón) se ríen y uno hace olitas con la mano, '!' al costado.",
+      "suma": "la burla antes del seg 15 y el bando rival (marrón)"
+    },
+    {
+      "t": "6-8",
+      "accion": "Puente de mando: el radiooperador (suéter azul) habla por radio; por la ventana, olas grandes.",
+      "suma": "eslabón 1: avisa mal tiempo"
+    },
+    {
+      "t": "8-10",
+      "accion": "Primer plano de la radio: la aguja tiembla y la luz se apaga.",
+      "suma": "silencio"
+    },
+    {
+      "t": "10-12",
+      "accion": "Avión de búsqueda sobre el mar; abajo flotan balsas naranjas vacías y un barril amarillo.",
+      "suma": "eslabón 2: la búsqueda"
+    },
+    {
+      "t": "12-14",
+      "accion": "Calendario arrancando hojas hasta 'FEBRERO'; una grúa saca el bote salvavidas del agua.",
+      "suma": "eslabón 3: aparece el bote"
+    },
+    {
+      "t": "14-16",
+      "accion": "Reconstrucción: el bote en su lugar, con una regla vertical pintada en el casco desde el agua hasta él marcando '20 m'.",
+      "suma": "la cifra como objeto de la escena"
+    },
+    {
+      "t": "16-18",
+      "accion": "Silencio y zoom de un tirón a los pernos: doblados, con una flecha de adelante hacia atrás.",
+      "suma": "LA primera revelación (impacto)"
+    },
+    {
+      "t": "18-20",
+      "accion": "Un investigador (campera verde, linterna) toca los pernos y mira hacia la proa, intrigado.",
+      "suma": "el protagonista que no se conforma"
+    },
+    {
+      "t": "20-22",
+      "accion": "Corte a un pizarrón: campana de Gauss con un puntito en la punta y '1 EN 10.000 AÑOS' escrito con tiza.",
+      "suma": "eslabón 4: 'imposible' según los cálculos"
+    },
+    {
+      "t": "22-24",
+      "accion": "Un sello 'HECHO INUSUAL' cae sobre la carpeta; los expertos marrones la cierran.",
+      "suma": "eslabón 5: caso cerrado"
+    },
+    {
+      "t": "24-26",
+      "accion": "Corte a una plataforma petrolera en el mar del Norte, de día gris; un aparato apunta un rayo láser rojo al agua.",
+      "suma": "re-gancho: dieciséis años después"
+    },
+    {
+      "t": "26-28",
+      "accion": "Pantalla del aparato: una línea de olas parejas con '12 m' marcado.",
+      "suma": "el mar normal"
+    },
+    {
+      "t": "28-30",
+      "accion": "Silencio y de golpe la línea dispara un pico enorme '25,6 m'; la plataforma tiembla.",
+      "suma": "LA revelación (impacto)"
+    },
+    {
+      "t": "30-32",
+      "accion": "El técnico de la plataforma (casco naranja) se agarra de la baranda, boca abierta.",
+      "suma": "la reacción"
+    },
+    {
+      "t": "32-34",
+      "accion": "Corte a un baño: un nene (pijama celeste) mueve el agua de la bañadera con las dos manos; dos olitas se juntan y una salta.",
+      "suma": "la analogía casera"
+    },
+    {
+      "t": "34-36",
+      "accion": "Pantalla partida: las olitas de la bañadera y tres olas del océano que se suman en una.",
+      "suma": "el porqué"
+    },
+    {
+      "t": "36-38",
+      "accion": "Un satélite gira sobre la Tierra y marca puntos rojos sobre el océano, contador '10+'.",
+      "suma": "eslabón 6: no era una sola"
+    },
+    {
+      "t": "38-41",
+      "accion": "El océano tranquilo con una boya y una corona de flores; cartel grande 'MS MÜNCHEN, DICIEMBRE 1978'.",
+      "suma": "el anclaje real, con respeto"
+    },
+    {
+      "t": "41-44",
+      "accion": "Los expertos marrones miran el pico en la pantalla y bajan la cabeza; vuelve el plano de la pared de agua (loop).",
+      "suma": "remate"
+    }
+  ]
+}

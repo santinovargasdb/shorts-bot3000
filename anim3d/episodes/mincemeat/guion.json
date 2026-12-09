@@ -1,0 +1,66 @@
+{
+  "canal": "historia",
+  "orden": 41,
+  "titulo": "Operación Carne Picada: el muerto que engañó a un ejército",
+  "resumen": "cómo en mil novecientos cuarenta y tres los servicios secretos británicos vistieron un cadáver de oficial, le llenaron los bolsillos de una vida inventada y un maletín con cartas falsas, y lo soltaron frente a españa para que los alemanes esperaran la invasión en grecia y cerdeña y no en sicilia",
+  "pregunta": "¿Vos te lo hubieras creído?",
+  "fuente": "https://en.wikipedia.org/wiki/Operation_Mincemeat ; https://www.nationalww2museum.org/war/articles/secret-agents-secret-armies-operation-mincemeat (leídas el 4-dic-2026)",
+  "rate": "+14%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Soltaron un MUERTO con 2 cartas de amor falsas… y engañaron a Hitler",
+    "resumen": "En abril de 1943, un submarino británico soltó frente a Huelva el cuerpo de un vagabundo vestido de oficial, con foto de novia, cartas de amor, un recibo de anillo, entradas de teatro y un maletín con cartas falsas que apuntaban a Grecia y Cerdeña. Los alemanes mandaron tanques a Grecia, y el 9 de julio de 1943 los aliados desembarcaron en Sicilia."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Ángulo: la cadena de detalles falsos que arman al 'oficial'. Hay Shorts del tema en español pero chicos (≤2 vistas animados) y ninguno animado del nicho con esta mecánica.",
+    "Discutido: cuánto pesó en la decisión alemana (Howard: 'quizás el engaño más exitoso'; otros lo atribuyen a la obsesión de Hitler con los Balcanes y a su desconfianza de los italianos). La voz dice 'todavía se discute'.",
+    "Afuera por dudoso: el nombre de la obra de teatro y la fecha de las entradas (no lo confirmé en dos fuentes), quién escribió las cartas de amor (Hester Leggatt o Paddy Bennett, según el libro), el nombre del pescador (dos versiones) y la cifra de bajas en Sicilia.",
+    "Simplificado: la cadena del maletín iba al cinturón del impermeable (Wikipedia) o a la muñeca (National WWII Museum); se dibuja del cinturón a la mano. El cuerpo se muestra como dibujo con ojos cerrados, sin nada explícito."
+  ],
+  "frases": [
+    "Tiraron un muerto al mar, con un maletín encadenado al cinturón.",
+    "Y con ese muerto engañaron a un ejército entero.",
+    "Un oficial se ríe: ¿Vamos a ganar la guerra con un muerto?",
+    "Pero no sirve cualquier muerto: tiene que parecer ahogado.",
+    "Así que consiguen el cuerpo de un vagabundo que murió por veneno para ratas.",
+    "Lo visten de oficial británico, y le inventan un nombre: el mayor William Martin.",
+    "En el bolsillo, la foto de su novia, que en realidad es una empleada del servicio secreto.",
+    "Dos cartas de amor. El recibo de un anillo. Entradas de teatro.",
+    "Y una carta del banco reclamándole una deuda.",
+    "Y en el maletín, la carta de un general: la invasión va a ser por Grecia y Cerdeña.",
+    "Pero tiene que llegar entero. Así que lo guardan en un tubo con hielo seco.",
+    "Un submarino lo lleva hasta España, y de madrugada lo suelta frente a la costa.",
+    "Un pescador lo encuentra, y los espías alemanes fotografían las cartas.",
+    "Y Hitler se lo cree: manda tanques desde Francia hasta Grecia.",
+    "Lo que lo hizo creíble no fue la carta secreta. Fueron la deuda y las entradas.",
+    "Como en cualquier bolsillo: nadie falsifica un ticket de teatro.",
+    "Cuánto pesó todavía se discute. Pero el desembarco fue en Sicilia.",
+    "Y el vagabundo, enterrado con honores de oficial."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
+}

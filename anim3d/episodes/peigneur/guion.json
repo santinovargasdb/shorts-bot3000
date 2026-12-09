@@ -1,0 +1,68 @@
+{
+  "canal": "misterios",
+  "orden": 40,
+  "titulo": "El lago que se fue por un agujero (Peigneur, 1980)",
+  "resumen": "el veinte de noviembre de mil novecientos ochenta, en luisiana, un taladro petrolero perforó sin saberlo una mina de sal debajo del lago peigneur y el lago entero se desagotó por un remolino que se tragó la plataforma, barcazas y parte de un jardín",
+  "pregunta": "¿Vos te hubieras bajado de la plataforma?",
+  "fuente": "https://en.wikipedia.org/wiki/Lake_Peigneur ; https://64parishes.org/entry/lake-peigneur-drilling-accident ; https://www.iflscience.com/in-1980-lake-peigneur-disappeared-swallowing-most-of-an-island-and-reversing-a-canal-75737 ; https://www.upi.com/Archives/1980/11/21/Salt-company-sues-over-drained-lake-ruined-saltmine/2980343630800/ ; https://www.amusingplanet.com/2022/04/the-lake-peigneur-drilling-disaster.html ; https://www.ecoticias.com/en/louisianas-lake-peigneur-emptied-into-a-salt-mine-within-hours-in-1980-while-a-texaco-rig-drilled-on-the-lake-and-about-50-miners-escaped-but-federal-investigators-never-pinned-down-the-exact-caus/51892/ (leídas el 4-dic-2026)",
+  "rate": "+12%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Perforaron un agujero de 36 cm en un lago… y el LAGO desapareció",
+    "resumen": "El 20 de noviembre de 1980, una plataforma que perforaba para Texaco en el lago Peigneur (Luisiana) pinchó sin saberlo una mina de sal de Diamond Crystal: el lago de 3 m de hondo se fue por el agujero en unas horas, con la plataforma, un remolcador y una decena de barcazas. El canal corrió al revés, se formó una cascada de unos 50 m y el lago volvió a llenarse con agua salada; no murió ninguna persona."
+  },
+  "lote": "lote-4",
+  "variante": "control",
+  "notas": [
+    "Ángulo: el lago que se vacía contado como enigma desde la plataforma, y la mina recién al final. En YouTube hay videos del tema (uno de 6,8 M en inglés, largo), pero ningún Short animado 3D del nicho en español con esta cadena.",
+    "Cifras discutidas: barcazas 11 según Wikipedia (9 volvieron a flotar) y 'unas 10' según UPI 1980: la voz dice 'una decena' y 'varias'. Cascada: 50 m (164 ft) en Wikipedia e IFLScience, 150 ft en 64 Parishes: 'unos cincuenta'. El lago hoy es 'salobre' según Wikipedia; la voz dice 'agua salada'.",
+    "Afuera por dudoso: los 3 perros muertos (solo Wikipedia; UPI y MSHA dicen 'sin heridos'), por eso la voz dice 'ninguna persona murió'. Tampoco se dice de quién fue la culpa: el MSHA no la determinó (¿Texaco perforó mal o los mapas de la mina estaban mal?). El capataz y su burla son genéricos; la perforadora era de Wilson Brothers, contratada por Texaco.",
+    "Visual: la voz dice 'siete obreros' y en la plataforma se ven 4 (3 de naranja y el capataz). El corte de la mina (52-62 s) es un dibujo plano y la profundidad dice '400 m' redondeado (el taladro se trabó a 374 m; el agujero quedó en el nivel de ~400 m). Testigos sumados (4-dic, 2ª versión): el pescador señalando el remolino, un jardinero genérico que huye del jardín, el capataz al borde del pozo, el obrero con prismáticos en la cascada y los chorros, y los mineros adentro de la galería que salen corriendo. Las tomas sin gente (regla de 50 m, chorros, +100 m, el corte de arriba) duran ≤1 s. En 48 s el 'agua salada' se lee solo por la cara de asco."
+  ],
+  "frases": [
+    "Perforaron un agujerito de treinta y seis centímetros en un lago, y el lago entero desapareció en horas.",
+    "Y nadie entendía adónde se iba el agua.",
+    "Esa mañana, el taladro se traba, la plataforma se inclina, y el agua empieza a girar.",
+    "El capataz no lo cree: ¡Los lagos no se vacían!",
+    "Pero el remolino crece, así que los siete obreros abandonan la plataforma.",
+    "Y la plataforma entera se hunde en el remolino.",
+    "Un pescador escapa a la orilla en su botecito.",
+    "Pero el remolino sigue, y se traga una decena de barcazas, una detrás de otra.",
+    "Así que la orilla se derrumba: un jardín botánico cae al agujero, con árboles y todo.",
+    "Y cuando el lago queda vacío, pasa lo más raro.",
+    "El canal que lo desagotaba al mar empieza a correr al revés.",
+    "Así que por unos días se forma una cascada de unos cincuenta metros.",
+    "Y del agujero salen chorros de agua de más de cien metros.",
+    "Y el lago se vuelve a llenar, pero con agua salada.",
+    "Días después, varias barcazas salen a flote solas.",
+    "Hasta que se entiende: debajo del lago había una mina de sal, y el taladro la perforó.",
+    "El agua disolvió la sal como a un terrón de azúcar, y el agujero se agrandó.",
+    "Los mineros escaparon todos, y ninguna persona murió.",
+    "Todo por un agujerito en el fondo."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ],
+  "voz": "gemini:Sadachbia"
+}

@@ -36,7 +36,8 @@ def inyectar(series, canal: str) -> int:
         if not video.exists():                  # sin video no se ofrece: la fila normal sigue
             continue
         series.PARTS[item["parte"]] = {"titulo": item["titulo"], "resumen": item.get("resumen", ""),
-                                       "priority": True, "video": str(video), "anim3d": item["ep"]}
+                                       "priority": True, "video": str(video), "anim3d": item["ep"],
+                                       "prio_rank": 0 if item.get("adelantar") else 1}
         n += 1
     return n
 
