@@ -6,7 +6,9 @@
   "pregunta": "¿Cuánto tardan en arrugarse tus dedos?",
   "fuente": "https://en.wikipedia.org/wiki/Wrinkle (sección sobre arrugas por agua) ; https://www.scientificamerican.com/article/why-do-our-fingers-and-toes-wrinkle-during-a-bath/ ; https://www.pbs.org/newshour/science/wrinkled-when-wet-accidental-or-adaptive ; https://www.popsci.com/science/why-do-fingers-wrinkle-in-water/ (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Por qué se arrugan los DEDOS en el agua… y no es por el agua",
@@ -18,7 +20,18 @@
     "Lo del agarre es hipótesis: un experimento de 2013 vio mejora con objetos mojados, otro de 2014 no la encontró; el guion lo dice así.",
     "Se simplifica: el agua entra por los conductos del sudor y altera el equilibrio de sales de la piel, y eso activa los nervios que achican los vasos."
   ],
-  "tonos": ["tension", "intriga", "normal", "impacto", "tension", "intriga", "normal", "tension", "intriga", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "remate"
+  ],
   "frases": [
     "Un chico se queda en la bañera. Y sus dedos se arrugan solos.",
     "Pero no es el agua hinchando la piel. Y la prueba es una rareza.",
@@ -30,5 +43,6 @@
     "En un experimento, con dedos arrugados levantaban canicas mojadas más rápido.",
     "Pero otro estudio no encontró ninguna mejora. Sigue siendo una hipótesis.",
     "Y así, sin decidirlo, el chico sale del agua con dedos de pasas."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

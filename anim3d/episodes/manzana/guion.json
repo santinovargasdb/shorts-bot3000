@@ -6,7 +6,9 @@
   "pregunta": "¿Con qué frenás vos que se ponga marrón?",
   "fuente": "https://en.wikipedia.org/wiki/Enzymatic_browning ; https://en.wikipedia.org/wiki/Arctic_apple ; https://www.scientificamerican.com/article/experts-why-cut-apples-turn-brown/ ; https://www.britannica.com/story/why-do-sliced-apples-turn-brown ; https://news.wisc.edu/curiosities-why-do-apple-slices-turn-brown (leídas el 3-dic-2026)",
   "rate": "+20%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Por qué la MANZANA se pone marrón… y no, no se pudre",
@@ -18,7 +20,18 @@
     "Del limón digo solo lo que las fuentes dicen: acidez (menos actividad de la enzima) y vitamina C como antioxidante; no está aislado cuál pesa más.",
     "Dejé afuera tiempos exactos de oxidación y trucos con sal o azúcar: no los verifiqué."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "impacto", "intriga", "normal", "tension", "impacto", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "tension",
+    "impacto",
+    "remate"
+  ],
   "frases": [
     "Una manzana cortada se pone marrón en pocos minutos. Pero no se está pudriendo.",
     "Lo que la oscurece estaba escondido adentro, esperando el cuchillo.",
@@ -30,6 +43,6 @@
     "Y existe una manzana creada para no oscurecerse: la Arctic.",
     "Apagaron el gen de esa enzima: le queda menos del diez por ciento.",
     "Así que la manzana no se pudre: solo se oxida."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }
-

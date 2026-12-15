@@ -6,7 +6,9 @@
   "pregunta": "¿Cuál otra fruta creías que era baya?",
   "fuente": "https://en.wikipedia.org/wiki/Berry_(botany) ; https://en.wikipedia.org/wiki/Strawberry ; https://en.wikipedia.org/wiki/Banana ; https://en.wikipedia.org/wiki/Cavendish_banana ; https://sciencenotes.org/is-a-strawberry-a-berry-why-the-answer-is-surprisingly-no/ ; https://www.livescience.com/57477-why-are-bananas-considered-berries.html (leídas el 4-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Para la botánica, la BANANA es una baya… y la frutilla no",
@@ -17,7 +19,18 @@
     "Dejé afuera la palta: Wikipedia la cuenta como baya pero aclara que algunas fuentes la clasifican como drupa.",
     "Simplificado: dije que las bananas del súper casi no tienen semillas y se reproducen por clones (Wikipedia: Cavendish se propaga por clones idénticos; las comestibles son partenocárpicas)."
   ],
-  "tonos": ["tension", "intriga", "tension", "normal", "normal", "tension", "impacto", "normal", "intriga", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ],
   "frases": [
     "Para los botánicos, la banana es una baya. Y la frutilla no.",
     "Pero eso no es lo más raro: la uva, el tomate y la berenjena también son bayas.",
@@ -29,5 +42,6 @@
     "Y los puntitos de afuera no son semillas: cada uno es un fruto entero, con su propia semilla.",
     "Y hay más: las bananas del súper casi no tienen semillas, y se reproducen por clones.",
     "Así que la corona de las bayas es de la banana. La frutilla nunca la tuvo."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

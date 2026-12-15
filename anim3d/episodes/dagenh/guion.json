@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Dagen_H ; https://es.wikipedia.org/wiki/Dagen_H ; https://en.wikipedia.org/wiki/1955_Swedish_driving_side_referendum ; https://www.mentalfloss.com/history/day-everyone-sweden-had-start-driving-other-side-road (leídas el 4-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-3",
   "notas": [
@@ -32,5 +34,19 @@
     "Pero con el tiempo, todo volvió a la normalidad.",
     "Y así, en una sola madrugada, un país entero cambió de lado."
   ],
-  "tonos": ["tension","intriga","normal","tension","normal","intriga","tension","impacto","tension","intriga","normal","remate"]
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "tension",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
 }

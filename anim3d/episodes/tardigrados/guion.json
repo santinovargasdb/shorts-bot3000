@@ -6,7 +6,9 @@
   "pregunta": "¿Qué otro bicho diminuto te imaginás que aguantaría el espacio?",
   "fuente": "https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space ; https://en.wikipedia.org/wiki/Tardigrade ; https://es.wikipedia.org/wiki/Tardigrada ; https://www.nationalgeographic.com/science/phenomena/2008/09/08/tardigrades-become-first-animals-to-survive-vacuum-of-space/ (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "El TARDÍGRADO sobrevivió al espacio… y algunos hasta tuvieron crías",
@@ -18,7 +20,18 @@
     "-272 °C, el vacío y la radiación son del estado seco (tun). 85 % a 3 % de agua: Wikipedia en español. 'Hasta 10 años sin agua': ESA. 'Casi todos murieron' = con luz solar sin filtro (Wikipedia en inglés: solo tres sobrevivieron en esa condición).",
     "El tardígrado de caricatura tiene cara y patitas simpáticas; las 'orejas' y el tamaño relativo al musgo son licencia visual. Medición: cambio de imagen cada 3,7 s (objetivo 2,5), movimiento 12,7."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "intriga", "tension", "impacto", "normal", "intriga", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ],
   "frases": [
     "Un bicho de medio milímetro sobrevivió al espacio, sin traje. Y algunos hasta tuvieron crías.",
     "Pero lo más raro es cómo lo logró.",
@@ -30,5 +43,6 @@
     "Así, seco, aguanta el vacío, la radiación, y hasta menos doscientos setenta y dos grados.",
     "Pero no es indestructible: con el sol sin filtro, casi todos murieron.",
     "Así que ese bicho que volvió del espacio, solo necesitaba una gota de agua."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Hiroo_Onoda ; https://es.wikipedia.org/wiki/Hiroo_Onoda ; https://www.nippon.com/en/japan-topics/today03120/ ; https://www.nippon.com/en/articles/-/20288 (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-3",
   "notas": [
@@ -31,6 +33,18 @@
     "El comandante viajó a la isla y le dio la orden en persona. Recién ahí, el soldado bajó las armas.",
     "La guerra había terminado hacía casi treinta años. Pero para él, terminó ese día."
   ],
-  "tonos": ["tension", "intriga", "normal", "normal", "tension", "intriga", "tension", "normal", "intriga", "impacto", "remate"]
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
 }
-

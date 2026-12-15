@@ -38,9 +38,13 @@ class Status:
 
 def monitored_pairs(channels: dict) -> list[tuple[str, str]]:
     """Pares (canal, plataforma-del-estado) que SE deben vigilar: expande `platforms` de cada
-    canal y mapea yt/ig/tt -> youtube/instagram/tiktok. Lo no declarado no se vigila."""
+    canal y mapea yt/ig/tt -> youtube/instagram/tiktok. Lo no declarado no se vigila, ni los canales con
+    "healthcheck": False en el registro."""
     pairs = []
     for canal, cfg in channels.items():
+        # "healthcheck": False = canal enchufado pero todavía sin tarea programada (no alertar por silencio).
+        if not cfg.get("healthcheck", True):
+            continue
         for p in cfg.get("platforms", ()):
             if p in _PLAT:
                 pairs.append((canal, _PLAT[p]))

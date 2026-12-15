@@ -1,0 +1,19 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 17,
+  "titulo": "En este pueblo nadie dice huss a la vez",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y con suspenso, como quien cuenta una regla secreta, sin cantar.",
+  "musica": "music/inthistown/fallen_down.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {"font_size": 78, "margin_v": 790, "outline": 6},
+  "cola_s": 0,
+  "publicar": {"titulo": "En este pueblo nadie dice huss a la vez", "resumen": "Si dos lo dicen juntos, el universo se reinicia."},
+  "frases": [
+    "En este pueblo, si dos personas dicen jus al mismo tiempo…",
+    "…el universo se reinicia.",
+    "Así que cuando Lola y el panadero se cruzaron…"
+  ]
+}

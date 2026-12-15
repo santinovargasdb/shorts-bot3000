@@ -6,7 +6,9 @@
   "pregunta": "¿Qué creés que dice?",
   "fuente": "https://en.wikipedia.org/wiki/Voynich_manuscript ; https://es.wikipedia.org/wiki/Manuscrito_Voynich ; https://beinecke.library.yale.edu/collections/highlights/voynich-manuscript ; resultados de búsqueda de Britannica, Smithsonian y Universidad de Arizona sobre el fechado (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Existe un libro que NADIE puede leer… y lleva siglos sin descifrarse",
@@ -20,7 +22,19 @@
     "Defectos menores: a los 5-6 s una figura flotante cruza la franja de subtítulos; algún personaje de fondo roza el borde en planos de criptógrafos (8-12 s).",
     "Lo de que las palabras siguen proporciones como las de idiomas reales (ley de Zipf) está en Wikipedia; el gráfico de barras del cuadro es una ilustración, no datos reales."
   ],
-  "tonos": ["tension", "intriga", "tension", "normal", "intriga", "tension", "impacto", "intriga", "tension", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "intriga",
+    "tension",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Hay un libro escrito a mano que nadie en el mundo puede leer.",
     "Está lleno de plantas que nadie reconoce, y de estrellas y figuras raras.",
@@ -33,5 +47,6 @@
     "Y hay quien cree que es un engaño. Pero nadie pudo probar ninguna de las tres.",
     "Hace más de un siglo, un librero lo compró. Hoy lo guarda una biblioteca de Estados Unidos.",
     "Y ahí sigue: un libro abierto que nadie en el mundo puede leer."
-  ]
+  ],
+  "voz": "gemini:Sadachbia"
 }

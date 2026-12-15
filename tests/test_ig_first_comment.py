@@ -5,7 +5,7 @@ import types
 import daily_post
 import src.gh_release as ghr
 import uploaders.instagram_upload as igu
-from channels_registry import CHANNELS
+from channels_registry import CHANNELS, get_channel, load_series
 
 
 def _setup_ig(tmp_path, monkeypatch, first_comment):
@@ -86,4 +86,15 @@ def test_post_comment_pega_al_endpoint_de_comments(monkeypatch):
 
 def test_todos_los_canales_tienen_first_comment():
     for nombre, canal in CHANNELS.items():
-        assert canal.get("first_comment"), f"al canal {nombre} le falta first_comment"
+        # Pueblo Huss / Huss Town lo declaran en su serie (FIRST_COMMENT, desde publicacion.json)
+        serie = load_series(get_channel(nombre))
+        assert canal.get("first_comment") or getattr(serie, "FIRST_COMMENT", None),             f"al canal {nombre} le falta first_comment"
+
+
+def test_first_comment_de_la_serie_pisa_al_del_registro(tmp_path, monkeypatch):
+    st, ctx, series = _setup_ig(tmp_path, monkeypatch, "del registro")
+    series.FIRST_COMMENT = "de la serie"
+    llamadas = []
+    monkeypatch.setattr(igu, "post_comment", lambda media_id, message, access_token=None: llamadas.append(message))
+    daily_post.do_instagram(st, ctx, series)
+    assert llamadas == ["de la serie"]

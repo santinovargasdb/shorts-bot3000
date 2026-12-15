@@ -33,7 +33,23 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "out"
 REVISION = ROOT / "revision"          # + el "lote" del guion (por defecto 27-nov)
-CARPETA = {"historia": "historia", "misterios": "misterios", "faceless": "en60seg"}
+CARPETA = {"historia": "historia", "misterios": "misterios", "faceless": "en60seg",
+           "inthistown_es": "es", "inthistown_en": "en"}   # inthistown: revision/inthistown/{es,en}
+
+
+def _numero_archivo(ep: str, guion: dict) -> str:
+    """Prefijo del mp4 en revision/. inthistown usa la PARTE de publicacion.json con 2 dígitos (así la carpeta
+    queda en orden de publicación); el resto, el 'orden' del guion."""
+    if str(guion.get("canal", "")).startswith("inthistown"):
+        base = ep.rsplit("_", 1)[0] if ep.endswith(("_es", "_en")) else ep
+        try:
+            fila = json.loads((HERE / "inthistown" / "publicacion.json").read_text(encoding="utf-8"))
+            parte = next((e["parte"] for e in fila["episodios"] if e["ep"] == base), None)
+        except (OSError, ValueError, KeyError):
+            parte = None
+        if parte is not None:
+            return f"{parte:02d}"
+    return str(guion.get("orden", 0))
 
 
 def _vivo(pid: int) -> bool:
@@ -171,7 +187,7 @@ def _worker(ep: str) -> None:
             carpeta.mkdir(parents=True, exist_ok=True)
             for viejo in carpeta.glob(f"*_{ep}.mp4"):
                 viejo.unlink()
-            dest = carpeta / f"{guion.get('orden', 0)}_{ep}.mp4"
+            dest = carpeta / f"{_numero_archivo(ep, guion)}_{ep}.mp4"
             shutil.copy2(final, dest)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(final), "-vf", f"fps={12 / max(m['duracion'], 1):.4f},scale=240:-1,tile=12x1",
                             "-frames:v", "1", str(OUT / ep / "hoja_final.jpg")], check=False)

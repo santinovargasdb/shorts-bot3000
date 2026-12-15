@@ -1,0 +1,20 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 23,
+  "titulo": "En este pueblo hay un pueblo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente que cuenta un secreto en voz baja. Acento neutro de doblaje mexicano, sin rasgos argentinos. Tono tranquilo y misterioso, casi hipnótico, sin cantar. Lee cada oración con exactamente el mismo ritmo y la misma melodía, como algo que se repite para siempre; ninguna oración suena a final: el tono queda arriba, como si siguiera.",
+  "musica": null,
+  "subtitulo_minuscula": false,
+  "caption": {"font_size": 122, "outline": 7, "rojo": ["pueblo"]},
+  "cola_s": 0,
+  "bucle": true,
+  "publicar": {"titulo": "En este pueblo hay un pueblo", "resumen": "Y en ese pueblo… hay otro pueblo."},
+  "frases": [
+    "En este pueblo hay un pueblo.",
+    "En ese pueblo hay un pueblo.",
+    "En ese pueblo hay un pueblo."
+  ]
+}

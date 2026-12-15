@@ -6,9 +6,9 @@
   "pregunta": "¿Vos hubieras avisado?",
   "publicar": {
     "titulo": "Cinco MISILES en la pantalla… y un oficial soviético que dudó",
-    "resumen": "En septiembre de 1983, el sistema de alerta soviético marcó cinco misiles estadounidenses. El oficial de guardia Stanislav Petrov juzgó que era una falsa alarma: los satélites habían confundido el sol reflejado en las nubes con lanzamientos. Pudo haber evitado algo mucho peor."
+    "resumen": "En septiembre de 1983, el sistema de alerta soviético marcó cinco misiles estadounidenses. El oficial de guardia Stanislav Petrov los reportó como falsa alarma y esperó minutos sin confirmación: era el sol reflejado en nubes altas."
   },
-  "fuente": "https://en.wikipedia.org/wiki/Stanislav_Petrov ; https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident ; https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html ; Britannica (resultado de búsqueda, no se pudo abrir) (leídas el 4-dic-2026)",
+  "fuente": "https://en.wikipedia.org/wiki/Stanislav_Petrov ; https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident ; https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html (releídas el 10-dic-2026)",
   "rate": "+20%",
   "caption": {
     "margin_v": 250
@@ -16,37 +16,45 @@
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-3",
   "notas": [
-    "Discutido y dejado afuera: la hora exacta (las fuentes dicen solo 'poco después de medianoche'), si Petrov informó o no a sus superiores (las versiones difieren) y cuánto habría escalado en realidad: la voz usa 'pudo haber' y no dice que 'salvó al mundo'.",
-    "Dato de Petrov (2013): dijo que nunca estuvo seguro de que la alarma fuera falsa; está en la voz. Dejado afuera: el nombre del general y las cifras de los premios.",
-    "Visual: personajes y decorados genéricos y simplificados (no son personas reales).",
-    "Medición: movimiento 11,6; cambio cada 1,1 s; 8 cortes fuertes en 52,5 s; quieto 0,8 %. Visual: en el satélite (seg. 28-33) Petrov aparece imaginado sobre las nubes mirando el reflejo; teléfono y satélite simplificados; el '?' del seg. 14 queda cerca del borde de la pantalla."
+    "Reescrito el 10-dic-2026 por retención (PAUTAS §10): la espera se estira y el 'no llega ningún misil' cae en el último 15 %; premios, regaño y memorias fuera.",
+    "Datos: misil + cuatro más, sirena 'que despertaría a un muerto' (Petrov a RFE/RL), 30 controles demasiado rápido, sistema nuevo, radar de tierra que no ve más allá del horizonte y no confirma tras minutos, corazonada, nunca estuvo seguro (2013), sol en nubes altas. Dejado afuera: la hora exacta, cuántos minutos y si avisó o no a sus jefes (las versiones difieren).",
+    "Visual: personajes y decorados genéricos (no son personas reales); los jefes esperando junto al teléfono son una puesta en escena, la voz no dice que lo llamaron."
   ],
   "frases": [
     "En un búnker soviético, las pantallas se ponen rojas: un misil viene hacia ellos.",
-    "Después, cuatro más. Y el oficial de guardia debe decidir.",
-    "La regla: avisar a sus jefes, que probablemente responderían con armas nucleares.",
+    "Después, cuatro más. Y la sirena suena tan fuerte que despertaría a un muerto.",
+    "El oficial de guardia tiene una orden: avisar a sus jefes, que podrían responder con armas nucleares.",
     "Pero algo no cierra: ¿por qué un ataque de verdad empezaría con solo cinco misiles?",
-    "Además, el sistema es nuevo, y los radares no confirman nada.",
-    "Entonces viene lo más raro: dice que es falsa alarma, por pura corazonada.",
-    "Pasan los minutos, y no llega ningún misil.",
+    "Y la alerta pasó treinta controles del sistema demasiado rápido.",
+    "Además, el sistema es nuevo, y él no termina de confiarle.",
+    "Los radares de tierra podrían confirmarlo, pero no ven más allá del horizonte: hay que esperar.",
+    "Así que decide, por pura corazonada: lo reporta como falsa alarma.",
+    "Pero si se equivoca, cuando caigan los misiles ya va a ser tarde para responder.",
+    "Pasa un minuto. Los radares, nada.",
+    "Pasa otro minuto. Y años después admitiría que nunca estuvo seguro.",
+    "Cada minuto, un misil de verdad estaría más cerca.",
+    "Y el radar sigue mirando un horizonte vacío.",
+    "Hasta que pasan los minutos, y no llega ningún misil.",
     "El culpable era el sol, reflejado en nubes altas, que los satélites tomaron por misiles.",
-    "Primero lo elogian. Después lo regañan por no anotarlo, y, según él, el premio nunca llega.",
-    "Se conoce quince años después, cuando un general lo cuenta en sus memorias.",
-    "Más tarde recibe premios internacionales, aunque dijo que nunca estuvo seguro.",
-    "Cinco puntos rojos en una pantalla, y un hombre que dudó. Eso pudo haber evitado lo peor."
+    "Cinco misiles hechos de luz de sol."
   ],
   "tonos": [
     "tension",
     "intriga",
     "tension",
     "intriga",
+    "tension",
     "normal",
+    "intriga",
+    "tension",
+    "intriga",
+    "normal",
+    "intriga",
     "tension",
     "intriga",
     "impacto",
     "normal",
-    "intriga",
-    "normal",
     "remate"
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

@@ -11,12 +11,16 @@ _CLIPS = {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
           "yield": 0.27, "max_attempts": 25, "batch": 5, "gen": "clips"}
 
 REFILL: dict[str, dict] = {
-    "streamers_a": dict(_CLIPS),
+    # 10-dic-2026: canales de clips EN PAUSA (YouTube dejó de distribuirlos tras una baja por copyright);
+    # sin refill para no gastar PC ni cuota Gemini. Descomentar al reactivar.
+    # "streamers_a": dict(_CLIPS),
     # streamers_b fuera del refill (5-nov): sus streamers hacen IRL/charla, rinde ~0 y gasta 3-4h + cuota
     # Gemini por corrida. Volver a sumarlo cuando tenga streamers con gameplay.
-    "streamers_c": dict(_CLIPS),
-    "whatonearth": {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
-                    "yield": 0.40, "max_attempts": 25, "batch": 3, "gen": "whatonearth"},
+    # "streamers_c": dict(_CLIPS),
+    # 10-dic-2026: whatonearth EN PAUSA (recortes que no muestran lo que dice la voz + material ajeno;
+    # ver memoria whatonearth-pausado-10dic). Descomentar al reactivar.
+    # "whatonearth": {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
+    #                 "yield": 0.40, "max_attempts": 25, "batch": 3, "gen": "whatonearth"},
     # 15-dic-2026: soyelmalo EN PAUSA (YT en ~0 vistas, fuente de historias seca; el usuario lo
     # dio de baja). Descomentar al reactivar.
     # "soyelmalo":   {"target_days": 14, "critical_days": 2, "posts_per_day": 2,

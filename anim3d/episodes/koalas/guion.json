@@ -6,7 +6,9 @@
   "pregunta": "¿Cuál es el animal más raro con el que te confundirían las huellas?",
   "fuente": "https://www.ripleys.com/stories/koala-fingerprints ; https://www.earth.com/news/koalas-have-fingerprints-nearly-identical-to-humans-an-evolutionary-puzzle-not-yet-solved ; https://en.wikipedia.org/wiki/Fingerprint (sección In other species) ; https://en.wikipedia.org/wiki/Koala ; resultados de búsqueda de PBS NOVA, Snopes y la biblioteca de la Universidad de Adelaida (esas páginas no cargaron completas) (leídas el 4-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Las huellas de un KOALA casi no se distinguen de las humanas… ni al microscopio",
@@ -18,7 +20,20 @@
     "Año: la prensa lo ubica en 1996 (nota en The Independent) y el artículo científico es de 1997 (Natural Science). Lo dejé afuera de la voz y de los carteles.",
     "Lo de que podrían confundir a la policía lo cuento como rumor: Henneberg dijo que era 'extremadamente improbable' y los verificadores no hallaron casos. Dejé afuera cuándo se separaron las líneas (las fuentes dicen 70, más de 100 o 125-150 millones de años) y el 'único no primate con huellas'."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "impacto", "normal", "tension", "intriga", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "tension",
+    "intriga",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Esta huella parece humana. Pero es de un koala.",
     "Y ni con un microscopio se nota la diferencia.",
@@ -32,5 +47,6 @@
     "Y dicen que esas huellas podrían confundir a la policía en una escena del crimen.",
     "Pero nadie registró un caso: es solo un rumor.",
     "Así que esa huella parecía humana. Pero era de un koala."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

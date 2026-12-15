@@ -6,7 +6,9 @@
   "pregunta": "¿Tenés miel vieja en la alacena?",
   "fuente": "https://en.wikipedia.org/wiki/Honey ; https://www.futura-sciences.com/en/?p=901326 ; https://www.discovermagazine.com/honeys-eternal-shelf-life-explained-42762 (leídas el 3-dic-2026)",
   "rate": "+24%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "La MIEL no se pudre… y las abejas tienen un truco",
@@ -18,7 +20,18 @@
     "Lo más antiguo confirmado es miel de unos 5.500 años en Georgia (solo un residuo en las paredes de las vasijas); no se menciona en la voz.",
     "El agua oxigenada se forma sobre todo cuando la miel se diluye; el guion lo simplifica como \"un poquito\"."
   ],
-  "tonos": ["tension", "intriga", "normal", "normal", "normal", "tension", "impacto", "intriga", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Dicen que abrieron una vasija de miel en una tumba egipcia. Y todavía se podía comer.",
     "Nunca se comprobó. Pero lo raro es que podría ser verdad.",
@@ -30,5 +43,6 @@
     "Eso sí: si absorbe humedad, puede fermentar.",
     "Y si se pone dura y con cristales, no está vencida. Es solo el azúcar que se separa.",
     "Por eso una vasija bien cerrada podría abrirse siglos después. Y seguir siendo miel."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

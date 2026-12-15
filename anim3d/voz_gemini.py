@@ -39,8 +39,9 @@ def _claves() -> list[str]:
     return claves
 
 
-def sintetizar(texto: str, voz: str, salida: Path) -> Path:
-    """Una sola llamada para todo el guion. Prueba cada clave y cada modelo antes de rendirse."""
+def sintetizar(texto: str, voz: str, salida: Path, direccion: str | None = None) -> Path:
+    """Una sola llamada para todo el guion. Prueba cada clave y cada modelo antes de rendirse.
+    `direccion` reemplaza a DIRECCION (inthistown: Lola, nena, ES/EN)."""
     import requests
     errores = []
     # GEMINI_TTS_SOLO_PRINCIPAL=1: los modelos de respaldo leen más lento (2,8 palabras/s, uvb76 8-dic); mejor esperar la cuota
@@ -49,7 +50,7 @@ def sintetizar(texto: str, voz: str, salida: Path) -> Path:
         for clave in _claves():
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
                               params={"key": clave}, timeout=300, json={
-                                  "contents": [{"parts": [{"text": f"{DIRECCION}\n\n{texto}"}]}],
+                                  "contents": [{"parts": [{"text": f"{direccion or DIRECCION}\n\n{texto}"}]}],
                                   "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                                       "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voz}}}}})
             if r.status_code != 200:

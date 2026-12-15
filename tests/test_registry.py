@@ -5,7 +5,7 @@ import channels_registry as reg
 
 def test_canales_registrados():
     assert set(reg.CHANNELS) == {"faceless", "historia", "misterios", "soyelmalo", "whatonearth",
-                                 "streamers_a", "streamers_b", "streamers_c"}
+                                 "streamers_a", "streamers_b", "streamers_c", "pueblohuss", "husstown"}
 
 
 def test_contexto_whatonearth():
@@ -75,3 +75,34 @@ def test_perfil_motor_existe():
     assert ch.get("tts_voice", "").startswith("es-")
     ch_misterios = cfg.load_channel("misterios")
     assert ch_misterios.get("tts_voice", "").startswith("es-")
+
+
+def test_contexto_pueblohuss():
+    ctx = reg.get_channel("pueblohuss")
+    assert ctx["display"] == "Pueblo Huss"
+    assert ctx["series"] == "series_pueblohuss"     # pre-renderizado, orden en anim3d/inthistown/publicacion.json
+    assert ctx["platforms"] == ("yt", "ig")
+    assert ctx["yt_token"] == "secrets/pueblohuss/token.json"
+    assert ctx["ig_creds"] == "secrets/pueblohuss/instagram.json"
+    assert ctx["healthcheck"] is True               # lanzado el 11-dic-2026 (tarea 18:30 habilitada)
+
+
+def test_contexto_husstown():
+    ctx = reg.get_channel("husstown")
+    assert ctx["display"] == "Huss Town"
+    assert ctx["series"] == "series_husstown"
+    assert ctx["platforms"] == ("yt", "ig")         # cuentas conectadas el 11-dic-2026
+    assert ctx["yt_token"] == "secrets/husstown/token.json"
+    assert ctx["ig_creds"] == "secrets/husstown/instagram.json"
+    assert ctx["healthcheck"] is True               # lanzado el 11-dic-2026 (tarea 19:00 habilitada)
+
+
+def test_canales_existentes_se_vigilan():
+    # el flag es opt-out: los canales activos no lo declaran
+    for name in ("faceless", "historia", "misterios"):
+        assert reg.CHANNELS[name].get("healthcheck", True) is True
+    assert reg.CHANNELS["soyelmalo"]["healthcheck"] is False     # en pausa desde el 15-dic-2026
+    assert reg.CHANNELS["whatonearth"]["healthcheck"] is False   # en pausa desde el 10-dic-2026
+    # canales de clips en pausa desde el 10-dic-2026 (tareas deshabilitadas): no se vigilan
+    for name in ("streamers_a", "streamers_b", "streamers_c"):
+        assert reg.CHANNELS[name]["healthcheck"] is False

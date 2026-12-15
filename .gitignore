@@ -119,3 +119,17 @@ yt_api_quota_followup.md
 
 # videos para revisar a mano antes de publicar (se regeneran)
 revision/
+
+# Referencias visuales y música de terceros (se usan para producir, no se redistribuyen)
+anim3d/inthistown/refs_brainrot/
+anim3d/inthistown/refs_reacciones/
+*.m4a
+
+# Respaldos locales
+*.bak_*
+anim3d/aprobados.antes_*.json
+
+# Notas de trabajo internas de inthistown (cuentas, gestiones, opiniones de terceros)
+anim3d/inthistown/REACCIONES.md
+anim3d/inthistown/CUENTAS_NICHO.md
+anim3d/inthistown/FEEDBACK_ESPECTADORES.md

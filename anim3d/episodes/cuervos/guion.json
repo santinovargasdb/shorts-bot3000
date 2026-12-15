@@ -6,7 +6,9 @@
   "pregunta": "¿Te animarías a hacer enojar a un cuervo?",
   "fuente": "https://www.nbcnews.com/news/amp/wbna43570637 ; https://nwf.org/Magazines/National-Wildlife/2013/DecJan/Animals/Crows-Recognizing-Faces ; https://urban.uw.edu/news/crows-hold-grudges-against-individual-humans-for-up-to-17-years ; https://scienceblog.com/crows-memorise-face-person-wronged-hold-grudge-long/ ; resumen de búsqueda del paper de Marzluff et al. 2010 (Animal Behaviour) en manuscript.isc.ac (leídas el 4-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Los CUERVOS le guardaron rencor a una cara… y se lo enseñaron a otros",
@@ -18,7 +20,20 @@
     "Dejé afuera: cuántos cuervos se atraparon (las fuentes se contradicen: siete, o 7 a 15 por sitio), los porcentajes de regaños, el '47 de 53' y que en 2023 ya ninguno regañó (sale de una sola caminata). Tampoco nombro la máscara neutral (la de un político) ni digo 'cavernícola' en la voz: NWF habla de máscaras de goma humanas y otras fuentes de una de cavernícola.",
     "'Se lo enseñaron otros cuervos, hasta sus padres' va con 'parece': Marzluff dice 'es probable que aprendan de sus padres y sus pares'."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "normal", "impacto", "tension", "normal", "intriga", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "intriga",
+    "remate"
+  ],
   "frases": [
     "Un hombre se pone una máscara rara, y los cuervos lo persiguen graznando.",
     "Y lo vienen haciendo desde hace años.",
@@ -32,5 +47,6 @@
     "Parece que se lo enseñaron otros cuervos, hasta sus propios padres.",
     "Un cuervo no olvida la cara que lo amenazó, y se lo transmite a los demás.",
     "Por eso, con esa máscara, los cuervos lo persiguen."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

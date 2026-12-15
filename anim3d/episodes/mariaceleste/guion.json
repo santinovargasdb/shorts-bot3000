@@ -6,7 +6,9 @@
   "pregunta": "¿Qué creés que les pasó?",
   "fuente": "https://en.wikipedia.org/wiki/Mary_Celeste ; https://es.wikipedia.org/wiki/Mary_Celeste ; https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste ; resultados de búsqueda de yacht.de, American Heritage y Smithsonian sobre el mito de la comida (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Hallaron un barco VACÍO en pleno océano… y diez personas habían desaparecido",
@@ -19,7 +21,19 @@
     "Ritmo medido: movimiento 10,3, un cambio de imagen cada 1,6 s, 0 % quieto, pero 17 cortes fuertes en 55 s (tope 8/min): son los cambios de decorado entre cubierta, bodega, camarote y mar.",
     "Defectos menores: en 22 s (espada) el marinero queda grande y pegado al borde izquierdo; en 41 s (piratas) el plano es muy cerrado."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "impacto", "intriga", "tension", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "impacto",
+    "intriga",
+    "tension",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Un barco flota a la deriva en pleno océano. Y no queda nadie a bordo.",
     "La carga está intacta. Pero diez personas desaparecieron, hasta una nena de dos años.",
@@ -32,5 +46,6 @@
     "Otras hablan de un maremoto o de piratas. Pero la carga seguía ahí, y nada se pudo probar.",
     "Y la comida caliente sobre la mesa, que tanto se cuenta, es un mito de escritores y diarios.",
     "Hasta hoy, nadie sabe qué les pasó. Y el barco sigue flotando, sin nadie a bordo."
-  ]
+  ],
+  "voz": "gemini:Sadachbia"
 }

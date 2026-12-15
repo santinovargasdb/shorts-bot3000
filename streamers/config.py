@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 # prioritarios (saltean la fila). El mismo video nunca va a los dos canales.
 TIKTOK_GTA6 = {
     # False = el auto-refill NO saca clips solo; solo entran a mano con `python -m streamers.tiktok`.
-    "auto": True,
+    # 10-dic-2026: en pausa. YouTube bajó la parte 181 de streamers_a por un reclamo de copyright del autor
+    # del TikTok (zplunk) y desde ahí los clips del canal quedan en ~1 vista. Regla del usuario: frenar al primer strike.
+    "auto": False,
     # Las cuentas y la cola de links van en streamers/tiktok_data.json (gitignorado, dato privado).
     "keywords": ("gta6", "gta 6", "gtavi", "gta vi"),   # el texto del video tiene que nombrar el juego
     "tag": "GTA 6",

@@ -218,11 +218,19 @@ def _next_available_part(next_part: int, series, posted=(), solo_prio: bool = Fa
         return min(pendientes, key=lambda k: (series.PARTS[k].get("prio_rank", 1), k))
     if solo_prio:
         return None
+    # ORDEN_ESTRICTO (Pueblo Huss / Huss Town, 10-dic-2026): el orden de publicación importa. Sale EXACTAMENTE la
+    # parte que toca; si su mp4 todavía no existe se saltea el turno, sin adelantar una posterior.
+    if getattr(series, "ORDEN_ESTRICTO", False):
+        while next_part in ya:                           # ya salió (p. ej. adelantada): la fila la saltea
+            next_part += 1
+        return next_part if next_part in series.PARTS else None
     disponibles = [k for k in series.PARTS if k >= next_part and not (k in prio and k in ya)]
     return min(disponibles) if disponibles else None
 
 
-def _sin_parte(plat: str, want: int, ctx: dict) -> str:
+def _sin_parte(plat: str, want: int, ctx: dict, series=None) -> str:
+    if series is not None and hasattr(series, "sin_parte_msg"):    # la serie explica su propio hueco
+        return f"[{plat}] {series.sin_parte_msg(want)}"
     if ctx.get("solo_animados"):
         return (f"[{plat}] ⚠️ Cola animada vacía: salteo el turno (el formato viejo está apagado en este canal). "
                 f"Hay que encolar más animados (python -m anim3d.cola agregar <ep>).")
@@ -242,7 +250,7 @@ def do_youtube(st: dict, ctx: dict, series) -> None:
     want = st["youtube"]["next_part"]
     part = _next_available_part(want, series, st["youtube"]["posted"], solo_prio=ctx.get("solo_animados", False))
     if part is None:
-        _log(ctx, _sin_parte("YT", want, ctx))
+        _log(ctx, _sin_parte("YT", want, ctx, series))
         return
     video = _ensure_video(part, ctx, series)
     from uploaders.youtube_upload import upload_from_folder
@@ -332,6 +340,25 @@ def _refresh_ig_token(st: dict, ctx: dict) -> None:
         _log(ctx, f"[IG] ⚠️  Error renovando token (sigo igual): {e}")
 
 
+def _ig_portada_ms(video: Path) -> int | None:
+    """Cuadro de portada del Reel en ms, si el .json hermano del mp4 lo trae ("portada_ms"; lo escribe la fila de
+    Pueblo Huss / Huss Town desde publicacion.json). Sin dato, None: Instagram elige como siempre."""
+    meta = Path(video).with_suffix(".json")
+    if not meta.exists():
+        return None
+    try:
+        valor = json.loads(meta.read_text(encoding="utf-8")).get("portada_ms")
+    except (OSError, ValueError):
+        return None
+    return int(valor) if valor is not None else None
+
+
+def _first_comment(ctx: dict, series) -> str | None:
+    """Primer comentario del Reel: el de la serie si lo declara (FIRST_COMMENT, Pueblo Huss / Huss Town lo leen de
+    publicacion.json); si no, el del registro (todos los demás canales, sin cambios)."""
+    return getattr(series, "FIRST_COMMENT", None) or ctx.get("first_comment")
+
+
 def do_instagram(st: dict, ctx: dict, series) -> None:
     if not (os.environ.get("GITHUB_TOKEN") or _in_env("GITHUB_TOKEN")):
         _log(ctx, "[IG] Falta GITHUB_TOKEN en .env (hosting del mp4), lo salteo.")
@@ -347,7 +374,7 @@ def do_instagram(st: dict, ctx: dict, series) -> None:
     # no debe frenar Instagram. Cada plataforma avanza su propio contador.
     part = _next_available_part(want, series, st["instagram"]["posted"], solo_prio=ctx.get("solo_animados", False))
     if part is None:
-        _log(ctx, _sin_parte("IG", want, ctx))
+        _log(ctx, _sin_parte("IG", want, ctx, series))
         return
     video = _ensure_video(part, ctx, series)
     try:
@@ -356,16 +383,20 @@ def do_instagram(st: dict, ctx: dict, series) -> None:
         _log(ctx, f"[IG] Parte {part}: subiendo mp4 a hosting...")
         url = gh_upload(video)
         _log(ctx, "[IG] Publicando Reel...")
+        extra = {}
+        portada = _ig_portada_ms(video)
+        if portada is not None:              # solo Pueblo Huss / Huss Town la declaran; el resto, como siempre
+            extra["thumb_offset_ms"] = portada
         media_id = publish_reel(url, caption=_ig_caption(video),
                                 ig_user_id=creds["user_id"],
-                                access_token=creds["access_token"])
+                                access_token=creds["access_token"], **extra)
     except Exception as e:
         _log(ctx, f"[IG] ⚠️  No se pudo publicar (reintenta la próxima): {e}")
         return
     st["instagram"]["next_part"] = _advance(want, part, series)
     st["instagram"]["posted"].append({"part": part, "media_id": media_id, "date": f"{datetime.now():%Y-%m-%d %H:%M}"})
     _log(ctx, f"[IG] ✅ Parte {part}: Reel {media_id}")
-    comentario = ctx.get("first_comment")
+    comentario = _first_comment(ctx, series)
     if comentario:
         try:
             from uploaders.instagram_upload import post_comment
@@ -416,7 +447,7 @@ def do_tiktok(st: dict, ctx: dict, series) -> None:
     # TikTok postea INDEPENDIENTE de YouTube (igual que IG): un fallo de YT no lo frena.
     part = _next_available_part(want, series, st["tiktok"]["posted"], solo_prio=ctx.get("solo_animados", False))
     if part is None:
-        _log(ctx, _sin_parte("TT", want, ctx))
+        _log(ctx, _sin_parte("TT", want, ctx, series))
         return
     video = _ensure_video(part, ctx, series)
     try:
@@ -454,6 +485,37 @@ def _in_env(key: str) -> bool:
     if not env.exists():
         return False
     return any(line.strip().startswith(f"{key}=") for line in env.read_text(encoding="utf-8").splitlines())
+
+
+def _dry_run_detalle(st: dict, ctx: dict, series, only: str | None) -> None:
+    """Solo --dry-run, solo informativo (10-dic-2026): por plataforma (respeta --only), qué parte saldría DE VERDAD
+    (misma elección que do_youtube/do_instagram) con el título, la descripción y el caption que se mandarían.
+    No sube nada ni toca el estado; un error acá se loguea y no corta el dry-run."""
+    for plat, clave, label in (("yt", "youtube", "YT"), ("ig", "instagram", "IG")):
+        if only not in (None, plat):
+            continue
+        try:
+            activa = "activa" if plat in ctx["platforms"] else "NO activa en platforms (no postearía)"
+            want = st[clave]["next_part"]
+            part = _next_available_part(want, series, st[clave]["posted"],
+                                        solo_prio=ctx.get("solo_animados", False))
+            if part is None:
+                _log(ctx, f"[DRY-RUN] {_sin_parte(label, want, ctx, series)} ({activa})")
+                continue
+            video = _ensure_video(part, ctx, series)
+            meta_path = video.with_suffix(".json")
+            meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+            _log(ctx, f"[DRY-RUN][{label}] Saldría la parte {part} ({activa}) · video: {video}")
+            if plat == "yt":
+                _log(ctx, f"[DRY-RUN][YT] Título: {meta.get('title', video.stem)}")
+                _log(ctx, f"[DRY-RUN][YT] Descripción:\n{meta.get('description', '')}")
+                _log(ctx, f"[DRY-RUN][YT] Tags: {meta.get('hashtags')} · idioma: {meta.get('language')} · "
+                          f"privacidad: {YT_PRIVACY} · selfDeclaredMadeForKids: False")
+            else:
+                _log(ctx, f"[DRY-RUN][IG] Caption:\n{_ig_caption(video)}")
+                _log(ctx, f"[DRY-RUN][IG] Primer comentario: {_first_comment(ctx, series)}")
+        except Exception as e:
+            _log(ctx, f"[DRY-RUN][{label}] (no se pudo armar el detalle: {e})")
 
 
 def main() -> int:
@@ -496,6 +558,7 @@ def main() -> int:
         for p in {yt, ig}:
             if p in series.PARTS:
                 _ensure_video(p, ctx, series)
+        _dry_run_detalle(st, ctx, series, only)
         return 0
 
     # Cada plataforma es INDEPENDIENTE: si una falla (p.ej. render/edge-tts caído),

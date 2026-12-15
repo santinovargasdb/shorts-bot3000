@@ -6,7 +6,9 @@
   "pregunta": "¿Bostezaste con este video?",
   "fuente": "https://en.wikipedia.org/wiki/Yawn ; https://www.lunduniversity.lu.se/article/chimpanzees-and-yawn-contagion ; https://www.scientificamerican.com/blog/thoughtful-animal/searching-for-the-social-in-contagious-yawning/ ; https://pubmed.ncbi.nlm.nih.gov/24146848/ ; https://karger.com/books/book/2691/chapter-split/5762974/Developmental-and-Comparative-Perspectives-of (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "El BOSTEZO se contagia… y nadie sabe bien por qué",
@@ -18,7 +20,18 @@
     "Edad: no digo cifra; las fuentes varían (chimpancés mayores de unos 5 años; Wikipedia: poco fiable en niños menores de 6).",
     "Enfriar el cerebro está marcado como hipótesis (Gallup 2007: con compresas frías en la frente se contagió menos). Dejé afuera la duración del bostezo y otras hipótesis por no estar cerradas."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "intriga", "impacto", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Alguien bosteza en un colectivo, y en segundos bosteza todo el pasaje.",
     "Y lo raro: ni hace falta verlo.",
@@ -30,5 +43,6 @@
     "Se creía que era por falta de oxígeno, pero con más oxígeno en el aire, bostezaban igual.",
     "Otra hipótesis dice que enfría el cerebro: con una compresa fría en la frente, el contagio bajó.",
     "Así que si bostezaste mientras mirabas esto, ya viajás en ese colectivo."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

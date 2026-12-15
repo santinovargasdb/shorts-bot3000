@@ -1,0 +1,46 @@
+{
+ "glitch1": {
+  "cuadro": 17,
+  "tipos": [
+   "ruido",
+   "cara1",
+   "cara2",
+   "cara3",
+   "ruido"
+  ]
+ },
+ "glitch2": {
+  "cuadro": 342,
+  "tipos": [
+   "cara3",
+   "cara1",
+   "ruido"
+  ]
+ },
+ "pov": [
+  27.167,
+  29.377
+ ],
+ "grillos": [
+  20.437,
+  21.255
+ ],
+ "dur": 33.319,
+ "pausas": [
+  [
+   28.377,
+   1.0,
+   "fin21"
+  ],
+  [
+   29.82,
+   0.3,
+   "dentro22"
+  ],
+  [
+   30.465,
+   0.45,
+   "fin22"
+  ]
+ ]
+}

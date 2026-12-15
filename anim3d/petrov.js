@@ -1,7 +1,10 @@
-// Episodio: Stanislav Petrov y la falsa alarma del 26-sept-1983. Decorados lado a lado en x:
-// BÚNKER (0), SATÉLITE (80), SUPERIORES (120), CASA (160), PREMIO (200).
-// El mapa de misiles es la pantalla grande del búnker. Tiempos de out/petrov/timing.json.
-// Partículas con tamaños ABSOLUTOS (nada de setScalar sobre geometría de tamaño 1).
+// Episodio: Stanislav Petrov y la falsa alarma del 26-sept-1983 (reescrito el 10-dic-2026 por retención, PAUTAS §10:
+// la espera se estira y el "no llega ningún misil" cae en el último 15 %). Decorados lado a lado en x:
+// BÚNKER (0), SATÉLITE (80), SUPERIORES (120). El mapa de misiles es la pantalla grande del búnker.
+// Frases (c[i]): 0 alarma · 1 cuatro más + sirena · 2 jefes (despacho) · 3 algo no cierra · 4 treinta controles ·
+// 5 sistema nuevo · 6 radares/horizonte · 7 decide: falsa alarma · 8 si se equivoca (despacho) · 9 pasa un minuto ·
+// 10 otro minuto, nunca seguro · 11 cada minuto más cerca · 12 horizonte vacío · 13 no llega ningún misil ·
+// 14 el sol (satélite) · 15 remate en el búnker. Partículas con tamaños ABSOLUTOS.
 import * as THREE from 'three';
 import { setup, PI, V, lerp, prog, lin, win, back, settle, hop, popIn, go, moodAt, alive, talk, blinkAt, breathe, makeToon, flat, outlined, basic, INK } from '/lib/scene.js';
 import { block } from '/lib/toon.js';
@@ -9,36 +12,41 @@ import { tex, surface, picture, painting, windowPic } from '/lib/decor.js';
 
 const k = await setup('petrov');
 const { scene, c, at, END, sfx, tag, BIG, glyph, glyphAt, sign, camera } = k;
-const BX = 0, SX = 80, HX = 120, CX = 160, PX = 200;
-const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
+const BX = 0, SX = 80, HX = 120;
+const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0), tv = V(0, 0, 0);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const sm = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const mat = (col, o = {}) => new THREE.MeshBasicMaterial({ color: col, ...o });
 const S = (o, s) => { o.visible = s > 0.01; o.scale.setScalar(Math.max(s, 0.001)); };
 
 // ---------- lugares por tiempo ----------
-const T_S1 = c[2], T_B2 = c[3], T_SAT = c[7], T_S2 = c[8], T_CASA = c[9], T_PREM = c[10], T_B3 = c[11];
-const inB = t => t < T_S1 || (t >= T_B2 && t < T_SAT) || t >= T_B3;
-const inS1 = t => t >= T_S1 && t < T_B2, inS2 = t => t >= T_S2 && t < T_CASA;
-const inCasa = t => t >= T_CASA && t < T_PREM, inPrem = t => t >= T_PREM && t < T_B3;
+const T_S1 = c[2], T_B2 = c[3], T_S1b = c[8], T_B3 = c[9], T_SAT = c[14], T_B4 = c[15];
+const inS1 = t => (t >= T_S1 && t < T_B2) || (t >= T_S1b && t < T_B3);
+const inSat = t => t >= T_SAT && t < T_B4;
+const inB = t => !inS1(t) && !inSat(t);
 
 // ---------- tiempos de palabras ----------
 const T = {
   rojas: at('rojas', 0), misil: at('misil', 0),
-  cuatro: at('cuatro', c[1]), decidir: at('decidir', c[1]),
-  jefes: at('jefes', c[2]), nuc: at('nucleares', c[2]),
+  cuatro: at('cuatro', c[1]), sirena: at('sirena', c[1]), muerto: at('muerto', c[1]),
+  orden: at('orden', c[2]), jefes: at('jefes', c[2]), nuc: at('nucleares', c[2]),
   nocierra: at('cierra', c[3]), solo: at('solo', c[3]),
-  nuevo: at('nuevo', c[4]), radares: at('radares', c[4]),
-  raro: at('raro', c[5]), falsa: at('falsa', c[5]), coraz: at('corazonada', c[5]),
-  minutos: at('minutos', c[6]), ningun: at('ningun', c[6]),
-  sol: at('sol', c[7]), nubes: at('nubes', c[7]), sats: at('satelites', c[7]), tomaron: at('tomaron', c[7]),
-  elog: at('elogian', c[8]), regan: at('reganan', c[8]), anot: at('anotarlo', c[8]), premio: at('premio', c[8]),
-  conoce: at('conoce', c[9]), quince: at('quince', c[9]), general: at('general', c[9]), memorias: at('memorias', c[9]),
-  premios: at('premios', c[10]), aunque: at('aunque', c[10]), seguro: at('seguro', c[10]),
-  cinco: at('cinco', c[11]), hombre: at('hombre', c[11]), dudo: at('dudo', c[11]), eso: at('eso', c[11]),
+  treinta: at('treinta', c[4]), rapido: at('rapido', c[4]),
+  nuevo: at('nuevo', c[5]), confiar: at('confiarle', c[5]),
+  radares: at('radares', c[6]), horiz: at('horizonte', c[6]), esperar: at('esperar', c[6]),
+  decide: at('decide', c[7]), coraz: at('corazonada', c[7]), falsa: at('falsa', c[7]),
+  equivoca: at('equivoca', c[8]), caigan: at('caigan', c[8]), tarde: at('tarde', c[8]),
+  min1: at('minuto', c[9]), nada: at('nada', c[9]),
+  min2: at('minuto', c[10]), anios: at('años', c[10]), nunca: at('nunca', c[10]), seguro: at('seguro', c[10]),
+  min3: at('minuto', c[11]), cerca: at('cerca', c[11]),
+  radar4: at('radar', c[12]), vacio: at('vacio', c[12]),
+  hasta: at('hasta', c[13]), pasan: at('pasan', c[13]), llega: at('llega', c[13]), ningun: at('ningun', c[13]),
+  sol: at('sol', c[14]), nubes: at('nubes', c[14]), sats: at('satelites', c[14]), tomaron: at('tomaron', c[14]),
+  cinco: at('cinco', c[15]), luz: at('luz', c[15]),
 };
-const VOICE8 = at('el', c[7] + 0.2);                         // la voz del "impacto" arranca después de ~0,45 s de silencio
+const VOICE14 = at('el', c[14]);
 
+// =====================================================================================
 // =====================================================================================
 // BÚNKER (x = 0): pared lisa clara, pantalla grande con el mapa, consolas, reloj y radar
 // =====================================================================================
@@ -147,6 +155,24 @@ for (const sd of [-1, 1]) {
   const eye = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 8), basic(0x1e1428)), 0.01); eye.position.set(0, 0, 0.21); satG.add(eye); }
 const satRing = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.52, 36), mat(0xff6a4a, { transparent: true, opacity: 0, side: THREE.DoubleSide })); satRing.position.set(SAT.x, SAT.y, SAT.z + 0.3); scene.add(satRing);
 
+// contador de controles en la esquina de la pantalla grande: 0/30 → 30/30 demasiado rápido (frase 4)
+const ctrCv = document.createElement('canvas'); ctrCv.width = 512; ctrCv.height = 200;
+const ctrTex = new THREE.CanvasTexture(ctrCv); ctrTex.colorSpace = THREE.SRGBColorSpace;
+const ctr = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.28), new THREE.MeshBasicMaterial({ map: ctrTex }));
+ctr.position.set(BX + 0.82, SCY + 0.27, -2.1); ctr.visible = false; scene.add(ctr);
+let ctrLast = -1;
+function drawCtr(n) {
+  if (n === ctrLast) return; ctrLast = n;
+  const g = ctrCv.getContext('2d'), W = 512, H = 200;
+  g.fillStyle = '#1e1428'; g.fillRect(0, 0, W, H); g.fillStyle = '#0f3b34'; g.fillRect(10, 10, W - 20, H - 20);
+  g.fillStyle = '#5bf0b8'; g.font = '800 38px Montserrat'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  g.fillText('CONTROLES', 28, 52);
+  g.textAlign = 'right'; g.fillStyle = n >= 30 ? '#ffd23a' : '#e6f4f8'; g.font = '800 56px Montserrat'; g.fillText(`${n}/30`, W - 26, 56);
+  for (let i = 0; i < 30; i++) { g.fillStyle = i < n ? '#5bf0b8' : '#1d5a4c'; g.fillRect(28 + i * 15.3, 118, 11, 52); }
+  ctrTex.needsUpdate = true;
+}
+drawCtr(0);
+
 // =====================================================================================
 // SUPERIORES (x = 120): despacho con teléfono y reloj
 // =====================================================================================
@@ -171,41 +197,6 @@ const clockS = clockFace(HX + 1.9, 1.85, -2.1, 0.42);
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.65), INK); bg.position.set(0.05, 0.15, 0); flagG.add(bg);
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.58), mat(0xc42a2a)); fl.position.set(0.05, 0.15, 0.004); flagG.add(fl);
   const st = new THREE.Mesh(new THREE.CircleGeometry(0.1, 5), mat(0xffd23a)); st.position.set(-0.22, 0.3, 0.008); flagG.add(st); }
-const registro = sign('REGISTRO', 0.46, 0.32, { bg: '#f5f2e8' }); registro.position.set(HX + 0.45, 0.9, -0.05); registro.rotation.x = -PI / 2 + 0.25; scene.add(registro);
-const boxG = new THREE.Group(); boxG.position.set(HX - 0.2, 0.86, -0.05); scene.add(boxG);
-block(boxG, 0xb5834a, -0.22, 0.22, 0, 0.2, -0.16, 0.16, 0.016);
-{ const lid = block(boxG, 0xc89a5e, -0.24, 0.24, 0, 0.04, -0.17, 0.17, 0.014); lid.position.set(0.0, 0.2, -0.17); lid.rotation.x = -1.1;
-  const lb = sign('PREMIO', 0.34, 0.13, { bg: '#ffd23a' }); lb.position.set(0, 0.1, 0.165); boxG.add(lb); }
-
-// =====================================================================================
-// CASA (x = 160): cocina con ventana, calendario y la mesa
-// =====================================================================================
-surface(scene, tex.tiles({ base: '#f4e8cb', line: '#e9dbb7', n: 3 }, 8, 3), 30, 11, CX, 5.5, -2.2);
-surface(scene, tex.planks({ base: '#b9783f', line: '#9a6230', seed: 2 }, 10, 7), 30, 20, CX, 0.001, 0, true);
-block(scene, 0x8a5a33, CX - 15, CX + 15, 0, 0.3, -2.2, -2.08, 0.02);
-windowPic(scene, 1.0, 1.25, CX + 1.65, 1.8, -2.16); windowPic(scene, 0.8, 1.0, CX - 1.75, 1.7, -2.16, { curtain: '#3f7f9a' });
-block(scene, 0x9a6638, CX - 1.25, CX - 0.6, 1.75, 1.82, -2.12, -1.8, 0.016);
-block(scene, 0x9a6638, CX + 0.6, CX + 1.2, 1.55, 1.62, -2.12, -1.8, 0.016);
-for (const [x, y, col] of [[-1.1, 1.82, 0xd9a441], [-0.92, 1.82, 0x4f9a5a], [-0.74, 1.82, 0xc8553d], [0.75, 1.62, 0x3b82c4], [0.93, 1.62, 0xd9a441], [1.1, 1.62, 0x8a6bbf]]) { const jar = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.18, 12), flat(col)), 0.01); jar.position.set(CX + x, y + 0.09, -1.95); scene.add(jar); }
-painting(scene, 0.55, 0.7, CX - 1.0, 1.1, -2.16, 3);
-block(scene, 0x7a4b2a, CX - 0.85, CX + 0.85, 0.66, 0.74, 0.4, 1.2, 0.02);
-for (const [x, z] of [[-0.78, 0.46], [0.78, 0.46], [-0.78, 1.14], [0.78, 1.14]]) block(scene, 0x4a3222, CX + x - 0.03, CX + x + 0.03, 0, 0.66, z - 0.03, z + 0.03, 0.01);
-{ const tp = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 10), flat(0x4a7ab5)), 0.014); tp.position.set(CX + 0.55, 0.86, 0.8); scene.add(tp);
-  const cup = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.08, 12), flat(0xf3f3ef)), 0.01); cup.position.set(CX - 0.5, 0.78, 0.9); scene.add(cup); }
-const bookG = new THREE.Group(); bookG.position.set(CX - 0.05, 0.9, 0.82); bookG.rotation.x = -0.75; scene.add(bookG);
-{ const bk = sign('MEMORIAS', 0.62, 0.42, { bg: '#8a2a3a', fg: '#ffd23a' }); bookG.add(bk); }
-
-// =====================================================================================
-// PREMIO (x = 200): escenario con cortina
-// =====================================================================================
-surface(scene, tex.stripes({ a: '#a23346', b: '#932a3c', dot: '#a23346', n: 8 }, 10, 3), 30, 11, PX, 5.5, -2.2);
-surface(scene, tex.planks({ base: '#c08a54', line: '#8f5f33', seed: 9 }, 10, 7), 30, 20, PX, 0.001, 0, true);
-block(scene, 0x6b4a2a, PX - 15, PX + 15, 0, 0.3, -2.2, -2.08, 0.02);
-const trophy = new THREE.Group(); scene.add(trophy);
-{ const b1 = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.05, 14), flat(0x8a5a2a)), 0.01); trophy.add(b1);
-  const st = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.14, 8), flat(0xf2c230)), 0.008); st.position.y = 0.09; trophy.add(st);
-  const cup = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.05, 0.14, 16), flat(0xf2c230)), 0.01); cup.position.y = 0.23; trophy.add(cup); }
-for (const [x, z] of [[-1.7, -1.4], [1.7, -1.4]]) { const pl = outlined(new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.5, 4), flat(0x4f9a5a)), 0.012); pl.position.set(PX + x, 0.25, z); scene.add(pl); }
 
 // =====================================================================================
 // PERSONAJES
@@ -218,22 +209,16 @@ const gens = [
   makeToon({ shirt: 0x6e6e72, hair: 0x9aa0a8, hat: { type: 'kepi', color: 0x37373b }, detail: ['collar', 'buttons', 'badge', 'belt'] }),
   makeToon({ shirt: 0x7a4a3a, hair: 0x23262d, hat: { type: 'kepi', color: 0x5a2f2f }, mustache: false, detail: ['collar', 'buttons', 'badge', 'belt'] }),
 ];
-const petrovOld = makeToon({ shirt: 0x8a5a3a, hair: 0xdadada, mustache: true, detail: ['collar', 'buttons'] });
-const presenter = makeToon({ shirt: 0x2b2f3a, hair: 0x4a3222, detail: ['collar', 'tie', 'buttons'] });
-const claps = [
-  makeToon({ shirt: 0x8a6bbf, hair: 0x23262d, detail: ['collar', 'tie'] }),
-  makeToon({ shirt: 0x3b82c4, hair: 0xc98a3a, detail: ['collar'] }),
-  makeToon({ shirt: 0xc8553d, hair: 0x6b4a2a, mustache: true, detail: ['collar', 'buttons'] }),
-];
-const ALL = [petrov, op1, op2, ...gens, petrovOld, presenter, ...claps];
+const ALL = [petrov, op1, op2, ...gens];
 ALL.forEach(a => scene.add(a.root));
-const Hd = { p: V(0, 0, 0), o1: V(0, 0, 0), o2: V(0, 0, 0), g: [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)], po: V(0, 0, 0), pr: V(0, 0, 0) };
+const Hd = { p: V(0, 0, 0), o1: V(0, 0, 0), o2: V(0, 0, 0), g: [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)] };
 const Pz = (toon, o, t, kk) => {
   toon.root.visible = true;
   if (o.handL === undefined && !o.walk) { o.handL = talk(t, o.x, o.z || 0, -1, kk); o.wL = 0.7; }
   if (o.handR === undefined && !o.walk) { o.handR = talk(t, o.x, o.z || 0, 1, kk + 1); o.wR = 0.7; }
   toon.pose(alive({ blink: blinkAt(t, 0.4 + kk * 0.7), ...o }, t, kk));
 };
+const CLOCK_B = V(BX - 2.2, 1.6, -2.1), RADAR = V(BX + 2.35, 1.4, -2.1);
 
 function poseAll(t) {
   ALL.forEach(a => { a.root.visible = false; });
@@ -241,169 +226,136 @@ function poseAll(t) {
   // ---------------- BÚNKER ----------------
   if (inB(t)) {
     const x = BX, z = 0.3;
-    const act = t < T_S1 ? 'a' : t < c[4] ? 'b' : t < c[5] ? 'c' : t < c[6] ? 'd' : t < c[7] ? 'e' : 'f';
-    let p = { x, z, face: 0.25, look: V(0, 1.45, 9), squash: breathe(t), phone: true };
-    const phoneDown = t >= T.falsa - 0.4 && t < c[11];
+    const act = t < c[2] ? 'a' : t < c[4] ? 'b' : t < c[5] ? 'v' : t < c[6] ? 'c' : t < c[7] ? 'r' : t < c[8] ? 'd'
+      : t < c[13] ? 'e' : t < c[14] ? 'f' : 'g';
+    let p = { x, z, face: 0.25, look: V(0, 1.45, 9), squash: breathe(t) };
+    const phoneDown = t >= T.falsa - 0.4;
     p.handR = V(0.4, 1.18, 0.42); p.wR = 1;
     if (act === 'a') {                                                    // alarma: duda con el teléfono en la mano
       p.handL = V(-0.2, 1.52, 0.32); p.wL = back(lin(t, 0.3, 0.8)); p.tilt = 0.08 * Math.sin(t * 3);
       p.y = hop(t, T.misil - 0.1, 0.14); p.squash *= settle(t, T.misil + 0.3, 0.1);
       p.look = t < T.rojas ? V(0.3, 1.8, 4) : V(0, 1.45, 9);
-      Object.assign(p, moodAt(t, [[0, 'worried'], [T.misil - 0.1, 'surprised'], [c[1], 'worried']]));
-      if (t >= c[1]) { p.y = hop(t, T.cuatro - 0.05, 0.14); p.handL = V(-0.18, 1.5, 0.35); p.wL = 1; p.lean = 0.04; }
-      if (t >= T.decidir - 0.8) { p.handR = V(0.32, 1.12, 0.5); p.lean = 0.12 * win(t, T.decidir - 0.8, c[2], 0.3); p.look = V(0.4, 1.05, 3); }
+      Object.assign(p, moodAt(t, [[0, 'worried'], [T.misil - 0.1, 'surprised'], [c[1], 'worried'], [T.sirena, 'surprised'], [T.muerto, 'worried']]));
+      if (t >= c[1]) { p.y = hop(t, T.cuatro - 0.05, 0.14) + hop(t, T.sirena, 0.1); p.handL = V(-0.18, 1.5, 0.35); p.wL = 1; p.lean = 0.04; }
+      if (t >= T.muerto - 0.6) { p.handR = V(0.32, 1.12, 0.5); p.lean = 0.12 * win(t, T.muerto - 0.6, c[2], 0.3); p.look = V(0.4, 1.05, 3); }
     } else if (act === 'b') {                                             // algo no le cierra: se toca el mentón
       p.handL = V(0.0, 1.14, 0.4); p.wL = back(lin(t, c[3] + 0.1, c[3] + 0.5)); p.handR = V(0.4, 0.95, 0.3); p.wR = 0.8;
       p.tilt = 0.12 * Math.sin(t * 1.6) + 0.06; p.face = 0.35; p.look = V(-0.4, 1.7, 4);
       p.y = hop(t, T.solo - 0.1, 0.08);
       Object.assign(p, moodAt(t, [[c[3], 'worried'], [T.nocierra, 'sly']]));
-    } else if (act === 'c') {                                             // sistema nuevo, radares: se encoge de hombros
-      const sh = Math.sin((t - c[4]) * 4);
-      p.handL = V(-0.52, 1.12 + 0.05 * sh, 0.4); p.wL = 1; p.handR = V(0.55, 1.12 + 0.05 * sh, 0.4); p.wR = 1; phoneDown && 0;
+    } else if (act === 'v') {                                             // treinta controles: mira el contador, desconfía
+      p.handL = V(-0.1, 1.14, 0.42); p.wL = 1; p.handR = V(0.4, 1.0, 0.36); p.wR = 0.9;
+      p.face = 0.45; p.look = V(0.9, 2.0, 2.5); p.tilt = 0.08 * Math.sin(t * 2.2);
+      p.y = hop(t, T.rapido, 0.1);
+      Object.assign(p, moodAt(t, [[c[4], 'worried'], [T.treinta + 0.4, 'surprised'], [T.rapido, 'sly']]));
+    } else if (act === 'c') {                                             // sistema nuevo: se encoge de hombros
+      const sh = Math.sin((t - c[5]) * 4);
+      p.handL = V(-0.52, 1.12 + 0.05 * sh, 0.4); p.wL = 1; p.handR = V(0.55, 1.12 + 0.05 * sh, 0.4); p.wR = 1;
       p.tilt = 0.1 * Math.sin(t * 2); p.face = 0.2; p.look = V(0.4, 1.4, 4);
-      Object.assign(p, moodAt(t, [[c[4], 'sly'], [T.radares + 0.5, 'worried']]));
-    } else if (act === 'd') {                                             // decide: falsa alarma
+      Object.assign(p, moodAt(t, [[c[5], 'sly'], [T.confiar - 0.2, 'worried']]));
+    } else if (act === 'r') {                                             // radares: mira el radar, brazos cruzados
+      p.handL = V(-0.14, 0.97, 0.38); p.wL = 1; p.handR = V(0.14, 0.97, 0.38); p.wR = 1;
+      p.face = 0.5; p.look = V(2.6, 1.4, 1.5); p.lean = 0.04 * Math.sin(t * 2.5);
+      if (t >= T.esperar - 0.3) { p.face = 0.25; p.look = V(0, 1.45, 9); }
+      Object.assign(p, moodAt(t, [[c[6], 'worried'], [T.horiz, 'sly'], [T.esperar - 0.2, 'worried']]));
+    } else if (act === 'd') {                                             // decide: falsa alarma, deja el teléfono
       const putT = T.falsa + 0.15, hold = prog(t, putT, putT + 0.35);
       p.handR = phoneDown ? V(0.55, 1.0 - 0.15 * hold, 0.4) : V(0.4, 1.18, 0.42);
       p.handL = t < T.coraz - 0.3 ? V(-0.36, 1.45, 0.4) : V(-0.08, 0.98, 0.4); p.wL = 1; p.wR = 1 - 0.7 * hold;
-      p.face = 0.1; p.look = V(0, 1.45, 9); p.y = hop(t, T.raro, 0.1) + hop(t, putT + 0.1, 0.06, 0.3);
-      Object.assign(p, moodAt(t, [[c[5], 'worried'], [T.falsa - 0.1, 'sly']]));
-    } else if (act === 'e') {                                             // espera: sudor, brazos cruzados
+      p.face = 0.1; p.look = V(0, 1.45, 9); p.y = hop(t, T.decide, 0.1) + hop(t, putT + 0.1, 0.06, 0.3);
+      Object.assign(p, moodAt(t, [[c[7], 'worried'], [T.falsa - 0.1, 'sly']]));
+    } else if (act === 'e') {                                             // la espera: sudor, reloj, radar, pantalla
       p.handL = V(-0.14, 0.97, 0.38); p.wL = 1; p.handR = V(0.14, 0.97, 0.38); p.wR = 1; p.face = 0.15;
-      p.look = V(0.2, 1.8, 4); p.lean = 0.04 * Math.sin(t * 3);
-      Object.assign(p, moodAt(t, [[c[6], 'worried'], [T.ningun, 'neutral']]));
-    } else {                                                              // final: duda, mano en el mentón, y alivio
-      const rel = prog(t, T.dudo + 0.2, T.dudo + 0.6);
-      p.handL = V(0.0, 1.14, 0.4); p.wL = 1 - rel * 0.5; p.handR = V(0.5, 0.95, 0.3); p.wR = 0.7; p.tilt = 0.05 + 0.04 * Math.sin(t * 2);
-      p.face = 0.2; p.look = V(0, 1.45, 9); p.y = hop(t, T.dudo, 0.1) + hop(t, T.eso + 0.1, 0.06);
-      Object.assign(p, moodAt(t, [[c[11], 'worried'], [T.dudo - 0.1, 'sly'], [T.eso + 0.2, 'happy']]));
+      p.look = V(0.2, 1.8, 4); p.lean = 0.04 * Math.sin(t * 3); p.mood = 'worried';
+      if (t < c[10]) { p.face = -0.35; p.look = V(-2.4, 1.6, 1.2); p.y = hop(t, T.min1, 0.06); }                       // mira el reloj
+      else if (t < c[11]) { p.handL = V(0.0, 1.14, 0.4); p.handR = V(0.4, 0.95, 0.3); p.wR = 0.8; p.tilt = 0.1 * Math.sin(t * 1.8) + 0.06;
+        p.look = V(0, 1.45, 9); Object.assign(p, moodAt(t, [[c[10], 'worried'], [T.nunca - 0.1, 'surprised'], [T.seguro + 0.3, 'worried']])); }
+      else if (t < c[12]) { p.face = 0.3; p.look = V(0.3, 1.9, 3); p.y = hop(t, T.cerca - 0.1, 0.08); p.handL = V(-0.2, 1.45, 0.35); }
+      else { p.face = 0.5; p.look = V(2.6, 1.4, 1.5); }
+    } else if (act === 'f') {                                             // no llega ningún misil: alivio
+      const rel = prog(t, T.ningun + 0.05, T.ningun + 0.4);
+      p.handL = V(-0.14 - 0.45 * rel, 0.97 + 0.85 * rel, 0.38); p.handR = V(0.14 + 0.45 * rel, 0.97 + 0.85 * rel, 0.38); p.wL = 1; p.wR = 1;
+      p.look = t < T.ningun ? V(0.3, 1.9, 3) : V(0, 1.45, 9); p.face = 0.2; p.y = hop(t, T.ningun + 0.05, 0.16);
+      Object.assign(p, moodAt(t, [[c[13], 'worried'], [T.ningun, 'surprised'], [T.ningun + 0.5, 'happy']]));
+    } else {                                                              // remate: mano en el mentón, sonrisa de costado
+      p.handL = V(0.0, 1.14, 0.4); p.wL = 1; p.handR = V(0.5, 0.95, 0.3); p.wR = 0.7; p.tilt = 0.05 + 0.04 * Math.sin(t * 2);
+      p.face = 0.2; p.look = V(0, 1.45, 9); p.y = hop(t, T.luz, 0.08);
+      Object.assign(p, moodAt(t, [[c[15], 'happy'], [T.luz - 0.1, 'sly']]));
     }
-    const ph = phoneDown && t < c[11];
     petrov.root.visible = true; Pz(petrov, p, t, 0);
     petrov.head.getWorldPosition(Hd.p);
-    if (!ph) { phone.visible = true; petrov.hand(1, tmp); phone.position.copy(tmp); phone.position.y += 0.03; phone.rotation.set(0, 0.4, -0.5 * (1 - 0.0)); }
+    if (!phoneDown) { phone.visible = true; petrov.hand(1, tmp); phone.position.copy(tmp); phone.position.y += 0.03; phone.rotation.set(0, 0.4, -0.5); }
     else { phone.visible = true; phone.position.set(BX + 0.55, 0.92, -0.45); phone.rotation.set(0, 0.2, 0); }
     // operadores detrás de la consola
-    [[op1, -0.62, 1, 0, 'o1'], [op2, 0.62, 2, 1, 'o2']].forEach(([o, ox, kk, side]) => {
+    [[op1, -0.62, 1, 0], [op2, 0.62, 2, 1]].forEach(([o, ox, kk, side]) => {
       const sd = side ? -1 : 1;                                          // hacia el centro
       let q = { x: ox, z: -1.0, face: 0.3 * sd, look: V(0, 1.45, 3.5), squash: breathe(t, kk) };
-      const typing = () => { q.handL = V(ox - 0.2, 0.96, -0.5); q.handR = V(ox + 0.2, 0.96, -0.5); q.wL = 1; q.wR = 1; };
+      const typing = (fast = 1) => { const tt = 0.03 * Math.sin(t * 14 * fast + kk); q.handL = V(ox - 0.2, 0.96 + tt, -0.5); q.handR = V(ox + 0.2, 0.96 - tt, -0.5); q.wL = 1; q.wR = 1; };
       if (t < c[1]) {                                                    // manos arriba, asustados
         q.handL = V(ox - 0.2, 1.6, -0.6); q.handR = V(ox + 0.2, 1.6, -0.6); q.wL = 1; q.wR = 1; q.y = hop(t, T.misil + 0.05 * kk, 0.14);
         Object.assign(q, moodAt(t, [[0, 'worried'], [T.misil, 'surprised']]));
-      } else if (t < c[2]) {                                             // señalan la pantalla
+      } else if (t < c[2]) {                                             // señalan la pantalla; la sirena: se tapan los oídos
         q.handR = V(ox * 0.4, 1.95, -1.0); q.wR = 1; q.handL = V(ox + sd * -0.3, 1.2, -0.5); q.wL = 0.8; q.look = V(ox * 0.3, 2.0, 3.0);
-        q.tilt = 0.1 * Math.sin(t * 5 + kk); Object.assign(q, moodAt(t, [[c[1], 'worried'], [T.cuatro, 'surprised']]));
+        if (t >= T.sirena) { q.handL = V(ox - 0.24, 1.5, -0.95); q.handR = V(ox + 0.24, 1.5, -0.95); q.wL = 1; q.wR = 1; q.look = V(ox, 1.45, 4); }
+        q.tilt = 0.1 * Math.sin(t * 5 + kk); Object.assign(q, moodAt(t, [[c[1], 'worried'], [T.cuatro, 'surprised'], [T.sirena + 0.2, 'effort']]));
         q.y = hop(t, T.cuatro + 0.06 * kk, 0.12);
       } else if (t < c[4]) { typing(); q.look = V(0, 1.45, 3.5); q.mood = 'worried'; q.tilt = 0.05 * Math.sin(t * 2 + kk); }
-      else if (t < c[5]) {
+      else if (t < c[5]) { typing(2.2); q.mood = t < T.rapido ? 'neutral' : 'surprised'; q.y = hop(t, T.rapido + 0.05 * kk, 0.1); q.look = V(0.8, 1.9, 2.5); }
+      else if (t < c[6]) {
         typing(); q.mood = 'neutral';
-        if (side === 1) { q.tilt = 0.18 * Math.sin((t - T.radares) * 6) * win(t, T.radares - 0.1, T.radares + 1.2, 0.2); q.mood = 'worried'; }
-        if (side === 0) { q.handR = V(ox + 0.28, 1.12, -0.35); q.wR = back(lin(t, T.nuevo - 0.1, T.nuevo + 0.3)) * (1 - prog(t, T.radares, T.radares + 0.3)); q.mood = 'happy'; }
-      } else if (t < c[6]) {                                             // se agarran la cabeza
-        const hc = prog(t, T.raro, T.raro + 0.3);
-        q.handL = V(ox - 0.2, 1.5, -0.55); q.handR = V(ox + 0.2, 1.5, -0.55); q.wL = hc; q.wR = hc; q.y = hop(t, T.raro + 0.04 * kk, 0.12);
+        if (side === 0) { q.handR = V(ox + 0.28, 1.12, -0.35); q.wR = back(lin(t, T.nuevo - 0.1, T.nuevo + 0.3)) * (1 - prog(t, T.confiar, T.confiar + 0.3)); q.mood = 'happy'; }
+      } else if (t < c[7]) {                                             // radar: el de la derecha niega con la cabeza
+        typing(); q.mood = 'worried';
+        if (side === 1) { q.tilt = 0.18 * Math.sin((t - T.radares) * 6) * win(t, T.radares - 0.1, T.horiz + 1.2, 0.2); q.look = V(2.4, 1.4, 2); }
+      } else if (t < c[8]) {                                             // "falsa alarma": se agarran la cabeza
+        const hc = prog(t, T.falsa - 0.2, T.falsa + 0.1);
+        q.handL = V(ox - 0.2, 1.5, -0.55); q.handR = V(ox + 0.2, 1.5, -0.55); q.wL = hc; q.wR = hc; q.y = hop(t, T.falsa + 0.04 * kk, 0.12);
         if (hc < 0.5) typing(); q.mood = hc > 0.5 ? 'surprised' : 'worried';
-      } else if (t < c[7]) { typing(); q.mood = 'worried'; q.tilt = 0.06 * Math.sin(t * 3 + kk); }
-      else {                                                             // final: alivio
-        const rl = prog(t, T.dudo + 0.15, T.dudo + 0.45);
-        typing(); if (rl > 0) { q.handL = V(ox - 0.34, 1.9, -0.6); q.handR = V(ox + 0.34, 1.9, -0.6); q.wL = rl; q.wR = rl; q.y = hop(t, T.dudo + 0.2 + 0.07 * kk, 0.16); }
-        Object.assign(q, moodAt(t, [[c[11], 'worried'], [T.dudo + 0.1, 'happy']]));
+      } else if (t < c[13] || t < T.ningun) {                            // la espera: tipean y miran
+        typing(); q.mood = 'worried'; q.tilt = 0.06 * Math.sin(t * 3 + kk);
+        if (t < c[10]) q.look = V(-2.4, 1.6, 1.5);
+        else if (t >= c[12] && side === 1) q.look = V(2.4, 1.4, 2);
+      } else {                                                           // alivio
+        const rl = prog(t, T.ningun + 0.1, T.ningun + 0.4);
+        typing(); if (rl > 0) { q.handL = V(ox - 0.34, 1.9, -0.6); q.handR = V(ox + 0.34, 1.9, -0.6); q.wL = rl; q.wR = rl; q.y = hop(t, T.ningun + 0.15 + 0.07 * kk, 0.16); }
+        Object.assign(q, moodAt(t, [[c[13], 'worried'], [T.ningun + 0.1, 'happy']]));
+        if (t >= c[15]) { typing(); q.mood = 'happy'; }
       }
       Pz(o, q, t, kk + 2);
     });
     op1.head.getWorldPosition(Hd.o1); op2.head.getWorldPosition(Hd.o2);
   }
-  if (t >= T_SAT && t < T_S2) {                                          // Petrov imaginado sobre las nubes, mira al satélite
+  if (inSat(t)) {                                                        // Petrov imaginado sobre las nubes, mira al satélite
     const x = SX - 0.55, pt = back(lin(t, T.sol - 0.2, T.sol + 0.2));
     const q = { x, z: 1.2, y: 0.5, face: 0.35, look: V(SX + 0.4, 2.8, 4), squash: breathe(t), handR: V(x + 0.42, 2.05, 1.4), wR: pt, handL: V(x - 0.32, 1.2, 1.4), wL: 0.5,
-      y2: 0, ...moodAt(t, [[c[7], 'worried'], [T.tomaron - 0.2, 'surprised']]) };
+      ...moodAt(t, [[c[14], 'worried'], [T.tomaron - 0.2, 'surprised']]) };
     Pz(petrov, q, t, 0); petrov.head.getWorldPosition(Hd.p);
   }
-  // ---------------- SUPERIORES, 1.ª vez: esperan la llamada ----------------
+  // ---------------- SUPERIORES: 1.ª vez (la orden) y 2.ª vez (esperan junto al teléfono) ----------------
   if (inS1(t)) {
-    const gx = [-0.55, 0, 0.55];
+    const gx = [-0.55, 0, 0.55], second = t >= T_S1b;
     gens.forEach((g, i) => {
       const x = HX + gx[i], z = -0.85, sd = i === 2 ? -1 : 1;
       let q = { x, z, face: [0.3, 0, -0.3][i], look: V(x, 1.45, 8), squash: breathe(t, i), mood: 'neutral' };
       q.handL = V(x - 0.22, 1.0, -0.3); q.handR = V(x + 0.22, 1.0, -0.3); q.wL = 0.8; q.wR = 0.8;
-      if (t < T.jefes + 0.3) {                                           // esperan, miran el teléfono
+      if (!second && t < T.jefes + 0.3) {                                // esperan, miran el teléfono
         q.look = V(HX, 0.9, 2.8); q.tilt = 0.06 * Math.sin(t * 2 + i); q.y = hop(t, T_S1 + 0.1 * i, 0.08);
-        if (i === 1) { q.handR = V(HX + 0.12, 1.02, -0.2); q.wR = 1; q.lean = 0.08 * Math.sin(t * 12) * win(t, T_S1 + 0.2, T.jefes, 0.2); }
-      } else {                                                           // "armas nucleares": enojados, puños
+        if (i === 1) { q.handR = V(HX + 0.12, 1.02, -0.2); q.wR = 1; }
+      } else if (!second) {                                              // "armas nucleares": puños arriba
         const up = back(lin(t, T.nuc - 0.5 + 0.08 * i, T.nuc - 0.1 + 0.08 * i));
-        q.handR = V(x + sd * 0.3 - 0.0, 1.0 + 0.9 * up, -0.4); q.wR = up; q.handL = talk(t, x, -0.85, -1, i); q.wL = 0.8 * (1 - up) + 0.1;
+        q.handR = V(x + sd * 0.3, 1.0 + 0.9 * up, -0.4); q.wR = up; q.handL = talk(t, x, -0.85, -1, i); q.wL = 0.8 * (1 - up) + 0.1;
         q.look = V(x, 1.5, 6); q.y = hop(t, T.nuc + 0.05 * i, 0.12);
         Object.assign(q, moodAt(t, [[T.jefes, 'neutral'], [T.nuc - 0.5, 'angry']]));
+      } else {                                                           // 2.ª vez: esperan, miran el teléfono y el reloj
+        q.look = t < T.tarde - 0.3 ? V(HX, 0.9, 2.8) : V(HX + 1.9, 1.85, 1.5); q.tilt = 0.07 * Math.sin(t * 2.4 + i);
+        q.mood = t < T.equivoca ? 'neutral' : 'worried'; q.y = hop(t, T_S1b + 0.1 * i, 0.08);
+        if (i === 1) { q.handR = V(HX + 0.12, 1.02, -0.2); q.wR = 1; q.lean = 0.05 * Math.sin(t * 3); }
+        if (i === 0) { q.handL = V(x + 0.02, 1.2, -0.45); q.wL = prog(t, T.caigan - 0.2, T.caigan + 0.2); }    // mano en el mentón
+        if (i === 2) { q.handR = V(x + 0.1, 1.15, -0.4); q.wR = 1; q.face = -0.2; }
       }
       Pz(g, q, t, 6 + i); g.head.getWorldPosition(Hd.g[i]);
     });
   }
-  // ---------------- SUPERIORES, 2.ª vez: elogio, regaño, sin premio ----------------
-  if (inS2(t)) {
-    const hs = prog(t, c[8] + 0.35, c[8] + 0.65), scold = t >= T.regan - 0.3;
-    // Petrov
-    { const x = HX + 0.4, z = 0.55;
-      let q = { x, z, face: -0.3, look: V(x - 0.7, 1.4, 4), squash: breathe(t), y: hop(t, c[8] + 0.35, 0.1) };
-      q.handL = talk(t, x, z, 1, 3); q.wL = 0.3;
-      q.handR = V(HX - 0.02, 1.05, 0.55); q.wR = hs * (1 - prog(t, T.regan - 0.4, T.regan - 0.1));
-      Object.assign(q, moodAt(t, [[c[8], 'happy'], [T.regan - 0.2, 'worried'], [T.premio, 'worried']]));
-      if (t >= T.regan - 0.2) { q.look = V(x, 0.8, 3); q.tilt = 0.14; q.lean = 0.1; q.handR = V(x - 0.1, 0.95, 0.4); q.wR = 0.4; q.handL = V(x + 0.1, 0.95, 0.4); q.wL = 0.4; }
-      if (t >= T.premio) { q.handL = V(x + 0.3, 1.05, 0.45); q.wL = 0.9; q.handR = V(x - 0.3, 1.05, 0.45); q.wR = 0.9; q.look = V(x - 0.6, 1.0, 3); }
-      Pz(petrov, q, t, 0); petrov.head.getWorldPosition(Hd.p); }
-    // general de adelante
-    { const x = HX - 0.5, z = 0.55; const pt = back(lin(t, T.regan - 0.3, T.regan + 0.1));
-      let q = { x, z, face: 0.45, look: V(x + 0.7, 1.45, 4), squash: breathe(t, 1), mood: 'happy' };
-      q.handR = V(HX - 0.02, 1.05, 0.55); q.wR = hs * (1 - prog(t, T.regan - 0.4, T.regan - 0.1)); q.handL = talk(t, x, z, -1, 4); q.wL = 0.4;
-      q.y = hop(t, c[8] + 0.35, 0.1);
-      if (t >= T.regan - 0.3) { q.handR = V(x + 0.55, 1.35, 0.4); q.wR = pt; q.face = 0.7; q.look = V(x + 0.8, 1.4, 3); q.mood = 'angry'; q.lean = 0.12 * Math.sin(t * 7) * win(t, T.regan, T.premio, 0.2); }
-      if (t >= T.premio) { q.mood = 'neutral'; q.handR = V(x + 0.3, 1.0, 0.4); q.wR = 0.6; }
-      Pz(gens[1], q, t, 4); gens[1].head.getWorldPosition(Hd.g[1]); }
-    [0, 2].forEach(i => { const x = HX + (i === 0 ? -1.0 : 1.0), z = -0.85;
-      let q = { x, z, face: i === 0 ? 0.35 : -0.35, look: V(HX, 1.45, 4), squash: breathe(t, i), mood: t < T.regan - 0.2 ? 'happy' : 'angry', y: hop(t, c[8] + 0.35 + 0.1 * i, 0.1) };
-      q.handL = V(x - 0.22, 1.0, -0.3); q.handR = V(x + 0.22, 1.0, -0.3); q.wL = 0.8; q.wR = 0.8;
-      if (t < T.regan - 0.2) { q.handR = V(x + 0.3, 1.0 + 0.0, -0.3); q.wR = 1; q.handL = V(x - 0.3, 1.5 + 0.1 * Math.sin(t * 9), -0.3); q.wL = 1; }   // aplauden
-      Pz(gens[i === 0 ? 0 : 2], q, t, 7 + i); });
-  }
-  // ---------------- CASA ----------------
-  if (inCasa(t)) {
-    const x = CX, z = 0.0, sur = prog(t, T.conoce - 0.2, T.conoce + 0.15);
-    let q = { x, z, face: 0.2, look: V(x, 1.35, 7), squash: breathe(t, 2), tilt: 0.05 * Math.sin(t * 1.4), y: hop(t, T.conoce - 0.1, 0.1) };
-    q.handL = V(x - 0.3, 0.95, 0.5); q.wL = 1; q.handR = V(x + 0.3, 1.0, 0.5); q.wR = 1;
-    if (t >= T.conoce) { q.look = V(x, 0.95, 2.4); q.tilt = 0.1; }
-    if (t >= T.memorias - 0.3) { q.handR = V(x + 0.25, 1.15, 0.5); q.wR = 1; q.look = V(x, 1.0, 2.5); }
-    Object.assign(q, moodAt(t, [[T_CASA, 'neutral'], [T.conoce - 0.1, 'surprised'], [T.general + 0.8, 'happy']]));
-    void sur;
-    Pz(petrovOld, q, t, 5); petrovOld.head.getWorldPosition(Hd.po);
-  }
-  // ---------------- PREMIO ----------------
-  if (inPrem(t)) {
-    const giveT = T.premios + 0.35, take = prog(t, giveT, giveT + 0.5);
-    // presentador
-    { const x = PX - 0.7;
-      let q = { x, z: 0.1, face: 0.55, look: V(PX - 0.2, 1.4, 3.5), squash: breathe(t, 3), mood: 'happy', y: hop(t, giveT, 0.1) };
-      q.handR = V(x + 0.5, 1.15 + 0.1 * Math.sin(take * PI), 0.35); q.wR = 1; q.handL = talk(t, x, 0.1, -1, 2); q.wL = 0.5;
-      Pz(presenter, q, t, 9); presenter.head.getWorldPosition(Hd.pr); }
-    // Petrov viejo recibe el premio; después duda
-    { const x = PX + 0.1, doubt = prog(t, T.seguro - 0.2, T.seguro + 0.3);
-      let q = { x, z: 0.1, face: -0.15, look: V(x - 0.5, 1.4, 3.5), squash: breathe(t, 2), y: hop(t, giveT + 0.3, 0.12) };
-      q.handL = V(x - 0.42, 0.98, 0.35); q.wL = take; q.handR = V(x + 0.3, 0.98, 0.4); q.wR = 0.4;
-      q.tilt = 0.1 * Math.sin((t - T.seguro) * 5) * doubt;
-      q.look = doubt > 0.3 ? V(x, 1.45, 8) : V(x - 0.5, 1.4, 3.5);
-      Object.assign(q, moodAt(t, [[T_PREM, 'surprised'], [giveT, 'happy'], [T.aunque - 0.05, 'worried']]));
-      if (doubt > 0) { q.handR = V(x + 0.05, 1.12, 0.4); q.wR = doubt; }
-      Pz(petrovOld, q, t, 5); petrovOld.head.getWorldPosition(Hd.po); }
-    claps.forEach((a, i) => {
-      if (i === 2) return;
-      const x = PX + [0.85, -1.15, 9][i], z = [0.0, -1.0, 0][i], cl = Math.sin(t * 10 + i * 1.3) * 0.06;
-      let q = { x, z, face: [-0.35, -0.2, 0.2][i], look: V(PX, 1.4, 4), squash: breathe(t, i), mood: 'happy', y: hop(t, T_PREM + 0.1 * i, 0.12) + 0.01 * Math.sin(t * 9 + i) };
-      q.handL = V(x - 0.07 + cl, 1.15, z + 0.38); q.handR = V(x + 0.07 - cl, 1.15, z + 0.38); q.wL = 1; q.wR = 1;
-      Pz(a, q, t, 10 + i);
-    });
-    // trofeo: del presentador a la mano de Petrov
-    presenter.hand(1, tmp); petrovOld.hand(0, tmp2);
-    trophy.visible = t < T.aunque + 0.5; trophy.position.copy(tmp).lerp(tmp2, take); trophy.position.y -= 0.12; trophy.rotation.y = 0.2 * Math.sin(t * 2);
-  } else trophy.visible = false;
 }
 
 // ---------- cámara ----------
@@ -413,151 +365,148 @@ const cam = k.shots([
   { t: 1.35, pos: [0, 1.7, 3.8], look: [0, 1.6, -2] },
   { t: 2.45, pos: [-0.62, 1.0, 2.2], look: [-0.62, 1.55, -1] },
   { t: 3.35, pos: [0.1, 1.5, 2.8], look: [0.05, 1.45, 0.3] },
-  // F2: cuatro más, decidir
+  // F2: cuatro más, la sirena
   { t: c[1], pos: [0, 1.7, 3.4], look: [0, 1.6, -2] },
-  { t: 5.45, pos: [0, 1.35, 3.8], look: [0, 1.4, 0] },
-  { t: 6.3, pos: [0.62, 1.0, 2.2], look: [0.62, 1.55, -1] },
-  { t: 7.2, pos: [-0.3, 0.9, 3.0], look: [0, 1.5, 0] },
-  // F3: superiores esperan y se enojan (corte)
+  { t: c[1] + 1.2, pos: [0, 1.35, 3.8], look: [0, 1.4, 0] },
+  { t: T.sirena - 0.15, pos: [0.62, 1.0, 2.2], look: [0.62, 1.55, -1] },
+  { t: T.muerto - 0.8, pos: [-0.3, 0.9, 3.0], look: [0, 1.5, 0] },
+  // F3: la orden: avisar a los jefes (corte al despacho)
   { t: c[2], pos: [HX, 1.45, 4.8], look: [HX, 1.4, -0.3], cut: true },
-  { t: 9.6, pos: [HX, 1.3, 3.3], look: [HX, 1.2, -0.6] },
-  { t: 10.45, pos: [HX - 0.55, 1.4, 2.9], look: [HX - 0.55, 1.5, -0.8] },
-  { t: 11.35, pos: [HX, 0.9, 3.9], look: [HX, 1.6, -0.8] },
-  { t: 12.05, pos: [HX + 0.55, 1.1, 2.3], look: [HX + 0.55, 1.45, -0.8] },
+  { t: c[2] + 1.2, pos: [HX, 1.3, 3.3], look: [HX, 1.2, -0.6] },
+  { t: c[2] + 2.1, pos: [HX - 0.55, 1.4, 2.9], look: [HX - 0.55, 1.5, -0.8] },
+  { t: c[2] + 3.0, pos: [HX, 0.9, 3.9], look: [HX, 1.6, -0.8] },
+  { t: c[2] + 3.9, pos: [HX + 0.55, 1.1, 2.3], look: [HX + 0.55, 1.45, -0.8] },
   // F4: algo no cierra (corte a búnker)
   { t: c[3], pos: [0.1, 1.5, 2.6], look: [0.05, 1.45, 0.3], cut: true },
-  { t: 13.85, pos: [0, 1.5, 4.7], look: [0, 1.4, 0] },
-  { t: 14.9, pos: [0.7, 1.6, 3.3], look: [0.7, 1.5, -2] },
-  { t: 15.85, pos: [-0.3, 1.3, 3.0], look: [0, 1.4, 0] },
-  // F5: sistema nuevo, radares
-  { t: c[4], pos: [-0.62, 1.3, 2.6], look: [-0.62, 1.2, -0.5] },
-  { t: 18.6, pos: [0, 1.45, 4.9], look: [0, 1.4, 0] },
-  { t: 19.25, pos: [2.35, 1.45, 2.4], look: [2.35, 1.35, -0.5] },
-  { t: 20.2, pos: [0.5, 1.4, 3.5], look: [0.2, 1.4, 0] },
-  // F6: lo más raro
-  { t: c[5], pos: [0, 1.5, 3.4], look: [0, 1.45, 0.3] },
-  { t: 22.1, pos: [0, 0.7, 4.2], look: [0, 1.7, 0] },
-  { t: 23.0, pos: [0.1, 1.7, 3.4], look: [0, 1.7, 0.3] },
-  { t: 23.9, pos: [-0.2, 1.55, 3.1], look: [0, 1.5, 0.3] },
-  // F7: pasan los minutos
-  { t: c[6], pos: [-2.2, 1.5, 3.0], look: [-2.2, 1.5, -1] },
-  { t: 26.0, pos: [0, 1.45, 4.6], look: [0, 1.4, 0] },
-  { t: 26.8, pos: [0, 1.7, 3.8], look: [0, 1.6, -2] },
-  // F8: el sol (corte al satélite)
-  { t: c[7], pos: [SX, 1.6, 9.0], look: [SX, 1.4, 0], cut: true },
-  { t: 28.9, pos: [SX - 0.3, 1.5, 6.0], look: [SX - 0.3, 1.4, 0] },
-  { t: 30.1, pos: [SX - 0.15, 1.3, 5.6], look: [SX - 0.15, 1.3, 0] },
-  { t: 31.0, pos: [SX, 1.8, 6.0], look: [SX, 1.8, 0] },
-  { t: 32.0, pos: [SX, 1.5, 8.2], look: [SX, 1.5, 0] },
-  // F9: elogio, regaño, sin premio (corte a superiores)
-  { t: c[8], pos: [HX, 1.5, 5.6], look: [HX, 1.5, 0], cut: true },
-  { t: 34.1, pos: [HX - 0.5, 1.5, 3.2], look: [HX - 0.5, 1.5, 0.2] },
-  { t: 35.2, pos: [HX + 0.3, 1.45, 1.6], look: [HX + 0.3, 0.9, -0.1] },
-  { t: 36.4, pos: [HX + 0.4, 1.5, 2.7], look: [HX + 0.4, 1.45, 0.2] },
-  { t: 37.3, pos: [HX - 0.2, 1.35, 2.3], look: [HX - 0.2, 1.0, -0.1] },
-  // F10: años después, memorias (corte a casa)
-  { t: c[9], pos: [CX, 1.5, 4.1], look: [CX, 1.5, 0.2], cut: true },
-  { t: 39.9, pos: [CX, 1.5, 2.7], look: [CX, 1.5, 0.2] },
-  { t: 40.9, pos: [CX + 0.3, 1.2, 2.0], look: [CX - 0.05, 1.0, 0.6] },
-  { t: 41.8, pos: [CX - 0.4, 0.9, 3.6], look: [CX, 1.6, 0.2] },
-  // F11: premios (corte)
-  { t: c[10], pos: [PX - 0.1, 1.5, 6.4], look: [PX - 0.1, 1.5, 0], cut: true },
-  { t: 43.9, pos: [PX - 0.3, 1.3, 4.6], look: [PX - 0.3, 1.2, 0.3] },
-  { t: 45.0, pos: [PX + 0.1, 1.55, 2.9], look: [PX + 0.1, 1.5, 0.2] },
-  { t: 46.0, pos: [PX + 0.1, 0.9, 4.4], look: [PX + 0.1, 1.6, 0] },
-  // F12: cierre en el búnker (corte)
-  { t: c[11], pos: [0, 1.7, 3.8], look: [0, 1.6, -2], cut: true },
-  { t: 47.9, pos: [0.3, 1.5, 2.8], look: [0.05, 1.45, 0.3] },
-  { t: 49.0, pos: [-0.62, 1.1, 2.4], look: [-0.62, 1.55, -1] },
-  { t: 50.0, pos: [0, 1.35, 3.6], look: [0, 1.4, 0.3] },
-  { t: 50.9, pos: [0, 1.45, 5.4], look: [0, 1.4, 0] },
+  { t: c[3] + 1.2, pos: [0, 1.5, 4.7], look: [0, 1.4, 0] },
+  { t: c[3] + 2.3, pos: [0.0, 1.75, 3.0], look: [0.0, 1.65, -2] },
+  { t: c[3] + 3.4, pos: [-0.3, 1.3, 3.0], look: [0, 1.4, 0] },
+  // F5: treinta controles demasiado rápido
+  { t: c[4], pos: [0.72, 1.95, 0.9], look: [0.82, 1.95, -2.1] },
+  { t: T.rapido - 0.6, pos: [0.2, 1.45, 2.5], look: [0.1, 1.45, 0.3] },
+  // F6: sistema nuevo
+  { t: c[5], pos: [-0.62, 1.3, 2.6], look: [-0.62, 1.2, -0.5] },
+  { t: c[5] + 1.3, pos: [0, 1.45, 4.9], look: [0, 1.4, 0] },
+  { t: c[5] + 2.4, pos: [0.5, 1.4, 3.2], look: [0.2, 1.4, 0] },
+  // F7: radares de tierra, el horizonte, hay que esperar
+  { t: c[6], pos: [2.35, 1.45, 2.4], look: [2.35, 1.35, -0.5] },
+  { t: c[6] + 1.6, pos: [1.2, 1.4, 4.2], look: [1.2, 1.35, -0.5] },
+  { t: T.horiz - 0.3, pos: [2.3, 1.4, 0.9], look: [2.35, 1.4, -2.1] },
+  { t: T.esperar - 0.4, pos: [-0.2, 1.55, 2.8], look: [0, 1.5, 0.3] },
+  // F8: decide: falsa alarma
+  { t: c[7], pos: [0, 1.5, 3.4], look: [0, 1.45, 0.3] },
+  { t: c[7] + 1.15, pos: [0, 0.7, 4.2], look: [0, 1.7, 0] },
+  { t: T.falsa - 0.3, pos: [0.1, 1.7, 3.2], look: [0, 1.7, 0.3] },
+  // F9: si se equivoca (corte al despacho: esperan junto al teléfono)
+  { t: c[8], pos: [HX, 1.5, 5.0], look: [HX, 1.35, -0.3], cut: true },
+  { t: c[8] + 1.3, pos: [HX + 0.1, 1.3, 1.3], look: [HX, 0.98, -0.25] },
+  { t: T.caigan - 0.2, pos: [HX - 0.4, 1.35, 2.6], look: [HX - 0.3, 1.45, -0.8] },
+  { t: T.tarde - 0.35, pos: [HX + 1.7, 1.8, 0.5], look: [HX + 1.9, 1.82, -2.1] },
+  // F10: pasa un minuto (corte a búnker: el reloj)
+  { t: c[9], pos: [-2.2, 1.55, 0.7], look: [-2.2, 1.6, -2.1], cut: true },
+  { t: c[9] + 1.0, pos: [-0.9, 1.5, 4.3], look: [-0.45, 1.45, 0] },
+  { t: T.nada - 0.4, pos: [2.35, 1.42, 1.3], look: [2.35, 1.4, -2.1] },
+  // F11: otro minuto; nunca estuvo seguro
+  { t: c[10], pos: [-2.0, 1.5, 2.2], look: [-2.2, 1.55, -1.5] },
+  { t: c[10] + 1.2, pos: [0.1, 1.5, 2.6], look: [0.05, 1.45, 0.3] },
+  { t: T.nunca - 0.5, pos: [-0.2, 1.0, 3.2], look: [0, 1.55, 0] },
+  // F12: cada minuto, más cerca (la pantalla)
+  { t: c[11], pos: [0, 1.7, 3.2], look: [0, 1.65, -2] },
+  { t: c[11] + 1.3, pos: [-0.95, 1.8, 0.8], look: [-0.1, 1.72, -2.1] },
+  // F13: el radar sigue mirando un horizonte vacío
+  { t: c[12], pos: [2.35, 1.42, 1.5], look: [2.35, 1.4, -2.1] },
+  { t: c[12] + 1.3, pos: [0.9, 1.45, 3.4], look: [0.9, 1.35, -0.5] },
+  // F14: no llega ningún misil
+  { t: c[13], pos: [0, 1.5, 5.0], look: [0, 1.45, 0] },
+  { t: T.pasan - 0.1, pos: [-0.95, 1.85, 1.1], look: [-0.1, 1.72, -2.1] },
+  { t: T.ningun + 0.35, pos: [0, 1.35, 4.2], look: [0, 1.35, 0] },
+  // F15: el sol (corte al satélite)
+  { t: c[14], pos: [SX, 1.6, 9.0], look: [SX, 1.4, 0], cut: true },
+  { t: c[14] + 1.3, pos: [SX - 0.3, 1.5, 6.0], look: [SX - 0.3, 1.4, 0] },
+  { t: c[14] + 2.5, pos: [SX - 0.15, 1.3, 5.6], look: [SX - 0.15, 1.3, 0] },
+  { t: c[14] + 3.4, pos: [SX, 1.8, 6.0], look: [SX, 1.8, 0] },
+  { t: c[14] + 4.2, pos: [SX, 1.5, 8.2], look: [SX, 1.5, 0] },
+  // F16: remate en el búnker (corte): los cinco "misiles" ahora son destellos de sol
+  { t: c[15], pos: [-0.95, 1.85, 1.3], look: [-0.1, 1.72, -2.1], cut: true },
+  { t: c[15] + 1.2, pos: [0.15, 1.5, 4.4], look: [0.05, 1.45, 0] },
 ]);
 
-// ---------- carteles ----------
+// ---------- carteles (máximo 4 grandes, PAUTAS §6; ninguno antes de 2,5 s, §9) ----------
 const big = (text, from, to, size) => { const o = tag({ text, big: true, off: [540, 260], from, to }); const px = size || Math.min(76, Math.floor(1000 / (text.length * 0.78))); o.el.style.fontSize = px + 'px'; return o; };
-const pill = o => { Object.assign(o.el.style, { background: '#1e1428', padding: '6px 26px 10px', borderRadius: '16px' }); return o; };
-big('URSS · 1983', -1.5, 1.4);
-big('¡Un misil!', T.misil - 0.15, 4.2);
-big('¡Cuatro más!', T.cuatro - 0.2, 6.4);
-big('¿Qué hace?', T.decidir - 0.4, c[2] - 0.1);
-big('Avisar a los jefes', T.jefes - 0.55, T.jefes + 1.4);
-big('¿Contraataque?', T.nuc - 0.8, c[3] - 0.1);
-big('Algo no cierra', T.nocierra - 0.3, T.nocierra + 1.2);
-big('Solo 5 misiles', T.solo - 0.2, c[4] - 0.1);
-big('Sistema nuevo', T.nuevo - 0.25, T.nuevo + 1.0);
-big('Radares: nada', T.radares - 0.2, c[5] - 0.15);
-big('Lo más raro', T.raro - 0.3, T.raro + 0.9);
-big('¿Falsa alarma?', T.falsa - 0.2, c[6] - 0.1);
-big('Esperando…', c[6] + 0.1, T.ningun - 0.3);
-big('Ningún misil', T.ningun - 0.2, c[7] - 0.05);
-pill(big('¡El sol!', T.sol - 0.2, T.nubes - 0.15));
-pill(big('Nubes altas', T.nubes - 0.15, T.sats - 0.15));
-pill(big('¡No eran misiles!', T.sats - 0.1, c[8] - 0.1));
-big('Lo elogian', T.elog - 0.2, T.regan - 0.3);
-big('Lo regañan', T.regan - 0.2, T.premio - 1.0);
-big('Sin premio', T.premio - 0.35, c[9] - 0.1);
-big('1998', c[9] + 0.15, T.quince + 1.5);
-big('Memorias', T.memorias - 0.35, c[10] - 0.1);
-big('Premios', T.premios - 0.35, T.seguro - 0.4);
-big('Nunca estuvo seguro', T.seguro - 0.3, c[11] - 0.1);
-big('5 puntos rojos', T.cinco - 0.2, T.hombre + 0.6);
-big('Stanislav Petrov', T.hombre + 0.7, T.eso - 0.2);
-big('Pudo evitar lo peor', T.eso - 0.1, END + 1);
+const small = (text, at, off, from, to) => tag({ text, at, off, from, to });
+big('¡5 misiles!', T.cuatro - 0.2, c[2] - 0.1);
+big('Falsa alarma', T.falsa - 0.2, c[8] - 0.1);
+big('Ningún misil', T.ningun - 0.15, c[14] - 0.05);
+big('URSS · 1983', c[15] + 0.1, END + 1);
+small('Los jefes', () => tv.copy(Hd.g[1]).setY(Hd.g[1].y + 0.3), [0, -170], c[2] + 0.4, c[2] + 2.0);
+small('Oficial de guardia', () => tv.copy(Hd.p).setY(Hd.p.y + 0.3), [0, -190], c[3] + 0.3, c[3] + 2.2);
+small('Demasiado rápido', () => tv.set(BX + 0.82, SCY + 0.14, -2.1), [-120, 300], T.rapido - 0.2, c[5] - 0.1);
+small('Radar de tierra', () => tv.set(RADAR.x, RADAR.y + 0.5, RADAR.z), [0, -200], T.radares - 0.2, T.horiz - 0.4);
+small('No ve más allá', () => tv.set(RADAR.x, RADAR.y + 0.5, RADAR.z), [-120, -230], T.horiz - 0.2, c[7] - 0.6);
+small('Sin confirmar', () => tv.set(RADAR.x, RADAR.y + 0.5, RADAR.z), [-60, -240], T.nada - 0.2, c[10] - 0.1);
+small('Nunca estuvo seguro', () => tv.copy(Hd.p).setY(Hd.p.y + 0.3), [0, -200], T.nunca - 0.2, c[11] - 0.1);
+small('Sol', () => tv.set(SUN.x, SUN.y + 0.5, SUN.z), [120, -120], T.sol - 0.2, c[15] - 0.1);
+small('Nubes altas', () => tv.set(CL.x, CL.y, CL.z), [-200, 160], T.nubes - 0.15, c[15] - 0.1);
+small('Satélite', () => tv.set(SAT.x, SAT.y + 0.35, SAT.z), [140, -150], T.sats - 0.2, c[15] - 0.1);
 
 // ---------- sonidos ----------
 sfx(0, 'boom', 0.5);
 [0.35, 0.8, 1.25].forEach(x => sfx(x, 'tap', 0.4));
 MISS_T0.forEach((t0, i) => sfx(Math.max(t0, 0.05) + 0.1, 'pop', i ? 0.5 : 0.6));
+sfx(T.rapido, 'tap', 0.5);
 sfx(T.falsa + 0.2, 'thud', 0.5);
-sfx(VOICE8, 'riser_to', 1); sfx(VOICE8, 'boom', 0.6);
-sfx(T.sats, 'tap', 0.5); sfx(T.elog + 0.1, 'pop', 0.6); sfx(T.premio, 'thud', 0.5);
-sfx(T.premios + 0.35, 'pop', 0.6); sfx(T.memorias, 'pop', 0.5);
+[T.min1, T.min2, T.min3].forEach(x => sfx(x, 'tap', 0.55));
+sfx(T.ningun, 'riser_to', 1); sfx(T.ningun, 'boom', 0.6);
+sfx(VOICE14, 'puff', 0.4); sfx(T.sats, 'tap', 0.5);
 
 // ---------- cuadro ----------
-k.follow(t => inB(t) ? Hd.p : inS1(t) ? Hd.g[1] : inS2(t) ? Hd.p : (inCasa(t) || inPrem(t)) ? Hd.po : SAT);
+k.follow(t => inB(t) ? Hd.p : inS1(t) ? Hd.g[1] : SAT);
 k.run(t => {
   poseAll(t);
   if (inB(t)) poseAll(t);
   cam(t);
   // los de atrás se ocultan si el empuje de cámara los cortaría contra el borde
-  for (const toon of ALL) { if (!toon.root.visible) continue; for (const sd of [-1, 1]) { tmp.set(toon.root.position.x + sd * 0.36, 1.3, toon.root.position.z).project(camera); if (Math.abs(tmp.x) > 0.99) { toon.root.visible = false; break; } } }
+  if (petrov.root.visible) { tmp.set(petrov.root.position.x, 1.3, petrov.root.position.z).project(camera); if (Math.abs(tmp.x) > 0.72) petrov.root.visible = false; }
+  for (const toon of ALL) { if (!toon.root.visible || toon === petrov) continue; for (const sd of [-1, 1]) { tmp.set(toon.root.position.x + sd * 0.36, 1.3, toon.root.position.z).project(camera); if (Math.abs(tmp.x) > 0.99) { toon.root.visible = false; break; } } }
 
-  // pantalla: banner que respira suave, monitores, misiles
-  bannerGlow.material.opacity = 0.1 + 0.16 * (0.5 + 0.5 * Math.sin(t * 6.8));
+  // pantalla: banner que respira (se apaga cuando no llega nada), monitores, contador, misiles
+  const calm = prog(t, T.ningun, T.ningun + 0.6) * (t < c[15] ? 1 : 0.6);
+  bannerGlow.material.opacity = (0.1 + 0.16 * (0.5 + 0.5 * Math.sin(t * 6.8))) * (1 - calm);
   monB.forEach((m, i) => { m.material.map.offset.x = (t * 0.12 + i * 0.23) % 1; m.material.color.setScalar(0.88 + 0.12 * Math.sin(t * 2.1 + i * 1.3)); });
-  const mOn = t < c[7] - 0.9 || t >= T_B3;
+  ctr.visible = inB(t) && t >= c[4] - 0.05; drawCtr(Math.round(30 * sm(lin(t, T.treinta - 0.1, T.rapido + 0.2))));
+  const remate = t >= T_B4;
   missiles.forEach(({ m, t0, i }) => {
-    const t1 = t >= T_B3 ? Math.max(T_B3 + 0.05 * i, t0) : t0;
-    const u = t >= T_B3 ? (0.1 + 0.16 * i + (t - T_B3) * 0.012) % 1 : (((t - t1) * 0.11 + 0.0) % 1 + 1) % 1, on = mOn && inB(t) && t >= t1;
+    let u, show;
+    if (remate) { u = 0.2 + 0.14 * i + 0.03 * Math.sin(t * 1.5 + i); show = popIn(t, T.cinco - 0.1 + 0.08 * i, END + 5); }
+    else { u = Math.max(0.04, 0.08 + 0.8 * sm(lin(t, t0, T.ningun)) - 0.19 * i) + 0.004 * Math.sin(t * 3 + i); show = popIn(t, t0, T.ningun + 0.45, 0.28); }
+    const on = inB(t) && t >= t0 && show > 0.01;
     m.visible = on; if (!on) return;
+    m.material.color.set(remate ? 0xffd23a : 0xff4a3a);
     const pa = arcPt(i, u), pb = arcPt(i, Math.min(u + 0.02, 1));
-    const pulse = 1 + 0.12 * Math.sin(t * 5 + i), show = t >= T_B3 ? popIn(t, T_B3 + 0.05 * i, END + 5) : popIn(t, t0, c[7] - 0.4);
+    const pulse = 1 + 0.12 * Math.sin(t * 5 + i) + (remate ? 0.2 * Math.sin(t * 7 + i) : 0);
     m.position.set(pa[0], pa[1], -2.1); m.rotation.z = Math.atan2(pb[1] - pa[1], pb[0] - pa[0]) - PI / 2; m.scale.setScalar(Math.max(show, 0.001) * pulse);
   });
-  // reloj y radar
-  const fast = t >= c[6] && t < c[7];
+  // reloj (corre en la espera) y radar
+  const fast = t >= c[9] && t < c[14];
   clockB.min.rotation.z = -(t * (fast ? 5.5 : 0.35)); clockB.hour.rotation.z = -(t * (fast ? 0.45 : 0.03));
-  clockS.min.rotation.z = -t * 0.8; clockS.hour.rotation.z = -t * 0.07;
+  clockS.min.rotation.z = -t * (t >= T_S1b ? 4.0 : 0.8); clockS.hour.rotation.z = -t * 0.07;
   sweep.rotation.z = -t * 2.1;
-  phoneS.position.x = HX + 0.0 + 0.012 * Math.sin(t * 40) * (inS1(t) && t < T.jefes + 0.3 ? 1 : 0);
+  phoneS.position.x = HX + 0.012 * Math.sin(t * 40) * (inS1(t) && t < T.jefes + 0.3 ? 1 : 0);
+  phoneS.position.y = 0.93 + 0.008 * Math.sin(t * 9) * (t >= T_S1b && inS1(t) ? 1 : 0);
   // sudor y signos
-  sweat.forEach((m, i) => { const on = t >= c[6] && t < c[7] && inB(t), u = (t * 1.5 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return;
+  sweat.forEach((m, i) => { const on = t >= c[9] && t < T.ningun && inB(t), u = (t * 1.5 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = on; if (!on) return;
     m.position.set(Hd.p.x + s * (0.34 + 0.2 * u), Hd.p.y + 0.25 + 0.25 * u - 0.5 * u * u, 0.45); m.scale.set(1 - u * 0.6, 1.4 * (1 - u * 0.6), 1 - u * 0.6); });
-  glyphAt(qMark, Hd.p, 0.5, 0.55, inB(t) && t >= 13.95 && t < 14.85 ? popIn(t, 13.95, 14.85) : 0, 0.1 * Math.sin(t * 6));
+  glyphAt(qMark, Hd.p, 0.5, 0.55, inB(t) && t >= T.nocierra && t < T.solo + 0.6 ? popIn(t, T.nocierra, T.solo + 0.6) : (inB(t) && t >= T.nunca && t < c[11] ? popIn(t, T.nunca, c[11]) : 0), 0.1 * Math.sin(t * 6));
   glyphAt(bang, Hd.p, -0.62, 0.3, inB(t) && t >= T.misil && t < T.misil + 1.2 ? popIn(t, T.misil, T.misil + 1.2) : (inB(t) && t >= T.cuatro && t < T.cuatro + 1.0 ? popIn(t, T.cuatro, T.cuatro + 1.0) : 0), 0.1 * Math.sin(t * 8));
-  glyphAt(okMark, Hd.p, 0.62, 0.3, inB(t) && t >= T.coraz + 0.3 && t < c[6] ? popIn(t, T.coraz + 0.3, c[6]) : 0, 0);
-  glyphAt(xMark, boxG.position, 0.62, 0.35, inS2(t) && t >= T.premio + 0.3 ? popIn(t, T.premio + 0.3, c[9]) : 0, 0.1 * Math.sin(t * 7));
-  // objetos del despacho y de la casa
-  registro.visible = inS2(t); S(boxG, inS2(t) ? popIn(t, T.premio - 0.4, c[9] + 1) : 0);
-  S(bookG, inCasa(t) ? popIn(t, T.memorias - 0.5, c[10] + 1) : 0);
+  glyphAt(okMark, Hd.p, 0.62, 0.3, inB(t) && t >= T.ningun + 0.3 && t < c[14] ? popIn(t, T.ningun + 0.3, c[14]) : 0, 0);
+  glyphAt(xMark, RADAR, -0.55, 0.55, inB(t) && t >= T.nada && t < c[10] ? popIn(t, T.nada, c[10]) : 0, 0.1 * Math.sin(t * 7));
   satClouds.forEach(([g, x0, y0], i) => { g.position.x = x0 + 0.5 * Math.sin(t * 0.6 + i * 1.9); g.position.y = y0 + 0.08 * Math.sin(t * 1.3 + i * 1.7); });
   // satélite: el sol, el rayo, el reflejo y el satélite que se confunde
   const k1 = sm(lin(t, T.sol - 0.1, T.sol + 0.9)), k2 = sm(lin(t, T.nubes + 0.1, T.nubes + 1.1));
   setBeam(ray1, SUN, CL, inSat(t) ? k1 : 0, -0.3); setBeam(ray2, CL, SAT, inSat(t) ? k2 : 0, -0.3);
   hitGlow.material.opacity = inSat(t) ? 0.35 * k1 * (0.7 + 0.3 * Math.sin(t * 3)) : 0;
-  satG.position.set(SAT.x + 0.14 * Math.sin(t * 1.1), SAT.y + 0.1 * Math.sin(t * 1.7), SAT.z); satG.rotation.y = 0.3 * Math.sin(t * 0.7); S(satG, inSat(t) ? popIn(t, T.sats - 0.4, c[8] + 1) * 0.7 : 0);
-  const conf = inSat(t) ? popIn(t, T.tomaron - 0.2, c[8]) : 0;
+  satG.position.set(SAT.x + 0.14 * Math.sin(t * 1.1), SAT.y + 0.1 * Math.sin(t * 1.7), SAT.z); satG.rotation.y = 0.3 * Math.sin(t * 0.7); S(satG, inSat(t) ? popIn(t, T.sats - 0.4, c[15] + 1) * 0.7 : 0);
+  const conf = inSat(t) ? popIn(t, T.tomaron - 0.2, c[15]) : 0;
   satRing.material.opacity = 0.7 * conf * (0.6 + 0.4 * Math.sin(t * 4)); satRing.visible = conf > 0.01; satRing.position.set(satG.position.x, satG.position.y, SAT.z + 0.3);
   glyphAt(bang2, satG.position, 0.5, 0.55, conf, 0.1 * Math.sin(t * 8));
 });
-function inSat(t) { return t >= T_SAT && t < T_S2; }

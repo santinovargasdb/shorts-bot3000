@@ -6,7 +6,9 @@
   "pregunta": "¿Faros o algo más?",
   "fuente": "https://en.wikipedia.org/wiki/Marfa_lights ; https://es.wikipedia.org/wiki/Luces_de_Marfa ; https://www.historicmysteries.com/unexplained-mysteries/marfa-lights/40295/ (resume el Handbook of Texas y a Skeptoid) ; https://www.vice.com/en/article/scientists-cant-fully-explain-these-strange-floating-lights-in-texas (leídas el 4-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "Unas LUCES flotan sobre el desierto de Texas… y los científicos no lo explican todo",
@@ -18,7 +20,18 @@
     "Dejé afuera por dudosos: el año exacto del estudio de estudiantes (una fuente da 2004 y su resumen dice 2005; el trabajo de campo fue en mayo de 2004) y la fecha de publicación del estudio de Texas State (2008 de campo; 2009 o 2011 según la fuente).",
     "El mirador oficial (2003) queda sobre la ruta 90 y mira al sur; los faros que se estudiaron son de la ruta 67. En el video queda simplificado como 'junto a la ruta'."
   ],
-  "tonos": ["tension", "intriga", "tension", "normal", "tension", "intriga", "impacto", "tension", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "tension",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "tension",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "En el desierto de Texas, unas luces flotan sobre el horizonte. Se dividen, y desaparecen.",
     "Y según la leyenda, un vaquero ya las vio hace más de cien años.",
@@ -30,5 +43,6 @@
     "Pero no todos quedan conformes. Hay reportes de luces que van hacia atrás, o se apagan de golpe.",
     "Y los propios científicos admiten que no todo se explica.",
     "Y cuando cae la noche, las luces vuelven a flotar sobre el desierto. ¿Faros, o algo más?"
-  ]
+  ],
+  "voz": "gemini:Sadachbia"
 }

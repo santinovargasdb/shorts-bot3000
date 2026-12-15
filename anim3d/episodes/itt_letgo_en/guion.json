@@ -1,0 +1,44 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 19,
+  "titulo": "In this town every house is Let Go… except mine",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan, clipped sentences, no singing. Exclamations of one repeated word are shouted, super fast and run together, like cheering in a race. Quoted lines imitate whoever said them. The last question is direct and cheeky.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 120,
+    "margin_v": 760,
+    "outline": 8
+  },
+  "cola_s": 1.2,
+  "publicar": {
+    "titulo": "In this town every house is Let Go… except mine",
+    "resumen": "Which one would you live in? Comment the number 👇"
+  },
+  "frases": [
+    "In this town every house is Let Go…",
+    "…except mine.",
+    "Huss huss huss!",
+    "I live in a tent.",
+    "The neighbors laughed: \"That's not Let Go.\"",
+    "So I made it Let Go.",
+    "A window with rain.",
+    "A waterfall shower.",
+    "A pool in the living room.",
+    "But Let Go houses had a secret.",
+    "That song never turns off.",
+    "It plays all day. And all night.",
+    "The baker talks like this now:",
+    "The mayor moved into the closet.",
+    "And Tito dances in his sleep.",
+    "One night someone knocked on my tent: it was the whole town.",
+    "\"Lola, can we sleep here?\"",
+    "Huss huss huss!",
+    "Now the whole town sleeps in my tent.",
+    "And in the Let Go houses… it's still playing.",
+    "What about you? Which one would you live in? One, two, three… or four?"
+  ]
+}

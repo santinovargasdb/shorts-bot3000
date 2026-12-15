@@ -37,7 +37,8 @@ def inyectar(series, canal: str) -> int:
             continue
         series.PARTS[item["parte"]] = {"titulo": item["titulo"], "resumen": item.get("resumen", ""),
                                        "priority": True, "video": str(video), "anim3d": item["ep"],
-                                       "prio_rank": 0 if item.get("adelantar") else 1}
+                                       # "atrasar": al final de la fila de animados (guion a reescribir, ver PAUTAS §10)
+                                       "prio_rank": 0 if item.get("adelantar") else 2 if item.get("atrasar") else 1}
         n += 1
     return n
 

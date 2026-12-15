@@ -1,0 +1,44 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 19,
+  "titulo": "En este pueblo todas las casas son Let Go… menos la mía",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y sarcástico, frases cortadas, sin cantar. Las exclamaciones con una palabra repetida van gritadas, rapidísimas y de corrido, sin pausa, como alentando en un pique. Las citas entre comillas las dice imitando a quien las dijo. La última pregunta, directa y pícara.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 120,
+    "margin_v": 760,
+    "outline": 8
+  },
+  "cola_s": 1.2,
+  "publicar": {
+    "titulo": "En este pueblo todas las casas son Let Go… menos la mía",
+    "resumen": "¿En cuál vivirías? Comenta el número 👇"
+  },
+  "frases": [
+    "En este pueblo todas las casas son Let Go…",
+    "…menos la mía.",
+    "¡Jus jus jus!",
+    "Yo vivo en una carpa.",
+    "Los vecinos se burlaban: \"Eso no es Let Go\".",
+    "Así que la hice Let Go.",
+    "Ventanal con lluvia.",
+    "Ducha cascada.",
+    "Piscina en la sala.",
+    "Pero las Let Go tenían un secreto.",
+    "Esa canción no se apaga nunca.",
+    "Suena todo el día. Y toda la noche.",
+    "El panadero ya habla así:",
+    "La alcaldesa se mudó al ropero.",
+    "Y Tito ya baila dormido.",
+    "Una noche golpearon mi carpa: era todo el pueblo.",
+    "\"Lola, ¿podemos dormir aquí?\"",
+    "¡Jus jus jus!",
+    "Ahora en mi carpa duerme todo el pueblo.",
+    "Y en las Let Go… sigue sonando.",
+    "¿Y tú en cuál vivirías? ¿Uno, dos, tres… o cuatro?"
+  ]
+}

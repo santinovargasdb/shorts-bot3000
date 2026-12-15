@@ -1,0 +1,46 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 24,
+  "titulo": "En este pueblo todos tienen sombra… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y sarcástico, frases cortadas, sin cantar. Las exclamaciones con una palabra repetida van gritadas, rapidísimas y de corrido, sin pausa, como alentando en un pique. Las citas entre comillas las dice imitando a quien las dijo. Hacia el final, un poco de misterio en la voz; termina contenta.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 132,
+    "margin_v": 680,
+    "outline": 8
+  },
+  "cola_s": 0.8,
+  "publicar": {
+    "titulo": "En este pueblo todos tienen sombra… menos yo",
+    "resumen": "Busqué mi sombra por todo el pueblo. Al final apareció."
+  },
+  "frases": [
+    "En este pueblo todos tienen sombra… menos yo.",
+    "¡Jus jus jus!",
+    "Y hoy me di cuenta por qué.",
+    "Aquí las sombras hacen de todo.",
+    "La del panadero amasa mientras él duerme.",
+    "La de la alcaldesa da los discursos.",
+    "La del cartero reparte en la acera de enfrente.",
+    "Y yo… nada. Ni al mediodía.",
+    "Así que salí a buscarla.",
+    "Debajo de la cama. No.",
+    "En la panadería. Tampoco.",
+    "\"Disculpe, ¿no vio una sombra suelta?\"",
+    "\"¿Cómo es?\" \"Como yo, pero oscura.\"",
+    "Pegué carteles: \"Se busca sombra\".",
+    "Nadie llamó.",
+    "Tito me prestó la suya.",
+    "Me quedó chica.",
+    "Esa noche salió una luna enorme…",
+    "…y la vi. Ahí estaba. ¡Mi sombra!",
+    "¡Jus jus jus!",
+    "Hacía todo lo mismo que yo.",
+    "Bueno… casi.",
+    "Ahora tengo sombra, como todos."
+  ]
+}

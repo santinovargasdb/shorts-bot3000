@@ -76,6 +76,62 @@ Sale de comparar 12 outliers con 45 animados nuestros (`matriz/primer-segundo-20
 - **Premisa "mandable":** que el que lo reenvía tenga una frase para decir ("mirá lo que hacían con los canarios", "esto es lo que te decía"). Gustan la admiración por el ingenio, un plan que uno se imagina haciendo y las ganas de corregir.
 - **Color y volumen** los pone `anim3d/publicar.py` al preparar el video: saturación ×1,2 y -14 LUFS. No hace falta hacer nada en la escena.
 
+### 10. Dónde se va la gente: curvas de retención de Instagram (9-dic-2026) — manda sobre §3 y §4 si los contradice
+Sale de las curvas "Durante cuánto tiempo las personas vieron tu reel" de cuatro animados de En 60 Segundos (capturas del usuario del 9-dic; los porcentajes están leídos a ojo del gráfico).
+
+| Video | Duración | A los ~5 s | A los ~13 s | Antes del final | Forma de la curva |
+|---|---|---|---|---|---|
+| `canarios` | 60 s | ~70 % | ~55 % | ~40 % | Meseta casi plana de ~50 % durante 40 s. La mejor. |
+| `ballenas` | 60 s | ~80 % | ~63 % | ~20 % | Aguanta ~60 % hasta el segundo 29 y ahí cae un escalón a ~42 % en tres segundos; después sigue bajando. |
+| camarón | 40 s | ~85 % | ~58 % | ~40 % | Pareja, sin caídas bruscas. |
+| `abejas` | 37 s | ~50 % | ~28 % | ~14 % | Pierde la mitad en 5 s. La peor. |
+
+Entre el 91 y el 96 % de las vistas vienen de la pestaña Reels: gente que no sigue la cuenta y decide en dos segundos.
+
+**Qué pasó en cada caída (con el guion al lado):**
+- **`ballenas`, segundo 29.** De 25,9 a 28,8 s la voz dice "Al rato, la foca escapa nadando a otro témpano": la historia SE RESUELVE. En 28,8 s arranca "Y no fue la única: un estudio juntó ciento quince encuentros de jorobadas con orcas" y siguen 10 s de estadísticas. El que ya sabe cómo terminó no tiene motivo para quedarse.
+- **`abejas`, primeros 5 s.** Abre con "Una abeja vuelve a la colmena y baila. Y las demás salen volando derecho a las flores. Pero no baila por diversión. Cada movimiento esconde un dato", sobre un esquema con cronómetro y ángulos. Describe un fenómeno; no hay nada en juego. Parece una clase.
+
+**Qué funcionó en los que retuvieron bien (con el guion al lado):**
+
+`canarios` (meseta de ~50 % durante 40 s):
+- **Gancho con una imagen física y una vida en juego en la misma frase** (0-5,4 s): "Bajó a la mina con una jaula, y adentro llevaba un pajarito amarillo para que le salvara la vida." Se ve (jaula, pajarito, mina) y plantea una pregunta: ¿cómo te salva un pajarito?
+- **La frase 2 sube la apuesta con una amenaza invisible** (5,4-9,3 s): "Y lo que lo podía matar no se veía, ni tenía olor."
+- **Burla de la autoridad antes del segundo 13** (9,3-12,1 s): "El capataz se ríe: ¿Un pajarito nos va a salvar?" Deja una deuda abierta: el espectador quiere ver al capataz equivocarse.
+- **Peligro que crece sin que los personajes lo sepan** (15,8-23,8 s): el gas se junta y "nadie se da cuenta". El espectador sabe más que los mineros; eso sostiene la meseta.
+- **Frases cortísimas en el pico** (26,8-28,4 s): "Y se cae."
+- **Cada alivio trae un problema nuevo pegado**: corren a la salida, "pero el pajarito no se queda atrás".
+- **Después del desenlace (39 s) sigue reteniendo**, a diferencia de `ballenas`. La diferencia: lo que viene contesta la pregunta que el gancho dejó abierta ("El truco: …", el CÓMO), con una analogía casera (la gota de tinta en un vaso y en un balde). No son datos sueltos al costado de la historia.
+- **La última frase paga la burla del segundo 9**: "Al final, sí: un pajarito los salvaba." Cierra el loop, con ≤8 palabras.
+- Lo único que afloja la curva (leve baja desde el segundo ~50) es la frase con fecha: "En Gran Bretaña los usaron hasta que, en mil novecientos ochenta y seis…". Confirma que el dato de anclaje tiene que ser UNA frase y lo más corta posible.
+
+camarón (40 s, baja pareja y termina en ~40 %):
+- **Gancho con una acción cotidiana que todos hicieron y una consecuencia inesperada** (0-3,7 s): "Cuando alguien le saca la cabeza a un camarón, también le saca el corazón." El espectador se reconoce en la escena.
+- **Promesa de que viene algo mejor, dos veces**: "Y no es lo más raro…" (3,7 s) y "Pero lo más raro es el cerebro…" (15,4 s). Cada una renueva el motivo para quedarse.
+- **Una rareza nueva cada 3-5 s**, cada una con su imagen (corazón, estómago, cerebro entre los ojos, cola que dispara, sangre azulada). No hay una historia que se pueda "terminar" a mitad de camino, así que no hay punto de fuga.
+- **La pregunta que se hace el espectador, dicha en voz alta** en el segundo 19,5: "¿Y la cola que se come?"
+- **Cierre que da vuelta lo cotidiano** y vuelve a la primera imagen: "la cabeza que se tira es casi todo el camarón. Lo que se come es su motor."
+- **Dura 40 s y no se estira**: el tema daba para eso.
+
+**Lo que tienen en común los dos buenos y no tienen los dos malos:**
+- Una **imagen física concreta en la primera frase** (jaula con pajarito; sacarle la cabeza al camarón), frente a un esquema (`abejas`).
+- Una **pregunta abierta desde el segundo 0 que recién se contesta al final** (¿cómo salva un pajarito?; ¿qué más hay en la cabeza?). En `ballenas` la pregunta (¿se salva la foca?) se contesta en el segundo 29 y no queda ninguna otra.
+- **Renovación del interés cada pocos segundos**: un problema nuevo o un "y no es lo más raro".
+- **La última frase vuelve al principio** (la burla del capataz; la cabeza que se tira).
+
+**Reglas (obligatorias en todo guion nuevo, de cualquier canal):**
+0. **Abrir una pregunta en la primera frase y no contestarla del todo hasta la última.** Es lo que tienen los dos que funcionaron. Si el video tiene historia Y explicación, la explicación tiene que contestar esa pregunta (el cómo o el porqué); si no la contesta, sobra.
+1. **El desenlace va AL FINAL, siempre.** Que el protagonista se salve, gane, escape o lo logre es lo último que se cuenta. Si la historia se resuelve antes del último 15 % del video, el guion está mal armado.
+2. **Después del desenlace solo puede venir lo que contesta la pregunta del gancho** (el "truco" de `canarios`, con analogía casera). **Los datos sueltos, estudios y cifras que no contestan esa pregunta van ANTES del desenlace o intercalados en la acción, nunca después.** "Y no fue la única…", "un estudio encontró…", "hoy se sabe que…" después del desenlace son 10-30 s que nadie mira. El hecho real de anclaje del §4 sigue valiendo, pero es UNA frase corta pegada al remate, no un bloque.
+3. **Nada que suene a cierre antes del último tramo**: "…y escapó", "…y se salvó", "…y así terminó", "al rato…", "al final…". Si hace falta contar un paso que salió bien, que venga atado a un problema nuevo en la misma frase ("escapa… pero la orca la sigue").
+4. **El gancho plantea algo en juego, no describe.** Tiene que haber un peligro, una pelea, una apuesta o algo raro que resolver en la primera frase. "Tres orcas rodean a una foca y aparece una ballena" engancha; "una abeja vuelve a la colmena y baila" no.
+5. **El cuadro 0 no puede parecer una clase**: nada de esquemas, diagramas, cronómetros ni flechas en el primer plano. Primero el personaje en una situación; el esquema, si hace falta, después del segundo 13.
+6. **El esfuerzo va a los primeros 10-13 s.** En los cuatro videos la curva queda casi plana después de ese punto: el que pasa el arranque se queda. La diferencia entre el mejor y el peor es cuánta gente sobrevive al comienzo (55 % contra 28 %).
+
+**Chequeo antes de dar por bueno un guion:** marcar en qué frase se resuelve la historia; si después de esa frase quedan más de dos frases, reordenar.
+
+**Qué falta medir:** `canarios` es además el primer video con la voz de Gemini, así que con un solo caso no se puede separar voz, tema y gancho. Se vuelve a medir el 12-dic con más videos.
+
 ## Qué NO hacer (cada punto fue una queja concreta del usuario)
 
 - **Nada de cortinillas ni transiciones que tapen la pantalla** ("molestan y son al pedo"). Cambio de lugar = corte directo.

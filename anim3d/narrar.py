@@ -137,10 +137,11 @@ def _narrar_gemini(guion: dict, out: Path, cola: float) -> tuple[list[dict], lis
     from src.transcribe import transcribe_words
 
     textos = guion["frases"]
-    crudo = sintetizar(" ".join(textos), guion["voz"].split(":", 1)[1], out / "gemini.wav")
+    crudo = sintetizar(" ".join(textos), guion["voz"].split(":", 1)[1], out / "gemini.wav",
+                       direccion=guion.get("direccion"))
     tokens = [t for f in textos for t in f.split()]
     with candado("whisper"):                         # dos Whisper a la vez + un render revientan los 8 GB
-        asr = transcribe_words(crudo, language="es")
+        asr = transcribe_words(crudo, language=guion.get("idioma", "es"))
     tiempos = alinear(tokens, asr)
     keep, ws = tighten([Word(start=s, end=e, text=t) for t, (s, e) in zip(tokens, tiempos)])
     habla = ws[-1].end - ws[0].start
@@ -206,6 +207,8 @@ def narrar(episode: str) -> dict:
 
     # Una palabra por vez, con mayúscula inicial (el guion va en minúsculas salvo nombres).
     shown = [Word(start=w.start, end=w.end, text=w.text[:1].upper() + w.text[1:]) for w in words]
+    if guion.get("subtitulo_minuscula"):            # inthistown: como el formato de referencia ("next", "partying")
+        shown = [Word(start=w.start, end=w.end, text=w.text.lower().strip(".,;:!?…¿¡\"«»")) for w in words]
     build_ass(shown, out / "captions.ass", caption={**channel["caption"], **CAPTION, **guion.get("caption", {})},
               target_width=1080, target_height=1920, clip_duration=duration, max_words=1,
               boundaries=[f["start"] for f in frases])

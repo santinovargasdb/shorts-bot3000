@@ -1,0 +1,19 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 17,
+  "titulo": "In this town nobody says huss at the same time",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan with a hint of suspense, like revealing a secret rule, no singing.",
+  "musica": "music/inthistown/fallen_down.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {"font_size": 78, "margin_v": 790, "outline": 6},
+  "cola_s": 0,
+  "publicar": {"titulo": "In this town nobody says huss at the same time", "resumen": "If two people say it together, the universe restarts."},
+  "frases": [
+    "In this town, if two people say huss at the same time…",
+    "…the universe restarts.",
+    "So when Lola and the baker ran into each other…"
+  ]
+}

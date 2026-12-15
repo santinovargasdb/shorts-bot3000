@@ -1,0 +1,47 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 2,
+  "titulo": "En este pueblo todos hablan por celular a la vez… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y sarcástico, frases cortadas, sin cantar. Las exclamaciones con una palabra repetida van gritadas, rapidísimas y de corrido, sin pausa, como alentando en un pique. Las palabras sueltas entre comillas se leen como quien elige sugerencias: una por una, con una pausa corta entre cada una.",
+  "musica": "music/inthistown/fallen_down.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 1.2,
+  "publicar": {
+    "titulo": "En este pueblo todos hablan por celular a la vez… menos yo",
+    "resumen": "Lola encuentra un celular gigante en la plaza, escribe \"En este pueblo todos\" y toca la sugerencia del medio. Cada palabra se hace realidad: perros, perros que hablan, la alcaldesa rodeada y un pueblo copiado arriba de sí mismo. Ahora te toca a ti."
+  },
+  "frases": [
+    "En este pueblo todos hablan por celular al mismo tiempo… menos yo.",
+    "Yo hago esto.",
+    "¡Jus jus jus!",
+    "Hoy encontré un celular gigante en la plaza.",
+    "Escribí \"En este pueblo todos\" y toqué la del medio.",
+    "\"Tienen… un… perro.\"",
+    "Y a todos les apareció un perro.",
+    "Al panadero, a la alcaldesa, al cartero.",
+    "Hasta Tito tenía uno. Más grande que él.",
+    "\"Que… habla.\"",
+    "Y los perros empezaron a hablar.",
+    "Todos a la vez. Igual que sus dueños.",
+    "Toqué la del medio otra vez.",
+    "\"Con… la… alcaldesa.\"",
+    "Y todos los perros rodearon a la alcaldesa.",
+    "Cuarenta perros hablándole al mismo tiempo.",
+    "\"De… la… ciudad… de… la… ciudad…\"",
+    "Y el pueblo se copió a sí mismo.",
+    "Casas arriba de casas. Plazas arriba de plazas.",
+    "El panadero se encontró con otro panadero.",
+    "Intenté borrar. El teclado solo me sugería una palabra.",
+    "¡Jus jus jus!",
+    "Ahora ustedes. Escriban \"En este pueblo todos\" y toquen la del medio.",
+    "Lo que salga… lo hacemos."
+  ]
+}

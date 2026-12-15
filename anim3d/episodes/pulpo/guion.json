@@ -6,7 +6,9 @@
   "pregunta": "¿Cuál de las tres rarezas del pulpo te voló más la cabeza?",
   "fuente": "https://en.wikipedia.org/wiki/Octopus ; https://es.wikipedia.org/wiki/Octopoda ; https://www.scientificamerican.com/blog/octopus-chronicles/octopuses-survive-sub-zero-temps-thanks-to-specialized-blue-blood/ ; https://www.livescience.com/how-many-hearts-does-an-octopus-have (solo resultado de búsqueda; la página no cargó completa) (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "publicar": {
     "titulo": "El PULPO tiene tres corazones… y uno se le frena al nadar",
@@ -18,7 +20,18 @@
     "Dejé afuera la presión de 75 mmHg, las 500 millones de neuronas y el porqué exacto de que el corazón se frene al nadar (Live Science dice que no está claro).",
     "Dos tercios de las neuronas en los brazos: lo dicen las dos Wikipedias; 'actúan con bastante independencia' es una paráfrasis de la en inglés."
   ],
-  "tonos": ["tension", "intriga", "normal", "tension", "normal", "intriga", "impacto", "normal", "intriga", "remate"],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "impacto",
+    "normal",
+    "intriga",
+    "remate"
+  ],
   "frases": [
     "Un pulpo tiene tres corazones, y uno se le frena cuando nada.",
     "Y su sangre no es roja. Y su cerebro no está solo en la cabeza.",
@@ -30,5 +43,6 @@
     "Y eso le sirve en aguas frías y con poco oxígeno.",
     "En sus brazos hay dos tercios de sus neuronas, y se mueven con bastante independencia.",
     "Tres corazones, sangre azul y brazos casi independientes. Y apenas nada, uno se le frena."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

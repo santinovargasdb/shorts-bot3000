@@ -77,6 +77,7 @@ CHANNELS = {
     },
     "whatonearth": {
         "display": "What On Earth Is This",
+        "healthcheck": False,             # 10-dic-2026: canal en pausa (tarea deshabilitada); no alertar
         "series": "series_whatonearth",   # adaptador: lee whatonearth/videos.sqlite (pre-render)
         "engine_channel": "whatonearth",
         "music": "music/lofi",            # no se usa (video pre-renderizado), requerido por el ctx
@@ -94,6 +95,7 @@ CHANNELS = {
     # Ver [[tier-riesgoso-canales-clips]]. Backlog: python -m streamers.build streamers_a 5
     "streamers_a": {
         "display": "Clips Hispanos",
+        "healthcheck": False,              # 10-dic-2026: canal en pausa (tareas deshabilitadas); no alertar
         "series": "series_streamers_a",    # adaptador: lee streamers/backlog_a.sqlite
         "engine_channel": "streamers",
         "music": "music/streamers",        # no se usa (pre-renderizado), requerido por el ctx
@@ -106,6 +108,7 @@ CHANNELS = {
     },
     "streamers_b": {
         "display": "Clips Argentinos",
+        "healthcheck": False,              # 10-dic-2026: canal en pausa (tareas deshabilitadas); no alertar
         "series": "series_streamers_b",    # adaptador: lee streamers/backlog_b.sqlite
         "engine_channel": "streamers",
         "music": "music/streamers",
@@ -118,6 +121,7 @@ CHANNELS = {
     },
     "streamers_c": {
         "display": "Clips IRL",
+        "healthcheck": False,              # 10-dic-2026: canal en pausa (tareas deshabilitadas); no alertar
         "series": "series_streamers_c",    # adaptador: lee streamers/backlog_c.sqlite (facecam-only, IRL inglés)
         "engine_channel": "streamers",
         "music": "music/streamers",
@@ -126,6 +130,36 @@ CHANNELS = {
         "tt_token": "secrets/streamers_c/tiktok_token.json",
         "platforms": ("yt", "ig"),         # YT+IG activos (IG clipsirl.47, 2026-10-20); falta "tt"
         "first_comment": "Which streamer should we clip next? \U0001F447",
+        "sfx_style": "datos",
+    },
+    # --- TIER SEGURO: "En este pueblo todos… menos yo" (Lola). Video PRE-RENDERIZADO (anim3d, revision/inthistown/),
+    # en el orden de anim3d/inthistown/publicacion.json (títulos, descripciones, hashtags y primer comentario
+    # viven AHÍ, por eso no hay "first_comment" acá: lo da la serie). Sumar un episodio = una entrada en ese archivo.
+    # "healthcheck": False = el healthcheck no lo vigila (todavía sin tarea programada; si no, alertaría por
+    # silencio). Pasarlo a True (o borrarlo) cuando se registre la tarea "ShortsBot PuebloHuss".
+    "pueblohuss": {
+        "display": "Pueblo Huss",
+        "series": "series_pueblohuss",     # adaptador: anim3d/inthistown/publicacion.json + revision/inthistown/es
+        "engine_channel": "inthistown_es", # perfil existente en config/channels.yaml (no se usa: pre-renderizado)
+        "music": "music/inthistown",       # no se usa (pre-renderizado), requerido por el ctx
+        "yt_token": "secrets/pueblohuss/token.json",       # client_secret compartido del tier seguro
+        "ig_creds": "secrets/pueblohuss/instagram.json",
+        "tt_token": "secrets/pueblohuss/tiktok_token.json",
+        "platforms": ("yt", "ig"),
+        "healthcheck": True,               # 11-dic-2026: lanzado (tarea "ShortsBot PuebloHuss 1830" habilitada)
+        "sfx_style": "datos",
+    },
+    "husstown": {
+        "display": "Huss Town",
+        "series": "series_husstown",       # adaptador: anim3d/inthistown/publicacion.json + revision/inthistown/en
+        "engine_channel": "inthistown_en",
+        "music": "music/inthistown",
+        "yt_token": "secrets/husstown/token.json",
+        "ig_creds": "secrets/husstown/instagram.json",
+        "tt_token": "secrets/husstown/tiktok_token.json",
+        # Cuentas conectadas el 11-dic-2026 (YT probado con subida privada; IG verificado como lolahusstown).
+        "platforms": ("yt", "ig"),
+        "healthcheck": True,               # 11-dic-2026: lanzado (tarea "ShortsBot HussTown 1900" habilitada)
         "sfx_style": "datos",
     },
 }

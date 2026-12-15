@@ -11,11 +11,11 @@ def test_refill_table_shape():
     for channel, cfg in REFILL.items():
         assert required <= set(cfg), f"{channel} le faltan claves"
         assert cfg["gen"] in {"clips", "whatonearth", "reddit", "script"}
-    # 2 streamers (streamers_b pausado) + whatonearth + soyelmalo. Los 3 canales seguros salieron el
-    # 7-dic-2026: publican solo animados (channels_registry "solo_animados").
-    assert {"streamers_a", "streamers_c", "whatonearth"} <= set(REFILL)
+    # Los 3 canales seguros salieron el 7-dic-2026: publican solo animados
+    # (channels_registry "solo_animados"). Los 3 de clips están en pausa desde el 10-dic-2026.
     assert "soyelmalo" not in REFILL          # en pausa desde el 15-dic-2026
-    assert "streamers_b" not in REFILL
+    assert "whatonearth" not in REFILL        # en pausa desde el 10-dic-2026
+    assert not {"streamers_a", "streamers_b", "streamers_c"} & set(REFILL)
     assert not {"faceless", "historia", "misterios"} & set(REFILL)
 
 

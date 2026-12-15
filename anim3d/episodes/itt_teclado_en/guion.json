@@ -1,0 +1,48 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 2,
+  "titulo": "In this town everyone's on the phone at once… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan, clipped sentences, no singing. Triple exclamations are shouted, rapid, unbroken, without pauses, like cheering during a race. Quoted single words are read like picking suggestions: one by one, with a short pause between each.",
+  "musica": "music/inthistown/fallen_down.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 1.2,
+  "publicar": {
+    "titulo": "In this town everyone's on the phone at once… except me",
+    "resumen": "Lola finds a giant phone in the square, types \"In this town everybody\" and taps the middle suggestion. Every word comes true: dogs, talking dogs, a surrounded mayor and a town stacked on top of itself. Now it's your turn."
+  },
+  "traduccion_de": "itt_teclado_es",
+  "frases": [
+    "In this town everyone talks on the phone at the same time… except me.",
+    "I do this.",
+    "Huss huss huss!",
+    "Today I found a giant phone in the square.",
+    "I typed \"In this town everybody\" and tapped the middle one.",
+    "\"Has… a… dog.\"",
+    "And suddenly everybody had a dog.",
+    "The baker, the mayor, the mailman.",
+    "Even Tito got one. Bigger than him.",
+    "\"That… talks.\"",
+    "And the dogs started talking.",
+    "All at once. Just like their owners.",
+    "I tapped the middle one again.",
+    "\"With… the… mayor.\"",
+    "And all the dogs surrounded the mayor.",
+    "Forty dogs talking to her at the same time.",
+    "\"Of… the… town… of… the… town…\"",
+    "And the town copied itself.",
+    "Houses on top of houses. Squares on top of squares.",
+    "The baker bumped into another baker.",
+    "I tried to delete it. The keyboard only suggested one word.",
+    "Huss huss huss!",
+    "Now you. Type \"In this town everybody\" and tap the middle one.",
+    "Whatever comes up… we make it."
+  ]
+}

@@ -38,20 +38,26 @@ def publish_reel(
     poll_seconds: int = 6,
     max_wait: int = 300,
     error_tolerance: int = 3,
+    thumb_offset_ms: int | None = None,
 ) -> str:
-    """Publica un Reel desde una URL pública. Devuelve el ID del media."""
+    """Publica un Reel desde una URL pública. Devuelve el ID del media.
+
+    thumb_offset_ms: milisegundo del video que Instagram usa como portada (None = la que elija IG)."""
     ig_user_id = ig_user_id or _env("IG_USER_ID")
     access_token = access_token or _env("IG_ACCESS_TOKEN")
 
     # 1) Crear contenedor
+    datos = {
+        "media_type": "REELS",
+        "video_url": video_url,
+        "caption": caption[:2200],
+        "access_token": access_token,
+    }
+    if thumb_offset_ms is not None:
+        datos["thumb_offset"] = str(int(thumb_offset_ms))
     r = requests.post(
         f"{GRAPH}/{ig_user_id}/media",
-        data={
-            "media_type": "REELS",
-            "video_url": video_url,
-            "caption": caption[:2200],
-            "access_token": access_token,
-        },
+        data=datos,
         timeout=60,
     )
     r.raise_for_status()

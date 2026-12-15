@@ -20,7 +20,16 @@
     "Árboles: bosque de Gilboa unos 385 millones, hallazgo de Somerset unos 390. Dejé afuera 'sobrevivieron a las cinco extinciones masivas' (una sola fuente) y dije 'varias'.",
     "Los tiburones modernos propiamente dichos son de hace unos 200 millones de años: el guion habla de los primeros tiburones, no de las especies actuales."
   ],
-  "tonos": ["tension", "normal", "normal", "tension", "intriga", "impacto", "normal", "remate"],
+  "tonos": [
+    "tension",
+    "normal",
+    "normal",
+    "tension",
+    "intriga",
+    "impacto",
+    "normal",
+    "remate"
+  ],
   "frases": [
     "Los tiburones son más viejos que los árboles. Nadaban por los mares mucho antes de que existiera el primer bosque.",
     "Y no por poco: la ventaja es enorme, y los árboles tardaron muchísimo en aparecer.",
@@ -30,5 +39,6 @@
     "O sea que los tiburones ya llevaban unos sesenta millones de años nadando.",
     "Y después sobrevivieron a varias extinciones masivas.",
     "Así que los tiburones no vieron nacer al primer bosque: ya estaban ahí hace rato."
-  ]
+  ],
+  "voz": "gemini:Puck"
 }

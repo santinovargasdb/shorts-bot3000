@@ -1,0 +1,46 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 24,
+  "titulo": "In this town everyone has a shadow… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan, clipped sentences, no singing. Exclamations of one repeated word are shouted, super fast and run together, like cheering in a race. Quoted lines imitate whoever said them. Near the end, a hint of mystery in the voice; she ends up happy.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 132,
+    "margin_v": 680,
+    "outline": 8
+  },
+  "cola_s": 0.8,
+  "publicar": {
+    "titulo": "In this town everyone has a shadow… except me",
+    "resumen": "I searched the whole town for my shadow. In the end, it showed up."
+  },
+  "frases": [
+    "In this town everyone has a shadow… except me.",
+    "Huss huss huss!",
+    "And today I found out why.",
+    "Here, shadows do everything.",
+    "The baker's kneads while he sleeps.",
+    "The mayor's gives the speeches.",
+    "The mailman's delivers across the street.",
+    "And me… nothing. Not even at noon.",
+    "So I went out looking for it.",
+    "Under the bed. No.",
+    "At the bakery. Nope.",
+    "\"Excuse me, have you seen a loose shadow?\"",
+    "\"What does it look like?\" \"Like me, but dark.\"",
+    "I put up posters: \"Missing shadow\".",
+    "Nobody called.",
+    "Tito lent me his.",
+    "It was too small.",
+    "That night a huge moon came out…",
+    "…and I saw it. There it was. My shadow!",
+    "Huss huss huss!",
+    "It did everything I did.",
+    "Well… almost.",
+    "Now I have a shadow, like everyone else."
+  ]
+}

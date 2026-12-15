@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518 ; https://es.wikipedia.org/wiki/Epidemia_de_baile_de_1518 ; https://publicdomainreview.org/essay/the-dancing-plague-of-1518/ ; https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania (leídas el 3-dic-2026)",
   "rate": "+18%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-3",
   "notas": [
@@ -32,5 +34,19 @@
     "Otra, la más aceptada, habla de histeria colectiva, en una ciudad con hambre y miedo. Nadie lo sabe seguro.",
     "Una sola mujer bailando en la calle. Y nadie pudo detenerla."
   ],
-  "tonos": ["tension","intriga","normal","tension","normal","intriga","tension","impacto","normal","intriga","normal","remate"]
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "tension",
+    "impacto",
+    "normal",
+    "intriga",
+    "normal",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
 }

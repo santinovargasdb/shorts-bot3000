@@ -1,0 +1,20 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 23,
+  "titulo": "In this town there's a town",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl telling a secret in a soft voice. American accent. Calm, mysterious, almost hypnotic, no singing. Read every sentence with exactly the same rhythm and the same melody, like something that repeats forever; no sentence sounds like an ending: keep the pitch up, as if it continues.",
+  "musica": null,
+  "subtitulo_minuscula": false,
+  "caption": {"font_size": 122, "outline": 7, "rojo": ["town"]},
+  "cola_s": 0,
+  "bucle": true,
+  "publicar": {"titulo": "In this town there's a town", "resumen": "And in that town… there's another town."},
+  "frases": [
+    "In this town there's a town.",
+    "In that town there's a town.",
+    "In that town there's a town."
+  ]
+}

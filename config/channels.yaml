@@ -156,3 +156,26 @@ soyelmalo:
     title_frac: 0.24                # título (post) arriba del todo, separado del karaoke
     margin_v: 780                   # karaoke un poco más alto: deja aire para la pregunta abajo
   legal_note: "Reescritura original de historias de Reddit. Ver docs/superpowers/specs/."
+
+# -------------------------------------------------------------------------
+# inthistown (9-dic-2026): canal de prueba, todavía SIN cuentas. Solo lo usa anim3d (narrar).
+# -------------------------------------------------------------------------
+inthistown_es:
+  display_name: "En Este Pueblo"
+  whisper_model: "small"
+  crop_mode: "blur"
+  clips_per_source: 1
+  hook_text: ""
+  tts_voice: "es-MX-DaliaNeural"   # no se usa: los guiones llevan "voz": "gemini:..."
+  tts_rate: "+8%"
+  legal_note: "Animación propia por código. Sin riesgo de copyright (salvo la música: ver relevamiento)."
+
+inthistown_en:
+  display_name: "In This Town"
+  whisper_model: "small"
+  crop_mode: "blur"
+  clips_per_source: 1
+  hook_text: ""
+  tts_voice: "en-US-AnaNeural"     # no se usa: los guiones llevan "voz": "gemini:..."
+  tts_rate: "+8%"
+  legal_note: "Animación propia por código. Sin riesgo de copyright (salvo la música: ver relevamiento)."

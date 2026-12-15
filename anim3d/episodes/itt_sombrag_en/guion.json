@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 24,
+  "titulo": "In this town everyone has a shadow… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 132,
+    "margin_v": 680,
+    "outline": 8
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everyone has a shadow… except me",
+    "resumen": "I searched the whole town for my shadow. In the end, it showed up."
+  },
+  "frases": [
+    "In this town everyone has a shadow… except me!"
+  ]
+}

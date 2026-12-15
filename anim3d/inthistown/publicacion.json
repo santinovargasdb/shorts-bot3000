@@ -1,0 +1,368 @@
+{
+ "_como_usar": [
+  "Fila de publicación de los canales Pueblo Huss (es) y Huss Town (en). La lee series_pueblohuss.py / series_husstown.py.",
+  "Cada entrada es UNA parte: 'parte' es el número de publicación (1, 2, 3... sin huecos ni repetidos) y 'ep' el episodio.",
+  "El video se busca en la carpeta del canal como '<cualquier número>_<ep>_<idioma>.mp4' (o '<ep>_<idioma>.mp4').",
+  "Si el mp4 de la parte que toca todavía no existe, ese día se saltea el turno: no se adelanta ninguna parte posterior.",
+  "Sumar un episodio = agregar una entrada al final con la parte siguiente. Título <= 60 caracteres. Nada de la palabra prohibida (ver tests).",
+  "Portada del Reel de IG: 'portada_s' dentro de 'es'/'en' = segundo del cuadro (regla: fin del primer trío de huss - 0,5 s, Lola de frente con el globo HUSS!). Sin 'portada_s', Instagram elige.",
+  "Carril rápido: una entrada con \"adelantar\": \"AAAA-MM-DD\" (agregada AL FINAL con la parte siguiente) sale en el primer turno DESDE esa fecha apenas existe su mp4, sin mover el contador; cuando la fila llega a su número, ya está posteada y se saltea. Sin fecha no adelanta. ANTES de guardar cualquier cambio acá: dry-run de los dos canales."
+ ],
+ "canales": {
+  "pueblohuss": {
+   "idioma": "es",
+   "carpeta": "revision/inthistown/es",
+   "hashtags": [
+    "#huss",
+    "#pueblohuss",
+    "#animacion",
+    "#shorts"
+   ],
+   "primer_comentario": "¿Lo dijiste en voz alta? 👇"
+  },
+  "husstown": {
+   "idioma": "en",
+   "carpeta": "revision/inthistown/en",
+   "hashtags": [
+    "#huss",
+    "#husstown",
+    "#animation",
+    "#shorts"
+   ],
+   "primer_comentario": "Did you say it out loud? 👇"
+  }
+ },
+ "episodios": [
+  {
+   "parte": 1,
+   "ep": "itt_espera",
+   "es": {
+    "titulo": "En este pueblo todos caminan hacia atrás… menos yo",
+    "descripcion": "Yo salto la soga. Para adelante. ¿Te quedas hasta el final?",
+    "portada_s": 5.3
+   },
+   "en": {
+    "titulo": "In this town everybody walks backwards… except me",
+    "descripcion": "I jump rope. Forwards. Are you staying until the end?",
+    "portada_s": 5.3
+   }
+  },
+  {
+   "parte": 2,
+   "ep": "itt_teclado",
+   "es": {
+    "titulo": "En este pueblo todos hablan por celular a la vez… menos yo",
+    "descripcion": "Encontré un celular gigante y toqué la del medio. ¿Qué te sale a ti? 👇 Mándaselo a alguien y comparen.",
+    "portada_s": 4.3
+   },
+   "en": {
+    "titulo": "In this town everyone's on the phone at once… except me",
+    "descripcion": "I found a giant phone and tapped the middle one. What do you get? 👇 Send it to someone and compare.",
+    "portada_s": 4.65
+   }
+  },
+  {
+   "parte": 3,
+   "ep": "itt_npc",
+   "es": {
+    "titulo": "En este pueblo todos pagan el pan con un baile… menos yo",
+    "descripcion": "Yo pago con otra cosa. Pero hoy el panadero repetía siempre lo mismo… y no era el único.",
+    "portada_s": 4.08
+   },
+   "en": {
+    "titulo": "In this town everyone pays for bread dancing… except me",
+    "descripcion": "I pay with something else. But today the baker kept saying the same thing… and he wasn't the only one.",
+    "portada_s": 4.99
+   }
+  },
+  {
+   "parte": 4,
+   "ep": "itt_presupuesto",
+   "es": {
+    "titulo": "En este pueblo todos llevan su nombre en la frente… menos yo",
+    "descripcion": "A mí me conocen igual. Pero el lunes pasó algo.",
+    "portada_s": 4.4
+   },
+   "en": {
+    "titulo": "In this town they all have their name on their forehead…",
+    "descripcion": "They know me anyway. But on Monday something happened.",
+    "portada_s": 4.89
+   }
+  },
+  {
+   "parte": 5,
+   "ep": "itt_vecina",
+   "es": {
+    "titulo": "En este pueblo todos… ¿Perdón? ¿Quién habla?",
+    "descripcion": "Apareció otra narradora en MI video. Tú dime de quién es este pueblo.",
+    "portada_s": 4.98
+   },
+   "en": {
+    "titulo": "In this town everybody… Sorry, who's talking?",
+    "descripcion": "Another narrator showed up in MY video. You tell me whose town this is.",
+    "portada_s": 4.8
+   }
+  },
+  {
+   "parte": 6,
+   "ep": "itt_comentarios",
+   "es": {
+    "titulo": "En este pueblo nadie salta nunca… menos yo",
+    "descripcion": "Yo salto la soga. Pero hoy aparecieron unas letras flotando… y todos les hicieron caso. ¿Qué le pedirías tú? 👇",
+    "portada_s": 2.9
+   },
+   "en": {
+    "titulo": "In this town nobody ever jumps… except me",
+    "descripcion": "I jump rope. But today some floating letters showed up… and everybody obeyed. What would you ask for? 👇",
+    "portada_s": 3.13
+   }
+  },
+  {
+   "parte": 7,
+   "ep": "itt_otrovideo",
+   "es": {
+    "titulo": "En este pueblo todos salen disfrazados… menos yo",
+    "descripcion": "Salieron todos disfrazados y no volvió nadie. Así que hoy hago todos los papeles yo. Hasta el de Tito.",
+    "portada_s": 3.72
+   },
+   "en": {
+    "titulo": "In this town everybody dresses up… except me",
+    "descripcion": "They all went out in costume and nobody came back. So today I play every part. Even Tito.",
+    "portada_s": 4.26
+   }
+  },
+  {
+   "parte": 8,
+   "ep": "itt_contados",
+   "es": {
+    "titulo": "En este pueblo todos tienen un número en la cabeza… menos yo",
+    "descripcion": "Cada número es la cantidad de husses que te quedan. El mío no aparece. Hasta hoy.",
+    "portada_s": 5.17
+   },
+   "en": {
+    "titulo": "In this town everybody has a number overhead… except me",
+    "descripcion": "Every number is how many husses you have left. Mine never showed up. Until today.",
+    "portada_s": 5.27
+   }
+  },
+  {
+   "parte": 9,
+   "ep": "itt_cartas",
+   "es": {
+    "titulo": "En este pueblo todos reciben cartas de su futuro… menos yo",
+    "descripcion": "Cada mañana llegan cartas de tu yo de viejo con consejos. A mí no me llega ninguna. ¿Por qué?",
+    "portada_s": 5.25
+   },
+   "en": {
+    "titulo": "In this town everybody gets mail from the future… except me",
+    "descripcion": "Every morning, letters from your older self arrive with advice. I never get one. Why?",
+    "portada_s": 4.53
+   }
+  },
+  {
+   "parte": 10,
+   "ep": "itt_tito",
+   "es": {
+    "titulo": "En este pueblo todos tienen una mascota que habla… menos yo",
+    "descripcion": "El gato da consejos, el loro escribe discursos y el pez canta el bingo. Mi paloma nunca dijo nada.",
+    "portada_s": 4.08
+   },
+   "en": {
+    "titulo": "In this town everybody has a talking pet… except me",
+    "descripcion": "The cat gives advice, the parrot writes speeches, the fish calls bingo. My pigeon has never said a word.",
+    "portada_s": 4.74
+   }
+  },
+  {
+   "parte": 11,
+   "ep": "itt_navidad",
+   "es": {
+    "titulo": "En este pueblo todos pasan Navidad en familia… menos yo",
+    "descripcion": "Hoy pasó algo que no había pasado nunca en mi carpa. A las doce, cada familia del pueblo dice huss junta, asomada a la ventana. Mi carpa no tiene ventana. ¿Y tú? ¿Alguna vez la pasaste solo?",
+    "portada_s": 6.12
+   },
+   "en": {
+    "titulo": "In this town everyone has family for Christmas… except me",
+    "descripcion": "Today something happened at my tent that had never happened before. At midnight, every family in town says huss together, leaning out the window. My tent doesn't have a window. What about you? Ever spent it alone?",
+    "portada_s": 6.71
+   }
+  },
+  {
+   "parte": 12,
+   "ep": "itt_sahur",
+   "es": {
+    "titulo": "Todos viven arriba de Tung Tung Tung Sahur… menos yo",
+    "descripcion": "Cada paso suyo es un terremoto y a las tres de la mañana despierta a todos. Arriba probaron de todo. La solución estaba abajo.",
+    "portada_s": 4.58
+   },
+   "en": {
+    "titulo": "Everybody lives on top of Tung Tung Tung Sahur… except me",
+    "descripcion": "Every step he takes is an earthquake, and at 3 a.m. he wakes everyone up. Up top they tried everything. The fix was down below.",
+    "portada_s": 4.38
+   }
+  },
+  {
+   "parte": 13,
+   "ep": "itt_tralalero",
+   "es": {
+    "titulo": "En este pueblo todos tienen un Tralalero… menos yo",
+    "descripcion": "Todos pasean tiburones con zapatillas. Yo tengo una paloma. Hasta que en mi puerta apareció uno con una sola zapatilla.",
+    "portada_s": 5.27
+   },
+   "en": {
+    "titulo": "In this town everybody has a pet Tralalero… except me",
+    "descripcion": "Everyone walks a shark in sneakers. I have a pigeon. Until one showed up at my door wearing just one sneaker.",
+    "portada_s": 5.47
+   }
+  },
+  {
+   "parte": 14,
+   "ep": "itt_ultimo",
+   "es": {
+    "titulo": "En este pueblo todos guardan su último huss… menos yo",
+    "descripcion": "Todos guardan un huss en un frasco para el momento más importante de su vida. Yo los digo todos. Hasta la noche de la niebla.",
+    "portada_s": 4.35
+   },
+   "en": {
+    "titulo": "In this town everybody saves their last huss… except me",
+    "descripcion": "Everyone saves one huss in a jar for the most important moment of their life. I say them all. Until the night of the fog.",
+    "portada_s": 5.37
+   }
+  },
+  {
+   "parte": 15,
+   "ep": "itt_huss",
+   "es": {
+    "titulo": "En este pueblo todos dicen huss… menos yo",
+    "descripcion": "Y eso que lo inventé yo. Ahora lo dicen hasta en sesenta pueblos."
+   },
+   "en": {
+    "titulo": "In this town everybody says huss… except me",
+    "descripcion": "And I'm the one who invented it. Now sixty towns say it."
+   }
+  },
+  {
+   "parte": 16,
+   "ep": "itt_patron",
+   "es": {
+    "titulo": "En este pueblo todos hacen lo mismo… menos yo",
+    "descripcion": "Siempre dura un minuto. Siempre suena la misma canción. ¿Tú también lo notaste?"
+   },
+   "en": {
+    "titulo": "In this town everybody does the same thing… except me",
+    "descripcion": "It always lasts a minute. Same song every time. Did you notice too?"
+   }
+  },
+  {
+   "parte": 17,
+   "ep": "itt_reinicio",
+   "es": {
+    "titulo": "En este pueblo nadie dice huss a la vez",
+    "descripcion": "Si dos lo dicen juntos, el universo se reinicia.",
+    "portada_s": 3.75
+   },
+   "en": {
+    "titulo": "In this town nobody says huss at the same time",
+    "descripcion": "If two people say it together, the universe restarts.",
+    "portada_s": 4.27
+   }
+  },
+  {
+   "parte": 18,
+   "ep": "itt_perro",
+   "es": {
+    "titulo": "En este pueblo todos tienen perro… menos yo",
+    "descripcion": "Yo tengo a Tito, mi paloma. Adivina cómo termina el pueblo."
+   },
+   "en": {
+    "titulo": "In this town everybody has a dog… except me",
+    "descripcion": "I've got Tito, my pigeon. Guess how the town ends up."
+   }
+  },
+  {
+   "parte": 19,
+   "ep": "itt_voz",
+   "es": {
+    "titulo": "En este pueblo todos tienen la voz de siempre… menos yo",
+    "descripcion": "Me desperté con otra voz y nadie lo notó. Creo que fuiste tú."
+   },
+   "en": {
+    "titulo": "In this town everybody has their usual voice… except me",
+    "descripcion": "I woke up with a different voice and nobody noticed. I think it was you."
+   }
+  },
+  {
+   "parte": 20,
+   "ep": "itt_celular",
+   "es": {
+    "titulo": "En este pueblo todos miran el celular… menos yo",
+    "descripcion": "Yo salto la soga en la plaza todo el día. Tú también me estás mirando desde uno."
+   },
+   "en": {
+    "titulo": "In this town everybody stares at their phone… except me",
+    "descripcion": "I jump rope in the square all day. You're watching me on one right now."
+   }
+  },
+  {
+   "parte": 21,
+   "ep": "itt_pan",
+   "es": {
+    "titulo": "En este pueblo todos compran pan… menos yo",
+    "descripcion": "Todos hacen la fila en la panadería. Yo amaso el mío. Mira lo que pasó."
+   },
+   "en": {
+    "titulo": "In this town everybody buys bread… except me",
+    "descripcion": "Everybody lines up at the bakery. I knead my own. Watch what happened."
+   }
+  },
+  {
+   "parte": 22,
+   "ep": "itt_letgo",
+   "adelantar": "2026-12-14",
+   "es": {
+    "titulo": "En este pueblo todas las casas son Let Go… menos la mía",
+    "descripcion": "¿En cuál vivirías? Comenta el número 👇",
+    "portada_s": 6.83
+   },
+   "en": {
+    "titulo": "In this town every house is Let Go… except mine",
+    "descripcion": "Which one would you live in? Comment the number 👇",
+    "portada_s": 6.72
+   }
+  },
+  {
+   "parte": 23,
+   "ep": "itt_pueblos",
+   "adelantar": "2026-12-15",
+   "es": {
+    "titulo": "En este pueblo hay un pueblo",
+    "descripcion": "Y en ese pueblo… hay otro pueblo.",
+    "portada_s": 1.0
+   },
+   "en": {
+    "titulo": "In this town there's a town",
+    "descripcion": "And in that town… there's another town.",
+    "portada_s": 0.93
+   }
+  },
+  {
+   "parte": 24,
+   "ep": "itt_sombra",
+   "es": {
+    "titulo": "En este pueblo todos tienen sombra… menos yo",
+    "descripcion": "Busqué mi sombra por todo el pueblo. Al final apareció.",
+    "portada_s": 3.34
+   },
+   "en": {
+    "titulo": "In this town everyone has a shadow… except me",
+    "descripcion": "I searched the whole town for my shadow. In the end, it showed up.",
+    "portada_s": 3.26
+   }
+  }
+ ],
+ "_reserva_sin_producir": [
+  "itt_olvido",
+  "itt_jefe",
+  "itt_parte2"
+ ]
+}

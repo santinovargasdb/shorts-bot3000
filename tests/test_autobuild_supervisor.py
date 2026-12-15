@@ -1,4 +1,10 @@
 import autobuild.supervisor as sup
+from autobuild import config as abconf
+
+# streamers_a está fuera de REFILL desde el 10-dic-2026 (canales de clips en pausa); estos tests prueban el mecanismo
+# "clips" del supervisor, así que lo reponen solo durante el test.
+def _con_streamers_a(monkeypatch):
+    monkeypatch.setitem(sup.REFILL, "streamers_a", dict(abconf._CLIPS))
 
 CFG = {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
        "max_attempts": 25, "batch": 5}   # objetivo = 28 partes; crítico <= 4
@@ -94,6 +100,7 @@ def test_force_ignora_el_lock(tmp_path, monkeypatch):
 
 
 def test_run_dry_run_no_llama_refillers(monkeypatch):
+    _con_streamers_a(monkeypatch)
     llamado = []
     monkeypatch.setitem(rf.REFILLERS, "clips",
                         lambda ch, n: llamado.append((ch, n)))
@@ -104,6 +111,7 @@ def test_run_dry_run_no_llama_refillers(monkeypatch):
 
 
 def test_run_real_usa_refiller_del_gen(monkeypatch):
+    _con_streamers_a(monkeypatch)
     # streamers_a es gen="clips"; que llegue al objetivo en una tanda
     seq = iter([3, 28])
     monkeypatch.setattr(sup.runway, "parts_ahead", lambda ch, *a, **k: next(seq))

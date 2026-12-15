@@ -10,7 +10,9 @@
   },
   "fuente": "https://en.wikipedia.org/wiki/Laika ; https://es.wikipedia.org/wiki/Laika ; https://www.space.com/laika-space-dog (leídas el 3-dic-2026)",
   "rate": "+14%",
-  "caption": { "margin_v": 250 },
+  "caption": {
+    "margin_v": 250
+  },
   "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
   "lote": "lote-3",
   "notas": [
@@ -31,5 +33,18 @@
     "Y años después, uno de los que la prepararon dijo que se arrepentía.",
     "Hoy tiene un monumento en Moscú. Y nadie olvida a la perrita de la ventanita."
   ],
-  "tonos": ["tension","intriga","normal","normal","tension","normal","intriga","normal","impacto","intriga","remate"]
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "impacto",
+    "intriga",
+    "remate"
+  ],
+  "voz": "gemini:Puck"
 }
