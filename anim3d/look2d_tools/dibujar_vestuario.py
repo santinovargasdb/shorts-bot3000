@@ -226,7 +226,14 @@ def pelo(nombre, luz, sombra, largo=False, rodete=False):
     P.guardar(im, f"pelo_{nombre}")
     if largo:
         at = lienzo_s(700); cy2 = 700 - 400; META[f"pelo_{nombre}_atras"] = 400
-        P.forma_m(at, mascara(700, lambda dr, dx, dy: dr.rounded_rectangle(k((HX - 268 + dx, cy2 - 236 + dy, HX + 268 + dx, cy2 + 330 + dy)), radius=150 * S, fill=255)), sombra, osc(sombra, 0.84), (-0.03, -0.02))
+        # melena: sigue la curva de la cabeza y cae en DOS mechones a los costados, con la punta hacia afuera. Abajo del
+        # mentón queda hueco (un bloque redondeado entero se veía como un cuadrado alrededor de la cabeza).
+        def melena(dr, dx, dy):
+            dr.pieslice(k((HX - 258 + dx, cy2 - 258 + dy, HX + 258 + dx, cy2 + 258 + dy)), 170, 370, fill=255)
+            for sx in (-1, 1):
+                dr.rounded_rectangle(k((HX + sx * 206 - 54 + dx, cy2 - 30 + dy, HX + sx * 206 + 54 + dx, cy2 + 292 + dy)), radius=52 * S, fill=255)
+                dr.ellipse(k((HX + sx * 238 - 44 + dx, cy2 + 232 + dy, HX + sx * 238 + 44 + dx, cy2 + 320 + dy)), fill=255)
+        P.forma_m(at, mascara(700, melena), sombra, osc(sombra, 0.84), (-0.03, -0.02))
         P.guardar(at, f"pelo_{nombre}_atras")
 for _n, _l, _s in (("marron", (124, 82, 50), (90, 56, 32)), ("negro", (58, 54, 66), (38, 34, 46)), ("rubio", (236, 196, 96), (200, 156, 60)), ("gris", (190, 192, 200), (150, 152, 164))): pelo(_n, _l, _s)
 for _n, _l, _s in (("largo_marron", (124, 82, 50), (90, 56, 32)), ("largo_negro", (58, 54, 66), (38, 34, 46)), ("largo_rubio", (236, 196, 96), (200, 156, 60)), ("largo_rojo", (200, 88, 44), (158, 60, 28))): pelo(_n, _l, _s, largo=True)
