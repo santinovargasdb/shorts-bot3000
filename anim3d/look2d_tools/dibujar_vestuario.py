@@ -325,26 +325,34 @@ def bigote(nombre, color):
 BW, BH, BX, BY = 700, 840, 350, 420
 BEX, BMY = BX + 6, BY + 96                      # centro de los ojos en x, altura de la boca
 def barba(nombre, luz, sombra, bigote=False, larga=False):
-    """Barba que abraza la mandíbula y cuelga por debajo del mentón. bigote=True: barba completa (cubre de la nariz
-    para abajo y deja un hueco para la boca). larga=True: baja hasta el pecho."""
-    im = P.lienzo(BW, BH); fondo = 836 if larga else 762
+    """Barba con anatomía de barba (no de cuello polar): patilla angosta que baja de la sien, mejillas LIBRES, pelo
+    solo en la mandíbula y el mentón, borde de abajo en mechones, y la boca entera a la vista.
+    bigote=True suma un bigote aparte sobre el labio, que se une a la barba en las comisuras. larga=True: hasta el pecho."""
+    im = P.lienzo(BW, BH); cae = 70 if larga else 0
     def m(dx, dy):
         a = Image.new("L", im.size, 0); da = ImageDraw.Draw(a)
-        da.ellipse(k((BX - 254 + dx, BY - 254 + dy, BX + 254 + dx, BY + 254 + dy)), fill=255)           # sigue el borde de la cara y lo pasa
-        da.rectangle(k((0, 0, BW, BY - (90 if bigote else 14) + dy)), fill=0)                             # arranca a la altura de las orejas
-        da.ellipse(k((BX - (190 if larga else 214) + dx, BY + 40 + dy, BX + (190 if larga else 214) + dx, fondo + dy)), fill=255)   # cuelga del mentón
-        b = Image.new("L", im.size, 255); db = ImageDraw.Draw(b)
-        # la cara que queda a la vista. Con bigote: óvalo MÁS ancho que la cara, así el borde de la barba sube en curva
-        # desde abajo de la nariz hasta las sienes (uno angosto se cerraba sobre los ojos; un recuadro parecía un antifaz)
-        if bigote: db.ellipse(k((BEX - 264, BY - 330, BEX + 264, BY + 60)), fill=0)
-        else: db.ellipse(k((BEX - 168, BY - 240, BEX + 168, BY + 188)), fill=0)
-        if bigote: db.ellipse(k((BEX - 60, BMY + 2, BEX + 60, BMY + 52)), fill=0)                        # hueco de la boca
+        da.ellipse(k((BX - 252 + dx, BY - 252 + dy, BX + 252 + dx, BY + 252 + dy)), fill=255)           # sigue el borde de la cara y lo pasa
+        da.rectangle(k((0, 0, BW, BY - 70 + dy)), fill=0)                                                 # la patilla nace en la sien
+        da.ellipse(k((BX - 200 + dx, BY + 60 + dy, BX + 200 + dx, BY + 318 + cae + dy)), fill=255)       # mentón
+        for x, y, r in ((-150, 250, 50), (-80, 296, 56), (0, 314, 60), (80, 296, 56), (150, 250, 50)):    # mechones del borde de abajo
+            da.ellipse(k((BX + x - r + dx, BY + y + cae - r + dy, BX + x + r + dx, BY + y + cae + r + dy)), fill=255)
+        b = Image.new("L", im.size, 255)
+        # cara a la vista: llega casi al borde a la altura de los ojos (deja una patilla fina) y se cierra debajo de la boca
+        ImageDraw.Draw(b).ellipse(k((BEX - 212, BY - 270, BEX + 212, BY + 176)), fill=0)
         return ImageChops.multiply(a, b)
     P.forma_m(im, m, luz, sombra, (-0.03, -0.02), borde=16)
     d = ImageDraw.Draw(im); raya = osc(sombra, 0.82) + (255,)
-    for x, y0, l in ((-110, 640, 54), (-40, 668, 62), (36, 668, 62), (106, 640, 54)): linea(d, [(BX + x, y0 + (60 if larga else 0)), (BX + x * 0.86, y0 + l + (60 if larga else 0))], 7, raya)
-    if bigote:                                    # el bigote se marca con dos trazos sobre la barba
-        for sx in (-1, 1): linea(d, [(BEX + sx * 10, BMY - 26), (BEX + sx * 62, BMY - 30), (BEX + sx * 112, BMY - 2)], 8, raya)
+    for x, y0, l in ((-132, 600, 46), (-64, 640, 56), (4, 652, 60), (72, 640, 56), (138, 600, 46)): linea(d, [(BX + x, y0 + cae), (BX + x * 0.9, y0 + l + cae)], 7, raya)
+    if bigote:                                    # bigote: dos lóbulos gruesos sobre el labio, con su propio contorno
+        def mb(dx, dy):
+            a = Image.new("L", im.size, 0); da = ImageDraw.Draw(a)
+            for sx in (-1, 1):
+                pts = [(BEX + sx * 4, BMY - 42), (BEX + sx * 60, BMY - 46), (BEX + sx * 112, BMY - 22), (BEX + sx * 146, BMY + 22)]
+                da.line(k([c + o for q in pts for c, o in zip(q, (dx, dy))]), fill=255, width=44 * S, joint="curve")
+                for (x, y), r in ((pts[0], 22), (pts[-1], 22)): da.ellipse(k((x - r + dx, y - r + dy, x + r + dx, y + r + dy)), fill=255)
+            return a
+        P.forma_m(im, mb, luz, sombra, (-0.01, -0.02), borde=13)
+        linea(d, [(BEX, BMY - 60), (BEX, BMY - 26)], 6, raya)
     P.guardar(im, f"barba{nombre}")
 anteojos(); bigote("", (58, 46, 40)); bigote("_blanco", (240, 240, 236)); COLORES_BARBA = (("", (124, 82, 50), (90, 56, 32)), ("_blanca", (246, 246, 244), (204, 208, 224)), ("_negra", (62, 58, 70), (40, 36, 48)), ("_gris", (176, 178, 188), (136, 138, 152)), ("_roja", (200, 88, 44), (158, 60, 28)))
 for _n, _l, _s in COLORES_BARBA:
