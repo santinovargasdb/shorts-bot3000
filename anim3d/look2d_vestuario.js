@@ -17,10 +17,10 @@ const ELENCO = [
   [{ ropa: 'traje', sombrero: 'galera', extras: ['bigote'], manos: 'mano_clara', calzado: 'zapato' }, { x: -2.5, y: -1.6, cara: 'serio' }],
   [{ ropa: 'bata', sombrero: 'pelo_rodete_marron', extras: ['anteojos'], manos: 'mano_clara', calzado: 'zapato' }, { x: -0.9, y: -2.4, cara: 'sonrisa', brazos: 'senala' }],
   [{ ropa: 'vestido', sombrero: 'pelo_largo_marron', manos: 'mano_clara', calzado: 'zapato' }, { x: 0.8, y: -2.4, cara: 'feliz', brazos: 'saludo' }],
-  [{ ropa: 'tunica', sombrero: 'laurel', manos: 'mano_clara', calzado: 'zapato_marron' }, { x: 2.5, y: -1.6, cara: 'canchero', brazos: 'jarras' }],
+  [{ ropa: 'tunica', sombrero: 'pelo_gris', extras: ['barba_larga_blanca'], manos: 'mano_clara', calzado: 'zapato_marron' }, { x: 2.5, y: -1.6, cara: 'serio', brazos: 'jarras' }],
   [{ ropa: 'astronauta', sombrero: 'casco_astronauta', calzado: 'bota_blanca' }, { x: -1.9, y: 1.6, cara: 'feliz', brazos: 'saludo' }],
-  [{ ropa: 'militar', sombrero: 'casco_militar' }, { x: 0, y: 2.2, cara: 'serio' }],
-  [{ ropa: 'rey', sombrero: 'corona', extras: ['barba'], manos: 'mano_clara', calzado: 'zapato' }, { x: 1.9, y: 1.6, cara: 'serio', brazos: 'jarras' }],
+  [{ ropa: 'capitan', sombrero: 'gorra_capitan', extras: ['barba_bigote_blanca'], manos: 'mano_clara', calzado: 'zapato' }, { x: 0, y: 2.2, cara: 'sonrisa' }],
+  [{ ropa: 'rey', sombrero: 'corona', extras: ['barba_bigote'], manos: 'mano_clara', calzado: 'zapato' }, { x: 1.9, y: 1.6, cara: 'serio', brazos: 'jarras' }],
 ];
 const pjs = ELENCO.map(([armado, pose]) => personaje(armado).posar(pose));
 L.zonaLuz(0, 0); L.post.uniforms.uFoco.value = 8;

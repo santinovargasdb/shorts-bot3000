@@ -320,16 +320,36 @@ def bigote(nombre, color):
     for ancho, col in ((38, INK), (22, color + (255,))):
         for s in (-1, 1): linea(d, [(ECX + 2 + s * 8, 318), (ECX + 2 + s * 50, 312), (ECX + 2 + s * 92, 336)], ancho, col)
     P.guardar(im, f"bigote{nombre}")
-def barba(nombre, luz, sombra):
-    im = P.lienzo(CW, CW)
+# Barbas: lienzo propio de 700 x 840 con el centro de la cabeza en el centro del lienzo (la escena las pega centradas),
+# así pueden SOBRESALIR de la cara por los costados y por abajo del mentón.
+BW, BH, BX, BY = 700, 840, 350, 420
+BEX, BMY = BX + 6, BY + 96                      # centro de los ojos en x, altura de la boca
+def barba(nombre, luz, sombra, bigote=False, larga=False):
+    """Barba que abraza la mandíbula y cuelga por debajo del mentón. bigote=True: barba completa (cubre de la nariz
+    para abajo y deja un hueco para la boca). larga=True: baja hasta el pecho."""
+    im = P.lienzo(BW, BH); fondo = 836 if larga else 762
     def m(dx, dy):
-        a = Image.new("L", im.size, 0); ImageDraw.Draw(a).ellipse(k((14 + dx, 14 + dy, CW - 14 + dx, CW - 14 + dy)), fill=255)
-        b = Image.new("L", im.size, 255); ImageDraw.Draw(b).ellipse(k((ECX - 190, -40, ECX + 190, 446)), fill=0)
-        c2 = Image.new("L", im.size, 0); ImageDraw.Draw(c2).rectangle(k((0, 262, CW, CW)), fill=255)
-        return ImageChops.multiply(ImageChops.multiply(a, b), c2)
-    P.forma_m(im, m, luz, sombra, (-0.03, -0.02), borde=14)
+        a = Image.new("L", im.size, 0); da = ImageDraw.Draw(a)
+        da.ellipse(k((BX - 254 + dx, BY - 254 + dy, BX + 254 + dx, BY + 254 + dy)), fill=255)           # sigue el borde de la cara y lo pasa
+        da.rectangle(k((0, 0, BW, BY - (90 if bigote else 14) + dy)), fill=0)                             # arranca a la altura de las orejas
+        da.ellipse(k((BX - (190 if larga else 214) + dx, BY + 40 + dy, BX + (190 if larga else 214) + dx, fondo + dy)), fill=255)   # cuelga del mentón
+        b = Image.new("L", im.size, 255); db = ImageDraw.Draw(b)
+        # la cara que queda a la vista. Con bigote: óvalo MÁS ancho que la cara, así el borde de la barba sube en curva
+        # desde abajo de la nariz hasta las sienes (uno angosto se cerraba sobre los ojos; un recuadro parecía un antifaz)
+        if bigote: db.ellipse(k((BEX - 264, BY - 330, BEX + 264, BY + 60)), fill=0)
+        else: db.ellipse(k((BEX - 168, BY - 240, BEX + 168, BY + 188)), fill=0)
+        if bigote: db.ellipse(k((BEX - 60, BMY + 2, BEX + 60, BMY + 52)), fill=0)                        # hueco de la boca
+        return ImageChops.multiply(a, b)
+    P.forma_m(im, m, luz, sombra, (-0.03, -0.02), borde=16)
+    d = ImageDraw.Draw(im); raya = osc(sombra, 0.82) + (255,)
+    for x, y0, l in ((-110, 640, 54), (-40, 668, 62), (36, 668, 62), (106, 640, 54)): linea(d, [(BX + x, y0 + (60 if larga else 0)), (BX + x * 0.86, y0 + l + (60 if larga else 0))], 7, raya)
+    if bigote:                                    # el bigote se marca con dos trazos sobre la barba
+        for sx in (-1, 1): linea(d, [(BEX + sx * 10, BMY - 26), (BEX + sx * 62, BMY - 30), (BEX + sx * 112, BMY - 2)], 8, raya)
     P.guardar(im, f"barba{nombre}")
-anteojos(); bigote("", (58, 46, 40)); bigote("_blanco", (240, 240, 236)); barba("", (124, 82, 50), (90, 56, 32)); barba("_blanca", (240, 240, 236), (200, 202, 212))
+anteojos(); bigote("", (58, 46, 40)); bigote("_blanco", (240, 240, 236)); COLORES_BARBA = (("", (124, 82, 50), (90, 56, 32)), ("_blanca", (246, 246, 244), (204, 208, 224)), ("_negra", (62, 58, 70), (40, 36, 48)), ("_gris", (176, 178, 188), (136, 138, 152)), ("_roja", (200, 88, 44), (158, 60, 28)))
+for _n, _l, _s in COLORES_BARBA:
+    barba(_n, _l, _s); barba("_bigote" + _n, _l, _s, bigote=True)
+barba("_larga_blanca", (246, 246, 244), (204, 208, 224), bigote=True, larga=True); barba("_larga", (124, 82, 50), (90, 56, 32), bigote=True, larga=True)
 
 def mano_clara():
     im = P.lienzo(140, 140)
