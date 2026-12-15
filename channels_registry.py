@@ -57,6 +57,7 @@ CHANNELS = {
     },
     "soyelmalo": {
         "display": "¿Soy el Malo?",
+        "healthcheck": False,            # 15-dic-2026: canal en pausa (tareas deshabilitadas); no alertar
         "series": "series_reddit",       # adaptador DINÁMICO: lee reddit_pipeline/stories.sqlite
         "engine_channel": "soyelmalo",
         "music": "music/lofi",           # igual que los 3 videos de prueba aprobados

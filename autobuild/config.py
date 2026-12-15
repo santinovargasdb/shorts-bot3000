@@ -17,8 +17,10 @@ REFILL: dict[str, dict] = {
     "streamers_c": dict(_CLIPS),
     "whatonearth": {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
                     "yield": 0.40, "max_attempts": 25, "batch": 3, "gen": "whatonearth"},
-    "soyelmalo":   {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
-                    "yield": 0.80, "max_attempts": 20, "batch": 3, "gen": "reddit"},
+    # 15-dic-2026: soyelmalo EN PAUSA (YT en ~0 vistas, fuente de historias seca; el usuario lo
+    # dio de baja). Descomentar al reactivar.
+    # "soyelmalo":   {"target_days": 14, "critical_days": 2, "posts_per_day": 2,
+    #                 "yield": 0.80, "max_attempts": 20, "batch": 3, "gen": "reddit"},
     # faceless/historia/misterios FUERA del refill desde el 7-dic-2026: publican solo animados
     # (channels_registry "solo_animados") y el formato viejo ya no se usa. Para reactivar el generador
     # LLM, volver a poner sus entradas:

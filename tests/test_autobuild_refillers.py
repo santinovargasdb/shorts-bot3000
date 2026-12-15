@@ -13,7 +13,8 @@ def test_refill_table_shape():
         assert cfg["gen"] in {"clips", "whatonearth", "reddit", "script"}
     # 2 streamers (streamers_b pausado) + whatonearth + soyelmalo. Los 3 canales seguros salieron el
     # 7-dic-2026: publican solo animados (channels_registry "solo_animados").
-    assert {"streamers_a", "streamers_c", "whatonearth", "soyelmalo"} <= set(REFILL)
+    assert {"streamers_a", "streamers_c", "whatonearth"} <= set(REFILL)
+    assert "soyelmalo" not in REFILL          # en pausa desde el 15-dic-2026
     assert "streamers_b" not in REFILL
     assert not {"faceless", "historia", "misterios"} & set(REFILL)
 

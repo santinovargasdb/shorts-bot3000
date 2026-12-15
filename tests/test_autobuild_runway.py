@@ -43,7 +43,8 @@ def test_parts_ahead_respects_posted_position(tmp_path, monkeypatch):
 
 def test_runway_days_divides_by_posts_per_day(tmp_path, monkeypatch):
     state = tmp_path / "state.json"
-    # soyelmalo: faceless salió del REFILL el 7-dic-2026 (solo animados).
+    # soyelmalo salió del REFILL el 15-dic-2026 (en pausa): la entrada se inyecta acá.
+    monkeypatch.setitem(rw.REFILL, "soyelmalo", {"posts_per_day": 2})
     state.write_text(json.dumps({"soyelmalo": {"youtube": {"next_part": 24},
                      "instagram": {"next_part": 24}, "tiktok": {"next_part": 24}}}),
                      encoding="utf-8")
