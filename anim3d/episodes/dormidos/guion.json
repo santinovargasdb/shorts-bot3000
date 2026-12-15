@@ -1,0 +1,47 @@
+{
+ "canal": "misterios",
+ "orden": 203,
+ "titulo": "El pueblo que se quedaba dormido (Kalachi, Kazajistán)",
+ "resumen": "por qué los vecinos de un pueblo de kazajistán se quedaban dormidos durante días en plena calle, y cómo la respuesta estaba en una mina de uranio abandonada, pero no en el uranio",
+ "pregunta": "¿Te quedarías a vivir en ese pueblo?",
+ "fuente": "https://en.wikipedia.org/wiki/Sleeping_sickness_of_Kalachi,_Kazakhstan ; https://en.wikipedia.org/wiki/Kalachi,_Kazakhstan ; https://www.themoscowtimes.com/2015/03/19/kazakhstan-the-slumbering-steppe-a44926 ; https://en.tengrinews.kz/emergencies/kazakhstani-scientists-explain-kalachi-sleeping-syndrome-260466 ; https://www.iflscience.com/health-and-medicine/the-science-behind-the-mysterious-town-where-residents-fell-asleep-for-days-at-a-time/all/ ; https://www.vice.com/en/article/someone-finally-figured-out-the-source-of-that-weird-kazakhstan-sleeping-sickness-vgtrn-091 ; https://theweek.com/62729/sleepy-hollow-kazakhstans-mystery-sleeping-sickness ; https://www.smithsonianmag.com/smart-news/whats-causing-villages-weird-sleeping-sickness-epidemic-180954711/ ; https://nu.edu.kz/news/nu-scientists-come-closer-to-solving-the-mystery-of-the-sleepy-village-of-kalachi (leídas el 15-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Sadachbia",
+ "lote": "l2d-1",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Se dormían en plena CALLE durante días… hasta que miraron la mina abandonada",
+  "resumen": "Desde 2013, más de 140 vecinos de Kalachi (Kazajistán) se quedaron dormidos de golpe, a veces hasta 6 días. Descartaron el vodka, los virus y la radiación; en 2015 el gobierno anunció la causa: la mina de uranio abandonada, inundada, largaba monóxido de carbono y bajaba el oxígeno del aire."
+ },
+ "notas": [
+  "La explicación es la OFICIAL (Centro Nuclear Nacional, junio de 2015, y viceprimer ministro Saparbaev, julio de 2015) y está discutida: los análisis de sangre no mostraban intoxicación con monóxido, y un equipo de la Universidad Nazarbayev propuso en 2020 que fue el agua de un pozo contaminada. Por eso la voz dice \"según los investigadores\" y \"lo anunció el gobierno\".",
+  "El de la moto es Viktor Kazachenko (se desmayó manejando un 28 de agosto, con su esposa atrás, y volvió en sí el 2 de septiembre; Moscow Times/EurasiaNet). El gato que ronca sale de IFLScience (\"Marquis\"); el equipo de Nazarbayev dice en cambio que las mascotas no se dormían.",
+  "Medición del render: movimiento 12,3; cambio de plano cada 1,7 s; 8 cortes fuertes; quieto 1,3 % (el objetivo era < 1 %). Lo quieto es el primer plano del puntal bajo el agua (45,8-47,2 s): casi todo celeste hasta que aparecen las burbujas. No se volvió a renderizar.",
+  "Los carteles ESCUELA y TIENDA solo están en las tomas donde entran enteros (en el resto de la calle no aparecen). Para \"dormido\" se usa la cara de ojos entrecerrados + las Z, porque no hay cara de ojos cerrados en el vestuario.",
+  "Simplificado: Lukashenko habló de la suma de poco oxígeno, monóxido e hidrocarburos; la voz nombra solo el monóxido. La mudanza fue voluntaria y parcial (\"empezaron a mudar\"). Afuera por no confirmado: el caso de 2010 y las alucinaciones puntuales."
+ ],
+ "frases": [
+  "Se quedó dormido manejando su moto, y despertó cinco días después.",
+  "Y no era el único: en su pueblo, la gente se dormía en plena calle.",
+  "En la escuela, en el trabajo, caminando. Y al despertar, nadie recordaba nada.",
+  "Al principio culpan al vodka: seguro está adulterado.",
+  "Pero también se duermen los niños. Y hasta un gato, que ronca como un hombre.",
+  "Así que llegan los científicos. Buscan virus, bacterias, y nada.",
+  "Pero al lado del pueblo hay una vieja mina de uranio, abandonada.",
+  "Así que miden la radiación en más de siete mil casas. Y es normal.",
+  "Mientras tanto, ya cayeron más de ciento cuarenta vecinos. Algunos, varias veces.",
+  "Y el pueblo entero vive con miedo a cerrar los ojos.",
+  "Pero la respuesta sí estaba en la mina. Solo que no era el uranio.",
+  "Sus túneles estaban sostenidos con madera. Y al cerrarla, la mina se inundó.",
+  "Según los investigadores, esa madera bajo el agua soltaba un gas sin olor: monóxido de carbono.",
+  "El gas subía hasta el pueblo, y dejaba el aire con menos oxígeno.",
+  "Como dormirse en un cuarto cerrado, con un brasero encendido.",
+  "En dos mil quince lo anunció el gobierno, y empezaron a mudar a las familias.",
+  "No tenían sueño. Les faltaba el aire."
+ ],
+ "tonos": ["tension", "intriga", "normal", "normal", "tension", "normal", "intriga", "normal", "tension", "intriga", "impacto", "normal", "intriga", "tension", "normal", "normal", "remate"]
+}

@@ -1,0 +1,49 @@
+{
+ "canal": "historia",
+ "orden": 202,
+ "titulo": "Saltó sin paracaídas desde 5.500 m y no le creyeron (Nicholas Alkemade, 1944)",
+ "resumen": "un artillero salta sin paracaídas de un bombardero en llamas a cinco mil quinientos metros, sobrevive, y sus captores lo toman por espía hasta que revisan los restos del avión",
+ "pregunta": "¿Tú le hubieras creído?",
+ "fuente": "https://en.wikipedia.org/wiki/Nicholas_Alkemade ; https://es.wikipedia.org/wiki/Nicholas_Alkemade ; https://controltowers.co.uk/nicholas-alkemade-fell-18000-feet/ (leídas el 15-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "publicar": {
+  "titulo": "Saltó SIN paracaídas desde 5.500 metros… y lo acusaron de espía",
+  "resumen": "El 24 de marzo de 1944, el artillero de cola Nicholas Alkemade (21 años) saltó sin paracaídas de un bombardero Lancaster en llamas a 5.500 m sobre Alemania. Las ramas de unos abetos y casi medio metro de nieve frenaron la caída: solo se torció una rodilla. La Gestapo no le creyó hasta que encontró su paracaídas quemado dentro de los restos del avión, y le dieron un certificado."
+ },
+ "lote": "l2d-1",
+ "variante": "control",
+ "notas": [
+  "Dudoso: la herida (rodilla torcida según controltowers; pierna o tobillo torcido según Wikipedia) y la altura (5.500 m; el certificado diría 6.000). Afuera de la voz: que iban a fusilarlo (solo es.wikipedia, sin cita), el cigarrillo, y que lo encontraron primero civiles.",
+  "\"Unos 200 km/h\" es la velocidad terminal típica que da la fuente, no una medición suya. La burla del interrogador es genérica (las fuentes solo dicen que sospecharon que era espía y que había escondido el paracaídas).",
+  "Licencias visuales: el ataque fue de noche y se ve de día (el look no tiene noche); el artillero es el obrero de campera azul, gorra marrón y bufanda (no hay uniforme de aviador); en la realidad se dejó caer desde la torreta, acá sale por una puerta \"SALIDA\"; los captores son soldados de verde y un interrogador de traje y sombrero; sin símbolos nazis.",
+  "El certificado lo firmaron también prisioneros británicos como testigos; la voz dice solo que sus captores se lo dieron."
+ ],
+ "frases": [
+  "Saltó de un avión en llamas a cinco mil quinientos metros, sin paracaídas.",
+  "Y cuando lo contó, el interrogador se rió: ¿Sin paracaídas? ¡Entonces eres un espía!",
+  "Todo empieza cuando un caza ataca su bombardero, y el avión se prende fuego.",
+  "Él es el artillero de cola, y su paracaídas no entra en la torreta: está guardado adentro.",
+  "Así que va a buscarlo. Pero el paracaídas ya está ardiendo.",
+  "Le quedan dos opciones: quemarse, o saltar. Y salta.",
+  "Cae a unos doscientos kilómetros por hora, y en el aire se desmaya.",
+  "Tres horas después abre los ojos: está tirado en la nieve, bajo unos abetos.",
+  "Mueve los brazos, mueve las piernas. Solo tiene una rodilla torcida.",
+  "Las ramas lo fueron frenando, una por una, y casi medio metro de nieve hizo de colchón.",
+  "Pero perdió las botas, y el frío lo va a matar. Así que sopla su silbato, hasta que lo capturan.",
+  "Y nadie le cree: para ellos escondió el paracaídas, y es un espía.",
+  "Así que él les pide que busquen el avión: su paracaídas tiene que seguir en su lugar.",
+  "Los investigadores van hasta los restos. Y ahí está: el paracaídas quemado, sin abrir.",
+  "El interrogador ya no se ríe.",
+  "Alemania, mil novecientos cuarenta y cuatro: sus propios captores le dan un certificado.",
+  "Cayó sin paracaídas. Y decía la verdad."
+ ],
+ "tonos": [
+  "tension", "normal", "tension", "normal", "intriga", "tension", "normal", "intriga", "normal",
+  "normal", "tension", "intriga", "normal", "impacto", "normal", "normal", "remate"
+ ],
+ "voz": "gemini:Puck"
+}

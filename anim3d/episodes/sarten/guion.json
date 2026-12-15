@@ -1,0 +1,50 @@
+{
+ "canal": "faceless",
+ "orden": 201,
+ "titulo": "Por qué el agua hace estallar una sartén de aceite en llamas",
+ "resumen": "por qué un vaso de agua sobre una sartén de aceite en llamas se vuelve una bola de fuego: el agua se hunde, se vuelve vapor, ocupa mil setecientas veces más lugar y dispara el aceite en gotitas que arden",
+ "pregunta": "¿Sabías que al aceite en llamas no se le echa agua?",
+ "fuente": "https://en.wikipedia.org/wiki/Chip_pan ; https://en.wikipedia.org/wiki/Boilover ; https://en.wikipedia.org/wiki/Steam ; https://www.scienceabc.com/eyeopeners/does-water-make-a-grease-fire-worse-why.html ; https://www.fireengineering.com/fire-safety/cooking-remains-leading-cause-of-home-fires-nfpa-data-show/ (leídas el 15-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Puck",
+ "lote": "l2d-1",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Le echó un VASO de agua a una sartén en llamas… y el fuego llegó al techo",
+  "resumen": "El agua pesa más que el aceite: se hunde hasta el fondo de la sartén, hierve de golpe y, al volverse vapor, ocupa unas 1.700 veces más lugar. Ese vapor dispara el aceite en gotitas que se prenden en el aire. Lo que sí funciona: cortar el fuego de la cocina y tapar la sartén."
+ },
+ "notas": [
+  "\"Primera causa de incendios en casas\" es un dato de la NFPA para Estados Unidos (2017-2021: 44 % de los incendios de vivienda); la voz no aclara el país.",
+  "No se dice la temperatura del aceite: las fuentes leídas solo dicen \"muy por encima de 100 °C\"; el cartel de la escena dice \"+100 °C\". La cifra de vapor es 1.700 veces (Wikipedia Steam y ScienceABC; Wikipedia Boilover dice \"1.500 o más\").",
+  "Medición del render: movimiento 9,83 (objetivo 10), cambio de plano medido cada 4,7 s (objetivo 2,5; las tomas cambian cada 1-2,5 s pero dentro del mismo decorado), 6 cortes fuertes, 0 % quieto. Voz a 3,63 palabras/s (objetivo 3,1-3,5). Se dejó así: no hay error grave.",
+  "El tío y el cocinero son personajes inventados para la escena (no es un caso real). La maqueta de la sartén cortada es un esquema: va después del segundo 13."
+ ],
+ "frases": [
+  "Le echó un vaso de agua a una sartén en llamas, y el fuego llegó hasta el techo.",
+  "Y solo quería apagarla.",
+  "Todo empieza con una sartén de aceite olvidada sobre el fuego.",
+  "El aceite se calienta tanto que se prende solo.",
+  "El tío se ríe: ¡Tanto susto por nada! ¡El fuego se apaga con agua!",
+  "Así que llena un vaso, y lo tira.",
+  "Pero el agua pesa más que el aceite, y se hunde hasta el fondo.",
+  "Y ahí abajo, la sartén está mucho más caliente que el agua hirviendo.",
+  "Así que el agua se vuelve vapor en un instante.",
+  "Y ese vapor ocupa mil setecientas veces más lugar.",
+  "Es como un globo que se infla de golpe debajo del aceite.",
+  "Así que el aceite sale disparado hacia arriba, en miles de gotitas.",
+  "Y cada gotita, rodeada de aire, se prende.",
+  "Un vaso de agua se vuelve una bola de fuego.",
+  "Y cocinar es la primera causa de incendios en casas.",
+  "Pero la solución es simple: cortar el gas, y ponerle la tapa.",
+  "Sin aire, el fuego se ahoga solo.",
+  "Al aceite en llamas: tapa, nunca agua."
+ ],
+ "tonos": [
+  "tension", "intriga", "normal", "tension", "normal", "normal", "intriga", "normal", "tension",
+  "normal", "normal", "tension", "normal", "impacto", "normal", "normal", "intriga", "remate"
+ ]
+}

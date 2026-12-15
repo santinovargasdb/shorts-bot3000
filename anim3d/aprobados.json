@@ -360,6 +360,15 @@
    "titulo": "Roció COMBUSTIBLE sobre una escuela… y era para poder aterrizar",
    "resumen": "Un avión grande puede despegar mucho más pesado de lo que puede aterrizar: un Boeing 777-300ER despega con hasta 351 t, pero su límite para aterrizar es 251 t. Por eso, si vuelve de emergencia, suelta combustible por válvulas en las alas, alto (más de 1.800 m) y lejos de la gente, para que se disperse en el aire. El 14 de enero de 2020, el vuelo 89 de Delta (un 777 que volvía a Los Ángeles con un motor fallado) lo soltó bajo, sobre escuelas: más de 50 niños y adultos con irritaciones leves, ninguno al hospital. En 2025 la aerolínea pagó 78,75 millones de dólares para cerrar la demanda.",
    "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "sarten",
+   "parte": 9135,
+   "video": "output/faceless/le_ech_un_vaso_de_agua_a_una_sart_n_en_l.mp4",
+   "titulo": "Le echó un VASO de agua a una sartén en llamas… y el fuego llegó al techo",
+   "resumen": "El agua pesa más que el aceite: se hunde hasta el fondo de la sartén, hierve de golpe y, al volverse vapor, ocupa unas 1.700 veces más lugar. Ese vapor dispara el aceite en gotitas que se prenden en el aire. Lo que sí funciona: cortar el fuego de la cocina y tapar la sartén.",
+   "aprobado": "2026-12-15",
+   "adelantar": true
   }
  ],
  "historia": [
@@ -730,6 +739,15 @@
    "titulo": "Borraron 11 DÍAS del calendario… y el motín era un cuadro",
    "resumen": "En 1752, Gran Bretaña y sus colonias pasaron al calendario gregoriano: al miércoles 2 de septiembre le siguió el jueves 14. España, Portugal, gran parte de Italia, Polonia y Francia lo habían adoptado en 1582, porque el calendario juliano contaba el año unos 11 minutos más largo y la Pascua se iba corriendo. Los famosos disturbios de '¡Devuélvannos nuestros 11 días!' casi seguro son un mito: no hay registros de la época y el lema sale de un cartel en 'An Election Entertainment', la sátira de Hogarth (c. 1755). El año fiscal británico, que arrancaba el 25 de marzo, pasó al 5 de abril para no perder días de impuestos, y desde 1800 arranca el 6 de abril.",
    "aprobado": "2026-12-08"
+  },
+  {
+   "ep": "sinparacaidas",
+   "parte": 9136,
+   "video": "output/historia/salt_sin_paraca_das_desde_5_500_metros_y.mp4",
+   "titulo": "Saltó SIN paracaídas desde 5.500 metros… y lo acusaron de espía",
+   "resumen": "El 24 de marzo de 1944, el artillero de cola Nicholas Alkemade (21 años) saltó sin paracaídas de un bombardero Lancaster en llamas a 5.500 m sobre Alemania. Las ramas de unos abetos y casi medio metro de nieve frenaron la caída: solo se torció una rodilla. La Gestapo no le creyó hasta que encontró su paracaídas quemado dentro de los restos del avión, y le dieron un certificado.",
+   "aprobado": "2026-12-15",
+   "adelantar": true
   }
  ],
  "misterios": [
@@ -1097,6 +1115,15 @@
    "titulo": "Llovió CARNE de un cielo sin nubes… y el culpable tenía alas",
    "resumen": "El 3 de marzo de 1876, cerca de Olympia Springs (Bath County, Kentucky), cayeron trozos de carne de unos 5 cm durante varios minutos sobre una franja de unos 90 × 45 m, con el cielo despejado. Dos hombres la probaron y dijeron que parecía carnero o venado. Se habló de huevos de rana, de nostoc (una cianobacteria que se hincha con la lluvia, pero no había llovido) y, en broma, de un cinturón de carne en el espacio. Al microscopio aparecieron pulmón, músculo y cartílago, y la hipótesis más creíble, la del médico L. D. Kastenbine, es una bandada de buitres que devolvió la comida en vuelo, como hacen para aligerarse o cuando se asustan. Nadie dijo haber visto los pájaros. Un trozo se conserva en un frasco en un museo de Lexington.",
    "aprobado": "2026-12-09"
+  },
+  {
+   "ep": "dormidos",
+   "parte": 9137,
+   "video": "output/misterios/se_dorm_an_en_plena_calle_durante_d_as_h.mp4",
+   "titulo": "Se dormían en plena CALLE durante días… hasta que miraron la mina abandonada",
+   "resumen": "Desde 2013, más de 140 vecinos de Kalachi (Kazajistán) se quedaron dormidos de golpe, a veces hasta 6 días. Descartaron el vodka, los virus y la radiación; en 2015 el gobierno anunció la causa: la mina de uranio abandonada, inundada, largaba monóxido de carbono y bajaba el oxígeno del aire.",
+   "aprobado": "2026-12-15",
+   "adelantar": true
   }
  ]
 }
