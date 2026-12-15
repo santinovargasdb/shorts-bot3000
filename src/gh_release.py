@@ -44,7 +44,7 @@ def _repo() -> str:
 
 
 def _get_or_create_release(repo: str, headers: dict) -> dict:
-    r = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{RELEASE_TAG}", headers=headers)
+    r = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{RELEASE_TAG}", headers=headers, timeout=60)
     if r.status_code == 200:
         return r.json()
     r = requests.post(
@@ -55,8 +55,24 @@ def _get_or_create_release(repo: str, headers: dict) -> dict:
     return r.json()
 
 
-def upload(video_path: Path | str) -> str:
-    """Sube el mp4 al release y devuelve la URL pública de descarga."""
+def upload(video_path: Path | str, intentos: int = 4) -> str:
+    """Sube el mp4 al release y devuelve la URL pública de descarga.
+
+    Reintenta si se corta la conexión: el 15-dic-2026 dos posteos seguidos se perdieron por un corte de segundos
+    (SSLEOFError contra api.github.com) porque esto probaba una sola vez. Cada intento arranca de cero y borra el
+    asset a medio subir, así que repetir es seguro."""
+    import time
+    for i in range(intentos):
+        try:
+            return _upload_una_vez(video_path)
+        except (requests.ConnectionError, requests.Timeout) as e:
+            if i == intentos - 1:
+                raise
+            print(f"  hosting: se cortó la conexión ({type(e).__name__}); reintento {i + 2}/{intentos} en {15 * (i + 1)} s")
+            time.sleep(15 * (i + 1))
+
+
+def _upload_una_vez(video_path: Path | str) -> str:
     video_path = Path(video_path)
     repo = _repo()
     headers = _headers()
