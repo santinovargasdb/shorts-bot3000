@@ -1,0 +1,59 @@
+{
+ "canal": "faceless",
+ "orden": 39,
+ "titulo": "La harina que hizo volar un molino (Minneapolis, 1878)",
+ "resumen": "por qué la harina suspendida en el aire como polvo fino explota con una chispa, y cómo eso voló el molino más grande del mundo en mil ochocientos setenta y ocho",
+ "pregunta": "¿Sabías que la harina podía explotar?",
+ "fuente": "https://en.wikipedia.org/wiki/Washburn_A_Mill ; https://en.wikipedia.org/wiki/Great_Mill_Disaster ; https://www.mnhs.org/mnopedia/search/index/event/washburn-mill-explosion-1878 ; https://www.generalmills.com/news/stories/the-explosion-that-changed-milling ; https://en.wikipedia.org/wiki/Dust_explosion ; https://www.csb.gov/final-csb-report-on-imperial-sugar-disaster-concludes-inadequate-equipment-design-maintenance-and-housekeeping-led-to-massive-sugar-dust-explosions/ (leídas el 4-dic-2026)",
+ "rate": "+14%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "publicar": {
+  "titulo": "Lo oyeron explotar a 16 km… y era solo HARINA",
+  "resumen": "El 2 de mayo de 1878, el molino Washburn A de Minneapolis, el más grande del mundo, explotó por el polvo de harina suspendido en el aire: murieron 18 trabajadores y el fuego destruyó otros molinos vecinos. Después se sumaron colectores de polvo y mejor ventilación; aun así, en 2008 el polvo de azúcar hizo volar la refinería Imperial Sugar, en Georgia (14 muertos)."
+ },
+ "lote": "look2d",
+ "variante": "control",
+ "notas": [
+  "PRUEBA DE LOOK (15-dic-2026): mismo guion y misma voz que el episodio \"harina\", con la imagen rehecha en el look fondo 3D + personajes 2D (lib/look2d.js). No va a la cola ni se publica: es para comparar con el original."
+ ],
+ "frases": [
+  "Un molino explotó tan fuerte que se escuchó a dieciséis kilómetros.",
+  "Y adentro no había pólvora. Solo harina.",
+  "El capataz se ríe: ¿Harina explotando? ¡Si con eso se hace pan!",
+  "Y es cierto: un costal de harina, quieto, cuesta prenderlo.",
+  "Pero las piedras de moler giran todo el día, y la harina más fina se levanta.",
+  "Así que el aire se llena de polvo blanco, que flota entre las máquinas.",
+  "Pero ese polvo es distinto: cada granito flota rodeado de aire.",
+  "Y según la investigación, dos piedras giraban en seco, se rozaron, y saltó una chispa.",
+  "Así que la chispa prende un granito, ese al de al lado, y al otro.",
+  "Y todo el polvo arde de golpe.",
+  "Como en un fogón: el tronco grueso tarda, el aserrín prende al instante.",
+  "Cuanto más fino, más superficie le toca al aire, y más rápido arde.",
+  "Así voló el molino más grande del mundo. Murieron dieciocho trabajadores.",
+  "Desde entonces, los molinos llevan ventilación y aparatos que chupan el polvo.",
+  "Pero en dos mil ocho, una nube de azúcar hizo volar una refinería.",
+  "Harina en el aire: pólvora blanca."
+ ],
+ "tonos": [
+  "tension",
+  "intriga",
+  "normal",
+  "normal",
+  "tension",
+  "normal",
+  "intriga",
+  "tension",
+  "normal",
+  "impacto",
+  "normal",
+  "intriga",
+  "tension",
+  "normal",
+  "tension",
+  "remate"
+ ],
+ "voz": "gemini:Puck"
+}

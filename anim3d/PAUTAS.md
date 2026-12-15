@@ -7,6 +7,82 @@ correcciones: no son sugerencias, son lo que el usuario pidió. Leé `eiffel.js`
 Referencia visual: el canal **@WeirdLittleFactsydk** (shorts en español de 5-10 M de vistas). Personajes de
 caricatura con contorno grueso, fondos con textura, sombras largas, cámara siempre en movimiento.
 
+## LOOK DEFINITIVO (15-dic-2026): fondo 3D pulido + personajes 2D de fibrón — manda sobre la sección "Escena" y sobre el episodio modelo
+
+El usuario comparó el mismo episodio en los dos looks y eligió este ("quedó muchísimo mejor… a partir de ahora que se
+generen de esta manera"). **Todo episodio nuevo de faceless, historia y misterios se escribe con `lib/look2d.js`.** No se
+usa más `lib/scene.js` ni `makeToon` para episodios nuevos. Pueblo Huss / Huss Town NO cambian: tienen su propio estilo
+(`lib/itt.js`). Lo que ya está en la cola se publica como está.
+
+Lo que NO cambia: todo lo de guion, tema, gancho, largo, título, voz, música y subtítulos (secciones de abajo), y los
+comandos `narrar` / `render stills` / `render full`. Cambia solo cómo se escribe la escena.
+
+**Episodio modelo: `anim3d/l2d_harina.js`** (+ `l2d_harina.html`). Leelo entero antes de escribir el tuyo. Imagen de
+referencia del look: `Downloads\Blender_prueba\intento21_calle.png` (la "21").
+
+### Cómo se escribe la escena
+- HTML: copiá `anim3d/plantilla_l2d.html` como `<ep>.html` y cambiá `/EPISODIO.js` por `/<ep>.js`.
+- JS:
+```js
+import * as THREE from 'three';
+import { montar, rad, POSES, PIERNAS, PIEZAS, mezclar } from '/lib/look2d.js';
+import { efectos, decorado, back, popIn, hop, settle, vivo, camina, habla, ARRIBA, TAPA, OIDOS, ENCOGE, ACERCA, SENALA_IZQ, SOPLA } from '/lib/look2d_kit.js';
+const k = await montar('<ep>');
+const { L, c, at, END, sfx, tag, BIG } = k;                       // c[i], at('palabra', desde): igual que antes
+const { mundo, camera, caja, cil, liso, toon, plano, cable, texto, traer, personaje, en } = L;
+// materiales -> await L.cargarPiezas() y L.cargarObjetos([...]) -> decorados -> personajes -> k.shots -> carteles -> sfx
+k.run(t => { /* posar todo en el instante t */ });
+```
+- **Coordenadas de Blender**: x = derecha, **y = hacia el fondo**, z = arriba. La cámara mira hacia +y. Metros.
+- **Un grupo por decorado**, lado a lado en x (0, 60, -60, 120…): `const g = en(new THREE.Group()); mundo.add(g);` y todo
+  lo que se crea después cae ahí. En `k.run` se prende solo el decorado donde está la cámara (`g.visible = ...`):
+  con todos prendidos el render tarda mucho más. Al final de los decorados, `en(null)`.
+- **Materiales**: `await L.pbr(carpeta, repeticiones_por_metro, tinte)` para piso y paredes (carpetas en
+  `assets/look2d/tex`: cobblestone_01, asphalt_02, brick_wall_001, factory_wall, corrugated_iron, brown_planks_05,
+  beige_wall_001); `liso(color)` para metal/vidrio; **`toon(color, sombra)` para todo lo que tiene que leerse como
+  dibujo** (objetos clave, costales, piedras, árboles): a la sombra, un material `pbr` o `liso` queda casi negro.
+  Colores en lineal, de 0 a 1.
+- **Piezas**: `caja([ancho_x, fondo_y, alto_z], [x, y, z], mat, [giros])`, `cil(radio, alto, [x, y, z], mat)` (eje
+  vertical; para acostarlo `.rotation.y = Math.PI / 2`), `cable(a, b)`, `texto('TEXTO', alto_m, '#color')`,
+  `traer('Barrel_01', [x, y, z], giro, escala)` (objetos reales: Barrel_01, wooden_crate_01, old_military_crate,
+  metal_trash_can, fire_hydrant, hand_truck, modular_electricity_poles, industrial_wall_lamp, wooden_bucket_01).
+  De `decorado(L, { marco, vidrio, repisa })`: `ventana`, `arbol(x, y, alto, paleta, grupo)`, `mecer(t)`.
+- **Interiores**: piso + pared del fondo CON huecos de ventana + paredes laterales + techo (el techo tapa el sol; la luz
+  entra por las ventanas y deja manchas en el piso, con las sombras de los personajes adentro). Sin pared de adelante.
+- **Personajes**: `const P = personaje({ ropa, sombrero, bufanda })` una vez; en cada cuadro
+  `P.posar(vivo({ x, y, cara, brazos, piernas, alto, aplastar, ladeo, inclina, sinSombrero }, t, desfase))`, o
+  `P.posar({ visible: false })`. Siempre miran a cámara solos.
+  - ropa: azul, rojo, verde, gris, camisa, mameluco · sombrero: gorra_marron, gorra_gris, gorra_azul, casco, null ·
+    bufanda: amarilla, roja, blanca (+ `_viento`; para que flamee, cargar los cuadros `bufanda_<color>_viento_f0..7`).
+  - cara: normal, sonrisa, feliz, sorpresa, triste, neutro, canchero, serio, enojado. Cambiarla según el momento.
+  - brazos: nombre de `POSES` (quieto, saludo, jarras, senala, abierto), una pose del kit (ARRIBA, TAPA, OIDOS, ENCOGE,
+    ACERCA, SENALA_IZQ, SOPLA) o `mezclar(a, b, k)`. Caminar: `{ ...camina(t, t0, t1, x0, x1, y), cara }`.
+  - **Hoy el único vestuario es de obrero** (gorra, campera, mameluco). Si el episodio necesita otro (romano, soldado,
+    científico, mujer con vestido…), hay que dibujarlo primero con `anim3d/look2d_tools/dibujar_piezas.py`, mostrarle
+    al usuario la vista previa (`armar_vista.py`) y recién después usarlo. No improvisar un personaje con cajas.
+- **Efectos** (`efectos(L)`): dibujos que miran a cámara. `figura(llamaTex | chispaTex | aroTex | cruzTex | bolaTex, color)`
+  una vez; por cuadro `llamaEn(m, t, x, y, z, tamaño)` o `ver(m, on, x, y, z, tamaño, alto, opacidad)`. Explosión =
+  `explosion(...)` (humo) + llamas que entran con rebote + escombros + `k.destello(t)` + `k.sacudir(t)`. Las bolas
+  suaves, chicas y oscuras (humo, polvo): grandes y brillantes quedan como un disco plano.
+- **Cámara (`k.shots`)**: mismas reglas de siempre (toma nueva cada 1,5-3 s; `cut: true` SOLO al cambiar de decorado;
+  `glide` para seguir). Además:
+  - **Regla del horizonte**: cámara a la altura de los ojos (z ≈ 2,1-2,3; los personajes miden ~2,2) y apenas picada.
+  - El fondo se desenfoca solo según la distancia al punto que se mira. **Planos generales: `des: 0.3`-`0.4`** (si no,
+    los personajes salen borrosos). Primerísimos planos de algo chico: `foco: metros` y `des: 2.2`.
+  - Revisar en los cuadros que nadie quede cortado contra el borde: es el error más común.
+- **Carteles**: `tag({ text, en: [x, y, z] | () => P.punto(0, 1.95), off: [dx, dy], from, to })`; grandes con
+  `big: true, off: BIG` (máximo 3, ninguno antes de 2,5 s).
+
+### Assets (no van al repo: `anim3d/assets/look2d/`)
+Si faltan (PC nueva), se rehacen con `anim3d/look2d_tools/`: `bajar_polyhaven.py` (texturas, cielo y objetos CC0),
+`dibujar_piezas.py <carpeta>` (piezas de los personajes), `preparar_assets.py <piezas> <blender_assets> <destino>` y
+`exportar_glb.py` (con Blender, pasa los objetos a .glb). Blender NO se usa para renderizar: solo para esa conversión.
+
+### Tiempos
+El render completo tarda **~40 s por segundo de video** en esta PC (un episodio de 56 s = 40 min; el look viejo, 6 min).
+Un render a la vez. `render wait` hay que repetirlo 4-5 veces. Por eso: más rondas de cuadros sueltos antes, y un
+solo render completo.
+
 ## FORMATO DEFINITIVO (4-dic-2026) — manda sobre cualquier regla de abajo que lo contradiga
 
 Sale de dos estudios:
@@ -230,6 +306,10 @@ camarón (40 s, baja pareja y termina en ~40 %):
 - Comprobá el largo con `python -m anim3d.narrar <ep>` (dice segundos y palabras/s; apuntá a 3,1-3,5 palabras/s).
 
 ## Escena (`anim3d/<ep>.html` + `anim3d/<ep>.js`)
+
+> **REEMPLAZADA el 15-dic-2026** por "LOOK DEFINITIVO" (arriba). Lo de abajo describe el look viejo (`lib/scene.js`) y
+> queda solo para entender o retocar episodios ya hechos. Siguen valiendo las ideas de ritmo: movimiento constante,
+> tomas cortas, carteles, pocos tipos de sonido.
 
 - HTML: copiá `anim3d/plantilla.html` como `<ep>.html` y cambiá `/EPISODIO.js` por `/<ep>.js`. Para misterios podés
   oscurecer la viñeta (`#post`).
