@@ -71,7 +71,7 @@ for i, (titulo, cara, ropa, sombrero, extras, bufanda, pose) in enumerate(ELENCO
     dh.rectangle((c * ANCHO, suelo - 20, (c + 1) * ANCHO, f * ALTO + ALTO), fill=(120, 110, 100, 255))
     guantes = ropa in ('azul', 'rojo', 'verde', 'gris', 'camisa', 'mameluco', 'militar', 'explorador', 'campesino')
     calz = "bota" if guantes else "bota_blanca" if ropa == "astronauta" else "zapato_marron" if ropa in ("traje_marron", "tunica", "vestido_delantal") else "zapato"
-    personaje(hoja, c * ANCHO + ANCHO // 2 - 30, suelo, cara, ropa, sombrero, extras, bufanda, pose, "mano" if guantes or ropa == "astronauta" else "mano_clara", calz)
+    personaje(hoja, c * ANCHO + ANCHO // 2 - 30, suelo, cara, ropa, sombrero, extras, bufanda, pose, "mano" if guantes else "mano_clara", calz)
     dh.text((c * ANCHO + 30, f * ALTO + ALTO - 110), titulo, fill=(255, 255, 255, 255), font=fuente)
 hoja = hoja.convert("RGB"); hoja = hoja.resize((hoja.width * 2 // 5, hoja.height * 2 // 5), Image.LANCZOS)
 hoja.save(OUT, quality=90); print(OUT, hoja.size)

@@ -302,12 +302,34 @@ def corona():
     for x, y in ((-176, -304), (-52, -330), (52, -330), (176, -304)): boton(d, HX + x, cy + y, 16, (252, 226, 120))
     P.guardar(im, "corona")
 def casco_astronauta():
-    alto = 700; cy = 350; im = lienzo_s(alto); META["casco_astronauta"] = alto - cy
-    def aro(dr, dx, dy):
-        dr.ellipse(k((HX - 312 + dx, cy - 312 + dy, HX + 312 + dx, cy + 312 + dy)), fill=255); dr.ellipse(k((HX - 252 + dx, cy - 252 + dy, HX + 252 + dx, cy + 252 + dy)), fill=0)
-    P.forma_m(im, mascara(alto, aro), (240, 242, 246), (200, 204, 216), (-0.03, -0.03), borde=22)
-    d = ImageDraw.Draw(im); d.arc(k((HX - 284, cy - 284, HX + 284, cy + 284)), 200, 250, fill=(255, 255, 255, 255), width=12 * S)
-    d.rounded_rectangle(k((HX + 236, cy - 40, HX + 304, cy + 40)), radius=14 * S, fill=(214, 60, 50, 255), outline=INK, width=7 * S)
+    """Casco de astronauta: una carcasa blanca que envuelve TODA la cabeza, con la cara asomando por el visor (marco
+    dorado), aro del cuello con estrías, auriculares a los costados y antena. (Un simple aro blanco no se leía como casco.)"""
+    alto = 760; cy = 370; im = lienzo_s(alto); META["casco_astronauta"] = alto - cy
+    VX = HX + 6                                                                     # el visor se centra en la cara, no en la cabeza
+    visor = (VX - 190, cy - 156, VX + 190, cy + 190)
+    def auricular(dr, dx, dy):
+        for sx in (-1, 1): dr.rounded_rectangle(k((HX + sx * 292 - 26 + dx, cy - 62 + dy, HX + sx * 292 + 26 + dx, cy + 62 + dy)), radius=18 * S, fill=255)
+    P.forma_m(im, mascara(alto, auricular), (214, 60, 50), (166, 40, 36), (-0.02, -0.02), borde=18)
+    def cuello(dr, dx, dy): dr.rounded_rectangle(k((HX - 182 + dx, cy + 250 + dy, HX + 182 + dx, cy + 344 + dy)), radius=30 * S, fill=255)
+    P.forma_m(im, mascara(alto, cuello), (176, 182, 196), (132, 138, 156), (-0.02, -0.03), borde=20)
+    d = ImageDraw.Draw(im)
+    for x in range(-140, 150, 46): linea(d, [(HX + x, cy + 276), (HX + x, cy + 330)], 7, (104, 110, 128, 255))
+    def carcasa(dx, dy):
+        a = Image.new("L", (HW * S, alto * S), 0); ImageDraw.Draw(a).ellipse(k((HX - 284 + dx, cy - 284 + dy, HX + 284 + dx, cy + 284 + dy)), fill=255)
+        b = Image.new("L", (HW * S, alto * S), 255); ImageDraw.Draw(b).rounded_rectangle(k(visor), radius=150 * S, fill=0)
+        return ImageChops.multiply(a, b)
+    P.forma_m(im, carcasa, (242, 244, 248), (196, 202, 218), (-0.035, -0.035), borde=22)
+    d = ImageDraw.Draw(im)
+    # marco del visor: dorado, con contorno
+    for crece, col, ancho in ((0, INK, 30), (0, (238, 190, 70, 255), 15)):
+        d.rounded_rectangle(k((visor[0] - 4, visor[1] - 4, visor[2] + 4, visor[3] + 4)), radius=154 * S, outline=col, width=ancho * S)
+    d.rounded_rectangle(k(visor), radius=150 * S, outline=INK, width=7 * S)
+    # reflejos del vidrio (celestes: la cara es blanca) y costuras de la carcasa
+    for (x0, y0, x1, y1), an in (((VX - 150, cy - 40, VX - 112, cy - 112), 15), ((VX - 118, cy - 26, VX - 98, cy - 62), 10)): linea(d, [(x0, y0), (x1, y1)], an, (150, 208, 240, 255))
+    d.arc(k((HX - 250, cy - 250, HX + 250, cy + 250)), 205, 250, fill=(255, 255, 255, 255), width=14 * S)
+    linea(d, [(HX - 60, cy - 262), (HX + 60, cy - 262)], 8, (160, 168, 188, 255))
+    # antena con lucecita
+    linea(d, [(HX + 150, cy - 232), (HX + 196, cy - 330)], 10); boton(d, HX + 198, cy - 338, 17, (228, 60, 50))
     P.guardar(im, "casco_astronauta")
 galera(); bombin(); fedora("fedora", (160, 138, 108), (124, 104, 78), (58, 46, 40)); fedora("fedora_gris", (120, 124, 138), (88, 92, 106), (30, 30, 42))
 casco_militar(); gorra_plato('gorra_capitan', ((36, 50, 96), (24, 34, 68)), ((250, 250, 246), (208, 212, 222)))

@@ -57,9 +57,21 @@ k.run(t => { /* posar todo en el instante t */ });
   - cara: normal, sonrisa, feliz, sorpresa, triste, neutro, canchero, serio, enojado. Cambiarla según el momento.
   - brazos: nombre de `POSES` (quieto, saludo, jarras, senala, abierto), una pose del kit (ARRIBA, TAPA, OIDOS, ENCOGE,
     ACERCA, SENALA_IZQ, SOPLA) o `mezclar(a, b, k)`. Caminar: `{ ...camina(t, t0, t1, x0, x1, y), cara }`.
-  - **Hoy el único vestuario es de obrero** (gorra, campera, mameluco). Si el episodio necesita otro (romano, soldado,
-    científico, mujer con vestido…), hay que dibujarlo primero con `anim3d/look2d_tools/dibujar_piezas.py`, mostrarle
-    al usuario la vista previa (`armar_vista.py`) y recién después usarlo. No improvisar un personaje con cajas.
+  - **Vestuario** (aprobado por el usuario el 15-dic-2026; hoja en `Downloads\Look2D_noface\vestuario_hoja.jpg`).
+    `await L.cargarPiezas()` sin lista carga todo. Se arma con
+    `personaje({ ropa, sombrero, extras: [...], manos: 'mano_clara', calzado: 'zapato' })`:
+    - ropa (además de las de obrero): traje, traje_marron, bata, militar, capitan, explorador, astronauta, policia,
+      tunica, rey, campesino, vestido, vestido_verde, vestido_delantal, remera, remera_celeste, buzo.
+    - sombrero o pelo (van en el mismo lugar): pelo_marron|negro|rubio|gris, pelo_largo_marron|negro|rubio|rojo (la
+      melena se pone sola detrás de la cabeza), pelo_rodete_marron|gris, galera, bombin, fedora, fedora_gris,
+      casco_militar, gorra_capitan, gorra_policia, laurel, salacot, corona, casco_astronauta.
+    - extras de cara: anteojos, bigote, bigote_blanco, barba[_blanca|_negra|_gris|_roja] (sin bigote),
+      barba_bigote[_blanca|_negra|_gris|_roja] (completa), barba_larga, barba_larga_blanca.
+    - manos: `mano` (guante marrón: obreros, soldado, explorador, campesino) o `mano_clara` (todos los demás).
+      calzado: bota, zapato, zapato_marron, bota_blanca (astronauta).
+    - Si hace falta algo que no está, se dibuja en `anim3d/look2d_tools/dibujar_vestuario.py`, se arma la hoja con
+      `hoja_vestuario.py` y se le MUESTRA al usuario antes de usarlo (corrigió el pelo, las barbas, la melena y el
+      casco: nada de bloques ni de aros sueltos; tiene que leerse como lo que es). No improvisar un personaje con cajas.
 - **Efectos** (`efectos(L)`): dibujos que miran a cámara. `figura(llamaTex | chispaTex | aroTex | cruzTex | bolaTex, color)`
   una vez; por cuadro `llamaEn(m, t, x, y, z, tamaño)` o `ver(m, on, x, y, z, tamaño, alto, opacidad)`. Explosión =
   `explosion(...)` (humo) + llamas que entran con rebote + escombros + `k.destello(t)` + `k.sacudir(t)`. Las bolas
