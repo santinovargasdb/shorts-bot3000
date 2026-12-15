@@ -182,7 +182,12 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
 
   // ---------------- personajes 2D de recorte ----------------
   const piezas = {}, tintaMat = new THREE.MeshBasicMaterial({ color: TINTA });
-  async function cargarPiezas(nombres = PIEZAS) {
+  let centroSombrero = {};                         // sombreros cuyo centro de cabeza no está a 260 px del borde de abajo
+  /** Carga las piezas de los personajes. Sin lista, carga todas las de assets/look2d/pj/piezas.json (obreros + vestuario). */
+  async function cargarPiezas(nombres) {
+    const indice = await fetch(`${R}/pj/piezas.json`).then(r => r.ok ? r.json() : null, () => null);
+    if (indice) centroSombrero = indice.centro || {};
+    nombres = nombres ? [...new Set([...nombres, ...nombres.map(n => n + '_atras').filter(n => indice && indice.todas.includes(n))])] : (indice ? indice.todas : PIEZAS);
     await Promise.all(nombres.map(async n => {
       const t = await tl.loadAsync(`${R}/pj/${n}.png`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       const mat = new THREE.MeshBasicMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }); mat.color.setScalar(1.12);
@@ -237,7 +242,7 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
    *  posar: x, y, alto (salto), cara, brazos y piernas (nombre de pose o puntos), ladeo (cabeza), inclina (cuerpo),
    *  aplastar (1 = normal), escala, t (segundo actual: mueve la bufanda al viento), visible, sinSombrero. */
   const puntaGeo = new THREE.SphereGeometry(1, 12, 8);
-  function personaje({ cara = 'normal', ropa = 'azul', sombrero = 'gorra_marron', bufanda = null, escala = 0.85, radio = 0.026 } = {}) {
+  function personaje({ cara = 'normal', ropa = 'azul', sombrero = 'gorra_marron', bufanda = null, extras = [], manos = 'mano', calzado = 'bota', escala = 0.85, radio = 0.026 } = {}) {
     const raiz = new THREE.Group(), cuerpo = new THREE.Group(), cab = new THREE.Group(); mundo.add(raiz); raiz.add(cuerpo); cuerpo.add(cab);
     cuerpo.position.z = 0.95; cab.position.z = 1.16;
     const miembro = (padre, capa) => { const g = new THREE.Group(); g.position.y = capa; g.scale.y = 0.08; padre.add(g);
@@ -247,14 +252,18 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
     const poner = (m, pts) => { m.tubo.geometry.dispose();
       m.tubo.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], 0, p[1])), false, 'catmullrom', 0.5), 16, radio, 6);
       m.puntas[0].position.set(pts[0][0], 0, pts[0][1]); m.puntas[1].position.set(pts[pts.length - 1][0], 0, pts[pts.length - 1][1]); };
-    const piernasM = [0, 1].map(() => miembro(raiz, 0.012)), botas = [0, 1].map(() => carta('bota', raiz, [0, 0.10], [0.5, 0.3], -0.004));
+    const piernasM = [0, 1].map(() => miembro(raiz, 0.012)), botas = [0, 1].map(() => carta(calzado, raiz, [0, 0.10], [0.5, 0.3], -0.004));
     const brazosM = [0, 1].map(() => miembro(cuerpo, 0.010));
     carta('cuerpo_' + ropa, cuerpo, [0, 0.58], [0.5, 0.5], 0);
     const viento = !!bufanda && bufanda.endsWith('_viento');
     const buf = bufanda ? carta('bufanda_' + bufanda, cuerpo, [0.05, 1.10], [viento ? 220 / 800 : 0.5, 0.85], -0.006) : null;
+    // sombrero o pelo: el centro de la cabeza queda a 260 px del borde de abajo del dibujo (salvo piezas.json); la melena va detrás
+    const pivoteGorro = n => [0.5, (centroSombrero[n] ?? 260) / (piezas[n].h * PPM)];
+    const atras = sombrero && piezas[sombrero + '_atras'] ? carta(sombrero + '_atras', cab, [0, 0.48], pivoteGorro(sombrero + '_atras'), -0.003) : null;
     const cabeza = carta('cabeza_' + cara, cab, [0, 0.48], [0.5, 0.5], -0.010);
-    const gorro = sombrero ? carta(sombrero, cab, [0, 0.48], [0.5, 1 - 300 / 560], -0.014) : null;
-    const manos = [0, 1].map(() => carta('mano', cuerpo, [0, 0], [0.5, 0.5], -0.018));
+    for (const e of extras) carta(e, cab, [0, 0.48], [0.5, 0.5], -0.012);                // anteojos, bigote, barba
+    const gorro = sombrero ? carta(sombrero, cab, [0, 0.48], pivoteGorro(sombrero), -0.014) : null;
+    const manosC = [0, 1].map(() => carta(manos, cuerpo, [0, 0], [0.5, 0.5], -0.018));
     const contactos = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40), contactoMat); m.renderOrder = 2; mundo.add(m); return m; });
     const P = { raiz, cuerpo, cab, x: 0, y: 0,
       /** Punto del personaje en coordenadas de three (para carteles): altura z sobre la cadera, en metros del dibujo. */
@@ -266,12 +275,12 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
         const ang = Math.atan2(camera.position.x - p.x, -(camera.position.y - p.y)); raiz.rotation.z = ang;
         cuerpo.rotation.y = rad(p.inclina || 0); cab.rotation.y = rad(p.ladeo || 0);
         if (p.cara) { const q = piezas['cabeza_' + p.cara]; cabeza.material = q.mat; cabeza.customDepthMaterial = q.prof; }
-        if (gorro) gorro.visible = !p.sinSombrero;
+        if (gorro) gorro.visible = !p.sinSombrero; if (atras) atras.visible = !p.sinSombrero;
         if (buf && viento) { const q = piezas[`bufanda_${bufanda}_f${Math.floor((p.t || 0) * 9) % 8}`]; if (q) { buf.material = q.mat; buf.customDepthMaterial = q.prof; } }
         const pn = typeof p.piernas === 'string' ? PIERNAS[p.piernas] : (p.piernas || PIERNAS.quieto), br = typeof p.brazos === 'string' ? POSES[p.brazos] : (p.brazos || POSES.quieto);
         for (let i = 0; i < 2; i++) {
           poner(piernasM[i], pn[i]); botas[i].position.set(pn[i][2][0] + 0.01, -0.004, pn[i][2][1] - 0.06);
-          poner(brazosM[i], br[i]); manos[i].position.set(br[i][2][0], -0.018, br[i][2][1]);
+          poner(brazosM[i], br[i]); manosC[i].position.set(br[i][2][0], -0.018, br[i][2][1]);
           const lx = (pn[i][2][0] + 0.01) * e, h = Math.min(1, Math.max(0, ((pn[i][2][1] - 0.16) * e + alto) * 2.5)), c = contactos[i];
           c.position.set(p.x + Math.cos(ang) * lx + SOMBRA_DIR.x * 0.10, p.y + Math.sin(ang) * lx + SOMBRA_DIR.y * 0.10, 0.006);
           c.scale.set(0.21 * e * (1 - 0.7 * h), 0.27 * e * (1 - 0.7 * h), 1); c.rotation.z = Math.atan2(-SOMBRA_DIR.x, SOMBRA_DIR.y);

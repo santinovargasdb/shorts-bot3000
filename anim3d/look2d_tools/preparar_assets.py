@@ -17,6 +17,7 @@ for p in glob.glob(f"{PJ}/*.png"):
     base.paste(lleno, mask=al.point(lambda v: 255 if v > 8 else 0))
     out = Image.merge("RGBA", (*base.split(), al))
     out.save(f"{DST}/pj/{os.path.basename(p)}")
+if os.path.exists(f"{PJ}/piezas.json"): shutil.copy(f"{PJ}/piezas.json", f"{DST}/pj/piezas.json")
 print("piezas:", len(glob.glob(f"{DST}/pj/*.png")))
 
 TEX = {"cobblestone_01": 2048, "asphalt_02": 1024, "factory_wall": 1024, "brick_wall_001": 1024,
