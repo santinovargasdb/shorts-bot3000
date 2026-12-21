@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 11,
+  "titulo": "In this town everybody has a pet Tralalero… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody has a pet Tralalero… except me",
+    "resumen": "Everyone has a Tralalero that runs. I have a pigeon. And on the Sunday of the Big Race, I almost lost him forever. Does your pet get jealous too?"
+  },
+  "frases": [
+    "In this town everybody has a Tralalero… except me!"
+  ]
+}
