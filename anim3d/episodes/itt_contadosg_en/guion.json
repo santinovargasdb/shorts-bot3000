@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 8,
+  "titulo": "In this town everybody has a number overhead… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody has a number overhead… except me",
+    "resumen": "Everyone has a number: how many husses they have left in life. I never had one. Until a three showed up… and my pigeon stopped flying. Who gives you your husses?"
+  },
+  "frases": [
+    "In this town everybody has a number above their head… except me!"
+  ]
+}
