@@ -62,16 +62,28 @@ ELENCO = [
     ("Mujer, pelo negro", "canchero", "vestido", "pelo_largo_negro", (), None, "jarras"),
 ]
 POR_FILA, ANCHO, ALTO = 7, 760, 1900
-filas = -(-len(ELENCO) // POR_FILA)
-hoja = Image.new("RGBA", (POR_FILA * ANCHO, filas * ALTO), (112, 168, 222, 255)); dh = ImageDraw.Draw(hoja)
-try: fuente = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 56)
-except OSError: fuente = ImageFont.load_default()
-for i, (titulo, cara, ropa, sombrero, extras, bufanda, pose) in enumerate(ELENCO):
-    f, c = divmod(i, POR_FILA); suelo = f * ALTO + 1720
-    dh.rectangle((c * ANCHO, suelo - 20, (c + 1) * ANCHO, f * ALTO + ALTO), fill=(120, 110, 100, 255))
-    guantes = ropa in ('azul', 'rojo', 'verde', 'gris', 'camisa', 'mameluco', 'militar', 'explorador', 'campesino')
-    calz = "bota" if guantes else "bota_blanca" if ropa == "astronauta" else "zapato_marron" if ropa in ("traje_marron", "tunica", "vestido_delantal") else "zapato"
-    personaje(hoja, c * ANCHO + ANCHO // 2 - 30, suelo, cara, ropa, sombrero, extras, bufanda, pose, "mano" if guantes else "mano_clara", calz)
-    dh.text((c * ANCHO + 30, f * ALTO + ALTO - 110), titulo, fill=(255, 255, 255, 255), font=fuente)
-hoja = hoja.convert("RGB"); hoja = hoja.resize((hoja.width * 2 // 5, hoja.height * 2 // 5), Image.LANCZOS)
-hoja.save(OUT, quality=90); print(OUT, hoja.size)
+def armar(elenco, salida):
+    """Cada entrada: (título, cara, ropa, sombrero, extras, bufanda, pose[, {mano, calzado, escala}]). escala < 1 = chico."""
+    filas = -(-len(elenco) // POR_FILA)
+    hoja = Image.new("RGBA", (POR_FILA * ANCHO, filas * ALTO), (112, 168, 222, 255)); dh = ImageDraw.Draw(hoja)
+    try: fuente = ImageFont.truetype(r"C:\Windows\Fonts\arialbd.ttf", 56)
+    except OSError: fuente = ImageFont.load_default()
+    for i, (titulo, cara, ropa, sombrero, extras, bufanda, pose, *op) in enumerate(elenco):
+        op = op[0] if op else {}
+        f, c = divmod(i, POR_FILA); suelo = f * ALTO + 1720
+        dh.rectangle((c * ANCHO, suelo - 20, (c + 1) * ANCHO, f * ALTO + ALTO), fill=(120, 110, 100, 255))
+        guantes = ropa in ('azul', 'rojo', 'verde', 'gris', 'camisa', 'mameluco', 'militar', 'explorador', 'campesino')
+        calz = "bota" if guantes else "bota_blanca" if ropa == "astronauta" else "zapato_marron" if ropa in ("traje_marron", "tunica", "vestido_delantal") else "zapato"
+        args = (cara, ropa, sombrero, extras, bufanda, pose, op.get("mano", "mano" if guantes else "mano_clara"), op.get("calzado", calz))
+        esc = op.get("escala", 1)
+        if esc == 1: personaje(hoja, c * ANCHO + ANCHO // 2 - 30, suelo, *args)
+        else:                                       # chico: se dibuja entero aparte y se achica, con los pies en el mismo suelo
+            tmp = Image.new("RGBA", (ANCHO, ALTO), (0, 0, 0, 0)); personaje(tmp, ANCHO // 2 - 30, 1720, *args)
+            tmp = tmp.resize((int(ANCHO * esc), int(ALTO * esc)), Image.LANCZOS)
+            hoja.alpha_composite(tmp, (int(c * ANCHO + ANCHO * (1 - esc) / 2), int(suelo - 1720 * esc)))
+        dh.text((c * ANCHO + 30, f * ALTO + ALTO - 110), titulo, fill=(255, 255, 255, 255), font=fuente)
+    hoja = hoja.convert("RGB"); hoja = hoja.resize((hoja.width * 2 // 5, hoja.height * 2 // 5), Image.LANCZOS)
+    hoja.save(salida, quality=90); print(salida, hoja.size)
+
+if __name__ == "__main__":
+    armar(ELENCO, OUT)

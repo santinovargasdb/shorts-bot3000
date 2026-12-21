@@ -62,14 +62,19 @@ k.run(t => { /* posar todo en el instante t */ });
     `personaje({ ropa, sombrero, extras: [...], manos: 'mano_clara', calzado: 'zapato' })`:
     - ropa (además de las de obrero): traje, traje_marron, bata, militar, capitan, explorador, astronauta, policia,
       tunica, rey, campesino, vestido, vestido_verde, vestido_delantal, remera, remera_celeste, buzo.
+      De época (historias del laburo, 21-dic-2026; hoja `Downloads\Look2D_noface\vestuario_laburo_hoja.jpg`):
+      blusa_falda, blusa_falda_marron (obrera 1880-1915), chaleco, chaleco_marron (obrero de época), delantal_cuero
+      (herrero, fundición), descamisado (camisa abierta con tiradores, 1945).
     - sombrero o pelo (van en el mismo lugar): pelo_marron|negro|rubio|gris, pelo_largo_marron|negro|rubio|rojo (la
       melena se pone sola detrás de la cabeza), pelo_rodete_marron|gris, galera, bombin, fedora, fedora_gris,
-      casco_militar, gorra_capitan, gorra_policia, laurel, salacot, corona, casco_astronauta.
+      casco_militar, gorra_capitan, gorra_policia, laurel, salacot, corona, casco_astronauta; de época: panuelo_rojo,
+      panuelo_azul (obrera), casco_minero, casco_minero_amarillo (con lámpara), boina, kepi (vigilante 1900-1910),
+      canotier (rancho de paja: capataz, patrón de verano). Chicos: el mismo personaje con `escala` ~0,55-0,6.
     - extras de cara: anteojos, bigote, bigote_blanco, barba[_blanca|_negra|_gris|_roja] (sin bigote),
       barba_bigote[_blanca|_negra|_gris|_roja] (completa), barba_larga, barba_larga_blanca.
     - manos: `mano` (guante marrón: obreros, soldado, explorador, campesino) o `mano_clara` (todos los demás).
       calzado: bota, zapato, zapato_marron, bota_blanca (astronauta).
-    - Si hace falta algo que no está, se dibuja en `anim3d/look2d_tools/dibujar_vestuario.py`, se arma la hoja con
+    - Si hace falta algo que no está, se dibuja en `anim3d/look2d_tools/dibujar_vestuario.py` (o `dibujar_vestuario_laburo.py`, las de época), se arma la hoja con
       `hoja_vestuario.py` y se le MUESTRA al usuario antes de usarlo (corrigió el pelo, las barbas, la melena y el
       casco: nada de bloques ni de aros sueltos; tiene que leerse como lo que es). No improvisar un personaje con cajas.
 - **Efectos** (`efectos(L)`): dibujos que miran a cámara. `figura(llamaTex | chispaTex | aroTex | cruzTex | bolaTex, color)`
