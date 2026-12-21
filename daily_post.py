@@ -555,9 +555,8 @@ def main() -> int:
     if dry:
         yt, ig = st["youtube"]["next_part"], st["instagram"]["next_part"]
         _log(ctx, f"[DRY-RUN] Próxima en YouTube: pt.{yt} · en Instagram: pt.{ig}. No publica.")
-        for p in {yt, ig}:
-            if p in series.PARTS:
-                _ensure_video(p, ctx, series)
+        # sin pre-renderizar pt.{yt}/pt.{ig} de la fila normal: con la cola animada no salen, y en el formato viejo
+        # eso era un render entero de gusto (21-dic). _dry_run_detalle arma solo la parte que saldría de verdad.
         _dry_run_detalle(st, ctx, series, only)
         return 0
 

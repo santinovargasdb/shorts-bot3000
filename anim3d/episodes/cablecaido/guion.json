@@ -1,0 +1,48 @@
+{
+ "canal": "faceless",
+ "orden": 204,
+ "titulo": "Por qué no hay que bajarse del auto si le cae un cable eléctrico",
+ "resumen": "por qué, si un cable eléctrico cae sobre un auto, lo peligroso es bajarse: el auto y el suelo quedan electrificados, el voltaje baja con la distancia y un paso largo hace pasar la corriente de una pierna a la otra; se sale saltando con los pies juntos y arrastrándolos unos diez metros",
+ "pregunta": "¿Te hubieras bajado del auto?",
+ "fuente": "https://en.wikipedia.org/wiki/Earth_potential_rise ; https://esasafe.com/safety/powerline-safety/vehicles/ ; https://www.tep.com/news/vehicle-safety-around-downed-power-lines/ ; https://www.jalopnik.com/2196080/what-to-do-downed-power-line-on-car/ ; https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.269AppC (leídas el 15-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Puck",
+ "lote": "l2d-1",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Le cayó un CABLE eléctrico sobre el auto… y lo único que podía matarlo era bajarse",
+  "resumen": "Si un cable eléctrico cae sobre un auto, lo más seguro es quedarse adentro y llamar a emergencias. Solo si hay fuego se sale: saltando con los pies juntos, sin tocar el auto y el suelo a la vez, y arrastrando los pies sin separarlos hasta unos 10 metros, porque el suelo queda electrificado y un paso largo hace pasar la corriente de una pierna a la otra."
+ },
+ "notas": [
+  "El conductor y el vecino son personajes inventados para la escena (no es un caso real).",
+  "Los 10 metros son la recomendación de la autoridad eléctrica de Ontario (ESA); empresas de EE. UU. dicen 30-35 pies (9-10 m) y más si el suelo está mojado. No se dice que las ruedas de goma protejan: ninguna fuente leída lo afirma.",
+  "Defecto visual: en el plano general de los anillos (~26-28 s) el vecino queda medio cortado contra el borde derecho."
+ ],
+ "frases": [
+  "Un cable eléctrico cayó sobre su auto, y lo único que podía matarlo era bajarse.",
+  "Y afuera, el peligro no se veía.",
+  "Un vecino se ríe: ¡Baje tranquilo, hombre! ¡Si el cable ni lo toca!",
+  "Pero el auto entero está cargado de electricidad.",
+  "Y si pone un pie en el suelo sin soltar el auto, la corriente pasa por su cuerpo.",
+  "Así que se queda adentro, y llama a emergencias.",
+  "Pero entonces, del motor empieza a salir humo.",
+  "Ahora tiene que salir. Y el suelo también está electrificado.",
+  "La electricidad se reparte por la tierra como las ondas de una piedra en un charco.",
+  "Muy fuerte cerca del cable, y más débil a cada metro.",
+  "Así que, con un paso largo, cada pie pisa un voltaje distinto.",
+  "Y la corriente sube por una pierna, y baja por la otra.",
+  "Por eso no baja caminando: salta, con los pies juntos, sin tocar el auto.",
+  "Y se aleja arrastrando los pies, siempre pegados, sin levantarlos.",
+  "Pasitos de pingüino, hasta unos diez metros.",
+  "El vecino ya no se ríe: retrocede igual que él.",
+  "No lo iba a matar el cable. Lo iba a matar un paso."
+ ],
+ "tonos": [
+  "tension", "intriga", "normal", "tension", "normal", "normal", "tension", "intriga", "normal",
+  "normal", "tension", "impacto", "normal", "normal", "normal", "normal", "remate"
+ ]
+}
