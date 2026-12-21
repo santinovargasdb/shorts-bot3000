@@ -193,8 +193,22 @@ def _capturar_remoto(ep: str, c: dict, log) -> None:
     log.write(f"[laptop] listo en {time.time() - t0:.0f} s\n"); log.flush()
 
 
+def _usa_look2d(ep: str) -> bool:
+    """El look nuevo (lib/look2d.js) sale con los .glb y paredes en NEGRO en la GPU de la laptop (21-dic, sin
+    resolver): esos episodios se renderizan siempre acá. Pueblo Huss (lib/blocky.js) sale idéntico allá."""
+    html = HERE / f"{ep}.html"
+    if not html.exists():
+        return False
+    js = re.search(r'src="/([^"]+\.js)"', html.read_text(encoding="utf-8", errors="replace"))
+    f = HERE / js.group(1) if js else None
+    return bool(f and f.exists() and "look2d" in f.read_text(encoding="utf-8", errors="replace"))
+
+
 def _capturar(ep: str, log) -> None:
     c = _cfg_remoto()
+    if c and _usa_look2d(ep):
+        log.write("[laptop] no: episodio del look nuevo (objetos negros en la laptop); local\n"); log.flush()
+        c = None
     if c and _remoto_vivo(c):
         _estado(ep, mensaje="capturando cuadros en la laptop")
         try:

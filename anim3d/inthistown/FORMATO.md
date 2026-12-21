@@ -38,3 +38,10 @@ Referencia: HUSS HERO, `instagram.com/reel/DgTQdoMg9Us` (260 mil likes). Medido 
 
 ## Qué NO se copia
 La historia (entrenar/fiesta/DJ), el AUDIO original de HUSS (la grabación), el protagonista (vincha roja, remera roja), sus escenarios tal cual, ni frases textuales.
+
+
+## REGLA 21-dic: promesa al principio, resolución al final (OBLIGATORIA)
+- En los primeros ~5 s se plantea UN problema o promesa concreta para Lola ("¿cómo va a hacer para…?") que dura TODO el video y se paga recién en el final. Después del pago no se agrega nada.
+- Nada de cambiar de tema a mitad: cada escena es un intento, un costo o una vuelta de ese mismo problema.
+- El meta (narradores, cuarta pared) puede ser la herramienta para resolverlo, pero no reemplaza al problema ni arranca antes de establecer el pueblo raro.
+- Evidencia: itt_vecina (YT parte 5) retenía ~100 % hasta el seg 3 y caía a ~50 % al seg 10, justo cuando el pueblo raro se abandonaba por una pelea entre narradoras sin problema que tirara hasta el final; cerraba en ~15 %.

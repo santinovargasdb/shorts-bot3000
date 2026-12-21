@@ -1,0 +1,70 @@
+{
+ "canal": "misterios",
+ "orden": 206,
+ "titulo": "Los gatos que bailaban (Minamata, Japón)",
+ "resumen": "por qué los gatos de un pueblo de pescadores de japón bailaban hasta morir, y cómo la respuesta estaba en el agua de la fábrica de al lado, que su propio médico probó con un gato",
+ "pregunta": "¿Le hubieras creído a la fábrica?",
+ "fuente": "https://en.wikipedia.org/wiki/Minamata_disease ; https://nimd.env.go.jp/archives/english/minamata_disease_in_depth/cause_investigation ; https://www.env.go.jp/en/chemi/hs/minamata2002/ch2.html ; https://es.wikipedia.org/wiki/Enfermedad_de_Minamata ; https://mentalfloss.com/article/504383/how-japans-dancing-cats-predicted-deadly-environmental-disaster ; https://grunge.com/1215430/convulsing-cats-in-japan-once-led-to-the-discovery-of-a-fatal-toxic-outbreak (leídas el 21-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Sadachbia",
+ "lote": "l2d-1",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Los GATOS del pueblo bailaban hasta morir… y la fábrica sabía por qué",
+  "resumen": "En Minamata (Japón), en los años 50, los gatos convulsionaban como si bailaran y después enfermaron cientos de vecinos. En 1959 el médico de la fábrica Chisso le dio agua de la fábrica al gato n.º 400 y enfermó; la empresa lo hizo parar y siguió tirando mercurio a la bahía hasta 1968, cuando el gobierno reconoció la causa."
+ },
+ "notas": [
+  "\"Bailar\" es como lo llamaban los vecinos (\"enfermedad del gato que baila\"); en realidad eran convulsiones. Lo de gatos que se tiraban al mar solo aparece en fuentes secundarias: quedó afuera.",
+  "Gato n.º 400: experimento del Dr. Hosokawa (médico del hospital de la fábrica), julio-octubre de 1959; la empresa le ordenó parar en noviembre y no compartió el resultado (Wikipedia + archivo NIMD del Ministerio de Ambiente). \"Nueve años más\" = 1959 a 1968.",
+  "La fábrica no dijo una frase textual: la voz resume su postura documentada de 1958 (el agua no era sospechosa hasta identificar la sustancia). El caño al río es real (setiembre de 1958, río Minamata).",
+  "\"Los gatos se llenaban primero\" está simplificado: las fuentes dicen que el mercurio se acumulaba por la cadena alimentaria y que los gatos comían pescado de la bahía; no dan un porqué fisiológico.",
+  "Render: movimiento 12,1; cambio de plano cada 1,3 s; 8 cortes fuertes; quieto 4,9 % (objetivo < 1 %: lo quieto son los planos del caño y del laboratorio). Se renderizó DOS veces: en el primero, los objetos .glb (cajones, barriles, balde) salieron NEGROS en la laptop de render (tapaban el cuadro 0); se reemplazaron por objetos dibujados en el episodio.",
+  "Defectos que quedaron: 12,6-13,3 s la madre queda cortada arriba en el primer plano de la niña; 38-39 s el médico y la jarra quedan medio cortados a la derecha; 55-57 s el balde se ve como tapado (casi no se ve el agua que sube)."
+ ],
+ "frases": [
+  "En un pueblo de pescadores, los gatos empezaron a bailar, y después se morían.",
+  "Pero los gatos solo eran el aviso.",
+  "Los cuervos caían del cielo. Los peces flotaban muertos.",
+  "Y un día, una niña de cinco años ya no pudo caminar ni hablar.",
+  "Después su hermana, y después decenas de vecinos.",
+  "Junto a la bahía hay una enorme fábrica química, que tira su agua al mar.",
+  "Pero la fábrica dice que su agua no tiene la culpa.",
+  "Y en vez de frenar, mueve el caño a un río, y el veneno llega a otros pueblos.",
+  "Unos médicos analizan todo, y encuentran mercurio en los peces, en el barro, y en el pelo de los enfermos.",
+  "Pero la prueba más fuerte estaba adentro de la fábrica.",
+  "Su propio médico le daba a unos gatos comida mezclada con el agua de la fábrica.",
+  "Y el gato número cuatrocientos empezó a bailar.",
+  "La empresa le ordenó parar, y se calló.",
+  "Y siguió tirando esa agua al mar nueve años más.",
+  "Esa agua llevaba mercurio, que pasaba a los peces, y se juntaba en quien los comía.",
+  "Como un balde bajo una gotera: cada pescado sumaba unas gotas.",
+  "Y los gatos, que comían pescado todos los días, se llenaban primero.",
+  "En mil novecientos sesenta y ocho, el gobierno por fin lo reconoció.",
+  "Los gatos no bailaban. Estaban avisando."
+ ],
+ "tonos": [
+  "tension",
+  "intriga",
+  "normal",
+  "tension",
+  "normal",
+  "intriga",
+  "tension",
+  "normal",
+  "normal",
+  "intriga",
+  "normal",
+  "impacto",
+  "tension",
+  "normal",
+  "intriga",
+  "normal",
+  "tension",
+  "normal",
+  "remate"
+ ]
+}

@@ -62,6 +62,10 @@ if (process.argv.includes('--stills')) {          // cuadros sueltos para revisa
   // Con --page, cada episodio guarda sus cuadros en su carpeta (varios episodios se arman a la vez).
   const dir = PAGE ? join(HERE, 'out', PAGE.split('?')[0].split('.')[0]) : join(HERE, 'out');
   await mkdir(dir, { recursive: true });
+  for (let i = 0; i < 6; i++) {                     // precalentamiento (ver abajo): sin esto, en la laptop los primeros salían negros
+    await page.evaluate(() => window.renderFrame(0));
+    await page.screenshot({ type: 'jpeg', quality: 50 });
+  }
   for (const t of times.length ? times : [0.5, 1.5, 3.5, 5.5, 7, 8.4, 9.6, 11.3, 13.5]) {
     const man = await page.evaluate(x => { window.renderFrame(x); return window.MAN; }, t);
     const name = String(t).replace('.', '_');
