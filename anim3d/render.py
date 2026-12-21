@@ -159,13 +159,16 @@ def _capturar_remoto(ep: str, c: dict, log) -> None:
     marca = MARCA_ASSETS.stat().st_mtime if MARCA_ASSETS.exists() else 0
     nuevos = [p.relative_to(HERE).as_posix() for p in (HERE / "assets" / "look2d").rglob("*")
               if p.is_file() and "pj_src" not in p.parts and p.stat().st_mtime > marca]
-    rutas = [f"{ep}.html", f"{ep}.js", "lib", "capture.mjs", f"out/{ep}/timing.json", *nuevos]
+    js = _js_de(ep)
+    rutas = [f"{ep}.html", *([js.relative_to(HERE).as_posix()] if js else []), "lib", "capture.mjs",
+             f"out/{ep}/timing.json", *nuevos]
     t0 = time.time()
     tar = subprocess.Popen([TAR, "-cf", "-", *rutas], cwd=str(HERE), stdout=subprocess.PIPE)
     r = _ssh(c, f'tar -xf - -C "{c["dir"]}"', 900, stdin=tar.stdout, capture_output=True)
     tar.stdout.close(); tar.wait()
     if r.returncode or tar.returncode:
-        raise ConnectionError(f"no se pudo mandar a la laptop: {r.stderr.decode(errors='replace')[-300:]}")
+        raise ConnectionError(f"no se pudo mandar a la laptop (tar {tar.returncode}, ssh {r.returncode}): "
+                              f"{r.stderr.decode(errors='replace')[-300:]}")
     log.write(f"[laptop] mandados {len(rutas)} archivos ({len(nuevos)} assets) en {time.time() - t0:.0f} s\n"); log.flush()
     if nuevos:
         MARCA_ASSETS.touch()
@@ -193,15 +196,21 @@ def _capturar_remoto(ep: str, c: dict, log) -> None:
     log.write(f"[laptop] listo en {time.time() - t0:.0f} s\n"); log.flush()
 
 
+def _js_de(ep: str) -> Path | None:
+    """El script de la página (Pueblo Huss: itt_x_es.html e itt_x_en.html comparten itt_x.js)."""
+    html = HERE / f"{ep}.html"
+    if not html.exists():
+        return None
+    js = re.search(r'src="/([^"]+\.js)"', html.read_text(encoding="utf-8", errors="replace"))
+    f = HERE / js.group(1) if js else None
+    return f if f and f.exists() else None
+
+
 def _usa_look2d(ep: str) -> bool:
     """El look nuevo (lib/look2d.js) sale con los .glb y paredes en NEGRO en la GPU de la laptop (21-dic, sin
     resolver): esos episodios se renderizan siempre acá. Pueblo Huss (lib/blocky.js) sale idéntico allá."""
-    html = HERE / f"{ep}.html"
-    if not html.exists():
-        return False
-    js = re.search(r'src="/([^"]+\.js)"', html.read_text(encoding="utf-8", errors="replace"))
-    f = HERE / js.group(1) if js else None
-    return bool(f and f.exists() and "look2d" in f.read_text(encoding="utf-8", errors="replace"))
+    f = _js_de(ep)
+    return bool(f and "look2d" in f.read_text(encoding="utf-8", errors="replace"))
 
 
 def _capturar(ep: str, log) -> None:
