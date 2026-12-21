@@ -6,7 +6,7 @@
   "titulo": "En este pueblo todos tienen la voz de siempre… menos yo",
   "voz": "gemini:Aoede",
   "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y sarcástico, frases cortadas, sin cantar. Las exclamaciones de tres palabras repetidas van gritadas, rapidísimas y de corrido, sin pausa entre las tres, como alentando en un pique.",
-  "musica": "music/inthistown/fallen_down.mp3",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
   "subtitulo_minuscula": true,
   "caption": {
     "font_size": 78,
@@ -16,17 +16,17 @@
   "cola_s": 1.1,
   "publicar": {
     "titulo": "En este pueblo todos tienen la voz de siempre… menos yo",
-    "resumen": "Lola se despierta con otra voz y nadie en el pueblo lo nota. Pega carteles, discute con el subtítulo… y descubre quién se la cambió."
+    "resumen": "Lola se despierta con otra voz y tiene que encontrar la suya. Nadie en el pueblo lo nota, pega carteles, discute con el subtítulo… y descubre quién se la cambió. ¿Tú con qué voz la dejarías?"
   },
   "frases": [
-    "En este pueblo todos tienen la voz de siempre… menos yo.",
-    "Hoy me desperté así.",
+    "En este pueblo todos tienen la voz de siempre, menos yo.",
+    "Hoy me desperté con esta voz. Y tengo que encontrar la mía.",
     "Probé con lo mío.",
     "¡Jus jus jus!",
     "Más agudo. Ese no era el mío.",
     "¿Lo notan? Yo sí.",
     "Ayer sonaba distinto.",
-    "Salí a preguntar.",
+    "Así que salí a preguntar.",
     "El panadero dijo que sueno igual que siempre.",
     "El cartero, que siempre hablé así.",
     "La alcaldesa ni levantó la vista del papel.",

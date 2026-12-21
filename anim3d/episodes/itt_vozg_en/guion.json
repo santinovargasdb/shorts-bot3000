@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 7,
+  "titulo": "In this town everybody has their usual voice… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no pauses, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody has their usual voice… except me",
+    "resumen": "Lola wakes up with a different voice and has to find hers. Nobody in town notices, she puts up posters, argues with the subtitle… and finds out who changed it. Which voice would you give her?"
+  },
+  "frases": [
+    "In this town everybody has their usual voice, except me!"
+  ]
+}

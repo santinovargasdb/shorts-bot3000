@@ -6,7 +6,7 @@
   "titulo": "In this town everybody has their usual voice… except me",
   "voz": "gemini:Aoede",
   "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan, clipped sentences, no singing. Triple exclamations are shouted, rapid, unbroken, without pauses, like cheering during a race.",
-  "musica": "music/inthistown/fallen_down.mp3",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
   "subtitulo_minuscula": true,
   "caption": {
     "font_size": 78,
@@ -16,17 +16,17 @@
   "cola_s": 1.1,
   "publicar": {
     "titulo": "In this town everybody has their usual voice… except me",
-    "resumen": "Lola wakes up with a different voice and nobody in town notices. She puts up posters, argues with the subtitle… and finds out who changed it."
+    "resumen": "Lola wakes up with a different voice and has to find hers. Nobody in town notices, she puts up posters, argues with the subtitle… and finds out who changed it. Which voice would you give her?"
   },
   "frases": [
-    "In this town everybody has their usual voice… except me.",
-    "I woke up like this.",
+    "In this town everybody has their usual voice, except me.",
+    "I woke up with this voice. And I have to find mine.",
     "I tried my thing.",
     "Huss huss huss!",
     "Higher. That one wasn't mine.",
     "Can you hear it? I can.",
     "Yesterday I sounded different.",
-    "I went out to ask.",
+    "So I went out to ask.",
     "The baker said I sound the same.",
     "The mailman said I always talked like this.",
     "The mayor didn't even look up.",

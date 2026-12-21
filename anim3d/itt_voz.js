@@ -1,4 +1,6 @@
 // inthistown #7 — "En este pueblo todos tienen la voz de siempre… menos yo." (ES y EN: la misma escena)
+// CORREGIDO 21-dic (parte 19): promesa "Y tengo que encontrar la mía" en la frase 2 (plano 1b), Lola en el cuadro 0 con las ondas raras,
+// corte en "todos", "Así que salí a preguntar". Audio empalmado sobre la narración vieja (scratchpad voz_wk/empalme.py).
 // Lola se despierta con otra voz; nadie en el pueblo lo nota (panadero, cartero, alcaldesa, Tito). Pega carteles "se busca voz",
 // discute con el subtítulo (que la corrige) y descubre a los culpables: los que miran. Flash de un segundo con la voz VIEJA real.
 // Un plano por frase (los "huss huss huss" son tres mini-planos). Todo sale de los tiempos de la voz (+ flash.json).
@@ -101,33 +103,51 @@ const ondasLola = (t, o = {}) => ondas.anim(t, bocaDe(lola, _c), camera, { dir: 
 
 // ================================================ PLANOS ================================================
 // 0a · "En este pueblo todos tienen la voz de siempre…"  (la plaza: los vecinos charlan en parejas, globos de saludo)
+// 21-dic: CUADRO 0 = Lola adelante, mano en el cuello y ondas de colores raras saliéndole de la boca, mientras atrás charlan normal.
+// Corte seco en "todos" (fórmula de los primeros 4 s): misma acción, cámara abierta.
 const T_MENOS = E.palabra(0, 'menos', 'except') - 0.02;
+const T_TODOS = E.palabra(0, 'todos', 'everybody') - 0.03;
+const L0 = { x: -0.25, z: 1.75 };                      // Lola en la plaza, adelante de los que charlan
 const CH = [[vec[0], 0.25, 0.45, -1.2], [vec[1], 1.05, 0.25, 1.35], [vec[2], -1.55, -0.35, 1.0], [vec[3], -0.85, -0.65, -2.2], [vec[4], 2.1, -0.9, -0.9]];
-plano({ t: 0, set: plz, cast: CH.map(c => c[0]), ver: gH,
-  on(t) { CH.forEach(([c, x, z, yaw], i) => { put(c, x, z, yaw); const habla = Math.floor(t * 1.6 + i * 0.7) % 2 === 0;
-    c.setFace(habla ? (Math.floor(t * 7 + i) % 2 ? 'hablando' : 'feliz') : 'feliz'); c.pose({ ...ANIM.idle(t, i * 1.7), ...(habla ? ANIM.talk(t, i) : {}), head: [0.03, 0.08 * sin(t * 1.4 + i), 0.05 * sin(t + i)] }); }); },
-  post(t) { [0, 2, 4].forEach((n, j) => pop(gH[j], CH[n][0], t, 0.25 + j * 0.55, Infinity, { sube: 0.12, s: 0.9 })); },
-  cam: [{ pos: [0.5, 1.55, 4.4], look: [0.25, 0.95, -0.2], fov: 44 }, { pos: [0.75, 1.48, 3.9], look: [0.35, 0.95, -0.2], fov: 44 }] });
-sfx(0.05, 'tap', 0.4); [0.25, 0.8, 1.35].forEach(s => sfx(s, 'pop', 0.25));
+const on0 = (t, kk) => { CH.forEach(([c, x, z, yaw], i) => { put(c, x, z, yaw); const habla = Math.floor(t * 1.6 + i * 0.7) % 2 === 0;
+    c.setFace(habla ? (Math.floor(t * 7 + i) % 2 ? 'hablando' : 'feliz') : 'feliz'); c.pose({ ...ANIM.idle(t, i * 1.7), ...(habla ? ANIM.talk(t, i) : {}), head: [0.03, 0.08 * sin(t * 1.4 + i), 0.05 * sin(t + i)] }); });
+  put(lola, L0.x, L0.z, -0.12); lola.setFace('sorprendida');
+  lola.pose({ ...lolaIdle(t), ...garganta(1, t), head: [0.06, -0.3 + 0.12 * sin(t * 2.2), 0.08], eyes: [-0.7, 0.1] }); };
+const post0 = t => { ondasLola(t, { on: 0.85, dir: 0.35, vel: 1.2 }); [0, 2, 4].forEach((n, j) => pop(gH[j], CH[n][0], t, 0.08 + j * 0.5, Infinity, { sube: 0.12, s: 0.9 })); };
+plano({ t: 0, set: plz, cast: [lola, ...CH.map(c => c[0])], ver: [ondas, ...gH], on: (t, u, kk) => on0(t, kk), post: post0,
+  cam: [{ pos: [L0.x + 0.75, 1.55, L0.z + 2.0], look: [L0.x + 0.05, 0.72, L0.z - 1.0], fov: 44 }, { pos: [L0.x + 0.65, 1.5, L0.z + 1.8], look: [L0.x + 0.05, 0.73, L0.z - 1.0], fov: 44 }] });
+plano({ t: T_TODOS, set: plz, cast: [lola, ...CH.map(c => c[0])], ver: [ondas, ...gH], on: (t, u, kk) => on0(t, kk), post: post0,
+  cam: [{ pos: [1.3, 1.45, 4.2], look: [-1.0, 0.9, -0.3], fov: 44 }, { pos: [1.15, 1.42, 3.95], look: [-1.0, 0.9, -0.3], fov: 44 }] });
+sfx(0.05, 'tap', 0.4); sfx(T_TODOS, 'whoosh', 0.3); [0.08, 0.58, 1.08].forEach(s => sfx(s, 'pop', 0.25));
 
 // 0b · "…menos yo."  (Lola, mano en el cuello, cara de "¿qué me pasa?"; ondas de colores raras le salen de la boca)
 const T_YO0 = E.palabra(0, 'yo', 'me');
-plano({ t: T_MENOS, set: plz, cast: [lola], ver: [ondas],
-  on(t, u, kk) { put(lola, LZ.x, LZ.z, 0.1); lola.setFace(t > T_YO0 ? 'sorprendida' : 'picara');
-    lola.pose({ ...lolaIdle(t), ...garganta(sm(kk, 0.05, 0.4), t), head: [0.02, -0.25 * (1 - sm(kk, 0.1, 0.4)), 0.1 * sm(kk, 0.3, 0.6)] }); },
-  post(t) { ondasLola(t, { on: sm(t, T_YO0 - 0.1, T_YO0 + 0.1) }); },
-  cam: [{ pos: [LZ.x + 0.3, 1.0, LZ.z + 2.3], look: [LZ.x, 0.74, LZ.z], fov: 36 }, { pos: [LZ.x + 0.22, 0.97, LZ.z + 2.0], look: [LZ.x, 0.75, LZ.z], fov: 36 }] });
+plano({ t: T_MENOS, set: plz, cast: [lola, ...CH.map(c => c[0])], ver: [ondas],
+  on(t, u, kk) { on0(t, kk); lola.setFace(t > T_YO0 ? 'enojada' : 'sorprendida');
+    lola.pose({ ...lolaIdle(t), ...garganta(1, t), head: [0.02, -0.25 * (1 - sm(kk, 0.1, 0.4)), 0.1 * sm(kk, 0.3, 0.6)] }); },
+  post(t) { ondasLola(t, { on: 0.5 + 0.5 * sm(t, T_YO0 - 0.1, T_YO0 + 0.1) }); },
+  cam: [{ pos: [L0.x + 0.3, 1.0, L0.z + 2.3], look: [L0.x, 0.74, L0.z], fov: 36 }, { pos: [L0.x + 0.22, 0.97, L0.z + 2.0], look: [L0.x, 0.75, L0.z], fov: 36 }] });
 sfx(T_MENOS, 'whoosh', 0.45); sfx(T_YO0, 'pop', 0.3);
 
-// 1 · "Hoy me desperté así."  (en la cama: se sienta, mano en el cuello)
+// 1a · "Hoy me desperté con esta voz."  (en la cama: se sienta, mano en el cuello)
+// 1b · PROMESA (21-dic): "Y tengo que encontrar la mía."  (salta de la cama, contrapicado, puño arriba: va a buscarla)
 const CA = casa.anchors.cama, CAMA = { x: CA.x + 0.35, z: CA.z + 0.55 }, SENT = { legL: [-1.5, 0, 0.04], legR: [-1.5, 0, -0.04] };
 const sentada = () => 0.52 + lola.dims.dep * 0.5 - lola.dims.leg;
+const T_PROM = E.palabra(1, 'y', 'and') - 0.06, T_MIA = E.palabra(1, 'mia', 'mine');
 plano({ t: F[1].start, set: casa, cast: [lola], ver: [ondas],
   on(t, u, kk) { put(lola, CAMA.x, CAMA.z, 0.2, sentada()); lola.setFace(kk > 0.45 ? 'sorprendida' : 'ojos_cerrados');
     lola.pose({ ...ANIM.idle(t), ...SENT, ...garganta(sm(kk, 0.35, 0.6), t), armL: [-0.2, 0, 0.25], head: [0.05 - 0.12 * sm(kk, 0.4, 0.6), 0.15, -0.25 * (1 - sm(kk, 0, 0.45))], lean: 0.1 - 0.1 * sm(kk, 0, 0.45) }); },
   post(t, u, kk) { ondasLola(t, { on: 0.8 * sm(kk, 0.55, 0.75) }); },
   cam: [{ pos: [CAMA.x + 0.65, 1.1, CAMA.z + 2.4], look: [CAMA.x, 0.8, CAMA.z], fov: 42 }, { pos: [CAMA.x + 0.55, 1.07, CAMA.z + 2.15], look: [CAMA.x, 0.81, CAMA.z], fov: 42 }] });
 sfx(F[1].start, 'whoosh', 0.3); sfx(F[1].start + 0.4, 'puff', 0.25);
+const LB1 = { x: CAMA.x + 0.55, z: CAMA.z + 0.45 };
+plano({ t: T_PROM, set: casa, cast: [lola],
+  on(t, u, kk) { put(lola, LB1.x, LB1.z, -0.25); const p = sm(t, T_PROM + 0.05, T_PROM + 0.3), m = sm(t, T_MIA - 0.1, T_MIA + 0.1);
+    lola.setFace(m > 0.5 ? 'picara' : 'enojada');
+    lola.pose(lolaIdle(t, { armR: [-0.35 * p, 0, -2.65 * p + 0.06 * sin(t * 7)], armL: [-1.95 * m, 0, -0.56 * m], head: [-0.12, 0.05, 0.06 * sin(t * 3)],
+      lean: 0.06 * p, y: 0.09 * bell(t, T_PROM, T_PROM + 0.28) })); },
+  cam: [{ pos: [LB1.x - 0.75, 0.5, LB1.z + 1.75], look: [LB1.x, 0.98, LB1.z], fov: 44 }, { pos: [LB1.x - 0.6, 0.52, LB1.z + 1.5], look: [LB1.x, 0.98, LB1.z], fov: 44 }] });
+sfx(T_PROM, 'whoosh', 0.35); sfx(T_PROM + 0.22, 'thud', 0.3); sfx(T_MIA, 'tap', 0.3);
 
 // 2 · "Probé con lo mío."  (parada en el cuarto: toma aire, manos a la boca)
 const RL = { x: casa.anchors.lola.x, z: casa.anchors.lola.z };
