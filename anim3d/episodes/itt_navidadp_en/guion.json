@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 18,
+  "titulo": "In this town everyone has family for Christmas… except me",
+  "voz": "gemini:Aoede",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 132,
+    "margin_v": 680,
+    "outline": 8
+  },
+  "publicar": {
+    "titulo": "In this town everyone has family for Christmas… except me",
+    "resumen": "At midnight, every family in town says huss together, leaning out the window. My tent doesn't have a window. So who with? What about you? Ever spent it alone?"
+  },
+  "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan, clipped sentences, no singing. Exclamations of one repeated word are shouted, super fast and run together, like cheering in a race. Quoted lines imitate whoever said them. Near the end, the tone turns warm and tender; full energy comes back only on the last exclamation.",
+  "cola_s": 0.3,
+  "frases": [
+    "At midnight, every family says huss together. And me? Who with?"
+  ]
+}

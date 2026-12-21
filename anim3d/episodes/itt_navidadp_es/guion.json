@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 18,
+  "titulo": "En este pueblo todos pasan Navidad en familia… menos yo",
+  "voz": "gemini:Aoede",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 132,
+    "margin_v": 680,
+    "outline": 8
+  },
+  "publicar": {
+    "titulo": "En este pueblo todos pasan Navidad en familia… menos yo",
+    "resumen": "A las doce, cada familia del pueblo dice huss junta, asomada a la ventana. Mi carpa no tiene ventana. ¿Y yo con quién? ¿Y tú? ¿Alguna vez la pasaste solo?"
+  },
+  "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y sarcástico, frases cortadas, sin cantar. Las exclamaciones con una palabra repetida van gritadas, rapidísimas y de corrido, sin pausa, como alentando en un pique. Las citas entre comillas las dice imitando a quien las dijo. Hacia el final, el tono se vuelve cálido y tierno; la energía vuelve solo en la última exclamación.",
+  "cola_s": 0.3,
+  "frases": [
+    "A las doce, cada familia dice jus junta. ¿Y yo con quién?"
+  ]
+}

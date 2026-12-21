@@ -420,16 +420,23 @@ E.plano({ t: tMenos, set: C, cast: [lola, ...CAST_CUADRA], ver: [tito.g, valijas
   on(t) { familiasCuadra(t, tC0); lolaEn(L0, YL0, { ...ANIM.idle(t), head: [0.04, 0, 0.06] }, 'triste'); },
   post(t) { titoHombro(t, { mira: [0, 0.3] }); },
   cam: (t) => { const u = t - tMenos, [A] = CAM0; return { pos: A.pos, look: A.look, fov: fovDe(A.fov, 1 + 0.10 * u) }; } });
-// 1 · "Hoy pasó algo que no había pasado nunca."  corte en "Hoy" a primer plano; en "nunca" el farol en el puente (lejos)
-const tNunca = W(1, 'nunca', 'never');
-E.plano({ t: F[1].start, set: C, cast: [lola, ...CAST_CUADRA], ver: [tito.g, valijasCalle],
-  on(t) { familiasCuadra(t); lolaEn(L0, 0.5, { ...ANIM.talk(t), head: [0.05, 0, -0.05] }, 'picara'); },
+// 1 · PROMESA (21-dic): "A las doce, cada familia dice huss junta." → las ventanas de enfrente, cada familia asomada; en "huss"
+// hacen el gesto del coro (sin audio: el coro suena recién en la frase 10) · "¿Y yo con quién?" → corte a Lola sola con Tito, a cámara
+const P1W = E.palabras(1), tJus1 = P1W[ES ? 6 : 5].start, tYo1 = P1W[ES ? 8 : 7].start - 0.05, tCada1 = P1W[ES ? 3 : 2].start - 0.05;
+// "A las doce," → el reloj de la torre en 12:00 con campanada
+E.plano({ t: F[1].start, set: C, cast: [],
+  on() { torre.userData.hora(12, 0); },
+  cam: cm([RELOJ.x + 0.5, RELOJ.y - 0.4, RELOJ.z + 3.0], [RELOJ.x, RELOJ.y, RELOJ.z], 38, 0.12) });
+sfx(F[1].start + 0.05, 'clang', 0.4); sfx(F[1].start + 0.06, 'boom', 0.2);
+// "cada familia dice huss junta." → las ventanas de enfrente, cerca; en "huss" todas hacen el gesto del coro a la vez
+E.plano({ t: tCada1, set: C, cast: [...fam, ...nenes.slice(0, 4)], ver: [],
+  on(t) { torre.userData.hora(12, 0); ventanas(t, tJus1); },
+  cam: conPunch(cm([7.6 - 0.9, 2.3, 9.6 - 5.2], [7.6 - 0.5, 2.25, 9.6], 50, 0.07), [tJus1], 0.12) });   // FACH_C (se define más abajo)
+sfx(tJus1, 'pop', 0.35);
+E.plano({ t: tYo1, set: C, cast: [lola, ...CAST_CUADRA], ver: [tito.g, valijasCalle],
+  on(t) { familiasCuadra(t); lolaEn(L0, 0.5, { ...ANIM.idle(t), head: [0.08, 0, 0.1] }, 'triste'); },
   post(t) { titoHombro(t, { mira: [0.1, 0.4] }); },
   cam: cara(L0, { d: 1.3, lado: -0.1, yaw: 0.5, acerca: 0.14, alto: 1.0, sube: 0.03 }) });
-E.plano({ t: tNunca, set: R, cast: [mora], ver: [farol],
-  on(t, u) { const z = -12 + 3.5 * u / 1.2; put(mora, 0.1, z, 0, 0.55 * Math.cos(((z + 8) / 4.6) * PI / 2)); mora.setFace('feliz'); mora.pose(ANIM.walk(t, 0.8)); },
-  post(t) { enMano(farol, mora, 'R', { rx: -PI }); farol.position.y -= 0.0; farolLuz.scale.setScalar(3.2 + 0.3 * sin(t * 9)); },
-  cam: cm([3.6, 2.0, 7.5], [0.0, 0.9, -8.5], 32, 0.05) });
 // 2 · "Yo la paso con Tito."  plano corto con el arbolito de una rama; Tito parpadea
 const L2 = { x: -7.55, z: 0.05 };
 E.plano({ t: F[2].start, set: C, cast: [lola], ver: [tito.g],
@@ -729,12 +736,8 @@ trio(g32, { set: C, cast: [lola, ...mesaGente], ver: [mesaL, tito.g, ...gL] }, [
 (t, j) => { titoSilla(t); [lola, ...mesaGente].forEach(c => vasoEn(c, 'R')); globos(gL, t, j, g32, lola); },
 { sonido: 'tap', vol: 0.55 });
 g32.forEach(g => sfx(g + 0.01, 'clang', 0.3));
-// 32 · "En este pueblo todos pasan Navidad en familia. Yo también."  plano general cálido; en "Yo también", Lola en el encuadre del cuadro 0
-const tTamb = W(31, 'yo', 'me');
-E.plano({ t: F[31].start, set: C, cast: [lola, ...mesaGente], ver: [mesaL, tito.g],
-  on(t) { arbolLuces(3, t); dePie(t); const s = SP_PIE[LOLA_M]; put(lola, s.x, s.z, s.yaw, YA); lola.setFace('risa'); lola.pose({ ...ANIM.idle(t), armR: [-2.5, 0, -0.2] }); },
-  post(t) { titoSilla(t); sinVasos(); },
-  cam: (t, u, kk) => ({ pos: [lerp(-1.0, -1.6, kk), 2.7, 7.4], look: [-4.6, 1.0, MZ - 0.2], fov: 50 }) });
+// 32 · "Yo también." (21-dic: recortada)  Lola en el encuadre del cuadro 0, con la familia del pueblo detrás
+const tTamb = F[31].start;
 const fondoFamilia = (t) => { ubicar(mesaGente.slice(0, 14), Array.from({ length: 14 }, (_, i) => ({ x: L0.x - 1.1 - (i % 7) * 0.55, z: 1.55 + Math.floor(i / 7) * 0.6 + (i % 2) * 0.15, y: YA, yaw: 0.9 + (hs(i, 7) - 0.5) * 0.5 })), t, (tt, i) => i % 3 === 0 ? ANIM.wave(tt, i) : ANIM.talk(tt, i), 'risa'); };
 E.plano({ t: tTamb, set: C, cast: [lola, ...mesaGente.slice(0, 14)], ver: [tito.g, mesaL],
   on(t, u) { arbolLuces(3, t); fondoFamilia(t); lolaEn(L0, YL0, { ...ANIM.idle(t), head: [0.04, 0.1, 0.04] }, 'risa'); },

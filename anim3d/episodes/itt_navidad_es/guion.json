@@ -16,11 +16,11 @@
   "cola_s": 0.6,
   "publicar": {
     "titulo": "En este pueblo todos pasan Navidad en familia… menos yo",
-    "resumen": "Hoy pasó algo que no había pasado nunca en mi carpa. A las doce, cada familia del pueblo dice huss junta, asomada a la ventana. Mi carpa no tiene ventana. ¿Y tú? ¿Alguna vez la pasaste solo?"
+    "resumen": "A las doce, cada familia del pueblo dice huss junta, asomada a la ventana. Mi carpa no tiene ventana. ¿Y yo con quién? ¿Y tú? ¿Alguna vez la pasaste solo?"
   },
   "frases": [
     "En este pueblo todos pasan Navidad en familia… menos yo.",
-    "Hoy pasó algo que no había pasado nunca.",
+    "A las doce, cada familia dice jus junta. ¿Y yo con quién?",
     "Yo la paso con Tito.",
     "¡Jus jus jus!",
     "Al panadero le llegaron catorce primos.",
@@ -28,7 +28,7 @@
     "A la alcaldesa, la suegra. Por un mes.",
     "Al cartero… perdí la cuenta.",
     "Y lo peor era a las doce.",
-    "A las doce, cada familia dice jus junta.",
+    "Asomados a la ventana.",
     "Mi carpa no tiene ventana.",
     "Le dibujé una.",
     "Puse dos platos. Uno para Tito.",
@@ -50,9 +50,9 @@
     "A las doce, el pueblo entero lo dijo.",
     "Por mi ventana. La dibujada.",
     "¡Jus jus jus!",
-    "En este pueblo todos pasan Navidad en familia. Yo también.",
+    "Yo también.",
     "¿Y tú? ¿Alguna vez la pasaste solo?",
     "Jus."
   ],
-  "nota_frases": "Frase 11 de la ficha (\"Asomados a la ventana.\" / \"Leaning out the window.\") quitada después de narrar (regla de la ficha: pasaba de 62 s); se cortó del audio con navidad_audio.py."
+  "nota_frases": "21-dic: frase 2 = promesa (toma aparte itt_navidadp), frase 1 gritada (itt_navidadg), frase 10 de la base quitada (queda 'Asomados a la ventana.'), frase 32 recortada a 'Yo también.'. Audio: navidad_wk/parche.py + navidad_audio.py."
 }

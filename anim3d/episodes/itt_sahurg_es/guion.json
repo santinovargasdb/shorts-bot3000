@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 12,
+  "titulo": "Todos viven arriba de Tung Tung Tung Sahur… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente que lo GRITA con muchísima energía, casi anunciándolo a los cuatro vientos, como presentadora emocionada. Acento neutro de doblaje mexicano, sin rasgos argentinos. Rápido, sin cantar.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "Todos viven arriba de Tung Tung Tung Sahur… menos yo",
+    "resumen": "Si Tung Tung Tung Sahur se sienta, se da vuelta el pueblo entero que vive en su cabeza. Arriba probaron de todo; la solución estaba abajo. ¿Qué cartel le pintarías tú?"
+  },
+  "frases": [
+    "¡En este pueblo todos viven arriba de Tung Tung Tung Sahur… menos yo!"
+  ]
+}

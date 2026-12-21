@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 18,
+  "titulo": "En este pueblo todos pasan Navidad en familia… menos yo",
+  "voz": "gemini:Aoede",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 132,
+    "margin_v": 680,
+    "outline": 8
+  },
+  "publicar": {
+    "titulo": "En este pueblo todos pasan Navidad en familia… menos yo",
+    "resumen": "A las doce, cada familia del pueblo dice huss junta, asomada a la ventana. Mi carpa no tiene ventana. ¿Y yo con quién? ¿Y tú? ¿Alguna vez la pasaste solo?"
+  },
+  "direccion": "Interpreta a una chica adolescente que lo GRITA con muchísima energía, casi anunciándolo a los cuatro vientos, como presentadora emocionada. Acento neutro de doblaje mexicano, sin rasgos argentinos. Rápido, sin cantar.",
+  "cola_s": 0.3,
+  "frases": [
+    "¡En este pueblo todos pasan Navidad en familia… menos yo!"
+  ]
+}

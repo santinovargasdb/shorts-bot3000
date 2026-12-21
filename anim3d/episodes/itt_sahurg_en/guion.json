@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 12,
+  "titulo": "Everybody lives on top of Tung Tung Tung Sahur… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "Everybody lives on top of Tung Tung Tung Sahur… except me",
+    "resumen": "If Tung Tung Tung Sahur sits down, the whole town on his head flips over. Up top they tried everything; the fix was down below. What sign would you paint him?"
+  },
+  "frases": [
+    "In this town everybody lives on top of Tung Tung Tung Sahur… except me!"
+  ]
+}

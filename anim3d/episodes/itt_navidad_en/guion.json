@@ -16,11 +16,11 @@
   "cola_s": 0.6,
   "publicar": {
     "titulo": "In this town everyone has family for Christmas… except me",
-    "resumen": "Today something happened at my tent that had never happened before. At midnight, every family in town says huss together, leaning out the window. My tent doesn't have a window. What about you? Ever spent it alone?"
+    "resumen": "At midnight, every family in town says huss together, leaning out the window. My tent doesn't have a window. So who with? What about you? Ever spent it alone?"
   },
   "frases": [
     "In this town everyone has family for Christmas… except me.",
-    "Today something happened that had never happened before.",
+    "At midnight, every family says huss together. And me? Who with?",
     "I spend it with Tito.",
     "Huss huss huss!",
     "Fourteen cousins showed up at the baker's.",
@@ -28,7 +28,7 @@
     "The mayor got her mother-in-law. For a month.",
     "The mailman… I lost count.",
     "And the worst part was midnight.",
-    "At midnight, every family says huss together.",
+    "Leaning out the window.",
     "My tent doesn't have a window.",
     "So I drew one.",
     "I set two plates. One for Tito.",
@@ -50,9 +50,9 @@
     "At midnight, the whole town said it.",
     "Through my window. The drawn one.",
     "Huss huss huss!",
-    "In this town everyone has family for Christmas. Me too.",
+    "Me too.",
     "What about you? Ever spent it alone?",
     "Huss."
   ],
-  "nota_frases": "Frase 11 de la ficha (\"Asomados a la ventana.\" / \"Leaning out the window.\") quitada después de narrar (regla de la ficha: pasaba de 62 s); se cortó del audio con navidad_audio.py."
+  "nota_frases": "21-dic: frase 2 = promesa (toma aparte itt_navidadp), frase 1 gritada (itt_navidadg), frase 10 de la base quitada (queda 'Asomados a la ventana.'), frase 32 recortada a 'Yo también.'. Audio: navidad_wk/parche.py + navidad_audio.py."
 }

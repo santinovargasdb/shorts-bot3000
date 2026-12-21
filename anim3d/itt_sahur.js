@@ -1,4 +1,4 @@
-// inthistown — itt_sahur (12-dic, LARGO CON FEATURING, parte 12): "En este pueblo todos viven arriba de Tung Tung Tung Sahur… menos yo." (ES y EN)
+// inthistown — itt_sahur (12-dic; CORREGIDO 21-dic: recorte 102 s → ~45 s, promesa "el viernes se quiere sentar" en la frase 2, pago al final; parte 12): "En este pueblo todos viven arriba de Tung Tung Tung Sahur… menos yo." (ES y EN)
 // El pueblo entero vive sobre la cabeza de un Sahur GIGANTE (~55 m): cada cosa que hace es una catástrofe arriba (pasos = terremotos,
 // mira abajo y la plaza se inclina, gira y el pueblo da la vuelta, el bate peina los techos, a las 3 de la mañana su tung despierta a
 // todos). Arriba prueban de todo. Lola, desde abajo (vive en una carpa al lado de su pie), se da cuenta de que Sahur solo mira el piso:
@@ -30,7 +30,7 @@ const HUSS = await fetch(`/episodes/${EP}/huss.json`).then(r => r.ok ? r.json() 
 const husses = i => (HUSS && HUSS[i]) || E.palabras(i).slice(0, 3).map(w => w.start + 0.05);
 // N = número de la ficha. Pedido del usuario (retención, 12-dic): después del primer trío entra una pregunta abierta (N = 3.5,
 // índice 3) y sale la 9 de la ficha (la fuente sobre el cartero): las 4-8 corren un lugar, de la 10 en adelante quedan en N - 1.
-const ix = N => N === 3.5 ? 3 : (N >= 4 && N <= 8 ? N : N - 1);
+const ix = i => i;                                                   // (21-dic) guion recortado: los planos usan el índice de frase directo
 const GS = N => golpesHuss(inicioTrioHuss(husses(ix(N))));
 const f = n => F[ix(n)];
 const G = () => new THREE.Group();
@@ -464,7 +464,7 @@ const plano = d => {
   d.on = (t, u, kk, dd) => {
     if (camera.near !== near) { camera.near = near; camera.far = near > 0.2 ? 4000 : 600; camera.updateProjectionMatrix(); }
     if (d.set.sombra) d.set.sombra(d.sombra ?? 14);
-    lleva(false, false); MQ.carteles.forEach(c => { c.visible = false; }); sogas(false); hamaca(0, 0); ventanas(d.set === cpN ? 0.25 : 0); maq.rotation.set(0, 0, 0);
+    lleva(false, false); MQ.carteles.forEach(c => { c.visible = false; }); MQ.vecinos.forEach(v => { v.c.root.position.y = 0.1; }); sogas(false); hamaca(0, 0); ventanas(d.set === cpN ? 0.25 : 0); maq.rotation.set(0, 0, 0);
     maqDensa(false); if (d.set.paisaje) d.set.paisaje.visible = !(d.cast || []).includes(lola);       // (13-dic) planos de Lola: planicie despejada
     cDesp.userData.pintar(1); cPare.userData.pintar(1); cSiga.userData.pintar(1); cBate.userData.pintar(1); flechaPintar(1); sillaPintar(1, 1, 1);
     [cDesp, cPare, cSiga, cBate].forEach(g => g.children.forEach(m => { m.material.opacity = d.set === cpN ? 0.16 : 0.95; }));
@@ -504,540 +504,285 @@ const SENT = { legL: [-1.5, 0, 0.12], legR: [-1.5, 0, -0.12] };
 const _fw = new THREE.Vector3();
 const colgado = (c, r) => { camera.getWorldDirection(_fw); c.root.rotateOnWorldAxis(_fw, -r); };
 
-// ================================================ 1-3 · EL GANCHO ================================================
-// (13-dic) Aplicada anim3d/inthistown/FORMULA_PRIMEROS_4S.md (manda sobre el pedido de latigazos/duplicar cortes): 3 cortes SECOS en
-// 0-4 s, cada uno 0,05 s antes del inicio de una palabra con información nueva; cámara siempre empujando; roll 0 en la apertura y en
-// Lola (4-6° solo en el plano de la gente); sin negro, sin fundido, sin latigazos; whoosh solo en el arranque; zoom-punch en el 1.er huss.
-//   P1  0 → "viven"            AÉREO 3/4 de frente en picado (~40°): el pueblo en la cabeza y los OJOS de Sahur debajo (cuadro 0
-//                              reconocible). Dron: escala +40 % en 0,30 s con freno (ease-out cúbico) y después +6 %/s
-//   P2  "viven arriba de"       los vecinitos saludando arriba de la cabeza (roll 5°, push ~10 %/s)
-//   P3  "Tung Tung Tung Sahur"  la cara de frente (los tungs en su cara), push ~9 %/s
-//   P4  "menos yo. Yo vivo en una carpa."  Lola de frente con la carpa atrás, push ~10 %/s, hasta el trío
-const T_VIVEN = W(1, 'viven', 'lives') + 0.01, T_TUNG = W(1, 'tung', 'tung') + 0.01, T_MENOS = W(1, 'menos', 'except') + 0.01;
+// ================================================ 0-2 · EL GANCHO Y LA PROMESA (corrección 21-dic) ================================================
+// Guion recortado (102 s → ~46 s): una sola promesa-tarea que dura todo el video — "el viernes Sahur se quiere sentar; si se sienta,
+// se da vuelta el pueblo" — y se paga en la última frase ("arriba no se cayó ni una taza") con el huss de remate. Frase 0 gritada.
+// Fórmula de los primeros 4 s (FORMULA_PRIMEROS_4S.md): cortes SECOS 0,05 s antes de "viven", "Tung", "menos"; roll 0 en la apertura.
+//   P1  0 → "viven"            AÉREO 3/4 de frente en picado: el pueblo en la cabeza y los OJOS de Sahur debajo
+//   P2  "viven arriba de"       los vecinitos saludando arriba de la cabeza (roll 5°)
+//   P3  "Tung Tung Tung Sahur"  la cara de frente
+//   P4  "menos yo! Y el viernes,"  Lola de frente con la carpa atrás (aburrida → pícara en "Y el viernes")
+//   1b  "Sahur se quiere sentar."  los ojos gigantes buscando dónde sentarse; dobla apenas las rodillas
+const T_VIVEN = W(0, 'viven', 'lives') + 0.01, T_TUNG = W(0, 'tung', 'tung') + 0.01, T_MENOS = W(0, 'menos', 'except') + 0.01;
+const T_SAH1 = W(1, 'sahur', 'sahur');
 const W1 = { vel: 5.5, d0: -26 };
 const P1 = pisadas(0, T_MENOS, W1); P1.forEach(tt => sfx(tt, 'thud', 0.5));
 sfx(0, 'whoosh', 0.25);
 const sahW1 = (t, mira = 0.35) => { sahCamina(t, 0, { ...W1, extra: { hombro: 1, mira: [mira, 0] } }); maqVecinos(t, 'saluda'); };
-/** cámara en órbita alrededor de la cima (a = 0: de frente, lado +z de Sahur; a = PI: de atrás), mirando a cima + ly */
+/** cámara en órbita alrededor de la cima (a = 0: de frente, lado +z de Sahur parado en SAH; a = PI: de atrás), mirando a cima + ly */
 const orbitaCima = (a, R, y, ly, fov, roll = 0) => { sahCima(_a); const fx = sin(a), fz = cos(a);
   return { pos: [_a.x + R * (fx * XS.x + fz * ZS.x), _a.y + y, _a.z + R * (fx * XS.z + fz * ZS.z)], look: [_a.x, _a.y + ly, _a.z], fov, roll }; };
 /** escala del dron de la fórmula: +40 % en 0,30 s (ease-out cúbico) y después +6 %/s */
 const escDron = u => u < 0.3 ? 1 + 0.4 * (1 - (1 - u / 0.3) ** 3) : 1.4 * (1 + 0.06 * (u - 0.3));
-const AER = { D: 21, el: 46, ly: -2.2, a: 0.12, fov: 50 };              // aéreo P1 (13-dic): distancia inicial, picado, punto de mira bajo la tapa
-// P1 · AÉREO 3/4 de frente en picado: el pueblo en la tapa de la cabeza y la cara (ojos grandes) debajo; ly = +1: la cara queda
-// debajo del subtítulo (y ~65 %), no detrás
-// (13-dic) pedido del usuario: el pueblo DENSO (puebloDenso) y la cámara 3/4 mucho más cerca (antes D = 46 m: una maqueta chiquita con
-// un fondo verde enorme). D0 = 21 m, picado 46°: en el cuadro 0 el borde redondo entra justo de lado a lado, el pueblo ocupa ~19-62 %
-// del alto y abajo asoman las cejas y los ojos (se reconoce la cabeza de Sahur); con el +40 % del dron el pueblo pasa a llenar la mitad
-// de arriba. Mira 2,2 m por debajo de la tapa.
+const AER = { D: 21, el: 46, ly: -2.2, a: 0.12, fov: 50 };
+const camAer = (a0 = AER.a) => (t, u) => { const s = escDron(u), D = AER.D / s, el = AER.el * PI / 180, ly = AER.ly; return orbitaCima(a0, D * cos(el), ly + D * sin(el), ly, AER.fov, 0); };
+// P1 · AÉREO
 plano({ t: 0, set: cpD, cast: [], ver: [sah.g], sombra: 70, golpes: P1.map(tt => [tt, 0.25]),
   on() { maqDensa(true); }, post(t) { sahW1(t); pDenso.update(t); },
-  cam: (t, u) => { const s = escDron(u), D = AER.D / s, el = AER.el * PI / 180, ly = AER.ly; return orbitaCima(AER.a, D * cos(el), ly + D * sin(el), ly, AER.fov, 0); } });
-// P2 · los vecinitos (miran hacia atrás de Sahur) saludando en el borde de la cabeza, la plaza detrás
+  cam: camAer() });
+// P2 · los vecinitos saludando en el borde de la cabeza
 plano({ t: T_VIVEN, set: cpD, cast: [], ver: [sah.g], sombra: 30, golpes: P1.filter(tt => tt > T_VIVEN).map(tt => [tt, 0.06]),
   on() { maqDensa(true); }, post(t) { sahW1(t); pDenso.update(t); },
   cam: (t, u, kk) => orbitaCima(lerp(PI - 0.14, PI - 0.32, kk), lerp(9.6, 8.6, kk), lerp(2.6, 2.35, kk), 0.5, 46, -0.085) });
-// P3 · "Tung Tung Tung Sahur": de frente, la cara (ojos grandes) y la maqueta arriba
+// P3 · "Tung Tung Tung Sahur": la cara de frente y el pueblo arriba
 plano({ t: T_TUNG, set: cpD, cast: [], ver: [sah.g], sombra: 70, golpes: P1.filter(tt => tt > T_TUNG).map(tt => [tt, 0.25]),
   on() { maqDensa(true); }, post(t) { sahW1(t, 0.15); pDenso.update(t); },
   cam: camSah(10, HCARA + 1, 46, 0, HCARA - 7, 0, { fov: 44, dx2: 7, dz2: 39 }) });
-// P4 · "…menos yo. Yo vivo en una carpa." Lola de frente con la carpa y el pie de Sahur atrás. A CÁMARA (hasta el trío)
+// P4 · "…menos yo! Y el viernes," Lola de frente con la carpa y el pie de Sahur atrás. A CÁMARA; en "Y el viernes" se pone cómplice
 plano({ t: T_MENOS, set: cpD, cast: [lola], ver: [sah.g, carpa, soga], sombra: 12, foco: V3(LC.x, 0, LC.z),
-  on(t, u) { lolaC(t, t < f(2).start + 0.1 ? 'aburrida' : 'picara', t < f(2).start + 0.1 ? { head: [0.02, 0, 0.06] } : { armL: [-0.35, 0, 0.2], armR: [-0.35, 0, -0.2], head: [-0.04, 0.12, 0] }); },
+  on(t) { const p = t >= f(1).start - 0.03;
+    lolaC(t, p ? 'picara' : 'aburrida', p ? { lean: 0.08 * sm(t, f(1).start, f(1).start + 0.5), head: [0.06, 0, 0.12], armL: [-0.35, 0, 0.2], armR: [-0.35, 0, -0.2] } : { head: [0.02, 0, 0.06] }); },
   post(t) { sahQ(t, { hombro: 1 }); sogaEn(lola, 0, 1); },
   cam: enc(LC, YL, { d: 2.1, yaw: VLC, lado: 0.15, fov: 42, arriba: 0.25, acerca: 0.3 }) });
-// 3 · trío: TRES SALTOS DE SOGA (los pies tocan el pasto en cada huss). A CÁMARA
-const g3 = GS(3);
+// 1b · "Sahur se quiere sentar." los ojos gigantes buscando dónde; dobla apenas las rodillas (la promesa en imagen)
+plano({ t: T_SAH1, set: cpD, cast: [], ver: [sah.g], sombra: 40,
+  post(t, u, kk) { sahQ(t, { mira: [0.55, sin(kk * PI * 2) * 0.8], giro: 0.12 * sin(kk * PI * 2), sentar: 0.12 * sm(kk, 0.3, 0.95) }); maqVecinos(t, 'susto'); },
+  cam: camSah(0, HCARA, 34, 0, HCARA + 0.5, 0, { fov: 40, dz2: 29 }) });
+sfx(T_SAH1, 'riser', 0.25);
+// 2 · trío: TRES SALTOS DE SOGA (los pies tocan el pasto en cada huss). A CÁMARA
+const g3 = GS(2);
 trioHuss(2, { set: cpD, cast: [lola], ver: [sah.g, carpa, soga, ...gL], sombra: 12, foco: V3(LC.x, 0, LC.z) }, [
-  conPunch(enc(LC, YL, { d: 1.8, yaw: VLC, lado: 0.2, fov: 42, acerca: 0.1, arriba: 0.3 }), g3[0], { ancla: [0.4, 1.6] }),     // zoom-punch + temblor en el 1.er huss (FORMULA_PRIMEROS_4S)
+  conPunch(enc(LC, YL, { d: 1.8, yaw: VLC, lado: 0.2, fov: 42, acerca: 0.1, arriba: 0.3 }), g3[0], { ancla: [0.4, 1.6] }),
   cam2([LC.x + 1.3, 0.25, LC.z + 1.4], [LC.x, 0.25, LC.z], [LC.x + 1.25, 0.25, LC.z + 1.35], [LC.x, 0.26, LC.z], 46),
   cam2([LC.x + 4.2, 1.0, LC.z + 3.4], [LC.x - 1.4, 2.2, LC.z - 1.6], [LC.x + 4.0, 1.0, LC.z + 3.2], [LC.x - 1.4, 2.3, LC.z - 1.6], 50),
 ], (t) => { put(lola, LC.x, LC.z, VLC); lola.setFace('grito'); lola.pose(saltaTrio(t, g3, vueltasTrio(t, g3) * PI * 2)); },
 (t, j) => { sahQ(t); sogaEn(lola, vueltasTrio(t, g3) * PI * 2); globos(t, j, g3); });
-g3.forEach(g => sfx(g, 'tap', 0.4)); sfx(g3[0], 'boom', 0.3);      // golpe grave en el 1.er huss (fórmula)
-// 3.5 · (pedido de retención) "Hasta que un día, Sahur hizo algo que nunca había hecho." Lola A CÁMARA, cómplice · los ojos gigantes
-// de Sahur mirando a los costados (buscando algo: se paga en la 51-52, cuando se quiere sentar, y en el "GRACIAS")
-const T35q = mitad(3.5, 0.5);
-plano({ t: f(3.5).start, set: cpD, cast: [lola], ver: [sah.g, carpa, soga], sombra: 12, foco: V3(LC.x, 0, LC.z),
-  on(t, u) { lolaC(t, 'picara', { lean: 0.08 * sm(u, 0, 0.6), head: [0.06, 0, 0.12], armR: [-0.35, 0, -0.2], armL: [-0.35, 0, 0.2] }); }, post(t) { sahQ(t); sogaEn(lola, 0, 1); },
-  cam: enc(LC, YL, { d: 1.6, yaw: VLC, lado: -0.1, fov: 40, acerca: 0.25, arriba: 0.3 }) });
-plano({ t: T35q, set: cpD, cast: [], ver: [sah.g], sombra: 40,
-  post(t, u) { sahQ(t, { mira: [0.5, sin(u * PI * 2.2) * 0.9], giro: 0.12 * sin(u * PI * 2.2) }); },
-  cam: camSah(0, HCARA, 34, 0, HCARA + 0.5, 0, { fov: 40, dz2: 29 }) });
-sfx(T35q, 'riser', 0.25);
+g3.forEach(g => sfx(g, 'tap', 0.4)); sfx(g3[0], 'boom', 0.3);
 
-// ================================================ 4-13 · COSAS DE SAHUR ================================================
-// 4 · plaza (arriba): tranquila… un segundo
-const PZ = { x: -1.5, z: 1.4 };
-plano({ t: f(4).start, set: plz, cast: [vec[0], vec[1], vec[2]], ver: [],
-  on(t) { put(vec[0], -3.4, -0.6, 0.6); put(vec[1], 1.0, 0.3, -0.5); put(vec[2], 1.9, 0.6, -0.9); vec.slice(0, 3).forEach((c, i) => { c.setFace('feliz'); c.pose(i === 1 ? ANIM.talk(t, i) : ANIM.idle(t, i)); }); },
-  cam: cam2([-2.2, 1.4, 6.2], [-0.6, 1.2, -1.5], [-2.0, 1.38, 5.7], [-0.6, 1.2, -1.5], 46) });
-// 5 · "Sahur hace cosas de Sahur." (desde abajo, enorme, cara de nada)
-plano({ t: f(5).start, set: cpD, cast: [], ver: [sah.g, carpa], sombra: 60,
-  post(t) { sahQ(t, { mira: [0.7, 0.05 * sin(t)] }); },
-  cam: camSah(14, 2.0, 50, 0, HCARA - 4, 0, { fov: 54, dx2: 2, y2: 7, dz2: 40 }) });
-// 6 · "Camina." (paso: terremoto) · "Y cada paso es un terremoto." (arriba: tazas saltando, un vecino rebota en el banco)
-const T6b = W(6, 'y', 'every');
-const W6 = { vel: 6, d0: -10 }, P6 = pisadas(f(6).start, f(7).start, W6).map(tt => tt);
-P6.forEach(tt => { sfx(tt, 'thud', 0.6); sfx(tt + 0.02, 'clang', 0.15); });
-plano({ t: f(6).start, set: cpD, cast: [], ver: [sah.g], sombra: 70, golpes: P6.map(tt => [tt, 0.5]),
-  post(t) { sahCamina(t, f(6).start, { ...W6, extra: { cuelga: 0.3 } }); maqVecinos(t, 'susto'); },
-  cam: camSah(-70, 12, 50, 0, 22, 10, { fov: 50, dz2: 56 }) });
-const MS = { x: -2.9, z: 0.9 };
-const sillita = G(); sillita.add(rbox(0.42, 0.05, 0.4, 0xe8744f, { y: 0.42, r: 0.02 })); sillita.add(rbox(0.42, 0.45, 0.05, 0xe8744f, { y: 0.66, z: -0.18, r: 0.02 }));
-for (const [x, z] of [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]]) sillita.add(rbox(0.04, 0.42, 0.04, 0x3a3f52, { x, y: 0.21, z }));
-E.prop(sillita);
-plano({ t: T6b, set: plz, cast: [vec[3]], ver: [mesita, sillita], golpes: P6.filter(tt => tt > T6b).map(tt => [tt, 0.08]).concat([[T6b + 0.05, 0.08]]),
-  on(t) { mesita.position.set(MS.x, 0, MS.z); mesita.rotation.y = 0.3; const ts = [T6b + 0.05, ...P6.filter(tt => tt > T6b)]; tazasEn(t, ts);
-    const sal = ts.reduce((s, g) => Math.max(s, t > g ? 0.18 * Math.exp(-5 * (t - g)) * Math.abs(sin(14 * (t - g))) : 0), 0);
-    sillita.position.set(MS.x + 0.78, sal * 0.4, MS.z - 0.12); sillita.rotation.set(0, -0.9, 0.3 * sal);
-    put(vec[3], MS.x + 0.75, MS.z - 0.1, -0.9, 0.45 - vec[3].dims.leg * 0.92 + sal); vec[3].setFace('sorprendida'); vec[3].pose({ ...ANIM.idle(t), ...SENT, armL: [-0.6, 0, 0.5], armR: [-0.6, 0, -0.5] }); },
-  cam: cam2([MS.x + 0.5, 1.0, MS.z + 2.4], [MS.x + 0.35, 0.65, MS.z], [MS.x + 0.48, 0.98, MS.z + 2.2], [MS.x + 0.35, 0.66, MS.z], 44) });
-// la silla del vecino (6): un banco de la plaza ya está; se suma una sillita
-// 7 · panadería: "Al panadero se le cae la torta." (en cámara lenta) · "Todos los días." (ni grita)
-const PAN = pan.anchors, MOS = PAN.mostrador, T7b = W(7, 'todos', 'every');
-const panaTras = (t, cara = 'aburrida', extra = {}) => { put(pana, PAN.panadero.x, PAN.panadero.z + 0.2, 0.15); pana.setFace(cara); pana.pose(lolaIdle(t, extra)); };
-plano({ t: f(7).start, set: pan, cast: [pana], ver: [torta], golpes: [[f(7).start + 0.25, 0.06]],
-  on(t, u) { panaTras(t, 'neutral', { armL: [-0.9, 0, 0.2], armR: [-0.9, 0, -0.2] }); torta.position.set(MOS.x, MOS.y, MOS.z + 0.1); tortaCae(Math.max(0, u - 0.2) * 0.55); },
-  cam: cam2([MOS.x + 0.2, MOS.y + 0.35, MOS.z + 2.0], [MOS.x, MOS.y + 0.1, MOS.z], [MOS.x + 0.18, MOS.y + 0.32, MOS.z + 1.8], [MOS.x, MOS.y + 0.08, MOS.z], 42) });
-sfx(f(7).start + 0.25, 'thud', 0.3);
-plano({ t: T7b, set: pan, cast: [pana], ver: [torta],
-  on(t) { panaTras(t, 'aburrida', { head: [0.15, 0, 0] }); torta.position.set(MOS.x, MOS.y, MOS.z + 0.1); tortaCae(3); },
-  cam: (t, u) => { pana.headTop(_a); return { pos: [_a.x + 0.3, _a.y - 0.2, _a.z + 1.3 - 0.06 * u], look: [_a.x, _a.y - 0.35, _a.z], fov: 40 }; } });
-sfx(T7b + 0.1, 'splash', 0.15);
-// 8 · "Mira abajo:" (la cabeza baja) · "se inclina la plaza." (rampa: vecinos resbalando, agarrados de los bancos)
-const T8b = Math.max(f(8).start + 0.5, W(8, 'se', 'the'));
-plano({ t: f(8).start, set: cpD, cast: [], ver: [sah.g], sombra: 60,
-  post(t, u) { sahQ(t, { mira: [lerp(0.2, 1.2, sm(u, 0.1, 0.8)), 0] }); maqVecinos(t, 'susto'); },
-  cam: camSah(-46, HCARA - 2, 26, 0, HCARA - 2, 0, { fov: 44, dz2: 24 }) });
-const ROLL8 = 0.32;
-plano({ t: T8b, set: plz, cast: [vec[4], vec[5], vec[6]], ver: [],
-  on(t, u) { const s = sm(u, 0, 0.6); [[vec[4], -3.6, 1.6], [vec[5], -2.4, 2.4], [vec[6], -1.2, 1.9]].forEach(([c, x, z], i) => { const dx = 0.5 * s * (1 + 0.3 * i);
-    put(c, x - dx, z, 0.2 + 0.3 * i); c.setFace(i === 1 ? 'grito' : 'sorprendida'); c.pose({ ...ANIM.idle(t, i), lean: 0.25, armL: [-1.4, 0, 0.6], armR: [-1.6, 0, -0.3], head: [0.1, 0.3, 0.2] }); colgado(c, -ROLL8 * 0.8); }); },
-  cam: (t, u) => ({ pos: [-2.3, 1.3, 6.0], look: [-2.3, 1.0, 1.0], fov: 48, roll: -ROLL8 * sm(u, 0, 0.3) }) });
-sfx(T8b, 'roll', 0.35);
-// 10 · "Gira la cabeza." · "Y el pueblo da la vuelta." (cenital: el pueblo girando como un plato)
-const T10b = W(10, 'y', 'the');
-plano({ t: f(10).start, set: cpD, cast: [], ver: [sah.g], sombra: 60,
-  post(t, u) { sahQ(t, { giro: 1.1 * sm(u, 0.15, 0.9), mira: [0.3, 0] }); maqVecinos(t, 'susto'); },
-  cam: camSah(14, HCARA + 6, 44, 0, HCARA, 0, { fov: 44, dz2: 40 }) });
-plano({ t: T10b, set: cpD, cast: [], ver: [sah.g], sombra: 30,
-  post(t, u) { sahQ(t, { giro: 1.1 + 2.2 * u, mira: [0.3, 0] }); maqVecinos(t, 'susto'); },
-  cam: (t, u) => { sahCima(_a); return { pos: [_a.x + 2.5, _a.y + 15, _a.z + 3.5], look: [_a.x, _a.y, _a.z], fov: 46 }; } });
-sfx(T10b, 'whoosh', 0.4);
-// 11 · atril: "La alcaldesa empieza de frente." · "Termina de espaldas." (la cámara = el pueblo gira; ella sigue hablando)
-const AT = atril({}); AT.group.position.set(-1.8, 0, 0.6); E.prop(AT.group);
-const ATp = { x: -1.8, z: 0.6 + AT.anchors.orador.z };
-plano({ t: f(11).start, set: plz, cast: [alc, vec[0], vec[1]], ver: [AT.group],
-  on(t) { AT.update(t); put(alc, ATp.x, ATp.z, 0, AT.anchors.orador.y); alc.setFace('hablando'); alc.pose(ANIM.talk(t)); put(vec[0], -2.8, 2.6, PI - 0.3); put(vec[1], -0.9, 2.8, PI + 0.3); vec.slice(0, 2).forEach((c, i) => { c.setFace('feliz'); c.pose(ANIM.listen(t, i)); }); },
-  cam: (t, u) => { const a = PI * lin(t, f(11).start, f(12).start); return { pos: [ATp.x + sin(a) * 3.2, 1.6, ATp.z + cos(a) * 3.2], look: [ATp.x, 1.2, ATp.z], fov: 44 }; } });
-// 12 · "El bate al hombro peina los techos." (el bate pasa rozando: chimenea que se dobla, antena que sale volando)
-const T12 = mitad(12, 0.35);
-plano({ t: f(12).start, set: cal, cast: [], ver: [bateG, antena, chim], golpes: [[T12 + 0.1, 0.05]],
-  on(t) { const x = lerp(-16, 16, (t - T12 + 0.35) / 0.9); bateG.position.set(x, 7.6, -4.6); bateG.rotation.set(0, 0, -0.06);
-    const d = t - (T12 + 0.05); antena.position.set(0.8 + (d > 0 ? 6 * d : 0), 6.1 + (d > 0 ? 5 * d - 5 * d * d : 0), -5.2); antena.rotation.set(0, 0.4, d > 0 ? -3 * d : 0);
-    chim.position.set(-2.4, 5.6, -5.6); chim.userData.p.rotation.z = -1.0 * sm(t, T12 - 0.25, T12 - 0.05); },
-  cam: (t, u) => ({ pos: [-0.9 + 1.2 * u, 1.4, 3.6 - 0.5 * u], look: [-0.9 + 0.9 * u, 5.6, -4.8], fov: 52 }) });
-sfx(T12 - 0.3, 'whoosh', 0.55); sfx(T12 + 0.05, 'clang', 0.4);
-// 13 · flash: "Y si un día se sienta…" (la plaza de costado, vecinos colgando de los faroles) · "…se da vuelta todo." Lola seria, A CÁMARA
-const T13b = mitad(13, 0.5);
+// ================================================ 3-5 · LO QUE ESTÁ EN JUEGO ================================================
+// 3 · "Si se sienta," (de abajo: dobla las rodillas, se ladea) · "se da vuelta el pueblo entero." (la plaza de costado, vecinos colgando)
+const T3b = W(3, 'se', 'the', 1, 0);
+plano({ t: f(3).start, set: cpD, cast: [], ver: [sah.g], sombra: 60,
+  post(t, u, kk) { const e = sm(kk, 0.1, 1); sahQ(t, { sentar: 0.3 * e, inclina: 0.2 * e, rz: 0.3 * e, mira: [0.4, 0] }); maqVecinos(t, 'susto'); },
+  cam: camSah(36, 8, 70, 4, 24, 8, { fov: 52, dz2: 66 }) });
 const FAR = [[-7.2, 2.2], [7.2, 2.2]];
 function plazaDeCostado(t, u, roll = 1.2) {
   [[vec[4], -7.45, 2.75, 0.3], [vec[5], -6.95, 3.0, -0.2], [vec[6], -7.7, 2.2, -0.4], [vec[7], -6.5, 2.55, 0.2]].forEach(([c, x, z, yaw], i) => {
     put(c, x, z, yaw, 1.45 + 0.08 * sin(t * 5 + i) - 0.25 * (i % 2)); c.setFace(i % 2 ? 'grito' : 'sorprendida');
     c.pose({ armL: [0, 0, 2.9 + 0.1 * sin(t * 6 + i)], armR: [0, 0, -2.9 - 0.1 * sin(t * 6 + i)], legL: [0.3 * sin(t * 8 + i), 0, 0.1], legR: [-0.3 * sin(t * 8 + i), 0, -0.1] }); colgado(c, roll); }); }
-plano({ t: f(13).start, set: plz, cast: vec.slice(4, 8), ver: [],
+plano({ t: T3b, set: plz, cast: vec.slice(4, 8), ver: [],
   on(t, u) { plazaDeCostado(t, u, 1.2); },
   cam: (t, u) => ({ pos: [-4.6, 2.5, 7.6 - 0.3 * u], look: [-7.1, 2.4, 2.4], fov: 54, roll: 1.2 }) });
-sfx(f(13).start, 'boom', 0.35);
-plano({ t: T13b, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 12, foco: V3(LC.x, 0, LC.z),
-  on(t) { lolaC(t, 'neutral', { head: [0.03, 0, 0] }); }, post(t) { sahQ(t); },
-  cam: enc(LC, YL, { d: 1.45, yaw: VLC, lado: 0.04, fov: 40, arriba: 0.3 }) });
+sfx(T3b, 'boom', 0.35);
+// 4 · "Ya con un paso," (el gigante camina: terremoto) · "al panadero se le cae la torta." (en cámara lenta)
+const T4b = W(4, 'al', 'the');
+const W4 = { vel: 6, d0: 0.25 * sah.paso(0.3) - 6 * 0.3 }, P4s = pisadas(f(4).start, T4b + 0.3, W4);
+P4s.forEach(tt => { sfx(tt, 'thud', 0.6); sfx(tt + 0.02, 'clang', 0.15); });
+plano({ t: f(4).start, set: cpD, cast: [], ver: [sah.g], sombra: 70, golpes: P4s.map(tt => [tt, 0.5]),
+  post(t) { sahCamina(t, f(4).start, { ...W4, extra: { cuelga: 0.3 } }); maqVecinos(t, 'susto'); },
+  cam: camSah(-70, 12, 50, 0, 22, 10, { fov: 50, dz2: 56 }) });
+const PAN = pan.anchors, MOS = PAN.mostrador;
+const panaTras = (t, cara = 'aburrida', extra = {}) => { put(pana, PAN.panadero.x, PAN.panadero.z + 0.2, 0.15); pana.setFace(cara); pana.pose(lolaIdle(t, extra)); };
+plano({ t: T4b, set: pan, cast: [pana], ver: [torta], golpes: [[T4b + 0.12, 0.06]],
+  on(t, u) { panaTras(t, u > 0.9 ? 'sorprendida' : 'neutral', { armL: [-0.9, 0, 0.2], armR: [-0.9, 0, -0.2] }); torta.position.set(MOS.x, MOS.y, MOS.z + 0.1); tortaCae(Math.max(0, u - 0.1) * 0.6); },
+  cam: cam2([MOS.x + 0.2, MOS.y + 0.35, MOS.z + 2.0], [MOS.x, MOS.y + 0.1, MOS.z], [MOS.x + 0.18, MOS.y + 0.32, MOS.z + 1.8], [MOS.x, MOS.y + 0.08, MOS.z], 42) });
+sfx(T4b + 0.12, 'thud', 0.3); sfx(T4b + 1.0, 'splash', 0.15);
+// 5 · "Y si mira abajo," (la cabeza baja) · "se inclina la plaza." (rampa: vecinos resbalando)
+const T5b = Math.max(f(5).start + 0.5, W(5, 'se', 'the'));
+plano({ t: f(5).start, set: cpD, cast: [], ver: [sah.g], sombra: 60,
+  post(t, u, kk) { sahQ(t, { mira: [lerp(0.2, 1.2, sm(kk, 0.1, 0.8)), 0] }); maqVecinos(t, 'susto'); },
+  cam: camSah(-46, HCARA - 2, 26, 0, HCARA - 2, 0, { fov: 44, dz2: 24 }) });
+const ROLL8 = 0.32;
+plano({ t: T5b, set: plz, cast: [vec[4], vec[5], vec[6]], ver: [],
+  on(t, u, kk) { const s = sm(kk, 0, 0.6); [[vec[4], -3.6, 1.6], [vec[5], -2.4, 2.4], [vec[6], -1.2, 1.9]].forEach(([c, x, z], i) => { const dx = 0.5 * s * (1 + 0.3 * i);
+    put(c, x - dx, z, 0.2 + 0.3 * i); c.setFace(i === 1 ? 'grito' : 'sorprendida'); c.pose({ ...ANIM.idle(t, i), lean: 0.25, armL: [-1.4, 0, 0.6], armR: [-1.6, 0, -0.3], head: [0.1, 0.3, 0.2] }); colgado(c, -ROLL8 * 0.8); }); },
+  cam: (t, u, kk) => ({ pos: [-2.3, 1.3, 6.0 - 0.3 * kk], look: [-2.3, 1.0, 1.0], fov: 48, roll: -ROLL8 * sm(kk, 0, 0.3) }) });
+sfx(T5b, 'roll', 0.35);
 
-// ================================================ 14-18 · LAS TRES DE LA MAÑANA ================================================
-// 14 · torre con reloj: 3:00
-const relojCam = (u, d = 7) => ({ pos: [TORRE.x + 0.6, 2.0 + 2.4 * u, TORRE.z + 1.1 + d], look: [TORRE.x, 6.0, TORRE.z + 1.1], fov: 40 });
-plano({ t: f(14).start, set: plzN, cast: [], ver: [torre], cam: (t, u) => relojCam(u) });
-sfx(f(14).start + 0.2, 'clang', 0.35);
-// 15 · TUNG: tres golpes del bate contra el piso; arriba se prenden las ventanas; un vecino se cae de la cama
-const gt15 = GT(15), BAT0 = (() => { sahEn(0, { golpe: 1 }); sah.puntaBate(_a); return { x: _a.x, z: _a.z }; })();
-const sahTung = (t, N, gs, extra = {}) => sahQ(t, { golpe: golpeBate(t, gs, TUNG_ORIG_BATE), boca: bocaTung(t, N), dormido: 0.6, mira: [0.6, 0], ...extra });
-gt15.forEach(g => { sfx(g, 'thud', 0.55); sfx(g, 'boom', 0.25); });
-plano({ t: gt15[0], set: cpN, cast: [], ver: [sah.g, polvo], sombra: 60, golpes: [[gt15[0], 0.6]],
-  post(t) { sahTung(t, 15, gt15); polvoEn(t, gt15, BAT0.x, BAT0.z, 1.2); },
-  cam: camSah(36, 8, 70, 4, 24, 8, { fov: 52, dz2: 66 }) });
-plano({ t: gt15[1], set: cpN, cast: [], ver: [sah.g], sombra: 30, golpes: [[gt15[1], 0.25]],
-  post(t) { sahTung(t, 15, gt15); ventanas(t < gt15[1] + 0.08 ? 0.4 : 0.75); maqVecinos(t, 'susto'); },
-  cam: (t, u) => { sahCima(_a); return { pos: [_a.x + 7 * ZS.x + 5 * XS.x, _a.y + 6, _a.z + 7 * ZS.z + 5 * XS.z], look: [_a.x, _a.y + 0.6, _a.z], fov: 46 }; } });
-const CAMA = cuN.anchors.cama;
-plano({ t: gt15[2], set: cuN, cast: [vec[2]], ver: [], golpes: [[gt15[2], 0.08]],
-  on(t, u) { const d = Math.max(0, t - gt15[2]), cae = Math.min(1, d / 0.35); put(vec[2], CAMA.x + 0.25 + 0.6 * cae, CAMA.z + 0.25, PI / 2, lerp(CAMA.y + 0.32, 0.12, cae));
-    vec[2].root.rotation.z = lerp(-PI / 2, -PI / 2 - 0.6, cae); vec[2].setFace(d > 0.05 ? 'sorprendida' : 'neutral'); vec[2].pose({ ...ANIM.idle(t), armL: [-0.5 * cae, 0, 1.2 * cae], armR: [-0.5 * cae, 0, -1.2 * cae] }); },
-  cam: cam2([CAMA.x + 2.6, 1.3, CAMA.z + 2.0], [CAMA.x + 0.6, 0.35, CAMA.z + 0.2], [CAMA.x + 2.5, 1.28, CAMA.z + 1.9], [CAMA.x + 0.6, 0.36, CAMA.z + 0.2], 50) });
-// 16 · "Es su despertador. Todas las noches." (vecinos en piyama, despeinados)
-plano({ t: f(16).start, set: plzN, cast: piy, ver: [],
-  on(t) { piy.forEach((c, i) => { put(c, -2.6 + 1.0 * i, 1.2 + 0.25 * (i % 2), -0.1 + 0.15 * i); c.setFace('aburrida'); c.pose({ ...ANIM.idle(t, i), lean: 0.1, head: [0.2, 0.1 * sin(t + i), 0.15 * (i - 1)], armL: [0.1, 0, 0.05], armR: [0.1, 0, -0.05] }); }); },
-  cam: cam2([-1.6, 1.1, 5.4], [-1.6, 0.85, 1.3], [-1.6, 1.08, 5.1], [-1.6, 0.86, 1.3], 46) });
-// 17 · "Se despiertan todos." (arriba todo prendido) · "Menos él." (Sahur roncando parado)
-const T17b = W(17, 'menos', 'except');
-plano({ t: f(17).start, set: cpN, cast: [], ver: [sah.g], sombra: 30,
-  post(t) { sahQ(t, { dormido: 1 }); ventanas(1); maqVecinos(t, 'susto'); },
-  cam: (t, u) => { sahCima(_a); return { pos: [_a.x + 9 * ZS.x - 4 * XS.x, _a.y + 4.5 + u, _a.z + 9 * ZS.z - 4 * XS.z], look: [_a.x, _a.y + 0.5, _a.z], fov: 46 }; } });
-plano({ t: T17b, set: cpN, cast: [], ver: [sah.g, B.zzz], sombra: 40,
-  post(t) { sahQ(t, { dormido: 1, mira: [0.2, 0] }); sah.tronco.scale.y *= 1 + 0.012 * sin(t * 3); sahCara(_a); B.zzz.position.set(_a.x + 5 * XS.x, _a.y + 7, _a.z + 5 * XS.z); B.zzz.quaternion.copy(camera.quaternion); B.zzz.scale.setScalar(14 * (1 + 0.08 * sin(t * 3))); B.zzz.visible = true; },
-  cam: camSah(6, HCARA + 1, 36, 0, HCARA - 1.5, 0, { fov: 44, dz2: 33 }) });
-sfx(T17b + 0.1, 'hiss', 0.25);
-// 18 · "Como tu hermano con la alarma:" · "la pone él, la escuchan todos." (la señora del bingo con la almohada apretada en la cabeza)
-plano({ t: f(18).start, set: cuN, cast: [sen], ver: [almS],
-  on(t) { put(sen, 0.3, 0.3, 0.2); sen.setFace('enojada'); sen.pose({ ...ANIM.idle(t), armL: [-2.6, 0, 0.55], armR: [-2.6, 0, -0.55], head: [0.08, 0.15 * sin(t * 1.3), 0] }); },
-  post(t) { sen.headTop(_a); almS.position.set(_a.x, _a.y - 0.02, _a.z); almS.rotation.set(0.1, 0.2, 0); almS.scale.set(1.15, 1.6, 1.15); },
-  cam: (t, u) => { sen.headTop(_a); return { pos: [_a.x + 0.25, _a.y - 0.15, _a.z + 1.45 - 0.08 * u], look: [_a.x, _a.y - 0.35, _a.z], fov: 42 }; } });
-
-// ================================================ 19-24 · ARRIBA PROBARON DE TODO ================================================
-// 19 · reunión de madrugada en la plaza, con ojeras
-plano({ t: f(19).start, set: plzN, cast: [alc, pana, cart, sen, vec[0]], ver: [],
-  on(t) { [[alc, 0, 0.6], [pana, 1.0, 0.1], [cart, -1.0, 0.1], [sen, 0.6, -0.8], [vec[0], -0.6, -0.8]].forEach(([c, x, z], i) => { const p = { x: -1.2 + x, z: 0.6 + z };
-    put(c, p.x, p.z, hacia(p, { x: -1.2, z: 0.4 })); c.setFace(i === 0 ? 'hablando' : 'aburrida'); c.pose(i === 0 ? ANIM.talk(t) : { ...ANIM.idle(t, i), head: [0.18, 0, 0.1 * sin(t + i)] }); }); },
-  cam: cam2([1.6, 2.2, 4.0], [-1.2, 0.7, 0.3], [1.5, 2.15, 3.7], [-1.2, 0.72, 0.3], 46) });
-// 20 · "La alcaldesa puso carteles." (los clava, orgullosa)
+// ================================================ 6-7 · ARRIBA PROBARON (y no sirvió) ================================================
+// 6 · "Así que la alcaldesa puso carteles." (los clava, orgullosa)
 const cartelPalo = (txt) => { const g = G(); g.add(rbox(0.08, 1.6, 0.08, 0x8a5a33, { y: 0.8 })); const c = cartel(txt, { w: 1.3, h: 0.42, fondo: 0xffd23a, color: '#1e1428', borde: 0x1e1428 }); c.position.y = 1.45; g.add(c); return g; };
 const cp1 = E.prop(cartelPalo(TX.despacio)), cp2 = E.prop(cartelPalo(TX.cuidado));
 const martillo = G(); martillo.add(rbox(0.03, 0.3, 0.03, 0x8a5a33, { y: -0.12 })); martillo.add(rbox(0.12, 0.06, 0.06, 0x5a5f78, { y: -0.27, r: 0.01 })); alc.parts.handR.add(martillo); martillo.visible = false;
 const martillazo = t => Math.abs(sin(t * 7));
-plano({ t: f(20).start, set: plz, cast: [alc], ver: [cp1, cp2], golpes: [[f(20).start + 0.4, 0.02]],
+plano({ t: f(6).start, set: plz, cast: [alc], ver: [cp1, cp2], golpes: [[f(6).start + 0.4, 0.02]],
   on(t) { martillo.visible = true; cp1.position.set(-2.1, 0, 1.6); cp1.rotation.y = 0.2; cp2.position.set(0.6, 0, -0.4); cp2.rotation.y = -0.3;
     put(alc, -1.45, 1.75, -0.9); alc.setFace('picara'); alc.pose({ ...ANIM.idle(t), armR: [-1.4 - 0.9 * martillazo(t), 0, -0.1], armL: [-0.9, 0, 0.3] }); },
-  post() { },
   cam: cam2([-0.2, 1.3, 4.6], [-1.8, 1.1, 1.4], [-0.25, 1.28, 4.3], [-1.8, 1.12, 1.4], 44) });
-[0.15, 0.6].forEach(q => sfx(mitad(20, q), 'clang', 0.25));
-// 21 · "Arriba de su cabeza." · "Donde no ve." (los carteles miran al cielo; Sahur mira el piso, camina tranquilo)
-const T21b = W(21, 'donde', 'where');
-const W21 = { vel: 4, d0: 0 };
-plano({ t: f(21).start, set: cpD, cast: [], ver: [sah.g], sombra: 30,
-  on() { MQ.carteles.forEach(c => { c.visible = true; }); }, post(t) { sahCamina(t, f(21).start, { ...W21, extra: { mira: [0.9, 0] } }); maqVecinos(t, 'idle'); },
+[0.15, 0.6].forEach(q => sfx(mitad(6, q), 'clang', 0.25));
+// 7 · "Arriba de su cabeza." · "Donde no ve." (los carteles miran al cielo; Sahur mira el piso, camina tranquilo)
+const T7b = W(7, 'donde', 'where');
+const W7 = { vel: 4, d0: 0 };
+plano({ t: f(7).start, set: cpD, cast: [], ver: [sah.g], sombra: 30,
+  on() { MQ.carteles.forEach(c => { c.visible = true; }); }, post(t) { sahCamina(t, f(7).start, { ...W7, extra: { mira: [0.9, 0] } }); maqVecinos(t, 'idle'); },
   cam: (t, u) => { sahCima(_a); return { pos: [_a.x - 6 * ZS.x + 2 * XS.x, _a.y + 11, _a.z - 6 * ZS.z + 2 * XS.z], look: [_a.x + 1 * ZS.x, _a.y, _a.z + 1 * ZS.z], fov: 44 }; } });
-plano({ t: T21b, set: cpD, cast: [], ver: [sah.g], sombra: 60,
-  on() { MQ.carteles.forEach(c => { c.visible = true; }); }, post(t) { sahCamina(t, f(21).start, { ...W21, extra: { mira: [0.9, 0] } }); },
+plano({ t: T7b, set: cpD, cast: [], ver: [sah.g], sombra: 60,
+  on() { MQ.carteles.forEach(c => { c.visible = true; }); }, post(t) { sahCamina(t, f(7).start, { ...W7, extra: { mira: [0.9, 0] } }); },
   cam: camSah(18, HCARA + 3, 30, 0, HCARA - 3, 0, { fov: 46, dz2: 27 }) });
-// 22 · "El panadero ató las casas." (de casa en casa, orgulloso)
-const sogaP = G(); const sogaPM = new THREE.Mesh(new THREE.BufferGeometry(), toy(0xd9c79c)); sogaPM.frustumCulled = false; sogaP.add(sogaPM); E.prop(sogaP);
-const tensarSoga = (a, b, sag = 0.3) => { _c.copy(a).lerp(b, 0.5); _c.y -= sag; sogaPM.geometry.dispose(); sogaPM.geometry = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a.clone(), _c.clone(), b.clone()), 16, 0.02, 5, false); };
-plano({ t: f(22).start, set: cal, cast: [pana], ver: [sogaP],
-  on(t, u) { put(pana, 0.4 + 0.6 * u, -0.2, -0.4); pana.setFace('picara'); pana.pose({ ...ANIM.idle(t), armR: [-1.2 + 0.3 * sin(t * 9), 0, -0.3], armL: [-1.2 - 0.3 * sin(t * 9), 0, 0.3], head: [-0.1, 0.2, 0] }); },
-  post() { pana.hand('R', _a); tensarSoga(new THREE.Vector3(-5.2, 3.6, 0.95), _a, 0.5); },
-  cam: cam2([2.4, 1.4, 2.8], [0.2, 1.2, -0.3], [2.3, 1.38, 2.65], [0.3, 1.2, -0.3], 52) });
-// 23 · "Al primer paso, eran hamacas." (las casas colgando de las sogas, balanceándose)
-const W23 = { vel: 5, d0: 4 }, P23 = pisadas(f(23).start, f(24).start, W23); P23.forEach(tt => sfx(tt, 'thud', 0.45));
-plano({ t: f(23).start, set: cpD, cast: [], ver: [sah.g], sombra: 30, golpes: P23.map(tt => [tt, 0.3]),
-  on() { sogas(true); }, post(t, u) { sahCamina(t, f(23).start, W23); hamaca(t, 0.35 * sm(u, 0, 0.3)); maqVecinos(t, 'susto'); },
-  cam: (t, u) => { sahCima(_a); return { pos: [_a.x + 8 * ZS.x + 3 * XS.x, _a.y + 5, _a.z + 8 * ZS.z + 3 * XS.z], look: [_a.x, _a.y + 0.9, _a.z], fov: 48 }; } });
-// 24 · "El cartero rezó." (de rodillas, manos juntas, la bici al lado)
-plano({ t: f(24).start, set: cal, cast: [cart], ver: [],
-  on(t) { put(cart, 6.2, -0.6, -0.4, -0.18); cart.setFace('triste'); cart.pose({ ...ANIM.idle(t), crouch: 0.35, armL: [-2.0, 0, -0.35], armR: [-2.0, 0, 0.35], head: [-0.35, 0, 0] }); },
-  cam: cam2([5.2, 0.7, 1.4], [6.3, 0.6, -0.7], [5.25, 0.69, 1.3], [6.3, 0.61, -0.7], 44) });
 
-// ================================================ 25-38 · LOS CARTELES DE LOLA ================================================
+// ================================================ 8-14 · LOLA, DESDE ABAJO ================================================
 const sentadaSuelo = (t, cara, extra = {}, p = LC, yaw = VLC) => { put(lola, p.x, p.z, yaw, -lola.dims.leg * 0.88); lola.setFace(cara); lola.pose({ ...ANIM.idle(t), ...SENT, ...extra }); };
-// 25 · "Yo, desde abajo, lo miraba." (sentada en la puerta de la carpa, mentón en la mano)
-plano({ t: f(25).start, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 14, foco: V3(LC.x, 0, LC.z),
+// 8 · "Pero yo, desde abajo," (sentada en la puerta de la carpa, mentón en la mano) · "me di cuenta." (se le iluminan los ojos)
+const T8b = W(8, 'me', 'i');
+plano({ t: f(8).start, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 14, foco: V3(LC.x, 0, LC.z),
   on(t) { sentadaSuelo(t, 'aburrida', { armR: [-2.6, 0, 0.35], armL: [-0.6, 0, 0.2], head: [-0.55, -0.2, 0.1], lean: 0.12 }, LC, VLC + 0.4); }, post(t) { sahQ(t); },
   cam: cam2([LC.x + 2.6, 0.5, LC.z + 1.8], [LC.x - 0.8, 1.6, LC.z - 1.2], [LC.x + 2.45, 0.5, LC.z + 1.7], [LC.x - 0.8, 1.7, LC.z - 1.2], 50) });
-// 26 · "Y me di cuenta." (se le iluminan los ojos)
-plano({ t: f(26).start, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 10, foco: V3(LC.x, 0, LC.z),
-  on(t, u) { sentadaSuelo(t, u > 0.3 ? 'sorprendida' : 'aburrida', { armR: [-2.6 * (1 - sm(u, 0.25, 0.5)), 0, 0.35], armL: [-0.6, 0, 0.2], head: [-0.3, 0, 0], lean: 0.08 }, LC, VLC + 0.4); },
+plano({ t: T8b, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 10, foco: V3(LC.x, 0, LC.z),
+  on(t, u) { sentadaSuelo(t, u > 0.25 ? 'sorprendida' : 'aburrida', { armR: [-2.6 * (1 - sm(u, 0.2, 0.45)), 0, 0.35], armL: [-0.6, 0, 0.2], head: [-0.3, 0, 0], lean: 0.08 }, LC, VLC + 0.4); },
   post(t) { sahQ(t); },
-  cam: (t, u) => { lola.headTop(_a); const y = VLC + 0.4; return { pos: [_a.x + sin(y) * 0.9, _a.y - 0.12, _a.z + cos(y) * 0.9 - 0.04 * u], look: [_a.x, _a.y - 0.2, _a.z], fov: 40 }; } });
-sfx(mitad(26, 0.35), 'pop', 0.3);
-// 27 · "Sahur nunca mira para arriba." (sus ojos gigantes, siempre apuntando al pasto)
-plano({ t: f(27).start, set: cpD, cast: [], ver: [sah.g], sombra: 40,
+  cam: (t, u) => { lola.headTop(_a); const y = VLC + 0.4; return { pos: [_a.x + sin(y) * 0.9, _a.y - 0.12, _a.z + cos(y) * 0.9 - 0.06 * u], look: [_a.x, _a.y - 0.2, _a.z], fov: 40 }; } });
+sfx(T8b + 0.25, 'pop', 0.3);
+// 9 · "Sahur nunca mira para arriba." (sus ojos gigantes, siempre al pasto) · "Mira el piso." (contraplano: Lola mira arriba y saluda)
+const T9b = W(9, 'mira', 'he', 1, 0);
+plano({ t: f(9).start, set: cpD, cast: [], ver: [sah.g], sombra: 40,
   post(t) { sahQ(t, { mira: [1.1, 0.05 * sin(t * 0.7)] }); },
   cam: camSah(4, HCARA - 3, 46, 0, HCARA - 1, 0, { fov: 42, dz2: 42 }) });
-// 28 · "Mira el piso." · "Donde vivo yo." (contraplano desde sus ojos: el pasto, la carpa, Lola, que mira arriba: A CÁMARA)
-plano({ t: f(28).start, set: cpD, cast: [lola], ver: [carpa, sah.g], sombra: 14, foco: V3(LC.x, 0, LC.z),
-  on(t, u) { put(lola, LC.x, LC.z, hacia(LC, SAH)); lola.setFace(u > 0.4 ? 'picara' : 'feliz'); lola.pose({ ...ANIM.idle(t), head: [-0.45, 0, 0], ...(u > 0.5 ? ANIM.wave(t) : {}) }); },
+plano({ t: T9b, set: cpD, cast: [lola], ver: [carpa, sah.g], sombra: 14, foco: V3(LC.x, 0, LC.z),
+  on(t, u, kk) { put(lola, LC.x, LC.z, hacia(LC, SAH)); lola.setFace(kk > 0.4 ? 'picara' : 'feliz'); lola.pose({ ...ANIM.idle(t), head: [-0.45, 0, 0], ...(kk > 0.45 ? ANIM.wave(t) : {}) }); },
   post(t) { sahQ(t); },
-  cam: (t, u) => { const d = 5.5 - 1.2 * u; return { pos: [LC.x + (SAH.x - LC.x) * 0.3, d, LC.z + (SAH.z - LC.z) * 0.3], look: [LC.x, 0.6, LC.z], fov: 40 }; } });
-// 29 · "Así que agarré pintura." (sale de la carpa con el balde y la escoba)
-plano({ t: f(29).start, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 12, foco: V3(LC.x, 0, LC.z),
-  on(t, u) { lleva(true, true); const d = 1.4 * sm(u, 0, 0.75); put(lola, CARPA.x + 0.2 + 0.4 * d, CARPA.z + 1.4 + d, 0.3); lola.setFace('picara');
-    lola.pose({ ...(u < 0.75 ? ANIM.step(lola, d * 2) : ANIM.idle(t)), armL: [-0.1, 0, 0.18], armR: [-0.5, 0, -0.1] }); },
+  cam: (t, u, kk) => { const d = 5.5 - 1.2 * kk; return { pos: [LC.x + (SAH.x - LC.x) * 0.3, d, LC.z + (SAH.z - LC.z) * 0.3], look: [LC.x, 0.6, LC.z], fov: 40 }; } });
+// 10 · "Así que agarré pintura." (sale de la carpa con el balde y la escoba)
+plano({ t: f(10).start, set: cpD, cast: [lola], ver: [sah.g, carpa], sombra: 12, foco: V3(LC.x, 0, LC.z),
+  on(t, u, kk) { lleva(true, true); const d = 1.4 * sm(kk, 0, 0.75); put(lola, CARPA.x + 0.2 + 0.4 * d, CARPA.z + 1.4 + d, 0.3); lola.setFace('picara');
+    lola.pose({ ...(kk < 0.75 ? ANIM.step(lola, d * 2) : ANIM.idle(t)), armL: [-0.1, 0, 0.18], armR: [-0.5, 0, -0.1] }); },
   post(t) { sahQ(t); },
   cam: cam2([LC.x + 2.2, 0.85, LC.z + 3.0], [CARPA.x + 0.6, 0.7, CARPA.z + 1.6], [LC.x + 2.0, 0.84, LC.z + 2.8], [CARPA.x + 0.7, 0.7, CARPA.z + 1.8], 46) });
-// 30 · trío: TRES ESCOBAZOS GIGANTES: DES · PA · CIO (EN S · LO · W)
-const g30 = GS(30);
-const LD = enSah(1, 23.8);                                        // Lola al borde del cartel (del lado de la cámara)
+// 11 · trío: TRES ESCOBAZOS GIGANTES: DES · PA · CIO (EN S · LO · W)
+const g11 = GS(11);
+const LD = enSah(1, 23.8);
 const pintaTrio = (t, gs) => gs.map(g => sm(t, g - 0.14, g + 0.08));
-trioHuss(29, { set: cpD, cast: [lola], ver: [sah.g, cDesp, ...gL], sombra: 22, foco: V3(LD.x, 0, LD.z) }, [
+trioHuss(11, { set: cpD, cast: [lola], ver: [sah.g, cDesp, ...gL], sombra: 22, foco: V3(LD.x, 0, LD.z) }, [
   enc(LD, YL, { d: 1.9, yaw: SAH.yaw + PI - 0.5, lado: 0.2, fov: 44, acerca: 0.1, arriba: 0.3 }),
   camPOV(P_DESP, { atras: 10, y: 38, baja: 1.5 }),
   enc(LD, YL, { d: 3.0, yaw: SAH.yaw + PI + 0.6, lado: -0.3, fov: 50, acerca: 0.3, arriba: 0.15 }),
-], (t) => { lleva(true, true); put(lola, LD.x, LD.z, SAH.yaw + PI); lola.setFace('grito'); lola.pose({ ...ANIM.idle(t), ...escobazo(t, g30) }); cDesp.userData.pintar(...pintaTrio(t, g30)); },
-(t, j) => { sahQ(t); globos(t, j, g30); });
-g30.forEach(g => sfx(g, 'whoosh', 0.35));
-// 31 · "Un cartel gigante. En el piso." (cenital: DESPACIO del tamaño de una cancha; el pie de Sahur en el aire)
-plano({ t: f(31).start, set: cpD, cast: [lola], ver: [sah.g, cDesp], sombra: 40, foco: V3(P_DESP.x, 0, P_DESP.z),
+], (t) => { lleva(true, true); put(lola, LD.x, LD.z, SAH.yaw + PI); lola.setFace('grito'); lola.pose({ ...ANIM.idle(t), ...escobazo(t, g11) }); cDesp.userData.pintar(...pintaTrio(t, g11)); },
+(t, j) => { sahQ(t); globos(t, j, g11); });
+g11.forEach(g => sfx(g, 'whoosh', 0.35));
+// 12 · "Un cartel gigante. En el piso." (POV de Sahur: DESPACIO del tamaño de una cancha; el pie en el aire)
+plano({ t: f(12).start, set: cpD, cast: [lola], ver: [sah.g, cDesp], sombra: 40, foco: V3(P_DESP.x, 0, P_DESP.z),
   on(t) { lleva(true, true); put(lola, LD.x, LD.z, SAH.yaw + PI); lola.setFace('feliz'); lola.pose({ ...ANIM.wave(t), head: [-0.6, 0, 0] }); },
-  post(t, u) { sahQ(t, { unPie: 0.55, mira: [1.1, 0] }); maqVecinos(t, 'mira'); },
+  post(t) { sahQ(t, { unPie: 0.55, mira: [1.1, 0] }); maqVecinos(t, 'mira'); },
   cam: camPOV(P_DESP, { atras: 10, y: 40, baja: 4 }) });
-// 32 · "Lo leyó." (mirada al piso) · "Y siguió en puntitas." (brazos de bailarina)
-const T32b = W(32, 'y', 'and');
-plano({ t: f(32).start, set: cpD, cast: [], ver: [sah.g, cDesp], sombra: 40,
+// 13 · "Lo leyó." (mirada al piso) · "Y siguió en puntitas." (brazos de bailarina)
+const T13b = W(13, 'y', 'and');
+plano({ t: f(13).start, set: cpD, cast: [], ver: [sah.g, cDesp], sombra: 40,
   post(t) { sahQ(t, { unPie: 0.55, mira: [1.15, 0.15 * sin(t * 4)] }); },
   cam: camSah(-6, HCARA - 3, 46, 0, HCARA - 1.5, 0, { fov: 42, dz2: 42 }) });
-const W32 = { vel: 2.5, d0: 0, swing: 0.24 };
-plano({ t: T32b, set: cpD, cast: [], ver: [sah.g], sombra: 70,
-  post(t) { sahCamina(t, T32b, { ...W32, extra: { puntas: 1, bailarina: 1, mira: [0.9, 0] } }); },
+const W13 = { vel: 2.5, d0: 0, swing: 0.24 };
+plano({ t: T13b, set: cpD, cast: [], ver: [sah.g], sombra: 70,
+  post(t) { sahCamina(t, T13b, { ...W13, extra: { puntas: 1, bailarina: 1, mira: [0.9, 0] } }); },
   cam: camSah(70, 14, 70, 0, 28, 8, { fov: 50, dz2: 66 }) });
-// 33 · "Arriba, la torta sobrevivió." (el panadero abraza la torta entera, llorando)
-plano({ t: f(33).start, set: pan, cast: [pana], ver: [torta],
+// 14 · "Arriba, la torta sobrevivió." (el panadero abraza la torta entera, llorando)
+plano({ t: f(14).start, set: pan, cast: [pana], ver: [torta],
   on(t) { panaTras(t, 'triste', { armL: [-1.3, 0, -0.35], armR: [-1.3, 0, 0.35], head: [0.2, 0, 0.1 * sin(t * 6)], lean: 0.15 }); tortaArmar(); torta.position.set(MOS.x, MOS.y, MOS.z + 0.1); },
   cam: (t, u) => { pana.headTop(_a); return { pos: [_a.x + 0.45, _a.y - 0.4, _a.z + 2.0 - 0.08 * u], look: [_a.x, _a.y - 0.75, _a.z], fov: 44 }; } });
-// 34 · "Pinté PARE." (en el camino)
-const LPa = enSah(-7, 34.5);
-plano({ t: f(34).start, set: cpD, cast: [lola], ver: [sah.g, cPare], sombra: 22, foco: V3(LPa.x, 0, LPa.z),
-  on(t, u) { lleva(true, true); put(lola, LPa.x, LPa.z, SAH.yaw + PI + 0.4); lola.setFace('picara'); lola.pose({ ...ANIM.idle(t), ...pintando(t, 1.8) }); cPare.userData.pintar(sm(u, 0.0, 0.55)); },
-  post(t) { sahQ(t, { unPie: 0.55, mira: [1.1, 0] }); maqVecinos(t, 'mira'); },
-  cam: camPOV({ x: lerp(P_PARE.x, LPa.x, 0.25), z: lerp(P_PARE.z, LPa.z, 0.25) }, { atras: 10, y: 34, baja: 3 }) });
-// 35 · "Y se paró." (congelado en un pie) · "En un pie. Una hora." (Lola mira el reloj)
-const T35b = W(35, 'en', 'on');
-plano({ t: f(35).start, set: cpD, cast: [], ver: [sah.g], sombra: 70,
-  post(t) { sahQ(t, { unPie: 1, bailarina: 0.3, mira: [1.0, 0] }); maqVecinos(t, 'idle'); },
-  cam: camSah(56, 10, 62, 0, 26, 6, { fov: 50, dz2: 58 }) });
-plano({ t: T35b, set: cpD, cast: [lola], ver: [sah.g, cPare], sombra: 18, foco: V3(LPa.x, 0, LPa.z),
-  on(t) { lleva(true, false); put(lola, LPa.x, LPa.z, SAH.yaw + PI + 0.9); lola.setFace('aburrida'); lola.pose({ ...ANIM.idle(t), armR: [-1.45, 0, 0.55], head: [0.35, 0.25, 0], legL: [0.12 * Math.max(0, sin(t * 9)), 0, 0] }); },
-  post(t) { sahQ(t, { unPie: 1, bailarina: 0.3, mira: [1.0, 0] }); },
-  cam: (t, u) => { lola.headTop(_a); const y = SAH.yaw + PI + 0.9 + 0.25 * u, d = 2.3 - 0.6 * u; return { pos: [_a.x + sin(y) * d + 0.6, 0.55, _a.z + cos(y) * d], look: [_a.x, 1.3, _a.z], fov: 50 }; } });
-sfx(T35b + 0.3, 'tap', 0.2); sfx(T35b + 0.6, 'tap', 0.2);
-// 36 · "Tuve que pintar SIGA." (apurada; Sahur apoya el pie, aliviado)
-const LSi = enSah(9, 34.5), T36b = mitad(36, 0.5);
-// 36a · POV: SIGA pintado de apuro al lado de PARE (se lee entero)
-plano({ t: f(36).start, set: cpD, cast: [lola], ver: [sah.g, cPare, cSiga], sombra: 40, foco: V3(LSi.x, 0, LSi.z),
-  on(t, u) { lleva(true, true); put(lola, LSi.x, LSi.z, SAH.yaw + PI - 0.4); lola.setFace('grito'); lola.pose({ ...ANIM.idle(t), ...pintando(t, 3.2) }); cSiga.userData.pintar(sm(u, 0.0, 0.6)); },
-  post(t, u) { sahQ(t, { unPie: 1, bailarina: 0.3, mira: [1.0, 0] }); maqVecinos(t, 'mira'); },
-  cam: camPOV({ x: lerp(P_PARE.x, P_SIGA.x, 0.5), z: lerp(P_PARE.z, P_SIGA.z, 0.5) }, { atras: 12, y: 54, baja: 3 }) });
-// 36b · abajo: Sahur apoya el pie, aliviado
-plano({ t: T36b, set: cpD, cast: [lola], ver: [sah.g, cPare, cSiga], sombra: 60, foco: V3(LSi.x, 0, LSi.z),
-  on(t, u) { lleva(true, true); put(lola, LSi.x, LSi.z, SAH.yaw + PI - 0.4); lola.setFace('feliz'); lola.pose({ ...ANIM.idle(t), head: [-0.5, 0, 0] }); },
-  post(t, u) { sahQ(t, { unPie: 1 - sm(u, 0.2, 0.8), bailarina: 0.3 * (1 - sm(u, 0.2, 0.8)), mira: [1.0, 0] }); },
-  cam: (t, u) => ({ pos: [LSi.x + 1.8 * XS.x + 3.2 * ZS.x, 1.0, LSi.z + 1.8 * XS.z + 3.2 * ZS.z], look: [LSi.x - 3 * ZS.x, 1.6 + 1.2 * u, LSi.z - 3 * ZS.z], fov: 62 }) });
-sfx(mitad(36, 0.85), 'thud', 0.4);
-// 37 · "BATE ABAJO." (el cartel en el pasto) · "Lo bajó." (lo lleva colgando, como un paraguas cerrado)
-const T37b = W(37, 'lo', 'he');
-plano({ t: f(37).start, set: cpD, cast: [], ver: [sah.g, cBate], sombra: 60,
-  post(t) { sahQ(t, { hombro: 1, mira: [1.1, 0] }); },
-  cam: camPOV(P_BATE, { atras: 12, y: 56, baja: 3 }) });
-plano({ t: T37b, set: cpD, cast: [], ver: [sah.g], sombra: 70,
-  post(t, u) { const e = sm(u, 0.05, 0.6); sahQ(t, { hombro: 1 - e, cuelga: e, mira: [1.0, 0] }); },
-  cam: camSah(-40, 20, 60, 0, 26, 0, { fov: 52, dz2: 56 }) });
-sfx(T37b + 0.2, 'whoosh', 0.3);
-// 38 · "Arriba se asomaban a leerlos." (fila de vecinos asomados al borde, por primera vez)
-const cAbajo = cartelPiso([TX.despacio], 20); brD.abajo.add(cAbajo); cAbajo.position.set(0, 0, 26); cAbajo.rotation.y = 0;
-const asomados = (t, cs, cara = 'sorprendida') => cs.forEach((c, i) => { put(c, -2.4 + 1.1 * i, -0.35, 0.1 * (i - 2)); c.setFace(cara); c.pose({ ...ANIM.idle(t, i), lean: 0.42, head: [0.6, 0, 0.05 * sin(t + i)], armL: [-0.7, 0, 0.3], armR: [-0.7, 0, -0.3] }); });
-const T38b = mitad(38, 0.55);
-plano({ t: f(38).start, set: brD, cast: [vec[0], vec[1], alc, pana, vec[3]], ver: [],
-  on(t) { asomados(t, [vec[0], vec[1], alc, pana, vec[3]]); },
-  cam: cam2([0.4, -1.4, 4.4], [-0.2, 0.9, -0.3], [0.35, -1.3, 4.1], [-0.2, 0.92, -0.3], 50) });
-plano({ t: T38b, set: brD, cast: [vec[0], vec[1], alc, pana, vec[3]], ver: [],
-  on(t) { asomados(t, [vec[0], vec[1], alc, pana, vec[3]]); },
-  cam: (t, u) => ({ pos: [-0.3 + 0.5 * u, 1.6, 0.8 + 0.2 * u], look: [0.3 * u, -ALTO, 24], fov: 46 - 4 * u }) });
+sfx(f(14).start + 0.1, 'pop', 0.25);
 
-// ================================================ 39-49 · LAS ALMOHADAS ================================================
-// 39 · "Pero de noche no se ven." (el pasto a oscuras; el cartel casi invisible)
-plano({ t: f(39).start, set: cpN, cast: [], ver: [sah.g, cDesp], sombra: 60,
-  post(t) { sahQ(t, { dormido: 1, cuelga: 1 }); },
-  cam: camSah(26, 10, 60, 0, 22, 12, { fov: 52, dx2: 18, y2: 9, dz2: 52 }) });
-// 40 · "Para las tres necesitaba otra cosa." (Lola, de noche, mirando el bate apoyado en el pasto)
-const PB = { x: BAT0.x, z: BAT0.z };
-const LB = { x: PB.x + 3.2, z: PB.z + 3.4 };
-plano({ t: f(40).start, set: cpN, cast: [lola], ver: [sah.g], sombra: 18, foco: V3(LB.x, 0, LB.z),
-  on(t) { put(lola, LB.x, LB.z, hacia(LB, PB)); lola.setFace('neutral'); lola.pose({ ...ANIM.think(t), head: [-0.15, 0, -0.1] }); },
-  post(t) { sahQ(t, { dormido: 1, golpe: null, apoyo: 1 }); },
-  cam: cam2([LB.x + 3.4, 0.6, LB.z + 2.8], [lerp(LB.x, PB.x, 0.45), 2.4, lerp(LB.z, PB.z, 0.45)], [LB.x + 2.6, 0.8, LB.z + 2.1], [lerp(LB.x, PB.x, 0.45), 2.9, lerp(LB.z, PB.z, 0.45)], 62) });
-// 41 · "Pedí todas las almohadas." (grita hacia arriba con las manos en la boca)
-plano({ t: f(41).start, set: cpN, cast: [lola], ver: [sah.g], sombra: 14, foco: V3(LB.x, 0, LB.z),
-  on(t) { put(lola, LB.x, LB.z, hacia(LB, PB) + 0.6); lola.setFace('grito'); lola.pose({ ...ANIM.idle(t), armL: [-2.3, 0, -0.55], armR: [-2.3, 0, 0.55], head: [-0.6, 0, 0], lean: -0.05, y: 0.01 * Math.abs(sin(t * 9)) }); },
-  post(t) { sahQ(t, { dormido: 1 }); },
-  cam: (t, u) => { lola.headTop(_a); const y = hacia(LB, PB) + 0.6; return { pos: [_a.x + sin(y) * 1.7, 0.35, _a.z + cos(y) * 1.7 - 0.05 * u], look: [_a.x, 1.0, _a.z], fov: 46 }; } });
-// 42 · "¿Y con qué nos tapamos las orejas?" (la señora del bingo asomada, abrazando su almohada)
-plano({ t: f(42).start, set: brN, cast: [sen], ver: [almS],
-  on(t) { put(sen, 0, -0.35, 0); sen.setFace('enojada'); sen.pose({ ...ANIM.idle(t), lean: 0.35, head: [0.45, 0, 0.1], armL: [-1.2, 0, -0.35], armR: [-1.2, 0, 0.35] }); },
-  post(t) { sen.hand('L', _a); sen.hand('R', _b); _a.lerp(_b, 0.5); almS.position.set(_a.x, _a.y + 0.06, _a.z + 0.05); almS.rotation.set(0.3, 0, 0); almS.scale.set(1.1, 1.3, 1.1); },
-  cam: (t, u) => { sen.headTop(_a); return { pos: [_a.x + 0.4 - 0.3 * u, _a.y - 0.9, _a.z + 2.1 - 0.45 * u], look: [_a.x, _a.y - 0.35, _a.z], fov: 46 }; } });
-// 43 · "Confíen." (A CÁMARA, segura)
-plano({ t: f(43).start, set: cpN, cast: [lola], ver: [sah.g], sombra: 10, foco: V3(LB.x, 0, LB.z),
-  on(t) { put(lola, LB.x, LB.z, 0.4); lola.setFace('picara'); lola.pose({ ...ANIM.idle(t), armL: [0.15, 0, 0.75], armR: [0.15, 0, -0.75], head: [0.04, 0, 0.1] }); },
-  post(t) { sahQ(t, { dormido: 1 }); },
-  cam: enc(LB, YL, { d: 1.5, yaw: 0.4, lado: 0.05, fov: 40, arriba: 0.3 }) });
-// 44 · "Llovieron almohadas." (cientos, cayendo del pueblo, en cámara lenta)
-const T44 = f(44).start;
-plano({ t: T44, set: cpN, cast: [lola], ver: [sah.g, almohadas], sombra: 18, foco: V3(PB.x, 0, PB.z),
-  on(t) { put(lola, LB.x, LB.z, hacia(LB, PB)); lola.setFace('sorprendida'); lola.pose({ ...ANIM.idle(t), head: [-0.6, 0, 0], armL: [0, 0, 0.8], armR: [0, 0, -0.8] }); },
-  post(t) { sahQ(t, { dormido: 1 }); almohadasEn(t, T44 - 0.2, PB.x, PB.z, { dur: 3.4, cielo: 28 }); },
-  cam: cam2([LB.x + 3.5, 0.6, LB.z + 4.0], [PB.x, 10, PB.z], [LB.x + 3.4, 0.6, LB.z + 3.8], [PB.x, 8, PB.z], 62) });
-sfx(T44 + 0.1, 'puff', 0.3); sfx(T44 + 0.6, 'puff', 0.3); sfx(T44 + 1.1, 'puff', 0.3);
-// 45 · "Las apilé donde golpea el bate." (montaña de almohadas al lado del pie; Lola acomoda la última arriba de todo)
-const HP = 3.2;
-plano({ t: f(45).start, set: cpN, cast: [lola], ver: [sah.g, almohadas, almS], sombra: 14, foco: V3(PB.x, 0, PB.z),
-  on(t, u) { put(lola, PB.x + 0.3, PB.z + 0.6, 0.5, HP * 0.86); lola.setFace('feliz'); const b = sm(u, 0.2, 0.7); lola.pose({ ...ANIM.idle(t), armL: [-1.3 + 0.5 * b, 0, -0.25], armR: [-1.3 + 0.5 * b, 0, 0.25], crouch: 0.25 * b }); },
-  post(t, u) { sahQ(t, { dormido: 1 }); almohadasEn(t, 0, PB.x, PB.z, { quieta: true, h: HP }); lola.hand('L', _a); lola.hand('R', _b); _a.lerp(_b, 0.5); almS.position.set(_a.x, _a.y + 0.05, _a.z + 0.12); almS.rotation.set(0, 0.5, 0); almS.scale.setScalar(1.6); },
-  cam: cam2([PB.x + 5.5, 2.2, PB.z + 6.0], [PB.x, 2.6, PB.z], [PB.x + 5.2, 2.2, PB.z + 5.6], [PB.x, 2.7, PB.z], 50) });
-// 46 · "Las tres de la mañana." (el reloj: 3:00, silencio)
-plano({ t: f(46).start, set: plzN, cast: [], ver: [torre], cam: (t, u) => relojCam(u * 0.6, 4.5) });
-// 47 · tung "puf": tres golpes del bate sobre la montaña de almohadas; nubes de plumas, ni temblor ni ventanas
-const gt47 = GT(47);
-gt47.forEach(g => sfx(g, 'puff', 0.5));
-const plu47 = t => plumasEn(t, gt47, PB.x, HP, PB.z);
-plano({ t: gt47[0], set: cpN, cast: [], ver: [sah.g, almohadas, plumas], sombra: 40,
-  post(t) { sahTung(t, 47, gt47); almohadasEn(t, 0, PB.x, PB.z, { quieta: true, h: HP }); plu47(t); },
-  cam: cam2([PB.x + 16, 6, PB.z + 18], [PB.x - 2, 10, PB.z - 3], [PB.x + 15.5, 6, PB.z + 17.5], [PB.x - 2, 10, PB.z - 3], 54) });
-plano({ t: gt47[1], set: cpN, cast: [], ver: [sah.g, almohadas, plumas], sombra: 14,
-  post(t) { sahTung(t, 47, gt47); almohadasEn(t, 0, PB.x, PB.z, { quieta: true, h: HP }); plu47(t); },
-  cam: cam2([PB.x + 5, 2.5, PB.z + 6], [PB.x, 3, PB.z], [PB.x + 4.8, 2.5, PB.z + 5.8], [PB.x, 3.1, PB.z], 50) });
-plano({ t: gt47[2], set: cpN, cast: [], ver: [sah.g, almohadas, plumas], sombra: 50,
-  post(t) { sahTung(t, 47, gt47); almohadasEn(t, 0, PB.x, PB.z, { quieta: true, h: HP }); plu47(t); ventanas(0); },
-  cam: camSah(30, 30, 46, 0, 30, 4, { fov: 50, dz2: 44 }) });
-// 48 · "Plumas. Ni un ruido." (caen sobre la carpa, como nieve)
-plano({ t: f(48).start, set: cpN, cast: [lola], ver: [carpa, plumas], sombra: 10, foco: V3(CARPA.x, 0, CARPA.z),
-  on(t) { put(lola, CARPA.x + 0.15, CARPA.z + 1.25, 0.1); lola.setFace('feliz'); lola.pose({ ...ANIM.idle(t), head: [-0.35, 0.2 * sin(t * 0.8), 0], crouch: 0.2 }); },
-  post(t) { plumasEn(t, [0], CARPA.x, 6, CARPA.z + 1, { nieve: 1, R: 3.5, s: 1.3 }); },
-  cam: cam2([CARPA.x + 1.4, 1.0, CARPA.z + 4.6], [CARPA.x, 1.0, CARPA.z + 0.5], [CARPA.x + 1.3, 1.0, CARPA.z + 4.3], [CARPA.x, 1.0, CARPA.z + 0.5], 46) });
-// 49 · "Por primera vez, el pueblo durmió." (el panadero ronca abrazado a la torta)
-const PNA = panN.anchors, MOSN = PNA.mostrador;
-plano({ t: f(49).start, set: panN, cast: [pana], ver: [torta, B.zzz],
-  on(t) { put(pana, MOSN.x + 0.05, MOSN.z - 0.45, 0.1); pana.setFace('neutral'); pana.pose({ ...ANIM.idle(t), lean: 0.55, armL: [-1.6, 0, -0.35], armR: [-1.6, 0, 0.35], head: [0.4, 0, 0.3] }); tortaArmar(); torta.position.set(MOSN.x - 0.42, MOSN.y, MOSN.z + 0.05); },
-  post(t) { pana.headTop(_a); B.zzz.position.set(_a.x + 0.25, _a.y + 0.25, _a.z); B.zzz.quaternion.copy(camera.quaternion); B.zzz.scale.setScalar(0.7 * (1 + 0.1 * sin(t * 3))); B.zzz.visible = true; },
-  cam: (t, u) => ({ pos: [MOSN.x + 0.6, MOSN.y + 0.5, MOSN.z + 1.7 - 0.08 * u], look: [MOSN.x, MOSN.y + 0.1, MOSN.z], fov: 44 }) });
-sfx(f(49).start + 0.2, 'hiss', 0.2);
-
-// ================================================ 50-58 · SE QUISO SENTAR ================================================
-// 50 · "Quedaba lo peor." (amanecer: Sahur bosteza enorme)
-plano({ t: f(50).start, set: cpD, cast: [], ver: [sah.g], sombra: 40,
-  post(t, u) { sahQ(t, { boca: bell(u, 0.05, 1.0) * 1.0, bailarina: 0.5 * bell(u, 0.1, 1.0), mira: [0.1, 0] }); },
-  cam: camSah(8, HCARA - 1, 32, 0, HCARA - 1, 0, { fov: 44, dz2: 29 }) });
-// 51 · "El viernes, Sahur se quiso sentar." (mira alrededor buscando dónde)
-plano({ t: f(51).start, set: cpD, cast: [], ver: [sah.g], sombra: 70,
-  post(t, u) { sahQ(t, { mira: [0.5, sin(u * PI * 2) * 1.0], giro: 0.25 * sin(u * PI * 2), cuelga: 1 }); maqVecinos(t, 'susto'); },
+// ================================================ 15-22 · EL VIERNES ================================================
+// 15 · "Pero el viernes, se quiso sentar." (mira alrededor buscando dónde)
+plano({ t: f(15).start, set: cpD, cast: [], ver: [sah.g], sombra: 70,
+  post(t, u, kk) { sahQ(t, { mira: [0.5, sin(kk * PI * 2) * 1.0], giro: 0.25 * sin(kk * PI * 2), cuelga: 1 }); maqVecinos(t, 'susto'); },
   cam: camSah(50, 16, 64, 0, 28, 0, { fov: 50, dz2: 60 }) });
-// 52 · "Dobló las rodillas." (se empieza a sentar en el llano: todo se ladea) · "Y la plaza quedó de costado."
-const T52b = W(52, 'y', 'the');
-plano({ t: f(52).start, set: cpD, cast: [], ver: [sah.g], sombra: 70, golpes: [[mitad(52, 0.2), 0.3]],
-  post(t, u) { const e = sm(u, 0.05, 0.9); sahQ(t, { sentar: 0.45 * e, inclina: 0.3 * e, rz: 0.55 * e, cuelga: 1, mira: [0.4, 0] }); maqVecinos(t, 'susto'); },
+sfx(f(15).start, 'riser', 0.25);
+// 16 · "Dobló las rodillas." (se empieza a sentar en el llano: todo se ladea) · "Y la plaza quedó de costado." (arriba: el pueblo ladeado)
+const T16b = W(16, 'y', 'and');
+plano({ t: f(16).start, set: cpD, cast: [], ver: [sah.g], sombra: 70, golpes: [[mitad(16, 0.2), 0.3]],
+  post(t, u, kk) { const e = sm(kk, 0.05, 0.9); sahQ(t, { sentar: 0.45 * e, inclina: 0.3 * e, rz: 0.55 * e, cuelga: 1, mira: [0.4, 0] }); maqVecinos(t, 'susto'); },
   cam: camSah(0, 18, 74, 0, 28, 0, { fov: 52, dz2: 70 }) });
-plano({ t: T52b, set: plz, cast: vec.slice(4, 8), ver: [],
-  on(t, u) { plazaDeCostado(t, u, 1.25); },
-  cam: (t, u) => ({ pos: [-4.6, 2.5, 7.6 - 0.4 * u], look: [-7.1, 2.4, 2.4], fov: 54, roll: 1.25 }) });
-sfx(T52b, 'boom', 0.35); sfx(T52b + 0.2, 'whoosh', 0.3);
-// 53 · "Corrí con la pintura hasta la loma." (corriendo con el balde por el camino; la loma al fondo)
-const C53 = { x: 0, z: 9 };
-plano({ t: f(53).start, set: cpD, cast: [lola], ver: [flecha], sombra: 14,
-  on(t, u, kk, d) { lleva(true, true); flechaPintar(0); const x = C53.x + 3.2 * u; put(lola, x, C53.z, PI / 2 - 0.25); lola.setFace('grito'); lola.pose({ ...ANIM.run(t, 1.1), armL: [-0.6, 0, 0.2] }); },
-  foco: V3(C53.x + 3, 0, C53.z),
-  cam: (t, u) => { const x = C53.x + 3.2 * u; return { pos: [x - 2.6, 0.7, C53.z + 2.6], look: [x + 6, 1.2, C53.z - 3], fov: 50 }; } });
-// 54 · "Una flecha." (la pinta en el camino, señalando la loma) · "Y una silla." (Lola en la ladera, escoba en mano)
-const T54b = W(54, 'y', 'and');
-plano({ t: f(54).start, set: cpD, cast: [lola], ver: [flecha], sombra: 22, foco: V3(FLECHA.x + 6, 0, FLECHA.z),
-  on(t, u) { lleva(true, true); flechaPintar(sm(u, 0, 0.85)); const p = { x: FLECHA.x + 1.5 + 13 * sm(u, 0, 0.85) * cos(flecha.rotation.y), z: FLECHA.z + 2.5 - 13 * sm(u, 0, 0.85) * sin(flecha.rotation.y) };
+plano({ t: T16b, set: plz, cast: vec.slice(4, 8), ver: [],
+  on(t, u) { plazaDeCostado(t, u, 1.45); },
+  cam: (t, u) => ({ pos: [-4.2, 2.3, 7.0 - 0.5 * u], look: [-7.1, 2.4, 2.4], fov: 50, roll: 1.45 }) });
+sfx(T16b, 'boom', 0.4); sfx(T16b + 0.2, 'whoosh', 0.3);
+// 17 · "Así que corrí con la pintura hasta la loma." (corriendo con el balde por el camino; la loma al fondo)
+const C17 = { x: 0, z: 9 };
+plano({ t: f(17).start, set: cpD, cast: [lola], ver: [flecha], sombra: 14,
+  on(t, u) { lleva(true, true); flechaPintar(0); const x = C17.x + 3.2 * u; put(lola, x, C17.z, PI / 2 - 0.25); lola.setFace('grito'); lola.pose({ ...ANIM.run(t, 1.1), armL: [-0.6, 0, 0.2] }); },
+  foco: V3(C17.x + 3, 0, C17.z),
+  cam: (t, u) => { const x = C17.x + 3.2 * u; return { pos: [x - 2.6, 0.7, C17.z + 2.6], look: [x + 6, 1.2, C17.z - 3], fov: 50 }; } });
+// 18 · "Una flecha." (la pinta en el camino, señalando la loma) · "Y una silla." (Lola en la ladera, escoba en mano)
+const T18b = W(18, 'y', 'and');
+plano({ t: f(18).start, set: cpD, cast: [lola], ver: [flecha], sombra: 22, foco: V3(FLECHA.x + 6, 0, FLECHA.z),
+  on(t, u, kk) { lleva(true, true); flechaPintar(sm(kk, 0, 0.85)); const p = { x: FLECHA.x + 1.5 + 13 * sm(kk, 0, 0.85) * cos(flecha.rotation.y), z: FLECHA.z + 2.5 - 13 * sm(kk, 0, 0.85) * sin(flecha.rotation.y) };
     put(lola, p.x, p.z, 0.4); lola.setFace('picara'); lola.pose({ ...ANIM.idle(t), ...pintando(t, 3) }); },
   cam: (t, u) => { const p = lola.root.position; return { pos: [p.x - 2.5, 4.5, p.z + 4.5], look: [p.x + 2.5, 0.2, p.z - 1.5], fov: 54 }; } });
 const LS = (() => { const x = SILLA.x - 6 * SILLA.d.x + 1, z = SILLA.z - 6 * SILLA.d.z + 4; return { x, z, y: altoLoma(x, z) }; })();
 const yawLadera = Math.atan2(SILLA.x - LS.x, SILLA.z - LS.z);
-plano({ t: T54b, set: cpD, cast: [lola], ver: [silla], sombra: 14, foco: V3(LS.x, LS.y, LS.z),
+plano({ t: T18b, set: cpD, cast: [lola], ver: [silla], sombra: 14, foco: V3(LS.x, LS.y, LS.z),
   on(t) { lleva(true, true); sillaPintar(0, 0, 0); put(lola, LS.x, LS.z, yawLadera + 0.5, LS.y); lola.setFace('picara'); lola.pose({ ...ANIM.idle(t), armR: [-0.7, 0, -0.2] }); },
   cam: (t, u) => { lola.headTop(_a); return { pos: [_a.x + 2.4 * sin(yawLadera + 0.5), _a.y + 0.1, _a.z + 2.4 * cos(yawLadera + 0.5) - 0.05 * u], look: [_a.x, _a.y - 0.45, _a.z], fov: 44 }; } });
-// 55 · trío: tres escobazos en la ladera: respaldo, asiento, patas
-const g55 = GS(55);
+// 19 · trío: tres escobazos en la ladera: respaldo, asiento, patas
+const g19 = GS(19);
 const sillaTrio = (t, gs) => gs.map(g => sm(t, g - 0.12, g + 0.1));
-trioHuss(54, { set: cpD, cast: [lola], ver: [silla, ...gL], sombra: 30, foco: V3(LS.x, LS.y, LS.z) }, [
+trioHuss(19, { set: cpD, cast: [lola], ver: [silla, ...gL], sombra: 30, foco: V3(LS.x, LS.y, LS.z) }, [
   (t, u) => { lola.headTop(_a); return { pos: [_a.x + 2.0 * sin(yawLadera + 0.45), _a.y + 0.1, _a.z + 2.0 * cos(yawLadera + 0.45)], look: [_a.x, _a.y - 0.4, _a.z], fov: 44 }; },
   (t, u) => { const n = normalLoma(SILLA.x, SILLA.z); return { pos: [SILLA.x + n.x * 62, SILLA.y + n.y * 62, SILLA.z + n.z * 62], look: [SILLA.x, SILLA.y, SILLA.z], fov: 46 }; },
   (t, u) => { lola.headTop(_a); const y = yawLadera - 0.6 + 0.3 * u; return { pos: [_a.x + 3.0 * sin(y), _a.y - 0.2, _a.z + 3.0 * cos(y)], look: [_a.x, _a.y - 0.55, _a.z], fov: 50 }; },
-], (t) => { lleva(true, true); put(lola, LS.x, LS.z, yawLadera, LS.y); lola.setFace('grito'); lola.pose({ ...ANIM.idle(t), ...escobazo(t, g55) }); sillaPintar(...sillaTrio(t, g55)); },
-(t, j) => { globos(t, j, g55); });
-g55.forEach(g => sfx(g, 'whoosh', 0.35));
-// 56 · "Sahur la vio. Y se sentó." (gira y se sienta en la pendiente, despacio)
-const T56b = W(56, 'y', 'and');
-// (13-dic) "Se sienta como en el aire": antes la pose `sentar` (asiento a 13 m) se inclinaba con la loma y la cola quedaba flotando sobre
-// la ladera, al costado del dibujo. Ahora: SS = centro del ASIENTO pintado; la cola (base del tronco) se apoya ahí sobre el pasto, el tronco
-// queda derecho (la cabeza derecha) con la espalda contra el respaldo, que sube por la loma detrás; rodillas arriba y pies apoyados en la
-// loma más abajo (IK de 2 tramos contra altoLoma). Se ajusta después de sah.anim (pelvis y piernas), sin tocar lib/itt.js.
+], (t) => { lleva(true, true); put(lola, LS.x, LS.z, yawLadera, LS.y); lola.setFace('grito'); lola.pose({ ...ANIM.idle(t), ...escobazo(t, g19) }); sillaPintar(...sillaTrio(t, g19)); },
+(t, j) => { globos(t, j, g19); });
+g19.forEach(g => sfx(g, 'whoosh', 0.35));
+// 20 · "Sahur la vio." (llega caminando) · "Y se sentó." (en la pendiente, despacio)
+const T20b = W(20, 'y', 'and');
+// Sahur sentado en la silla pintada (13-dic): la cola apoyada en el asiento, el tronco derecho contra el respaldo, rodillas arriba y
+// pies en la loma más abajo (IK de 2 tramos contra altoLoma), ajustado después de sah.anim sin tocar lib/itt.js.
 const yawS = Math.atan2(SILLA.d.x, SILLA.d.z), FS = { x: sin(yawS), z: cos(yawS) };
 const SS = (() => { silla.updateMatrixWorld(true); const p = silla.localToWorld(V3(0, (256 - ASIENTO_V) / 512 * SILLA_M, 0)); return { x: p.x, z: p.z }; })();
 const PELV = sah.tronco.parent, MUS_ = 0.44, PIER_ = 0.44, PIE_ = 0.05, PEL_Y = 0.07, MUSLO = -1.72;
-const sueloS = zl => (altoLoma(SS.x + FS.x * zl * ESC, SS.z + FS.z * zl * ESC) - altoLoma(SS.x, SS.z)) / ESC;   // piso en unidades de Sahur (z = adelante)
-const dirP = b => [-Math.sin(b), -Math.cos(b)];                                                                    // [z, y] de un tramo con rotación x = b
+const sueloS = zl => (altoLoma(SS.x + FS.x * zl * ESC, SS.z + FS.z * zl * ESC) - altoLoma(SS.x, SS.z)) / ESC;
+const dirP = b => [-Math.sin(b), -Math.cos(b)];
 const PIERNA_S = (() => { const hy = PEL_Y + 0.02, [kz, ky] = dirP(MUSLO).map((v, i) => v * MUS_ + (i ? hy : 0));
   const tob = b => { const [dz, dy] = dirP(b); return [kz + dz * PIER_, ky + dy * PIER_]; };
   let lo = -1.6, hi = 0; for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2, [az, ay] = tob(m); if (ay - PIE_ - sueloS(az + 0.05) > 0) lo = m; else hi = m; }
   const b2 = (lo + hi) / 2, [az] = tob(b2), pend = Math.atan((sueloS(az - 0.05) - sueloS(az + 0.15)) / 0.2);
   return { rod: b2 - MUSLO, tob: pend - b2, pieZ: az + 0.05 }; })();
-const SF = { x: SS.x + FS.x * PIERNA_S.pieZ * ESC, z: SS.z + FS.z * PIERNA_S.pieZ * ESC };                      // donde quedan los pies
+const SF = { x: SS.x + FS.x * PIERNA_S.pieZ * ESC, z: SS.z + FS.z * PIERNA_S.pieZ * ESC };
 const sahSentado = (t, e, o = {}) => { const x = lerp(SF.x, SS.x, e), z = lerp(SF.z, SS.z, e);
   sahEn(t, { x, z, y: altoLoma(x, z), yaw: yawS, sentar: e, cuelga: 1, mira: [0.3, 0], ...o });
   PELV.position.y = lerp(sah.dims.L, PEL_Y, e);
   for (const lado of ['L', 'R']) { const p = sah.piernas[lado]; p.cad.rotation.x = MUSLO * e; p.rod.rotation.x = PIERNA_S.rod * e; p.tob.rotation.x = PIERNA_S.tob * e; }
   sah.g.updateMatrixWorld(true); };
-plano({ t: f(56).start, set: cpD, cast: [], ver: [sah.g, silla], sombra: 80,
-  post(t, u) { const x = SF.x + 30 * cos(yawS) * (1 - u), z = SF.z - 30 * sin(yawS) * (1 - u); sahEn(t, { x, z, y: altoLoma(x, z), yaw: yawS, mira: [0.9, 0.2], cuelga: 1 }); },
+plano({ t: f(20).start, set: cpD, cast: [], ver: [sah.g, silla], sombra: 80,
+  post(t, u, kk) { const x = SF.x + 30 * cos(yawS) * (1 - kk), z = SF.z - 30 * sin(yawS) * (1 - kk); sahEn(t, { x, z, y: altoLoma(x, z), yaw: yawS, mira: [0.9, 0.2], cuelga: 1 }); },
   cam: (t, u) => ({ pos: [SS.x + 90 * sin(yawS) + 40, 26, SS.z + 90 * cos(yawS) + 20], look: [SS.x, 22, SS.z], fov: 50 }) });
-plano({ t: T56b, set: cpD, cast: [], ver: [sah.g, silla], sombra: 80, golpes: [[mitad(56, 0.9), 0.25]],
-  post(t, u) { sahSentado(t, sm(u, 0.05, 0.9)); maqVecinos(t, 'idle'); },
+plano({ t: T20b, set: cpD, cast: [], ver: [sah.g, silla], sombra: 80, golpes: [[mitad(20, 0.95), 0.25]],
+  post(t, u, kk) { sahSentado(t, sm(kk, 0.05, 0.9)); maqVecinos(t, 'idle'); },
   cam: (t, u) => ({ pos: [SS.x + 85 * sin(yawS) + 30, 28, SS.z + 85 * cos(yawS) + 18], look: [SS.x, 22, SS.z], fov: 50 }) });
-sfx(mitad(56, 0.9), 'thud', 0.45);
-// 57 · "Con la loma en bajada, la cabeza quedó derecha." (de costado: el "diagrama": cuerpo inclinado, cabeza horizontal)
-const T57b = mitad(57, 0.55);
-plano({ t: f(57).start, set: cpD, cast: [], ver: [sah.g, silla], sombra: 80,
+sfx(mitad(20, 0.95), 'thud', 0.45);
+// 21 · "Con la loma en bajada, la cabeza quedó derecha." (de costado: cuerpo en la pendiente, cabeza horizontal; después arriba)
+const T21b = mitad(21, 0.55);
+plano({ t: f(21).start, set: cpD, cast: [], ver: [sah.g, silla], sombra: 80,
   post(t) { sahSentado(t, 1); maqVecinos(t, 'festeja'); },
   cam: (t, u) => { const a = yawS + 0.3 * u; return { pos: [SS.x + 110 * cos(a), 24 + 4 * u, SS.z - 110 * sin(a)], look: [SS.x, 24, SS.z], fov: 46 }; } });
-plano({ t: T57b, set: cpD, cast: [], ver: [sah.g, silla], sombra: 30,
+plano({ t: T21b, set: cpD, cast: [], ver: [sah.g, silla], sombra: 30,
   post(t) { sahSentado(t, 1); maqVecinos(t, 'festeja'); },
   cam: (t, u) => { sahCima(_a); const a = yawS + 0.5 * u; return { pos: [_a.x + 9 * sin(a) + 3, _a.y + 3.5, _a.z + 9 * cos(a)], look: [_a.x, _a.y + 0.6, _a.z], fov: 46 }; } });
-// 58 · "Arriba no se cayó ni una taza." (una taza tambalea… y se queda; los vecinos festejan)
-const T58 = f(58).start + 0.15;
-plano({ t: f(58).start, set: plz, cast: [vec[0], vec[1], vec[3]], ver: [mesita],
-  on(t, u) { mesita.position.set(MS.x, 0, MS.z); mesita.rotation.y = 0.3; tazasEn(t, [], 'tambalea', T58); const fest = t > T58 + 0.9;
+// 22 · "Arriba no se cayó ni una taza." (una taza tambalea… y se queda; los vecinos festejan) = EL PAGO
+const MS = { x: -2.9, z: 0.9 };
+const T22 = f(22).start + 0.15;
+plano({ t: f(22).start, set: plz, cast: [vec[0], vec[1], vec[3]], ver: [mesita],
+  on(t, u, kk) { mesita.position.set(MS.x, 0, MS.z); mesita.rotation.y = 0.3; tazasEn(t, [], 'tambalea', T22); const fest = kk > 0.55;
     [[vec[0], MS.x - 0.9, MS.z - 0.7], [vec[1], MS.x + 0.9, MS.z - 0.8], [vec[3], MS.x + 0.2, MS.z - 1.3]].forEach(([c, x, z], i) => { put(c, x, z, hacia({ x, z }, MS)); c.setFace(fest ? 'risa' : 'sorprendida'); c.pose(fest ? ANIM.cheer(t, i) : { ...ANIM.idle(t, i), lean: 0.15, head: [0.3, 0, 0] }); }); },
-  cam: (t, u) => u < 0.5 ? { pos: [MS.x + 0.35, 0.78, MS.z + 0.75], look: [MS.x, 0.6, MS.z], fov: 40 } : { pos: [MS.x + 0.6, 1.4, MS.z + 3.2], look: [MS.x, 0.9, MS.z - 0.6], fov: 46 } });
-sfx(T58 + 0.9, 'pop', 0.3);
+  cam: (t, u, kk) => kk < 0.5 ? { pos: [MS.x + 0.35, 0.78, MS.z + 0.75], look: [MS.x, 0.6, MS.z], fov: 40 } : { pos: [MS.x + 0.6, 1.4, MS.z + 3.2 - 0.3 * kk], look: [MS.x, 0.9, MS.z - 0.6], fov: 46 } });
+sfx(mitad(22, 0.55), 'pop', 0.3);
 
-// ================================================ 59-62 · GRACIAS ================================================
-// 59 · "Al otro día, junto a mi carpa, había un cartel." (sale de la carpa y se frena)
-plano({ t: f(59).start, set: cpD, cast: [lola], ver: [carpa, cGracias], sombra: 14, foco: V3(LC.x, 0, LC.z),
-  on(t, u) { const d = 1.2 * sm(u, 0, 0.5); put(lola, CARPA.x + 0.2, CARPA.z + 1.3 + d, 0.3); lola.setFace(u > 0.55 ? 'sorprendida' : 'feliz'); lola.pose({ ...(u < 0.5 ? ANIM.step(lola, d * 2) : ANIM.brake(t, mitad(59, 0.5))), ...ANIM.idle(t), head: [0.35 * sm(u, 0.5, 0.7), 0, 0] }); },
-  cam: cam2([LC.x + 2.4, 0.8, LC.z + 3.4], [CARPA.x + 0.5, 0.75, CARPA.z + 1.8], [LC.x + 2.2, 0.8, LC.z + 3.2], [CARPA.x + 0.5, 0.75, CARPA.z + 1.9], 46) });
-// 60 · "Rayado con el bate: GRACIAS." (letras torcidas y enormes; a lo lejos, Sahur en puntas de pie con el bate colgando)
-const T60b = mitad(60, 0.5);
-const W60 = { vel: 2.2, d0: -60, swing: 0.24 };
-const sahLejos = (t, t0) => sahCamina(t, t0, { ...W60, base: { x: 120, z: -160 }, extra: { puntas: 1, cuelga: 1, mira: [0.5, 0] } });
-plano({ t: f(60).start, set: cpD, cast: [lola], ver: [cGracias, carpa, sah.g], sombra: 30, foco: V3(G_POS.x, 0, G_POS.z),
-  on(t) { put(lola, LC.x + 0.4, LC.z + 0.6, 0.6); lola.setFace('sorprendida'); lola.pose({ ...ANIM.idle(t), head: [0.5, 0, 0] }); }, post(t) { sahLejos(t, f(60).start); },
-  cam: (t, u) => ({ pos: [G_POS.x - 15 + 2 * u, 26 - 4 * u, G_POS.z - 20 + 3 * u], look: [G_POS.x, 0, G_POS.z], fov: 50 }) });
-plano({ t: T60b, set: cpD, cast: [lola], ver: [cGracias, carpa, sah.g], sombra: 30, foco: V3(LC.x, 0, LC.z),
-  on(t) { put(lola, LC.x + 0.4, LC.z + 0.6, 2.2); lola.setFace('feliz'); lola.pose({ ...ANIM.idle(t), head: [-0.15, 0, 0.05] }); }, post(t) { sahLejos(t, f(60).start); },
-  cam: (t, u) => { const p = sah.g.position; return { pos: [LC.x - 3.0 + 0.6 * u, 1.2 + 0.3 * u, LC.z - 2.2 - 0.6 * u], look: [lerp(LC.x, p.x, 0.25), 6, lerp(LC.z, p.z, 0.25)], fov: 40 }; } });
-// 61 · "Ahora me piden que suba." (arriba le tiran una escalera de soga) · "Pero alguien tiene que pintar los carteles." (A CÁMARA)
-const T61b = W(61, 'pero', 'but');
-plano({ t: f(61).start, set: brD, cast: [vec[0], alc, pana, sen], ver: [escalera],
-  on(t, u) { const cs = [vec[0], alc, pana, sen]; cs.forEach((c, i) => { put(c, -1.8 + 1.2 * i, -0.4, 0.1 * (i - 1.5)); c.setFace('feliz'); c.pose(i === 1 ? { ...ANIM.idle(t), lean: 0.35, head: [0.5, 0, 0], armL: [-1.4, 0, 0.1], armR: [-1.4, 0, -0.1] } : { ...ANIM.wave(t, i), lean: 0.3 }); });
-    const e = sm(u, 0.1, 0.7); escalera.position.set(-0.6, 0.05, 0.25); escalera.scale.set(1, lerp(0.05, 1, e), 1); escalera.rotation.set(0.15 * (1 - e) * sin(t * 5), 0, 0); },
-  cam: cam2([0.6, -2.4, 5.0], [-0.3, 0.2, -0.3], [0.55, -2.2, 4.7], [-0.3, 0.25, -0.3], 52) });
-sfx(mitad(61, 0.15), 'whoosh', 0.35);
+// ================================================ 23 · REMATE ================================================
+// trío final: Lola salta la soga A CÁMARA · arriba de Sahur SENTADO los vecinitos saltan en cada huss · el aéreo del cuadro 0 (empalma)
+const g23 = GS(23);
 const LF = { x: LC.x + 0.6, z: LC.z + 0.9 };
-plano({ t: T61b, set: cpD, cast: [lola], ver: [carpa, escalera, cGracias], sombra: 10, foco: V3(LF.x, 0, LF.z),
-  on(t) { lleva(true, true); put(lola, LF.x, LF.z, VLC); lola.setFace('picara'); lola.pose({ ...ANIM.idle(t), armR: [-2.9, 0, 0.2], armL: [-0.1, 0, 0.15], head: [0.03, 0, 0.08] });
-    escalera.position.set(LF.x - 1.6, 20.5, LF.z - 1.8); escalera.scale.set(1, 1, 1); escalera.rotation.set(0, 0, 0.03 * sin(t * 1.3)); },
-  cam: enc(LF, YL, { d: 1.9, yaw: VLC, lado: 0.12, fov: 42, arriba: 0.32 }) });
-// 62 · trío compartido: tres saltos de soga de Lola y tres pasos en puntas de pie de Sahur en los mismos tres tiempos. A CÁMARA.
-const g62 = GS(62);
-const negroFin = t => sm(t, DUR - 0.28, DUR - 0.05);
-const pasos62 = t => vueltasTrio(t, g62) * 0.5 + 0.25;              // cada golpe = un pie que apoya
-const sahPuntas = (t, base = { x: LC.x - 26, z: LC.z - 30 }) => { const w = pasos62(t), d = w * sah.paso(0.24); sahEn(t, { x: base.x + d * sin(0.9), z: base.z + d * cos(0.9), yaw: 0.9, walk: w, swing: 0.24, puntas: 1, cuelga: 1, mira: [0.4, 0] }); };
-trioHuss(61, { set: cpD, cast: [lola], ver: [sah.g, carpa, soga, ...gL], sombra: 12, foco: V3(LF.x, 0, LF.z), fin: negroFin }, [
+const _up = new THREE.Vector3();
+/** globo HUSS! fijo delante de la cámara (planos sin Lola) */
+const globosCam = (t, j, gs) => { camera.getWorldDirection(_fw); _up.set(0, 1, 0).applyQuaternion(camera.quaternion); _c.copy(camera.position).addScaledVector(_fw, 1.8).addScaledVector(_up, 0.42);
+  globos(t, j, gs, lola, { punto: _c, sube: 0, lado: 0.12 }); };
+const AFR = yawS - SAH.yaw + AER.a;                                   // el aéreo de frente a Sahur sentado
+trioHuss(23, { set: cpD, cast: [lola], ver: [sah.g, carpa, soga, silla, ...gL], sombra: 12, foco: V3(LF.x, 0, LF.z) }, [
   enc(LF, YL, { d: 1.8, yaw: VLC, lado: 0.18, fov: 42, acerca: 0.1, arriba: 0.3 }),
-  (t, u) => { const p = sah.g.position; return { pos: [p.x + 14, 3.0, p.z + 16], look: [p.x + 2, 4, p.z], fov: 50 }; },
-  enc(LF, YL, { d: 3.4, yaw: VLC - 0.35, lado: -0.6, fov: 54, acerca: 0.25, arriba: 0.05 }),
-], (t) => { put(lola, LF.x, LF.z, VLC); lola.setFace(t > g62[2] + 0.25 ? 'risa' : 'grito'); lola.pose(saltaTrio(t, g62, vueltasTrio(t, g62) * PI * 2)); },
-(t, j) => { sahPuntas(t); sogaEn(lola, vueltasTrio(t, g62) * PI * 2); globos(t, j, g62); });
-g62.forEach(g => sfx(g, 'tap', 0.35));
+  (t, u) => { sahCima(_a); const a = yawS + 0.35 + 0.2 * u; return { pos: [_a.x + 8.5 * sin(a), _a.y + 3.2, _a.z + 8.5 * cos(a)], look: [_a.x, _a.y + 0.7, _a.z], fov: 46 }; },
+  camAer(AFR),
+], (t, j) => { if (j === 2) maqDensa(true); put(lola, LF.x, LF.z, VLC); lola.setFace(t > g23[2] + 0.25 ? 'risa' : 'grito'); lola.pose(saltaTrio(t, g23, vueltasTrio(t, g23) * PI * 2)); },
+(t, j) => { sahSentado(t, 1); sogaEn(lola, vueltasTrio(t, g23) * PI * 2);
+  maqVecinos(t, j === 2 ? 'saluda' : 'festeja'); const s = saltitoHuss(t, g23); MQ.vecinos.forEach(({ c }) => { c.root.position.y = 0.1 + s.y * 3; });
+  if (j === 2) pDenso.update(t);
+  if (j === 0) globos(t, j, g23); else globosCam(t, j, g23); });
+g23.forEach(g => sfx(g, 'tap', 0.35));
 
 // ---- ningún plano de más de 2,4 s: los largos se parten en dos con otro encuadre (misma acción, mismo tiempo) ----
 { const LIM = 2.4, P = E.planos; P.sort((a, b) => a.t - b.t);
