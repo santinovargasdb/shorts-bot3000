@@ -79,6 +79,12 @@ if (process.argv.includes('--stills')) {          // cuadros sueltos para revisa
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out],
     { stdio: ['pipe', 'inherit', 'inherit'] });
   const total = Math.round(seconds * FPS);
+  // Precalentamiento: con una GPU rápida (la laptop de render) las primeras capturas salían en BLANCO porque el
+  // canvas todavía no se había presentado (21-dic: 2-7 cuadros blancos al arranque). Se descartan unas cuantas.
+  for (let i = 0; i < 12; i++) {
+    await page.evaluate(() => window.renderFrame(0));
+    await page.screenshot({ type: 'jpeg', quality: 50 });
+  }
   for (let i = 0; i < total; i++) {
     await page.evaluate(x => window.renderFrame(x), i / FPS);
     const shot = await page.screenshot({ type: 'jpeg', quality: 93 });

@@ -1,0 +1,48 @@
+{
+ "canal": "historia",
+ "orden": 205,
+ "titulo": "El telegrafista que volvió a entrar (Halifax, 1917)",
+ "resumen": "un despachador de trenes de halifax escapa de un barco de explosivos en llamas, vuelve a su telégrafo para frenar el tren de trescientos pasajeros que venía, y muere en la explosión de mil novecientos diecisiete",
+ "pregunta": "¿Habrías vuelto a entrar?",
+ "fuente": "https://en.wikipedia.org/wiki/Vince_Coleman_(train_dispatcher) ; https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion ; https://en.wikipedia.org/wiki/Halifax_Explosion ; https://maritimemuseum.novascotia.ca/stories/explosion-narrows-1917-halifax-harbour-explosion (leídas el 21-dic-2026)",
+ "rate": "+10%",
+ "caption": { "margin_v": 250 },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Puck",
+ "lote": "l2d-1",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Le avisaron que el barco iba a EXPLOTAR a 200 m… y volvió a sentarse a escribir",
+  "resumen": "El 6 de diciembre de 1917, el Mont-Blanc, cargado de explosivos, ardía en el puerto de Halifax (Canadá). Vince Coleman, despachador de trenes, salió a escapar, pero volvió al telégrafo para frenar el tren de unos 300 pasajeros que venía de Saint John; murió en la explosión, que mató a más de 1.700 personas."
+ },
+ "notas": [
+  "Se discute si el tren n.º 10 frenó por el mensaje de Coleman: quedó detenido en Rockingham, a 6,4 km, y solo tuvo vidrios rotos (Wikipedia y el Museo Marítimo del Atlántico). Por eso la voz dice que los trenes de la línea frenaron y que el de los 300 quedó a seis kilómetros, sin decir que lo salvó él.",
+  "El texto del mensaje varía según los diarios de la época; se usa la versión que dan el museo y Wikipedia (\"Hold up the train... Guess this will be my last message. Good-bye boys\"), traducida. La frase del marinero es una paráfrasis del aviso que cuenta el museo, no una cita textual.",
+  "Medición del render: movimiento 12,4; cambio de plano cada 1,1 s; quieto 0,3 %; cortes fuertes 14 (el objetivo era ≤ 8: son 6 cambios de decorado + 1 destello, el resto son zooms de un tirón dentro del mismo lugar que el medidor cuenta como corte). Los primeros 5 cuadros (0,17 s) salen en blanco, igual que en dormidos: viene del render remoto, no de la escena. No se volvió a renderizar.",
+  "La estación estaba a unos 230 m (750 pies) del centro de la explosión: la voz redondea a doscientos metros. Los muertos: más de 1.700 (1.782 en el libro de recuerdo)."
+ ],
+ "frases": [
+  "Un barco lleno de explosivos ardía a doscientos metros de su oficina, y él volvió a entrar.",
+  "Y nadie en la calle sabía lo que ese barco llevaba.",
+  "Dos barcos chocan en el puerto, y uno empieza a arder.",
+  "La tripulación lo abandona, y el barco va solo, a la deriva, hacia un muelle.",
+  "Y la gente sale a mirar el fuego desde las ventanas.",
+  "Él maneja los trenes desde la estación de enfrente.",
+  "Hasta que entra un marinero corriendo: ¡Ese barco está lleno de explosivos! ¡Va a explotar!",
+  "Así que sale corriendo con su jefe.",
+  "Pero se acuerda del tren de las nueve menos cinco.",
+  "Trae casi trescientos pasajeros, y pasa justo al lado del barco.",
+  "Así que vuelve solo, y se sienta frente al telégrafo.",
+  "Y teclea a todas las estaciones de la línea, como un mensaje de texto:",
+  "Frenen el tren. Barco de municiones en llamas. Va a explotar.",
+  "Y agrega una línea más:",
+  "Creo que este va a ser mi último mensaje. Adiós, muchachos.",
+  "A las nueve y cuatro, el barco explota.",
+  "La onda aplasta todo en dos kilómetros. Mueren más de mil setecientas personas.",
+  "La estación desaparece, y a él lo encuentran días después entre los escombros.",
+  "Pero su mensaje ya había llegado, y en toda la línea los trenes frenan.",
+  "El de los trescientos pasajeros queda a seis kilómetros, y solo se le rompen los vidrios.",
+  "Por eso había vuelto a entrar."
+ ],
+ "tonos": ["tension", "intriga", "normal", "tension", "intriga", "normal", "tension", "normal", "intriga", "tension", "normal", "normal", "tension", "intriga", "normal", "impacto", "tension", "intriga", "normal", "tension", "remate"]
+}
