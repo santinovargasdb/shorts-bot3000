@@ -10,7 +10,7 @@ Cada captura abre un Chrome con WebGL; dos renders completos juntos revientan la
     python -m anim3d.render <ep> wait                     espera (hasta ~9 min) a que termine y muestra el resultado
     python -m anim3d.render <ep> status                   estado sin esperar
 
-El render completo hace: video (capture.mjs) -> mezcla con voz, música y efectos (armar.py) -> medición de
+El render completo hace: video (capture.mjs; en la laptop de render si responde) -> mezcla con voz, música y efectos (armar.py) -> medición de
 ritmo (medir.py) -> copia a revision/<fecha>/<canal>/ para que el usuario lo mire. Estado en
 anim3d/out/<ep>/render_status.json y registro en anim3d/out/<ep>/render.log.
 """
@@ -126,6 +126,85 @@ def _node(args: list[str], log=None) -> str:
     return salida
 
 
+# Laptop de render por Tailscale (13 veces más rápida): si responde, el video mudo se dibuja allá y el resto
+# (voz, música, subtítulos) se arma acá. Allá no hay secretos. Conexión en secrets/render_remoto.json
+# ({"host", "llave", "dir"}); sin ese archivo, o con ANIM3D_REMOTO=0, todo se renderiza local.
+TAR = r"C:\Windows\System32\tar.exe"                 # el bsdtar de Windows (el de Git Bash no entiende C:/)
+MARCA_ASSETS = OUT / ".remoto_assets"                # assets más nuevos que esta marca se mandan de nuevo
+
+
+def _cfg_remoto() -> dict | None:
+    f = ROOT / "secrets" / "render_remoto.json"
+    if os.environ.get("ANIM3D_REMOTO") == "0" or not f.exists():
+        return None
+    c = json.loads(f.read_text(encoding="utf-8"))
+    c["llave"] = str(Path(c["llave"]).expanduser())
+    return c
+
+
+def _ssh(c: dict, comando: str, timeout: float, **kw) -> subprocess.CompletedProcess:
+    return subprocess.run(["ssh", "-i", c["llave"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", c["host"], comando],
+                          timeout=timeout, **kw)
+
+
+def _remoto_vivo(c: dict) -> bool:
+    try:
+        return _ssh(c, "echo ok", 25, capture_output=True, text=True).stdout.strip() == "ok"
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def _capturar_remoto(ep: str, c: dict, log) -> None:
+    """Manda la página, las librerías, los tiempos y los assets nuevos; dibuja allá; trae video.mp4 y sfx.json."""
+    marca = MARCA_ASSETS.stat().st_mtime if MARCA_ASSETS.exists() else 0
+    nuevos = [p.relative_to(HERE).as_posix() for p in (HERE / "assets" / "look2d").rglob("*")
+              if p.is_file() and "pj_src" not in p.parts and p.stat().st_mtime > marca]
+    rutas = [f"{ep}.html", f"{ep}.js", "lib", "capture.mjs", f"out/{ep}/timing.json", *nuevos]
+    t0 = time.time()
+    tar = subprocess.Popen([TAR, "-cf", "-", *rutas], cwd=str(HERE), stdout=subprocess.PIPE)
+    r = _ssh(c, f'tar -xf - -C "{c["dir"]}"', 900, stdin=tar.stdout, capture_output=True)
+    tar.stdout.close(); tar.wait()
+    if r.returncode or tar.returncode:
+        raise ConnectionError(f"no se pudo mandar a la laptop: {r.stderr.decode(errors='replace')[-300:]}")
+    log.write(f"[laptop] mandados {len(rutas)} archivos ({len(nuevos)} assets) en {time.time() - t0:.0f} s\n"); log.flush()
+    if nuevos:
+        MARCA_ASSETS.touch()
+    dirw = c["dir"].replace("/", "\\")
+    r = _ssh(c, f'cd /d {dirw} && node capture.mjs --page {ep}.html --out {ep}/video.mp4', 2 * 3600,
+             capture_output=True, text=True, encoding="utf-8", errors="replace")
+    salida = (r.stdout or "") + (r.stderr or "")
+    log.write(salida); log.flush()
+    errores = [ln for ln in salida.splitlines() if "error en la página" in ln]
+    if errores:                                      # error del episodio: renderizar local daría lo mismo
+        raise RuntimeError("falló la captura (laptop):\n" + "\n".join(errores[-15:]))
+    if r.returncode != 0:
+        raise ConnectionError("la captura en la laptop no terminó:\n" + "\n".join(salida.splitlines()[-15:]))
+    for nombre, obligatorio in (("video.mp4", True), ("sfx.json", False)):
+        with tempfile.TemporaryDirectory(dir=OUT / ep) as tmp:
+            ssh = subprocess.Popen(["ssh", "-i", c["llave"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", c["host"],
+                                    f'tar -cf - -C "{c["dir"]}" out/{ep}/{nombre}'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            r = subprocess.run([TAR, "-xf", "-", "-C", tmp], stdin=ssh.stdout, capture_output=True, timeout=900)
+            ssh.stdout.close(); ssh.wait(timeout=60)
+            traido = Path(tmp) / "out" / ep / nombre
+            if ssh.returncode == 0 and r.returncode == 0 and traido.exists():
+                os.replace(traido, OUT / ep / nombre)
+            elif obligatorio:
+                raise ConnectionError(f"no se pudo traer {nombre} de la laptop")
+    log.write(f"[laptop] listo en {time.time() - t0:.0f} s\n"); log.flush()
+
+
+def _capturar(ep: str, log) -> None:
+    c = _cfg_remoto()
+    if c and _remoto_vivo(c):
+        _estado(ep, mensaje="capturando cuadros en la laptop")
+        try:
+            return _capturar_remoto(ep, c, log)
+        except (ConnectionError, OSError, subprocess.TimeoutExpired) as e:
+            log.write(f"[laptop] falló ({e}); sigo local\n"); log.flush()
+    _estado(ep, mensaje="capturando cuadros (local)")
+    _node(["--page", f"{ep}.html", "--out", f"{ep}/video.mp4"], log)
+
+
 def stills(ep: str, tiempos: list[str], cols: int | None = None) -> Path:
     dest = OUT / ep
     with candado("stills", espera_max=1500):
@@ -174,7 +253,7 @@ def _worker(ep: str) -> None:
             with turno_en_orden(ep), candado("full", espera_max=8 * 3600):
                 _estado(ep, estado="renderizando", inicio=f"{datetime.now():%H:%M:%S}", mensaje="capturando cuadros")
                 t0 = time.time()
-                _node(["--page", f"{ep}.html", "--out", f"{ep}/video.mp4"], log)
+                _capturar(ep, log)
                 _estado(ep, mensaje="mezclando audio")
                 sys.path.insert(0, str(ROOT))
                 from anim3d.armar import armar
