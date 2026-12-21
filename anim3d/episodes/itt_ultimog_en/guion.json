@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 14,
+  "titulo": "In this town everybody saves their last huss… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody saves their last huss… except me",
+    "resumen": "Everyone saves one huss in a jar for the most important moment of their life. I say them all. And on the night of the fog, that almost cost us the mailman. Would you save it or say it?"
+  },
+  "frases": [
+    "In this town everybody keeps their last huss in a jar… except me!"
+  ]
+}

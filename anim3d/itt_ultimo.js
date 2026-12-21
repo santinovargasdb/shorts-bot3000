@@ -1,4 +1,4 @@
-// inthistown — itt_ultimo (12-dic, LARGO, parte 14): "En este pueblo todos guardan su último huss en un frasco… menos yo." (ES y EN)
+// inthistown — itt_ultimo (12-dic; CORREGIDO 21-dic: recorte 105 s → ~50 s, promesa "un jueves, eso casi nos cuesta al cartero" en la frase 2, pago al final; parte 14): "En este pueblo todos guardan su último huss en un frasco… menos yo." (ES y EN)
 // A los diez años cada vecino guarda un huss en un frasco (una nubecita que brilla) para el momento más importante de su vida.
 // Nadie lo abrió nunca. Lola los dice todos. La noche de la niebla el cartero se pierde en las lomas: abren los frascos y los husses
 // guardados salen viejos y se deshacen; Lola está ronca. Les enseña: no se guarda, se dice. El pueblo lo dice junto (coro desafinado),
@@ -400,13 +400,17 @@ plano({ t: T_MENOS, set: cal, cast: [lola, ...GLC], ver: GLF,
   on(t, u) { filaG(t, 'neutral'); put(lola, LCa.x, LCa.z, 0); lola.setFace(u > 0.3 ? 'picara' : 'neutral'); const e = EASE.back(lin(u, 0.05, 0.3));
     lola.pose(lolaIdle(t, { armL: [-0.5 * e, 0, 0.55 * e], armR: [-0.5 * e, 0, -0.55 * e], head: [0.02, 0, 0.06] })); }, post() { filaFr(); },
   cam: push(enc(LCa, YL, { d: 2.0, lado: 0.1, fov: 42, arriba: 0.28 }), 0.10) });
-// 1 · "Yo los digo todos." (agarra la soga, sonrisa de costado)
+// 1 · PROMESA (21-dic): "Y un jueves, eso casi nos cuesta…" (Lola seria, A CÁMARA, la soga colgando)  "…al cartero." (flash: niebla en las lomas, el faro de la bici perdido)
+const T1C = W(1, 'cartero', 'mailman');
 plano({ t: F[1].start, set: cal, cast: [lola, ...GLC], ver: [...GLF, soga],
-  on(t, u) { filaG(t, 'neutral'); put(lola, LCa.x, LCa.z, -0.2); lola.setFace('picara'); const e = EASE.back(lin(u, 0.05, 0.4));
-    lola.pose(lolaIdle(t, { armL: [-0.9 * e, 0, 0.35 * e], armR: [-0.9 * e, 0, -0.35 * e], head: [0.05, -0.2, 0.08] })); },
+  on(t, u) { filaG(t, 'neutral'); put(lola, LCa.x, LCa.z, 0); lola.setFace(u < 0.2 ? 'picara' : 'neutral'); lola.pose(lolaIdle(t, { head: [0.05, 0, 0], ...brazosSoga(0.6) })); },
   post() { filaFr(); sogaCuelga(); },
-  cam: push([{ pos: [LCa.x - 1.1, 0.8, LCa.z + 1.6], look: [LCa.x, 0.75, LCa.z], fov: 46 }], 0.08) });
-sfx(F[1].start + 0.15, 'whoosh', 0.3);
+  cam: push(enc(LCa, YL, { d: 1.6, lado: 0.02, fov: 40, acerca: 0.12, arriba: 0.34 }), 0.10) });
+sfx(F[1].start + 0.05, 'boom', 0.12);
+plano({ t: T1C, set: afu, cast: [], ver: [biciG], niebla: { near: 0.5, far: 9, dens: 1.2, centro: { x: 0, z: 6 }, halos: 'ninguno', luz: 0 },
+  on(t, u) { biciG.position.set(0.6 * sin(t * 1.3), 0, 8 - 0.5 * u); biciG.rotation.set(0, -PI / 2 + 0.4 * sin(t * 0.9), 0); }, post() { faro.visible = true; faro.scale.setScalar(1.6); },
+  cam: (t, u) => ({ pos: [0.6 - 0.5 * u, 1.4 - 0.1 * u, 0.6 + 1.0 * u], look: [-0.3 + 0.5 * u, 0.8, 9], fov: 46 }) });
+sfx(T1C, 'hiss', 0.3);
 // 2 · trío: TRES SALTOS de soga; los vecinos aprietan el frasco contra el pecho en cada uno  (UN plano, punch en cada huss)
 const g2 = GS(2), B2 = g2[0] - 0.06, V2 = 4;
 const ph2 = t => -2 * PI * vueltasTrio(t, g2, V2);
@@ -426,275 +430,89 @@ const punchHuss = (t, gs) => gs.reduce((m, g) => { const f = (t - g) * 30; if (f
   const v = f < 4 ? 0.18 * (1 - (1 - f / 4) ** 3) : f < 10 ? 0.18 : f < 16 ? 0.18 - 0.10 * (f - 10) / 6 : 0.08; return Math.max(m, v); }, 0);
 const temblor = (t, gs) => gs.reduce((s, g) => { const f = (t - g) * 30; return f >= 0 && f < 6 ? s + 0.015 * (1 - f / 6) * (f % 2 < 1 ? 1 : -1) : s; }, 0);
 
-// ================================================ 3-13 · LA REGLA Y LOS FRASCOS ================================================
-// 3 · recuerdo (cálido): "Cuando cumples diez…" un nene con gorrito ante la torta  "…guardas uno. El último." dice huss en el frasco y lo tapa
-const T_GUAR = W(3, 'guardas', 'you', 0, 1);
-const NN = { x: BT.x - 0.2, z: BT.z + 0.55 };
-const neneMesa = (t, cara0, extra = {}) => { put(nene, NN.x, NN.z, PI); nene.setFace(cara0); nene.pose({ ...ANIM.idle(t), ...extra }); };
-plano({ t: F[3].start, set: plz, cast: [nene, abu, vec[3]], ver: [MESA_G, torta, gorN, FR.get(nene)], sepia: true,
-  on(t, u) { ponerMesa(); neneMesa(t, 'feliz', { head: [0.15, 0, 0] }); put(abu, BT.x + 0.8, BT.z - 0.4, -2.2); abu.setFace('feliz'); abu.pose({ ...ANIM.idle(t, 1), armL: [-0.3, 0, 0.3 + 0.2 * sin(t * 8)] });
-    put(vec[3], BT.x - 0.9, BT.z - 0.5, 2.3); vec[3].setFace('risa'); vec[3].pose({ ...ANIM.cheer(t, 1) }); },
-  post() { posar(gorN, nene, 'cabeza'); const f = FR.get(nene); f.position.set(BT.x - 0.2, HM + 0.02, BT.z + 0.05); f.rotation.set(0, PI, 0); f.userData.nube.visible = false; },
-  cam: cam2([NN.x + 0.2, 1.0, NN.z - 1.45], [NN.x, 0.72, NN.z], [NN.x + 0.19, 0.99, NN.z - 1.35], [NN.x, 0.72, NN.z], 44), zoom: 1 });
-sfx(F[3].start + 0.05, 'pop', 0.2);
-const T_DICE = T_GUAR + 0.25, T_TAPA = T_GUAR + 0.65;
-plano({ t: T_GUAR, set: plz, cast: [nene], ver: [MESA_G, torta, gorN, FR.get(nene), susurro], sepia: true,
-  on(t, u) { ponerMesa(); const b = bell(t, T_DICE - 0.3, T_TAPA); neneMesa(t, t > T_TAPA ? 'feliz' : 'neutral', { lean: 0.35 * b, crouch: 0.25 * b, armL: [-1.1, 0, -0.2], armR: [-1.1 - 0.5 * bell(t, T_TAPA - 0.2, T_TAPA + 0.3), 0, 0.2], head: [0.3 * b, 0, 0] }); },
-  post(t) { posar(gorN, nene, 'cabeza'); const f = FR.get(nene); f.position.set(BT.x - 0.2, HM + 0.02, BT.z + 0.05); f.rotation.set(0, PI, 0);
-    const n = f.userData.nube; n.visible = t > T_DICE; n.scale.setScalar(Math.max(0.01, EASE.back(lin(t, T_DICE, T_DICE + 0.3)))); f.userData.abrir(t < T_TAPA ? 1 : 1 - EASE.out(lin(t, T_TAPA, T_TAPA + 0.25)));
-    pop(susurro, nene, t, T_DICE, T_DICE + 0.45, { sube: -0.05, lado: 0.12, s: 0.8 }); },
-  cam: (t, u) => { _a.set(BT.x - 0.2, HM + 0.12, BT.z + 0.05); return { pos: [_a.x + 0.55, _a.y + 0.35, _a.z + 0.75 - 0.05 * u], look: [_a.x, _a.y + 0.08, _a.z], fov: 40 }; } });
-sfx(T_DICE, 'puff', 0.25); sfx(T_TAPA, 'clang', 0.3);
-// 4 · "Para el momento más importante de tu vida." (primer plano: la nubecita brilla dentro del frasco)
-plano({ t: F[4].start, set: plz, cast: [], ver: [frInserto], sepia: false,
-  post(t, u) { inserto(frInserto, 0.95 - 0.08 * u, 0, -0.2, 0.03 * sin(t)); frInserto.userData.o = { k: 1 }; },
-  cam: cam2([-1.0, 1.3, 3.2], [-0.6, 1.1, 0], [-0.98, 1.3, 3.1], [-0.6, 1.1, 0], 40) });
-sfx(F[4].start + 0.05, 'riser', 0.2);
-// 5 · panadería: "El del panadero dice: 'Para el pan perfecto.'" (el frasco en el estante alto, etiqueta, polvo)
-const PAN = { x: 1.3, z: -1.45 };
-const panaMostrador = (t, cara0, extra = {}, yaw = 0) => { put(pana, PAN.x, PAN.z, yaw); pana.setFace(cara0); pana.pose({ ...ANIM.idle(t), ...extra }); };
-const ponerEstante = () => { frEstante.position.set(EST.x, EST.y, EST.z); frEstante.rotation.set(0, -PI / 2, 0); };
-const P6 = { x: 2.5, z: -1.1 };
-const pana6 = (t, cara0, extra = {}) => { put(pana, P6.x, P6.z, PI / 2 + 0.2); pana.setFace(cara0); pana.pose({ ...ANIM.idle(t), ...extra }); };
-const VER_EST = [frEstante, vajilla, polvoEst, telar, estante];
-plano({ t: F[5].start, set: pan, cast: [pana], ver: VER_EST,
-  on(t) { pana6(t, 'neutral', { head: [-0.5, 0, 0] }); }, post() { ponerEstante(); },
-  cam: (t, u) => ({ pos: [EST.x - 1.45 + 0.22 * u, EST.y - 0.3 + 0.06 * u, EST.z + 0.7 - 0.22 * u], look: [EST.x, EST.y + 0.1, EST.z + 0.08], fov: 42 }), zoom: 1 });
-sfx(F[5].start + 0.1, 'whoosh', 0.2);
-// 6 · "Lo guarda hace cuarenta años." (mira un pan, mira el frasco, niega)  "Como la vajilla buena." [COMPARTIBLE] (los platos finos con polvo)
-const T_COMO = W(6, 'como', 'like');
-plano({ t: F[6].start, set: pan, cast: [pana], ver: [...VER_EST, panes[0]],
-  on(t, u) { const mira = sm(u, 0.35, 0.6); put(pana, P6.x, P6.z, 0.35); pana.setFace(u > 0.7 ? 'triste' : 'neutral'); pana.pose({ ...ANIM.idle(t), armL: [-1.5, 0, -0.25], armR: [-1.5, 0, 0.25], head: [0.15 - 0.65 * mira,
- 0.9 * mira + 0.35 * sin(t * 7) * bell(u, 0.75, 1.2), 0] }); },
-  post() { ponerEstante(); pana.hand('L', _a); pana.hand('R', _b); _a.lerp(_b, 0.5); panes[0].position.set(_a.x, _a.y + 0.02, _a.z + 0.06); panes[0].rotation.set(0, 0, 0); },
-  cam: cam2([P6.x - 0.7, 1.3, P6.z + 1.9], [P6.x + 0.35, 1.45, P6.z - 0.25], [P6.x - 0.65, 1.3, P6.z + 1.75], [P6.x + 0.35, 1.47, P6.z - 0.25], 50), zoom: 1 });
-plano({ t: T_COMO, set: pan, cast: [], ver: VER_EST,
-  post() { ponerEstante(); },
-  cam: (t, u) => ({ pos: [EST.x - 0.7 + 0.15 * u, EST.y + 0.5 - 0.1 * u, EST.z + 0.75 - 0.25 * u], look: [EST.x, EST.y + 0.06, EST.z + 0.42], fov: 40 }), zoom: 1 });
-
-sfx(T_COMO + 0.1, 'clang', 0.15);
-// 7 · "Ningún pan le pareció tan perfecto." (tira de panes hermosos en el mostrador; los descarta uno por uno)
-const D7 = () => F[7].end - F[7].start;
-plano({ t: F[7].start, set: pan, cast: [pana], ver: panes,
-  on(t, u) { const j = Math.min(4, Math.floor(u * 5)); panaMostrador(t, 'aburrida', { armR: [-1.2 - 0.6 * ((u * 5) % 1 < 0.4 ? 1 : 0), 0, 0.2], armL: [-0.3, 0, -0.1], head: [0.35, 0.3 - j * 0.15, 0] }); },
-  post(t, u) { panes.forEach((p, i) => { const t0 = F[7].start + (i + 0.35) * D7() / 5, s = t - t0; const x = MOS.x - 0.45 + i * 0.2;
-    if (s < 0) { p.position.set(x, MOS.y + 0.04, MOS.z - 0.05); p.rotation.set(0, 0.3, 0); } else { p.position.set(x - 0.3 * s, MOS.y + 0.04 + 1.3 * s - 4.9 * s * s, MOS.z - 0.05 - 1.2 * s); p.rotation.set(s * 6, 0.3, s * 3); } p.visible = s < 0.5; }); },
-  cam: cam2([MOS.x - 0.1, 1.25, MOS.z + 1.6], [MOS.x - 0.1, 1.0, MOS.z - 0.5], [MOS.x - 0.1, 1.23, MOS.z + 1.5], [MOS.x - 0.1, 1.0, MOS.z - 0.5], 46) });
-for (let i = 0; i < 5; i++) sfx(F[7].start + (i + 0.35) * (F[7].end - F[7].start) / 5, 'whoosh', 0.18);
-// 8 · despacho: "El de la alcaldesa: 'Para inaugurar algo grande.'" (vitrina con candado)
-const ALC = { x: 0, z: -0.59 };
-const ponerVitrina = () => { frVitrina.position.set(VT.x, 0.96, VT.z); frVitrina.rotation.set(0, 0.2, 0); };
-plano({ t: F[8].start, set: des, cast: [alc], ver: [vitrina, frVitrina],
-  on(t, u) { put(alc, VT.x + 0.75, VT.z + 0.55, -2.2); alc.setFace('picara'); alc.pose({ ...ANIM.idle(t), armR: [-0.9, 0, 0.3], head: [0.05, 0.2, 0] }); }, post() { ponerVitrina(); },
-  cam: cam2([VT.x + 0.1, 1.35, VT.z + 2.1], [VT.x + 0.4, 1.12, VT.z + 0.2], [VT.x + 0.1, 1.33, VT.z + 1.95], [VT.x + 0.4, 1.12, VT.z + 0.2], 44), zoom: 1 });
-sfx(F[8].start + 0.1, 'clang', 0.2);
-// 9 · "Inauguró una plaza. Un puente. Un banco." (tres planos rápidos cortando cintas; el frasco bajo el brazo, cerrado)
-const T_PUE = W(9, 'un', 'a', 0, 1), T_BAN = W(9, 'un', 'a', 1, 2);
-const cortaCinta = (t, t0, t1, ci, cint, p, yaw) => { const tc = lerp(t0, t1, 0.55); put(alc, p.x, p.z, yaw); alc.setFace(t > tc ? 'feliz' : 'neutral');
-  alc.pose({ ...ANIM.idle(t), armR: [-1.4 + 0.15 * sin(t * 30) * bell(t, tc - 0.2, tc + 0.05), 0, 0.15], armL: [-0.35, 0, -0.05], head: [0.15, 0, 0] });
-  cint.userData.cortar(lin(t, tc, tc + 0.25)); };
-const enManoTij = (t) => { alc.hand('R', _a); const yaw = alc.root.rotation.y; tijera.position.set(_a.x + sin(yaw) * 0.08, _a.y + 0.02, _a.z + cos(yaw) * 0.08); tijera.rotation.set(-1.2, yaw, 0.2 * sin(t * 30)); };
-const frBrazo = () => { alc.hand('L', _a); const f = FR.get(alc); f.position.set(_a.x, _a.y - 0.12, _a.z); f.rotation.set(0, alc.root.rotation.y, 0.1); };
-const CP1 = { x: -1.8, z: 2.0 };
-plano({ t: F[9].start, set: plz, cast: [alc, vec[0], vec[1]], ver: [cintas[0], tijera, FR.get(alc)],
-  on(t) { cortaCinta(t, F[9].start, T_PUE, 0, cintas[0], { x: CP1.x, z: CP1.z + 0.35 }, PI); put(vec[0], CP1.x - 1.0, CP1.z + 0.9, 2.4); vec[0].setFace('feliz'); vec[0].pose(ANIM.cheer(t)); put(vec[1], CP1.x + 1.0, CP1.z + 0.8, -2.4); vec[1].setFace('feliz'); vec[1].pose(ANIM.cheer(t, 1)); },
-  post(t) { cintas[0].position.set(CP1.x, 0, CP1.z); cintas[0].rotation.set(0, 0, 0); enManoTij(t); frBrazo(); },
-  cam: cam2([CP1.x + 0.3, 1.0, CP1.z - 1.9], [CP1.x, 0.95, CP1.z + 0.2], [CP1.x + 0.28, 1.0, CP1.z - 1.75], [CP1.x, 0.95, CP1.z + 0.2], 48) });
-plano({ t: T_PUE, set: afu, cast: [alc], ver: [puente, cintas[1], tijera, FR.get(alc)],
-  on(t) { cortaCinta(t, T_PUE, T_BAN, 1, cintas[1], { x: PU.x + 1.25, z: PU.z + 0.35 }, -PI / 2 - 0.4); },
-  post(t) { cintas[1].position.set(PU.x + 0.9, 0, PU.z); cintas[1].rotation.set(0, PI / 2, 0); enManoTij(t); frBrazo(); },
-  cam: cam2([PU.x + 2.6, 1.1, PU.z + 1.6], [PU.x + 0.6, 0.85, PU.z], [PU.x + 2.45, 1.08, PU.z + 1.5], [PU.x + 0.6, 0.85, PU.z], 48) });
-const BAN = { x: -5.6, z: -0.72 };
-plano({ t: T_BAN, set: cal, cast: [alc], ver: [cintas[2], tijera, FR.get(alc)],
-  on(t) { cortaCinta(t, T_BAN, F[9].end, 2, cintas[2], { x: BAN.x + 0.25, z: BAN.z + 1.05 }, PI + 0.3); },
-  post(t) { cintas[2].position.set(BAN.x, 0, BAN.z + 0.6); cintas[2].rotation.set(0, 0, 0); enManoTij(t); frBrazo(); },
-  cam: cam2([BAN.x - 0.9, 1.05, BAN.z + 2.9], [BAN.x, 0.7, BAN.z + 0.4], [BAN.x - 0.85, 1.03, BAN.z + 2.75], [BAN.x, 0.7, BAN.z + 0.4], 46) });
-[F[9].start, T_PUE, T_BAN].forEach((t0, i) => { sfx(t0 + 0.05, 'whoosh', 0.2); sfx(t0 + 0.3, 'tap', 0.3); });
-// 10 · "Nada fue tan grande." (la alcaldesa con la tijera, cara de "todavía no"; se abraza el frasco)
-plano({ t: F[10].start, set: plz, cast: [alc], ver: [tijera, FR.get(alc)],
-  on(t, u) { put(alc, CP1.x, CP1.z + 0.35, 0.2); alc.setFace(u > 0.3 ? 'aburrida' : 'neutral'); alc.pose({ ...ANIM.idle(t), armR: [-1.0, 0, 0.2], armL: [-1.1, 0, -0.25], head: [0.05, 0.5 * sin(t * 6) * bell(u, 0.35, 0.85), 0.05] }); },
-  post(t) { enManoTij(t); alc.hand('L', _a); const f = FR.get(alc); f.position.set(_a.x + 0.05, _a.y - 0.1, _a.z + 0.05); f.rotation.set(0, alc.root.rotation.y, 0); },
-  cam: enc({ x: CP1.x, z: CP1.z + 0.35 }, YA + 0.03, { d: 1.6, yaw: 0.2, lado: 0.1, fov: 40, arriba: 0.34 }) });
-// 11 · "El del cartero: 'Para la carta más importante.'" (el frasco atado al manubrio con un pañuelo)
-plano({ t: F[11].start, set: cal, cast: [cart], ver: [biciG, frCart, pañuelo],
-  on(t, u) { ciclista(-3.0 + 0.9 * u, t, { cara: 'feliz', z: ZB }); }, post() { frascoManubrio(); },
-  cam: (t, u) => { biciG.updateMatrixWorld(); _a.copy(MANU).applyMatrix4(biciG.matrixWorld); return { pos: [_a.x + 0.55, _a.y + 0.18, _a.z + 0.95], look: [_a.x - 0.05, _a.y - 0.05, _a.z], fov: 42 }; } });
-sfx(F[11].start + 0.05, 'roll', 0.3);
-// 12 · "Todavía la está esperando." (revisa los sobres uno por uno y los deja)
-const CR = { x: BZ.x + 0.6, z: 0.05 };
-plano({ t: F[12].start, set: cal, cast: [cart], ver: [biciG, frCart, pañuelo, ...sobres],
-  on(t, u) { put(cart, CR.x, CR.z, -0.3); cart.setFace(u > 0.6 ? 'triste' : 'neutral'); cart.pose({ ...ANIM.idle(t), armL: [-1.3, 0, -0.25], armR: [-1.3 + 0.4 * ((u * 3) % 1 > 0.6 ? 1 : 0), 0, 0.3], head: [0.35, 0, 0] });
-    biciG.position.set(CR.x - 0.9, 0, CR.z + 0.4); biciG.rotation.set(0, 0.2, 0); },
-  post(t, u) { frascoManubrio(); cart.hand('L', _a); cart.hand('R', _b); sobres.forEach((s, i) => { const k2 = clamp(u * 3 - i, 0, 1); const p = _v.copy(_a).lerp(_b, EASE.inOut(k2)); s.position.set(p.x, p.y + 0.06 + 0.006 * i, p.z + 0.08); s.rotation.set(-0.6, cart.root.rotation.y, 0.1 * i); }); },
-  cam: enc(CR, YA, { d: 1.65, yaw: -0.25, lado: -0.1, fov: 42, arriba: 0.36 }) });
-sfx(mitad(12, 0.3), 'tap', 0.2); sfx(mitad(12, 0.65), 'tap', 0.2);
-// 13 · recuerdo: "Y yo cumplí diez…" (Lola chiquita con gorrito, un frasco vacío enfrente, todos la miran)
-const LN = { x: BT.x + 0.1, z: BT.z + 0.55 };
-const ALRED = [[alc, BT.x + 1.0, BT.z - 0.35], [pana, BT.x - 0.95, BT.z - 0.4], [abu, BT.x - 0.95, BT.z - 1.15], [vec[0], BT.x - 1.25, BT.z + 0.45]];
-const alrededor = (t, f = 'neutral', pose = () => ({})) => ALRED.forEach(([c, x, z], j) => { put(c, x, z, hacia({ x, z }, LN)); c.setFace(typeof f === 'function' ? f(j) : f); c.pose({ ...ANIM.idle(t, j), head: [0.2, 0, 0], ...pose(j) }); });
-const frLolaMesa = () => { frLola.position.set(LN.x, HM + 0.02, BT.z + 0.05); frLola.rotation.set(0, 0, 0); };
-plano({ t: F[13].start, set: plz, cast: [lola, ...ALRED.map(a => a[0])], ver: [MESA_G, torta, gorL, frLola], sepia: true,
-  on(t) { ponerMesa(-0.38); lola.root.scale.setScalar(0.8); put(lola, LN.x, LN.z, PI); lola.setFace('neutral'); lola.pose(lolaIdle(t, { head: [0.25, 0, 0] })); alrededor(t, 'neutral'); },
-  post() { posar(gorL, lola, 'cabeza'); frLolaMesa(); },
-  cam: cam2([BT.x + 0.3, 1.6, BT.z - 2.5], [LN.x, 0.62, LN.z], [BT.x + 0.28, 1.57, BT.z - 2.3], [LN.x, 0.62, LN.z], 46), zoom: 1 });
-sfx(F[13].start + 0.1, 'pop', 0.15);
-// 14 · "…y no guardé ninguno." (Lola salta y deja el frasco vacío; la alcaldesa se tapa la cara)
-const T14S = mitad(14, 0.3);
-plano({ t: F[14].start, set: plz, cast: [lola, ...ALRED.map(a => a[0])], ver: [MESA_G, torta, gorL, frLola], sepia: true,
-  on(t, u) { ponerMesa(-0.38); lola.root.scale.setScalar(0.8); const s = saltitoHuss(t, [T14S], { alto: 0.12, sube: 0.14, cae: 0.12, aplaste: 0.15 });
-    put(lola, LN.x + 0.6 * sm(t, T14S - 0.15, T14S + 0.3), LN.z + 0.1, 0.7); lola.setFace('risa'); lola.pose({ ...ANIM.idle(t), y: s.y, crouch: s.crouch, armL: [-0.2, 0, 2.4], armR: [-0.2, 0, -2.4] });
-    alrededor(t, j => (j === 0 ? 'triste' : 'sorprendida'), j => (j === 0 ? { armL: [-2.5, 0, -0.45], armR: [-2.5, 0, 0.45], head: [0.3, 0, 0] } : {})); },
-  post() { posar(gorL, lola, 'cabeza'); frLolaMesa(); },
-  cam: cam2([BT.x + 1.6, 1.1, BT.z + 1.6], [BT.x + 0.4, 0.75, BT.z], [BT.x + 1.5, 1.09, BT.z + 1.5], [BT.x + 0.4, 0.75, BT.z], 50) });
-sfx(T14S, 'pop', 0.3);
-
-// ================================================ 15-24 · LOS DIGO TODOS / LA AMENAZA ================================================
-// 15 · "Y un jueves, eso casi nos cuesta al cartero." (flash: la niebla de las lomas y el faro de la bici perdido)  (Lola, seria, A CÁMARA)
-const T15B = Math.min(F[15].start + 1.0, mitad(15, 0.45));
-const LOM = { x: 0, z: 0 };                                                    // afueras: la cámara en la ruta mirando a las lomas (+z)
-plano({ t: F[15].start, set: afu, cast: [], ver: [biciG], niebla: { near: 0.5, far: 9, dens: 1.2, centro: { x: 0, z: 6 }, halos: 'ninguno', luz: 0 },
-  on(t, u) { biciG.position.set(0.6 * sin(t * 1.3), 0, 8 - 0.5 * u); biciG.rotation.set(0, -PI / 2 + 0.4 * sin(t * 0.9), 0); }, post() { faro.visible = true; faro.scale.setScalar(1.6); },
-  cam: cam2([0.6, 1.4, 0.6], [-0.3, 0.8, 9], [0.0, 1.25, 1.8], [0.3, 0.8, 9], 46) });
-sfx(F[15].start, 'hiss', 0.3);
-plano({ t: T15B, set: cal, cast: [lola], ver: [soga],
-  on(t, u) { put(lola, LCa.x, LCa.z, 0); lola.setFace('neutral'); lola.pose(lolaIdle(t, { head: [0.05, 0, 0], ...brazosSoga(0.6) })); }, post() { sogaCuelga(); },
-  cam: enc(LCa, YL, { d: 1.45, lado: 0.02, fov: 38, acerca: 0.12, arriba: 0.36 }) });
-sfx(T15B, 'boom', 0.15);
-// 16 · "Los digo por un buen salto." (aterriza un salto perfecto: plaza)
-const T16 = mitad(16, 0.55);
-plano({ t: F[16].start, set: plz, cast: [lola], ver: [soga],
-  on(t) { const s = saltitoHuss(t, [T16], { alto: 0.32, sube: 0.32, cae: 0.24, aplaste: 0.25 }); put(lola, LZ.x - 0.6 + 0.9 * sm(t, T16 - 0.5, T16), LZ.z, PI / 2); lola.setFace(t > T16 ? 'risa' : 'picara');
+// ================================================ 3-4 · LOS DIGO TODOS / EL AVISO (21-dic: guion recortado) ================================================
+// 3 · "Los digo por un buen salto." (aterriza un salto perfecto: plaza)  "Porque sí." (de pie en el borde de la fuente)
+const T3P = W(3, 'porque', 'just');
+const T3S = F[3].start + 0.6 * (T3P - F[3].start);
+plano({ t: F[3].start, set: plz, cast: [lola], ver: [soga],
+  on(t) { const s = saltitoHuss(t, [T3S], { alto: 0.32, sube: 0.32, cae: 0.24, aplaste: 0.25 }); put(lola, LZ.x - 0.6 + 0.9 * sm(t, T3S - 0.5, T3S), LZ.z, PI / 2); lola.setFace(t > T3S ? 'risa' : 'picara');
     lola.pose({ ...ANIM.idle(t), y: s.y, crouch: s.crouch, armL: [-0.4, 0, 1.6 * (s.y / 0.32)], armR: [-0.4, 0, -1.6 * (s.y / 0.32)], legL: [0.5 * s.y / 0.32, 0, 0.1], legR: [0.6 * s.y / 0.32, 0, -0.1] }); },
   post() { sogaCuelga(); },
   cam: cam2([LZ.x - 0.2, 0.75, LZ.z + 2.9], [LZ.x - 0.15, 0.85, LZ.z], [LZ.x - 0.15, 0.76, LZ.z + 2.75], [LZ.x - 0.1, 0.85, LZ.z], 48) });
-sfx(T16, 'thud', 0.45); H.puf && H.puf(T16, [LZ.x + 0.3, 0.02, LZ.z], { n: 6, r: 0.25, size: 0.07, sube: 0.05 });
-// 17 · "Por un martes con sol." (la cara al sol, ojos cerrados)
-plano({ t: F[17].start, set: plz, cast: [lola], ver: [soga],
-  on(t) { lolaPlaza(t, 'ojos_cerrados', { head: [-0.45, 0, 0.05], armL: [-0.2, 0, 0.5], armR: [-0.2, 0, -0.5] }, LZ, 0.5); }, post() { sogaCuelga(); },
-  cam: (t, u) => { lola.headTop(_a); return { pos: [_a.x + 0.55, _a.y - 0.5, _a.z + 1.3 - 0.06 * u], look: [_a.x, _a.y - 0.3, _a.z], fov: 42 }; } });
-// 18 · "Por el pan, aunque no sea perfecto." (vereda de la panadería: muerde un pan torcido, feliz)
-const PFR = { x: -2.5, z: 0.35 };
-plano({ t: F[18].start, set: cdr, cast: [lola], ver: [panTuerto, mordida],
-  on(t, u) { put(lola, PFR.x, PFR.z, 0.15); const b = sm(u, 0.1, 0.35); lola.setFace(u > 0.5 ? 'risa' : 'feliz'); lola.pose(lolaIdle(t, { armR: [-1.9 * b, 0, 0.25], armL: [-0.2, 0, 0.1], head: [0.02, 0, 0.06 * sin(t * 3)] })); },
-  post(t, u) { lola.hand('R', _a); panTuerto.position.set(_a.x - 0.02, _a.y + 0.05, _a.z + 0.06); panTuerto.rotation.set(0.3, 0.6, 0.35); panTuerto.scale.setScalar(0.85); mordida.visible = u > 0.5; mordida.position.set(_a.x + 0.08, _a.y + 0.08, _a.z + 0.1); },
-  cam: enc(PFR, YL, { d: 1.5, yaw: 0.25, lado: 0.05, fov: 40, arriba: 0.34 }) });
-sfx(mitad(18, 0.45), 'tap', 0.4);
-// 19 · "Porque sí." (de pie en el borde de la fuente)
+sfx(T3S, 'thud', 0.45); H.puf && H.puf(T3S, [LZ.x + 0.3, 0.02, LZ.z], { n: 6, r: 0.25, size: 0.07, sube: 0.05 });
 const rimP = a => ({ x: FU.x + cos(a) * RR, z: FU.z + sin(a) * RR });
-const A0 = PI / 2 + 0.55, AP = -0.26;                                          // ángulos sobre el borde: arranca a la izquierda y salta hacia la derecha
-plano({ t: F[19].start, set: plz, cast: [lola], ver: [soga],
+const A0 = PI / 2 + 0.55;
+plano({ t: T3P, set: plz, cast: [lola], ver: [soga],
   on(t, u) { const p = rimP(A0); put(lola, p.x, p.z, A0 - PI / 2 + 0.25, RIM); lola.setFace('picara'); lola.pose(lolaIdle(t, { ...brazosSoga(0.9), head: [0.02, -0.15, 0.06] })); }, post() { sogaEn(lola, 0, 1); },
   cam: (t, u) => { const p = rimP(A0); return { pos: [p.x + 0.25, 1.0, p.z + 1.75 - 0.1 * u], look: [p.x, 0.95, p.z], fov: 44 }; } });
-// 20 · trío: tres saltos sobre el borde de la fuente, de punta a punta; los vecinos se tapan los oídos
-const g20 = GS(20), B20 = g20[0] - 0.06, V20 = 3;
-const ph20 = t => -2 * PI * vueltasTrio(t, g20, V20);
-const angRim = t => A0 + AP * (sm(t, g20[0] - 0.12, g20[0]) + sm(t, g20[1] - 0.12, g20[1]) + sm(t, g20[2] - 0.12, g20[2]));
-const OIDOS = [[vec[3], -2.3, -0.4], [abu, 1.9, -0.2], [vec[4], -1.2, 0.9]];
-const oidos = (t, gs) => OIDOS.forEach(([c, dx, dz], j) => { const p = { x: FU.x + dx, z: FU.z + RR + 0.9 + dz }; put(c, p.x, p.z, hacia(p, rimP(A0)) + 0.2); const a = aprieta(t, gs);
-  c.setFace('enojada'); c.pose({ ...ANIM.idle(t, j), armL: [-2.6, 0, -0.75], armR: [-2.6, 0, 0.75], head: [0.1 + 0.15 * a, 0.2 * a * sin(j + 1), 0], crouch: 0.08 * a }); });
-trioHuss(20, { set: plz, cast: [lola, ...OIDOS.map(o => o[0])], ver: [soga, ...gL] }, [
-  (t) => { const p = rimP(angRim(t)); return { pos: [p.x + 0.3, 0.95, p.z + 2.0], look: [p.x, 1.05, p.z], fov: 44 }; },
-  (t) => { const p = rimP(angRim(t)); return { pos: [p.x - 0.9, 0.35, p.z + 1.2], look: [p.x + 0.1, 0.85, p.z], fov: 50 }; },
-  (t) => { const p = rimP(angRim(t)); return { pos: [p.x + 1.3, 1.25, p.z + 2.6], look: [p.x, 0.9, p.z - 0.2], fov: 48 }; },
-], (t, j) => { oidos(t, g20); const a = angRim(t), p = rimP(a); put(lola, p.x, p.z, a - PI / 2 + 0.25, RIM); lola.setFace('grito'); lola.pose(saltaTrio(t, g20, ph20(t))); },
-(t, j) => { sogaEn(lola, ph20(t), Math.max(1 - sm(t, B20 - 0.32, B20 - 0.12), colgar(t, g20))); globos(t, j, g20); });
-g20.forEach(g => sfx(g, 'thud', 0.4));
-// 21 · "La alcaldesa me paró en la plaza." (le corta el paso con el frasco en la mano)
+// 4 · "Pero la alcaldesa me avisó:" (le corta el paso con el frasco en la mano)  "'Algún día lo vas a necesitar.'" (primer plano, dedo levantado)
 const AZ = { x: LZ.x + 0.8, z: LZ.z - 0.5 };
-plano({ t: F[21].start, set: plz, cast: [lola, alc], ver: [soga, FR.get(alc)],
-  on(t, u) { const e = EASE.out(lin(u, 0, 0.4)); put(alc, AZ.x + 0.8 * (1 - e), AZ.z - 0.4 * (1 - e), -2.3); alc.setFace('enojada'); alc.pose({ ...(e < 1 ? ANIM.step(alc, 0.9 * e) : ANIM.idle(t)), armL: [-0.9, 0, -0.2], armR: [-1.4 * e, 0, 0.6 * e] });
+const T4A = W(4, 'algun', 'someday');
+plano({ t: F[4].start, set: plz, cast: [lola, alc], ver: [soga, FR.get(alc)],
+  on(t, u) { const e = EASE.out(clamp((t - F[4].start) / 0.7, 0, 1)); put(alc, AZ.x + 0.8 * (1 - e), AZ.z - 0.4 * (1 - e), -2.3); alc.setFace('enojada'); alc.pose({ ...(e < 1 ? ANIM.step(alc, 0.9 * e) : ANIM.idle(t)), armL: [-0.9, 0, -0.2], armR: [-1.4 * e, 0, 0.6 * e] });
     put(lola, LZ.x - 0.1, LZ.z + 0.25 - 0.3 * (1 - e), 0.9); lola.setFace('sorprendida'); lola.pose({ ...(e < 1 ? ANIM.step(lola, 0.5 * e) : ANIM.idle(t)), ...brazosSoga(0.7), head: [-0.05, 0, 0] }); },
   post() { sogaCuelga(); alc.hand('L', _a); const f = FR.get(alc); f.position.set(_a.x, _a.y - 0.13, _a.z); f.rotation.set(0, alc.root.rotation.y, 0); },
   cam: cam2([LZ.x + 0.2, 1.1, LZ.z + 2.4], [LZ.x + 0.35, 0.9, LZ.z - 0.1], [LZ.x + 0.2, 1.08, LZ.z + 2.25], [LZ.x + 0.35, 0.9, LZ.z - 0.1], 46) });
-sfx(F[21].start + 0.1, 'step', 0.3);
-// 22 · "'Algún día lo vas a necesitar.'" (primer plano de la alcaldesa, dedo levantado)
-plano({ t: F[22].start, set: plz, cast: [alc], ver: [FR.get(alc)],
+sfx(F[4].start + 0.1, 'step', 0.3);
+plano({ t: T4A, set: plz, cast: [alc], ver: [FR.get(alc)],
   on(t) { put(alc, AZ.x, AZ.z, -2.3); alc.setFace('enojada'); alc.pose({ ...ANIM.idle(t), armL: [-0.9, 0, -0.2], armR: [-2.6 + 0.12 * sin(t * 9), 0, 0.15], head: [0.18, 0, 0.04 * sin(t * 5)] }); },
   post() { alc.hand('L', _a); const f = FR.get(alc); f.position.set(_a.x, _a.y - 0.13, _a.z); f.rotation.set(0, alc.root.rotation.y, 0); },
   cam: (t, u) => { alc.headTop(_a); _v.set(sin(alc.root.rotation.y), 0, cos(alc.root.rotation.y)); return { pos: [_a.x + _v.x * 1.65 + 0.2, _a.y - 0.25, _a.z + _v.z * 1.65 - 0.05 * u], look: [_a.x, _a.y - 0.47, _a.z], fov: 42 }; } });
-// 23 · "'Y no vas a tener.'" (se va; Lola le hace burla a la espalda)
-plano({ t: F[23].start, set: plz, cast: [lola, alc], ver: [soga, FR.get(alc)],
-  on(t, u) { const d = 1.2 * u; put(alc, AZ.x + 0.3 + d * 0.6, AZ.z - 0.4 - d * 0.8, 2.5); alc.setFace('neutral'); alc.pose({ ...ANIM.step(alc, d), armL: [-0.9, 0, -0.2] });
-    put(lola, LZ.x - 0.1, LZ.z + 0.25, 0.7); const b = sm(u, 0.25, 0.45); lola.setFace(u > 0.3 ? 'guino' : 'neutral'); lola.pose(lolaIdle(t, { armL: [-0.3 * b, 0, -2.6 * b], armR: [-0.3 * b, 0, 2.6 * b], head: [0.0, 0.12 * sin(t * 10) * b, 0.1 * sin(t * 10) * b] })); },
-  post() { sogaEn(lola, 0, 1); alc.hand('L', _a); const f = FR.get(alc); f.position.set(_a.x, _a.y - 0.13, _a.z); f.rotation.set(0, alc.root.rotation.y, 0); },
-  cam: cam2([LZ.x - 0.6, 1.0, LZ.z + 1.8], [LZ.x + 0.3, 0.9, LZ.z - 0.4], [LZ.x - 0.55, 0.99, LZ.z + 1.65], [LZ.x + 0.3, 0.9, LZ.z - 0.4], 46) });
-sfx(mitad(23, 0.35), 'pop', 0.2);
+sfx(T4A, 'boom', 0.1);
 
-// ================================================ 24-29 · LA NIEBLA ================================================
-// 24 · "Ese día llegó un jueves." (afueras: el pueblo atrás; sobre las lomas una pared blanca que avanza)
-plano({ t: F[24].start, set: afu, cast: [vec[0]], ver: PARED,
+// ================================================ 5-6 · LA NIEBLA ================================================
+// 5 · "Y ese día llegó:" (afueras: sobre las lomas una pared blanca que avanza)  "la niebla más grande del pueblo." (de noche: la niebla traga la calle)
+const T5N = W(5, 'la', 'the');
+plano({ t: F[5].start, set: afu, cast: [vec[0]], ver: PARED,
   on(t, u) { put(vec[0], 2.2, 3.4, -0.2); vec[0].setFace('sorprendida'); vec[0].pose({ ...ANIM.idle(t), head: [-0.1, 0, 0] }); },
-  post(t, u) { paredEn(t, 34 - 10 * u, { ancho: 80, alto: 16 }); },
+  post(t, u) { paredEn(t, 22 - 5 * u, { ancho: 80, alto: 16 }); },
   cam: cam2([1.6, 1.5, -3.4], [1.0, 2.0, 12], [0.6, 1.7, -2.4], [1.8, 2.0, 12], 52) });
-sfx(F[24].start, 'riser', 0.25); sfx(F[24].start + 0.2, 'hiss', 0.25);
-// 25 · "La niebla más grande que vio el pueblo." (de noche: la niebla traga la calle; los faroles quedan como manchas)
-plano({ t: F[25].start, set: calN, cast: [], ver: [], niebla: { near: 1.5, far: t => lerp(40, 9, sm(t, F[25].start, F[25].end)), dens: t => sm(t, F[25].start, F[25].end), centro: { x: 0, z: 1.5 }, halos: 'calle' },
+sfx(F[5].start, 'riser', 0.25); sfx(F[5].start + 0.2, 'hiss', 0.25);
+plano({ t: T5N, set: calN, cast: [], ver: [], niebla: { near: 1.5, far: t => lerp(40, 9, sm(t, T5N, F[5].end)), dens: t => sm(t, T5N, F[5].end), centro: { x: 0, z: 1.5 }, halos: 'calle' },
   cam: cam2([-2.2, 1.7, 6.2], [2.0, 1.4, 0.5], [-0.8, 1.5, 5.4], [2.6, 1.3, 0.5], 50) });
-sfx(F[25].start, 'hiss', 0.35);
-// 26 · "No se veía ni la fuente." (plaza: apenas la silueta de la fuente)
-plano({ t: F[26].start, set: plzN, cast: [], ver: [], niebla: { near: 1.0, far: 10, dens: 0.6, centro: FU, halos: 'plaza' },
-  cam: cam2([1.3, 1.6, 2.8], [0, 1.2, FU.z], [-0.4, 1.4, 2.2], [0, 1.2, FU.z], 46) });
-// 27 · "Y el cartero no había vuelto de las lomas." (el buzón de la esquina con cartas sin repartir; nadie)
-plano({ t: F[27].start, set: calN, cast: [], ver: [cartasBuz, cartasPiso], niebla: { near: 1.2, far: 9, dens: 1, centro: { x: BZ.x, z: 0 }, halos: 'calle' },
-  post() { cartasBuz.position.set(BZ.x, 0.72, BZ.z + 0.2); cartasPiso.position.set(BZ.x + 0.2, 0, BZ.z + 0.7); },
-  cam: cam2([BZ.x + 1.2, 1.25, BZ.z + 2.0], [BZ.x, 0.8, BZ.z], [BZ.x + 0.5, 1.05, BZ.z + 1.5], [BZ.x, 0.8, BZ.z], 44) });
-sfx(F[27].start, 'hiss', 0.2);
-// 28 · "Se escuchaba su timbre." (lomas en la niebla)  "Lejos." (un ring apagado a un lado)  "Perdido." (al otro)
-const T_LEJ = W(28, 'lejos', 'far'), T_PER = W(28, 'perdido', 'lost');
+sfx(T5N, 'hiss', 0.35);
+// 6 · "Y el cartero se perdió en las lomas." (el buzón de la esquina con cartas sin repartir; nadie)  "Solo se oía su timbre." (lomas en la niebla: un ring apagado)
+const T6S = W(6, 'solo', 'all'), T6T = T6S + 0.12;
 const NLOM = { near: 0.5, far: 10, dens: 1.2, centro: { x: 0, z: 6 }, halos: 'ninguno', luz: 0 };
 const ringPop = (t, b, t0, x, y, z) => { b.position.set(x, y, z); b.quaternion.copy(camera.quaternion); const e = EASE.back(lin(t, t0, t0 + 0.25)); b.scale.setScalar(Math.max(0.001, e * (1 - 0.3 * lin(t, t0 + 0.4, t0 + 1.0)))); b.material.opacity = 1 - 0.6 * lin(t, t0 + 0.3, t0 + 1.0); b.visible = t > t0; };
-plano({ t: F[28].start, set: afu, cast: [], ver: [ringT[0]], niebla: NLOM,
-  post(t) { ringPop(t, ringT[0], F[28].start + 0.15, 0.6, 1.6, 7); }, cam: cam2([-0.3, 1.3, 0.6], [0.3, 1.2, 9], [0.3, 1.25, 1.5], [0.6, 1.2, 9], 46) });
-plano({ t: T_LEJ, set: afu, cast: [], ver: [ringT[1]], niebla: NLOM,
-  post(t) { ringPop(t, ringT[1], T_LEJ + 0.05, -2.2, 1.4, 6); }, cam: cam2([0.8, 1.2, 1.2], [-1.5, 1.2, 8], [0.4, 1.25, 2.0], [-1.9, 1.2, 8], 46) });
-plano({ t: T_PER, set: afu, cast: [], ver: [ringT[0]], niebla: NLOM,
-  post(t) { ringPop(t, ringT[0], T_PER + 0.05, 2.5, 1.3, 6.5); }, cam: cam2([-0.8, 1.25, 1.2], [1.8, 1.1, 8], [-0.4, 1.3, 2.0], [2.2, 1.1, 8], 46) });
-[F[28].start + 0.15, T_LEJ + 0.05, T_PER + 0.05].forEach(tt => sfx(tt, 'clang', 0.12));
-// 29 · "Hacía falta un sonido que se oyera desde las lomas." (el pueblo reunido en la plaza con faroles; la alcaldesa los mira, seria)
-plano({ t: F[29].start, set: plzN, cast: RON, ver: [...frRonda, ...farolitos], niebla: NIEB,
-  on(t) { ronda(t, j => (RON[j] === alc ? 'triste' : 'neutral'), j => (RON[j] === alc ? { head: [0.1, 0.5 * sin(t * 0.9), 0] } : {}), RON, { x: LC.x, z: LC.z + 1.5 }); },
-  post() { conFrascoR(); farolesR(); },
-  cam: cam2([LC.x - 0.8, 1.6, LC.z + 3.2], [LC.x, 1.0, LC.z - 0.6], [LC.x - 0.7, 1.55, LC.z + 2.95], [LC.x, 1.0, LC.z - 0.6], 50) });
-sfx(F[29].start, 'hiss', 0.2);
+plano({ t: F[6].start, set: calN, cast: [], ver: [cartasBuz, cartasPiso], niebla: { near: 1.2, far: 9, dens: 1, centro: { x: BZ.x, z: 0 }, halos: 'calle' },
+  post() { cartasBuz.position.set(BZ.x, 0.72, BZ.z + 0.2); cartasPiso.position.set(BZ.x + 0.2, 0, BZ.z + 0.7); },
+  cam: cam2([BZ.x + 1.2, 1.25, BZ.z + 2.0], [BZ.x, 0.8, BZ.z], [BZ.x + 0.5, 1.05, BZ.z + 1.5], [BZ.x, 0.8, BZ.z], 44) });
+sfx(F[6].start, 'hiss', 0.2);
+plano({ t: T6S, set: afu, cast: [], ver: [ringT[0]], niebla: NLOM,
+  post(t) { ringPop(t, ringT[0], T6T, -1.6, 1.5, 6.5); }, cam: cam2([0.8, 1.2, 1.2], [-1.2, 1.2, 8], [0.3, 1.25, 2.0], [-1.6, 1.2, 8], 46) });
+sfx(T6T, 'clang', 0.12);
 
-// ================================================ 30-37 · LOS FRASCOS ================================================
-// 30 · "Y todos pensaron lo mismo." (los vecinos miran su frasco a la vez)
-const T30 = mitad(30, 0.35);
-plano({ t: F[30].start, set: plzN, cast: RON, ver: [...frRonda, ...farolitos], niebla: NIEB,
-  on(t) { const m = sm(t, T30 - 0.1, T30 + 0.15); ronda(t, m > 0.5 ? 'sorprendida' : 'neutral', () => ({ head: [0.5 * m, 0.25 * m, 0], armL: [-0.1 - 0.9 * m, 0, -0.1] }), RON, { x: LC.x, z: LC.z + 1.5 }); },
-  post() { conFrascoR(); farolesR(); },
-  cam: cam2([LC.x + 1.3, 1.45, LC.z + 2.6], [LC.x - 0.2, 1.0, LC.z - 0.5], [LC.x + 1.2, 1.43, LC.z + 2.45], [LC.x - 0.2, 1.0, LC.z - 0.5], 48) });
-sfx(T30, 'whoosh', 0.25);
-// 31 · "Los frascos." (primer plano: los frascos se levantan al mismo tiempo)
+// ================================================ 7-11 · LOS FRASCOS ================================================
+// 7 · "Así que todos…" (primer plano: los frascos se levantan al mismo tiempo)  "…abrieron su frasco." (el panadero desenrosca la tapa)
+const T7A = W(7, 'abrieron', 'opened');
 const FILA31 = [vec[1], vec[5], vec[2], pana, alc];
 const L31 = { x: LC.x, z: LC.z - 0.6 };
-plano({ t: F[31].start, set: plzN, cast: FILA31, ver: FILA31.map(c => FR.get(c)), niebla: { ...NIEB, near: 1.5 },
-  on(t, u) { const e = EASE.back(lin(u, 0.05, 0.45)); FILA31.forEach((c, j) => { put(c, L31.x - 1.0 + j * 0.5, L31.z - 0.15 * Math.abs(j - 2), 0); c.setFace('neutral'); c.pose({ ...ANIM.idle(t, j), armL: [-0.2 - 1.2 * e, 0, -0.1], head: [0.3, 0, 0] }); }); },
+plano({ t: F[7].start, set: plzN, cast: FILA31, ver: FILA31.map(c => FR.get(c)), niebla: { ...NIEB, near: 1.5 },
+  on(t, u) { const e = EASE.back(clamp((t - F[7].start) / 0.45, 0, 1)); FILA31.forEach((c, j) => { put(c, L31.x - 1.0 + j * 0.5, L31.z - 0.15 * Math.abs(j - 2), 0); c.setFace('neutral'); c.pose({ ...ANIM.idle(t, j), armL: [-0.2 - 1.2 * e, 0, -0.1], head: [0.3, 0, 0] }); }); },
   post() { FILA31.forEach(c => frascoMano(FR.get(c), c, 'L', { adelante: 0.06 })); },
   cam: cam2([L31.x, 1.05, L31.z + 1.5], [L31.x, 1.05, L31.z], [L31.x, 1.07, L31.z + 1.4], [L31.x, 1.07, L31.z], 50) });
-sfx(F[31].start + 0.1, 'whoosh', 0.3); sfx(F[31].start + 0.3, 'clang', 0.15);
-// 32 · "El panadero abrió el suyo." (desenrosca la tapa, solemne)
+sfx(F[7].start + 0.1, 'whoosh', 0.3); sfx(F[7].start + 0.3, 'clang', 0.15);
 const PP = posR(pana);
 const frPanAbre = (kk) => { pana.hand('L', _a); const f = FR.get(pana); f.position.set(_a.x, _a.y - f.userData.H * 0.5, _a.z); f.rotation.set(0, pana.root.rotation.y, 0); f.userData.abrir(kk); };
-plano({ t: F[32].start, set: plzN, cast: [pana, lola], ver: [FR.get(pana), soga], niebla: NIEB,
+plano({ t: T7A, set: plzN, cast: [pana, lola], ver: [FR.get(pana), soga], niebla: NIEB,
   on(t, u) { put(pana, PP.x, PP.z, 0.6); pana.setFace('neutral'); pana.pose({ ...ANIM.idle(t), armL: [-1.2, 0, -0.1], armR: [-1.6 + 0.12 * sin(t * 14), 0, 0.42], head: [0.35, 0, 0] }); lolaC(t, 'neutral', { head: [0.05, -0.5, 0], ...brazosSoga(0.6) }, -0.4); },
-  post(t, u) { frPanAbre(EASE.inOut(lin(u, 0.2, 0.95)) * 0.65); sogaCuelga(); },
+  post(t) { frPanAbre(EASE.inOut(lin(t, T7A + 0.1, F[8].start)) * 0.9); sogaCuelga(); },
   cam: (t, u) => { const f = FR.get(pana); f.getWorldPosition(_a); return { pos: [_a.x + 0.45, _a.y + 0.35, _a.z + 0.85 - 0.06 * u], look: [_a.x, _a.y + 0.12, _a.z], fov: 42 }; } });
-sfx(mitad(32, 0.4), 'tap', 0.2); sfx(mitad(32, 0.7), 'tap', 0.2);
-// 33 · "'Ju…'" (sale la nubecita vieja, tose y se deshace a dos pasos)
-const T33 = F[33].start, T_JU = mitad(33, 0.47);                               // la voz dice el "Ju…" en el medio de un silencio largo
+sfx(T7A + 0.15, 'tap', 0.2); sfx(T7A + 0.4, 'tap', 0.2);
+// 8 · "'Ju…'" (sale la nubecita vieja, tose y se deshace a dos pasos)
+const T_JU = (E.palabras(8)[0] || { start: mitad(8, 0.3) }).start;
 const nubeSale = (f, t, t0, { sube = 0.6, adel = 0.5, tos = true } = {}) => { const n = f.userData.nube, s = t - t0; f.userData.abrir(1); f.userData.o = { vieja: 1 };
   const e = EASE.out(clamp(s / 0.9, 0, 1)); n.position.set(0.15 * e, f.userData.H * 0.55 + sube * e, adel * e); const tos2 = tos ? 1 + 0.25 * Math.max(0, sin(s * 22)) * bell(s, 0.3, 0.8) : 1;
   n.scale.setScalar(Math.max(0.01, (1.3 - 1.3 * clamp((s - 0.75) / 0.35, 0, 1)) * tos2)); n.visible = s < 1.1; };
-plano({ t: T33, set: plzN, cast: [pana], ver: [FR.get(pana), huDebil], niebla: NIEB,
+plano({ t: F[8].start, set: plzN, cast: [pana], ver: [FR.get(pana), huDebil], niebla: NIEB,
   on(t) { put(pana, PP.x, PP.z, 0.6); pana.setFace('sorprendida'); pana.pose({ ...ANIM.idle(t), armL: [-1.2, 0, -0.1], armR: [-1.4, 0, 0.42], head: [0.1, 0, 0] }); },
-  post(t) { frPanAbre(1); const f = FR.get(pana); nubeSale(f, t, T_JU - 0.1); pop(huDebil, pana, t, T_JU, T_JU + 0.8, { sube: -0.1, lado: 0.18, s: 0.7 }); },
+  post(t) { frPanAbre(1); const f = FR.get(pana); nubeSale(f, t, T_JU - 0.12); pop(huDebil, pana, t, T_JU, T_JU + 0.8, { sube: -0.1, lado: 0.18, s: 0.7 }); },
   cam: cam2([PP.x + 1.1, 1.3, PP.z + 1.3], [PP.x + 0.2, 0.95, PP.z + 0.2], [PP.x + 1.0, 1.29, PP.z + 1.15], [PP.x + 0.2, 0.95, PP.z + 0.2], 44) });
 sfx(T_JU - 0.05, 'puff', 0.3);
-{ const f = FR.get(pana); }
-// 34 · "Cuarenta años en un frasco." (la nubecita se cae como polvo)  "Se había olvidado de sonar." (el panadero mira el frasco vacío)
-const T_SE = W(34, 'se', 'it');
-plano({ t: F[34].start, set: plzN, cast: [pana], ver: [FR.get(pana), polvoI], niebla: NIEB,
+// 9 · "Cuarenta años guardado." (la nubecita se cae como polvo)  "Se había olvidado de sonar." (el panadero mira el frasco vacío)
+const T_SE = W(9, 'se', 'it');
+plano({ t: F[9].start, set: plzN, cast: [pana], ver: [FR.get(pana), polvoI], niebla: NIEB,
   on(t) { put(pana, PP.x, PP.z, 0.6); pana.setFace('triste'); pana.pose({ ...ANIM.idle(t), armL: [-1.2, 0, -0.1], armR: [-1.0, 0, 0.42], head: [0.45, 0, 0] }); },
   post() { frPanAbre(1); FR.get(pana).userData.nube.visible = false; },
   cam: (t, u) => { const f = FR.get(pana); f.getWorldPosition(_a); return { pos: [_a.x - 0.35, _a.y + 0.55, _a.z + 0.85 - 0.05 * u], look: [_a.x + 0.05, _a.y - 0.05, _a.z], fov: 46 }; } });
@@ -702,114 +520,62 @@ plano({ t: T_SE, set: plzN, cast: [pana], ver: [FR.get(pana)], niebla: NIEB,
   on(t) { put(pana, PP.x, PP.z, 0.6); pana.setFace('triste'); pana.pose({ ...ANIM.idle(t), armL: [-1.35, 0, -0.1], armR: [-0.3, 0, 0.1], head: [0.4, 0, 0.08] }); },
   post() { frPanAbre(1); FR.get(pana).userData.nube.visible = false; },
   cam: enc(PP, YA, { d: 1.6, yaw: 0.9, lado: 0.1, fov: 40, arriba: 0.34 }) });
-// el polvo de la nubecita del panadero, en el mundo
-{ const f0 = () => { const p = posR(pana); return [p.x + 0.35, 1.45, p.z + 0.55]; }; lanzarPolvo(F[34].start + 0.05, f0(), { n: 30, r: 0.12, dur: 1.8 }); }
-// 35 · "El de la alcaldesa, igual." (abre el suyo: un "hu" mínimo, una pelusa)
-const PA = posR(alc);
-plano({ t: F[35].start, set: plzN, cast: [alc], ver: [FR.get(alc), huDebil], niebla: NIEB,
-  on(t) { put(alc, PA.x, PA.z, -0.7); alc.setFace('triste'); alc.pose({ ...ANIM.idle(t), armL: [-1.25, 0, -0.1], armR: [-1.5, 0, 0.35], head: [0.3, 0, 0] }); },
-  post(t) { alc.hand('L', _a); const f = FR.get(alc); f.position.set(_a.x, _a.y - f.userData.H * 0.5, _a.z); f.rotation.set(0, alc.root.rotation.y, 0); nubeSale(f, t, F[35].start + 0.25, { sube: 0.25, adel: 0.2 });
-    f.userData.nube.scale.multiplyScalar(0.5); pop(huDebil, alc, t, F[35].start + 0.3, F[35].start + 0.8, { sube: -0.1, lado: -0.2, s: 0.5 }); },
-  cam: enc(PA, YA, { d: 1.55, yaw: -0.5, lado: -0.1, fov: 40, arriba: 0.34 }) });
-sfx(F[35].start + 0.25, 'puff', 0.15);
-// 36 · "Y el de la señora del bingo." (la abuela abre el suyo: humito)  "Y todos." (montaje: frascos que se abren y sueltan humito, sin ruido)
-const T_YT = W(36, 'y', 'and', 1, 1);
-const PB = posR(abu);
-plano({ t: F[36].start, set: plzN, cast: [abu], ver: [FR.get(abu)], niebla: NIEB,
-  on(t) { put(abu, PB.x, PB.z, 0.9); abu.setFace('triste'); abu.pose({ ...ANIM.idle(t), armL: [-1.25, 0, -0.1], armR: [-1.5, 0, 0.35], head: [0.3, 0, 0] }); },
-  post(t) { abu.hand('L', _a); const f = FR.get(abu); f.position.set(_a.x, _a.y - f.userData.H * 0.5, _a.z); f.rotation.set(0, abu.root.rotation.y, 0); nubeSale(f, t, F[36].start + 0.15, { sube: 0.3, adel: 0.25, tos: false }); },
-  cam: (t, u) => { const f = FR.get(abu); f.getWorldPosition(_a); return { pos: [_a.x + 0.4, _a.y + 0.4, _a.z + 0.75 - 0.05 * u], look: [_a.x, _a.y + 0.15, _a.z], fov: 44 }; } });
-const ABREN = [vec[0], vec[2], vec[3], vec[4], vec[5]];
-plano({ t: T_YT, set: plzN, cast: RON, ver: [...frRonda, ...farolitos], niebla: NIEB,
+{ const p = posR(pana); lanzarPolvo(F[9].start + 0.05, [p.x + 0.35, 1.45, p.z + 0.55], { n: 30, r: 0.12, dur: 1.8 }); }
+// 10 · "Y los de todos, igual." (montaje: todos los frascos se abren y sueltan humito, sin ruido)
+plano({ t: F[10].start, set: plzN, cast: RON, ver: [...frRonda, ...farolitos], niebla: NIEB,
   on(t) { ronda(t, 'triste', j => ({ armL: [-1.25, 0, -0.1], armR: [-1.3, 0, 0.3], head: [0.35, 0, 0] })); },
-  post(t) { conFrascoR(); RONDA.forEach(([c], j) => { const f = FR.get(c); if (c === pana || c === alc || c === abu) { f.userData.abrir(1); f.userData.nube.visible = false; return; } nubeSale(f, t, T_YT + 0.08 * j, { sube: 0.3, adel: 0.2, tos: false }); }); farolesR([]); },
+  post(t) { conFrascoR(); RONDA.forEach(([c], j) => { const f = FR.get(c); if (c === pana) { f.userData.abrir(1); f.userData.nube.visible = false; return; } nubeSale(f, t, F[10].start + 0.08 * j, { sube: 0.3, adel: 0.2, tos: false }); }); farolesR([]); },
   cam: cam2([LC.x, 2.4, LC.z + 2.6], [LC.x, 0.9, LC.z - 0.5], [LC.x, 2.3, LC.z + 2.4], [LC.x, 0.9, LC.z - 0.5], 52) });
-sfx(T_YT + 0.1, 'puff', 0.12);
-// 37 · "Me miraron a mí." (todos giran la cabeza hacia Lola)
-const T37s = Math.max(F[37].start, T_YT + 0.6), T37 = T37s + 0.25 * (F[37].end - T37s);
-plano({ t: T37s,
- set: plzN, cast: [lola, ...RON], ver: [...frRonda, soga], niebla: NIEB,
+sfx(F[10].start + 0.1, 'puff', 0.12);
+// 11 · "Así que me miraron a mí." (todos giran la cabeza hacia Lola)
+const T37 = F[11].start + 0.25 * (F[11].end - F[11].start);
+plano({ t: F[11].start, set: plzN, cast: [lola, ...RON], ver: [...frRonda, soga], niebla: NIEB,
   on(t) { const g = sm(t, T37, T37 + 0.25); ronda(t, 'neutral', j => ({ armL: [-0.3, 0, -0.1], head: [0.1 * (1 - g), 0, 0] }), RON, LC); lolaC(t, 'sorprendida', { ...brazosSoga(0.6), head: [0, 0.3 * sin(t * 2), 0] }); },
   post() { conFrascoR(); RONDA.forEach(([c]) => { const f = FR.get(c); f.userData.abrir(1); f.userData.nube.visible = false; }); sogaCuelga(); },
   cam: cam2([LC.x + 0.3, 1.75, LC.z + 2.7], [LC.x, 0.85, LC.z - 0.5], [LC.x + 0.28, 1.72, LC.z + 2.55], [LC.x, 0.85, LC.z - 0.5], 50), zoom: 1 });
 sfx(T37, 'whoosh', 0.35);
 
-// ================================================ 38-47 · LOLA SIN VOZ ================================================
+// ================================================ 12-15 · LOLA SIN VOZ ================================================
 const frAbiertos = () => { conFrascoR(); RONDA.forEach(([c]) => { const f = FR.get(c); f.userData.abrir(1); f.userData.nube.visible = false; }); };
-// 38 · "Yo no tenía frasco." (las manos vacías, en el centro)
-plano({ t: F[38].start, set: plzN, cast: [lola, ...RON], ver: [...frRonda], niebla: NIEB,
-  on(t, u) { ronda(t, 'neutral'); const e = EASE.back(lin(u, 0.05, 0.35)); lolaC(t, 'triste', { armL: [-0.5 * e, 0, 0.55 * e], armR: [-0.5 * e, 0, -0.55 * e], head: [0.2, 0, 0] }); },
-  post() { frAbiertos(); },
-  cam: enc(LC, YL, { d: 2.4, lado: 0.15, fov: 44, arriba: 0.22 }) });
-// 39 · "Y estaba ronca." (se toca la garganta)  "Los había dicho todos." (Tito en su hombro la mira)
-const T_LOS = W(39, 'los', 'id', 0, 0);
-plano({ t: F[39].start, set: plzN, cast: [lola], ver: [tito.g], niebla: NIEB,
+// 12 · "Pero estaba ronca." (se toca la garganta)  "Los había dicho todos." (Tito en su hombro la mira)
+const T_LOS = W(12, 'los', 'id', 0, 0);
+plano({ t: F[12].start, set: plzN, cast: [lola], ver: [tito.g], niebla: NIEB,
   on(t) { lolaC(t, 'triste', { armR: [-2.25, 0, 0.5], head: [-0.15, 0, 0.05] }); }, post(t) { tito_hombro(t, { mira: [0.4, -0.5] }); },
   cam: enc(LC, YL, { d: 1.35, yaw: -0.2, lado: -0.04, fov: 38, acerca: 0.1, arriba: 0.38 }) });
 plano({ t: T_LOS, set: plzN, cast: [lola], ver: [tito.g], niebla: NIEB,
   on(t) { lolaC(t, 'triste', { armR: [-1.6, 0, 0.35], head: [0.25, 0.3, 0] }); }, post(t) { tito_hombro(t, { mira: [0.5, -0.6], an: {} }); tito.hd && (tito.hd.rotation.z += 0.35); },
   cam: (t, u) => { tito.g.getWorldPosition(_a); return { pos: [_a.x + 0.6, _a.y + 0.12, _a.z + 0.55 - 0.04 * u], look: [_a.x - 0.12, _a.y + 0.06, _a.z], fov: 40 }; } });
-// 40 · "Lo intenté igual." (toma aire, mira a la niebla)
-plano({ t: F[40].start, set: plzN, cast: [lola], ver: [tito.g], niebla: NIEB,
-  on(t, u) { const b = sm(u, 0.1, 0.7); lolaC(t, 'neutral', { lean: -0.12 * b, head: [-0.2 * b, 0, 0], armL: [-0.2, 0, 0.3 * b], armR: [-0.2, 0, -0.3 * b], y: 0.01 * b }, PI - 0.2); },
-  post(t) { tito_hombro(t, { mira: [0.1, 0.4] }); },
-  cam: (t, u) => { lola.headTop(_a); return { pos: [_a.x - 0.55, _a.y - 0.25, _a.z - 0.9 + 0.08 * u], look: [_a.x + 0.5, _a.y - 0.2, _a.z + 2], fov: 42 }; } });
-sfx(F[40].start + 0.1, 'whoosh', 0.12);
-// 41 · "No salió nada." (primer plano: boca abierta, sin sonido; sin música)
-plano({ t: F[41].start, set: plzN, cast: [lola], ver: [], niebla: NIEB,
+// 13 · "No salió nada." (primer plano: boca abierta, sin sonido; sin música)
+plano({ t: F[13].start, set: plzN, cast: [lola], ver: [], niebla: NIEB,
   on(t, u) { lolaC(t, 'grito', { lean: 0.08, head: [0.08, 0, 0.02 * sin(t * 30)], armL: [-0.1, 0, 0.25], armR: [-0.1, 0, -0.25], crouch: 0.05 }, -0.1); },
   cam: (t, u) => { lola.headTop(_a); return { pos: [_a.x - 0.05, _a.y - 0.28, _a.z + 1.3 - 0.1 * u], look: [_a.x, _a.y - 0.36, _a.z], fov: 40 }; } });
-// 42 · "La alcaldesa no dijo 'te avisé'." (baja la mirada; abraza el frasco vacío)
-plano({ t: F[42].start, set: plzN, cast: [alc], ver: [FR.get(alc)], niebla: NIEB,
-  on(t) { put(alc, PA.x, PA.z, -0.7); alc.setFace('triste'); alc.pose({ ...ANIM.idle(t), ...pecho(1.1), head: [0.4, 0, 0.05] }); },
-  post() { const f = FR.get(alc); frascoPecho(f, alc); f.userData.abrir(1); f.userData.nube.visible = false; },
-  cam: enc(PA, YA, { d: 1.55, yaw: -0.2, lado: 0.05, fov: 40, arriba: 0.35 }) });
-// 43 · "Bajó el frasco." (lo deja en el borde de la fuente)  "Y me preguntó cómo se hace." (se agacha a la altura de Lola)
-const T_PREG = W(43, 'y', 'and', 0, 0);
-const RIMF = { x: LC.x + 0.85, z: FU.z + RR - 0.02 };
-plano({ t: F[43].start, set: plzN, cast: [alc], ver: [FR.get(alc)], niebla: NIEB,
-  on(t, u) { const e = sm(u, 0.15, 0.75); put(alc, RIMF.x + 0.05, RIMF.z + 0.62, PI); alc.setFace('triste'); alc.pose({ ...ANIM.idle(t), armL: [-1.1 - 0.2 * e, 0, -0.3], armR: [-1.1 - 0.2 * e, 0, 0.3], lean: 0.35 * e, crouch: 0.12 * e, head: [0.35, 0, 0] }); },
-  post(t, u) { const f = FR.get(alc); f.userData.abrir(1); f.userData.nube.visible = false; const e = sm(u, 0.15, 0.75); frascoPecho(f, alc); _a.copy(f.position); f.position.lerp(_b.set(RIMF.x, RIM, RIMF.z), e); f.rotation.set(0, PI, 0); },
-  cam: cam2([RIMF.x + 0.6, 1.3, RIMF.z - 0.9], [RIMF.x, 0.9, RIMF.z + 0.45], [RIMF.x + 0.55, 1.28, RIMF.z - 0.82], [RIMF.x, 0.9, RIMF.z + 0.45], 50), zoom: 1 });
-
-const AGA = { x: LC.x + 0.55, z: LC.z - 0.25 };
-plano({ t: T_PREG, set: plzN, cast: [alc, lola], ver: [FR.get(alc), tito.g], niebla: NIEB,
-  on(t, u) { const e = sm(u, 0.0, 0.4); put(alc, AGA.x, AGA.z, -PI / 2 - 0.35); alc.setFace('triste'); alc.pose({ ...ANIM.idle(t), crouch: 0.45 * e, lean: 0.15 * e, armL: [-0.6, 0, -0.1], armR: [-0.6, 0, 0.1], head: [0.1, 0, 0.06] });
-    lolaC(t, 'sorprendida', { head: [0, 0.2, 0] }, PI / 2 - 0.35); },
-  post(t) { const f = FR.get(alc); f.position.set(RIMF.x, RIM, RIMF.z); f.userData.abrir(1); f.userData.nube.visible = false; tito_hombro(t); },
-  cam: cam2([LC.x - 0.5, 0.95, LC.z + 1.5], [LC.x + 0.35, 0.8, LC.z - 0.15], [LC.x - 0.45, 0.94, LC.z + 1.38], [LC.x + 0.35, 0.8, LC.z - 0.15], 44) });
-// 44 · "Les dije, sin voz: no se guarda." (mueve los labios sin sonido; el pueblo la mira)
-plano({ t: F[44].start, set: plzN, cast: [lola, ...RON], ver: [...frRonda, tito.g], niebla: NIEB,
+// 14 · "Así que les dije, sin voz: no se guarda." (mueve los labios sin sonido; el pueblo la mira)  "Se dice." (primer plano, decidida; A CÁMARA)
+const T14D = W(14, 'se', 'you', 1, 1);
+plano({ t: F[14].start, set: plzN, cast: [lola, ...RON], ver: [...frRonda, tito.g], niebla: NIEB,
   on(t) { ronda(t, 'neutral', () => ({ lean: 0.08, head: [0.15, 0, 0] })); lolaC(t, 'hablando', { ...ANIM.talk(t), head: [0.0, 0.3 * sin(t * 0.8), 0] }); },
   post(t) { frAbiertos(); tito_hombro(t); },
   cam: enc(LC, YL, { d: 1.9, yaw: 0.35, lado: 0.1, fov: 42, arriba: 0.3 }) });
-// 45 · "Se dice." (primer plano, decidida; A CÁMARA)
-plano({ t: F[45].start, set: plzN, cast: [lola], ver: [tito.g], niebla: NIEB,
+plano({ t: T14D, set: plzN, cast: [lola], ver: [tito.g], niebla: NIEB,
   on(t) { lolaC(t, 'enojada', { head: [0.02, 0, -0.05], armL: [-0.15, 0, 0.15], armR: [-0.15, 0, -0.15] }); }, post(t) { tito_hombro(t, { mira: [0.0, 0.5] }); },
-  cam: enc(LC, YL, { d: 1.25, lado: -0.03, fov: 38, acerca: 0.1, arriba: 0.38 }) });
-sfx(F[45].start, 'boom', 0.12);
-// 46 · "Yo marco." (levanta la soga)  "Ustedes lo dicen." (señala al pueblo)
-const T_UST = W(46, 'ustedes', 'you');
-plano({ t: F[46].start, set: plzN, cast: [lola], ver: [soga, tito.g], niebla: NIEB,
-  on(t, u) { const e = EASE.back(lin(u, 0.05, 0.4)); lolaC(t, 'picara', { armL: [-0.4 - 1.8 * e, 0, 0.3], armR: [-0.4 - 1.8 * e, 0, -0.3], head: [-0.1, 0, 0] }); }, post(t) { sogaEn(lola, 0, 1); tito_hombro(t); },
+  cam: push(enc(LC, YL, { d: 1.25, lado: -0.03, fov: 38, acerca: 0.1, arriba: 0.38 }), 0.08) });
+sfx(T14D, 'boom', 0.12);
+// 15 · "Yo marco." (levanta la soga)  "Ustedes, juntos." (señala al pueblo)  "Aunque salga mal." (se toman de las manos de a dos)
+const T_UST = W(15, 'ustedes', 'you'), T_AUN = W(15, 'aunque', 'even');
+plano({ t: F[15].start, set: plzN, cast: [lola], ver: [soga, tito.g], niebla: NIEB,
+  on(t, u) { const e = EASE.back(clamp((t - F[15].start) / 0.35, 0, 1)); lolaC(t, 'picara', { armL: [-0.4 - 1.8 * e, 0, 0.3], armR: [-0.4 - 1.8 * e, 0, -0.3], head: [-0.1, 0, 0] }); }, post(t) { sogaEn(lola, 0, 1); tito_hombro(t); },
   cam: cam2([LC.x + 0.5, 0.45, LC.z + 1.6], [LC.x, 1.0, LC.z], [LC.x + 0.45, 0.46, LC.z + 1.5], [LC.x, 1.0, LC.z], 48) });
 plano({ t: T_UST, set: plzN, cast: [lola, ...RON], ver: [...frRonda, soga, tito.g], niebla: NIEB,
-  on(t, u) { ronda(t, 'sorprendida'); const e = EASE.back(lin(u, 0.05, 0.4)); lolaC(t, 'picara', { armR: [-1.5 * e, 0, -0.2], armL: [-0.4, 0, 0.3], head: [0, 0.4 * sin(t * 2.5), 0] }, 0.3); },
+  on(t, u) { ronda(t, 'sorprendida'); const e = EASE.back(clamp((t - T_UST) / 0.3, 0, 1)); lolaC(t, 'picara', { armR: [-1.5 * e, 0, -0.2], armL: [-0.4, 0, 0.3], head: [0, 0.4 * sin(t * 2.5), 0] }, 0.3); },
   post(t) { frAbiertos(); sogaCuelga(); tito_hombro(t); },
   cam: cam2([LC.x - 0.5, 1.2, LC.z + 2.3], [LC.x + 0.3, 0.95, LC.z - 0.8], [LC.x - 0.45, 1.18, LC.z + 2.15], [LC.x + 0.3, 0.95, LC.z - 0.8], 50) });
-// 47 · "Juntos. Aunque salga mal." (se miran y se toman de las manos de a dos)
-const T_AUN = W(47, 'aunque', 'even');
 const PARES = [[pana, abu], [alc, vec[0]], [vec[1], vec[5]], [vec[2], vec[4]]];
 const manos = (t, e) => PARES.forEach(([a, b], j) => { for (const [c, o, s] of [[a, b, 1], [b, a, -1]]) { const p = posR(c), q = posR(o); put(c, p.x + (q.x - p.x) * 0.18 * e, p.z + (q.z - p.z) * 0.18 * e, hacia(p, q) * e + hacia(p, LC) * (1 - e));
   c.setFace(e > 0.5 ? 'feliz' : 'neutral'); c.pose({ ...ANIM.idle(t, j), armL: [-0.55 * e, 0, s > 0 ? 0.2 : -0.2], armR: [-0.55 * e, 0, s > 0 ? 0.2 : -0.2], head: [0.1, 0, 0] }); } });
-plano({ t: F[47].start, set: plzN, cast: RON, ver: [], niebla: NIEB,
-  on(t, u) { ronda(t, 'neutral', j => ({ head: [0.1, 0.5 * sin(t * 2 + j), 0] })); },
-  cam: cam2([LC.x + 1.8, 1.35, LC.z + 1.5], [LC.x - 0.3, 1.0, LC.z - 0.7], [LC.x + 1.7, 1.33, LC.z + 1.4], [LC.x - 0.3, 1.0, LC.z - 0.7], 48) });
 plano({ t: T_AUN, set: plzN, cast: RON, ver: [], niebla: NIEB,
-  on(t, u) { const e = EASE.inOut(lin(u, 0.05, 0.5)); manos(t, e); vec[3].root.visible = true; put(vec[3], posR(vec[3]).x, posR(vec[3]).z, hacia(posR(vec[3]), LC)); vec[3].setFace('feliz'); vec[3].pose(ANIM.idle(t, 3)); },
+  on(t, u) { const e = EASE.inOut(clamp((t - T_AUN) / 0.5, 0, 1)); manos(t, e); vec[3].root.visible = true; put(vec[3], posR(vec[3]).x, posR(vec[3]).z, hacia(posR(vec[3]), LC)); vec[3].setFace('feliz'); vec[3].pose(ANIM.idle(t, 3)); },
   cam: cam2([LC.x - 1.2, 1.25, LC.z + 2.0], [LC.x + 0.2, 0.95, LC.z - 0.8], [LC.x - 1.1, 1.24, LC.z + 1.85], [LC.x + 0.2, 0.95, LC.z - 0.8], 48) });
 
-// ================================================ 48-51 · EL CORO ================================================
+// ================================================ 16-18 · EL CORO ================================================
 // Lola, muda, marca el ritmo: la soga pega en el piso EN cada ataque; el pueblo canta (archivo del coro, mismos ataques)
 const sogaPiso = (gs, V0) => t => -2 * PI * vueltasTrio(t, gs.map(g => g + 0.06), V0);
 const marca = (t, gs, ph, extra = {}) => { const s = aprieta(t, gs), b = 0.1 * sin(ph);
@@ -820,29 +586,29 @@ const pares = (t, gs, junto) => PARES.forEach(([a, b], j) => { for (const [c, o,
   c.setFace(t > gs[0] - 0.05 && t < gs[2] + 0.3 ? 'grito' : (junto ? 'feliz' : 'neutral')); c.pose({ ...canta(t, gs, j * 2 + (s2 > 0 ? 0 : 1), junto), armL: [-0.5, 0, s2 > 0 ? 0.25 : -0.25], armR: [-0.5, 0, s2 > 0 ? 0.25 : -0.25] }); } });
 const v3c = (t, gs, junto) => { const p = posR(vec[3]); put(vec[3], p.x, p.z, hacia(p, LC)); vec[3].setFace('grito'); vec[3].pose(canta(t, gs, 3, junto)); };
 const golpePiso = (gs) => gs.forEach(g => { H.puf(g, [LC.x + 0.05, 0.02, LC.z + 0.35], { n: 5, r: 0.2, size: 0.06, sube: 0.06, dur: 0.4 }); sfx(g, 'thud', 0.3); });
-// 48 · coro 1: desparejo y desafinado; la niebla se abre un poquito con cada huss
-const g48 = GS(48), ph48 = sogaPiso(g48, 6);
+// 16 · coro 1: desparejo y desafinado; la niebla se abre un poquito con cada huss
+const g48 = GS(16), ph48 = sogaPiso(g48, 6);
 const abreNiebla = (gs, base, paso) => t => base + paso * gs.reduce((s, g) => s + sm(t, g, g + 0.25), 0);
 const N48 = { ...NIEB, far: abreNiebla(g48, 13, 1.5), dens: t => 1 - 0.1 * g48.reduce((s, g) => s + sm(t, g, g + 0.25), 0) };
-trioHuss(48, { set: plzN, cast: [lola, ...RON], ver: [soga, tito.g], niebla: N48 }, [
+trioHuss(16, { set: plzN, cast: [lola, ...RON], ver: [soga, tito.g], niebla: N48 }, [
   enc(LC, YL, { d: 2.2, lado: 0.3, fov: 46, acerca: 0.1, arriba: 0.2 }),
   (t) => { const p = posR(pana); return { pos: [LC.x - 0.2, 1.35, LC.z + 0.7], look: [p.x, 1.15, p.z], fov: 46 }; },
   cam2([LC.x, 2.6, LC.z + 3.6], [LC.x, 0.7, LC.z - 0.6], [LC.x, 2.5, LC.z + 3.4], [LC.x, 0.7, LC.z - 0.6], 54),
 ], (t, j) => { pares(t, g48, false); v3c(t, g48, false); lolaC(t, 'enojada', marca(t, g48, ph48(t)), 0); },
 (t, j) => { sogaEn(lola, ph48(t), 0); tito_hombro(t); }, { amp: 0.02, vol: 0.3 });
 golpePiso(g48);
-// 49 · "Salió horrible." (el panadero desafinado, la alcaldesa a destiempo: caras de vergüenza)
-plano({ t: F[49].start, set: plzN, cast: [pana, abu, alc, vec[0]], ver: [], niebla: { ...NIEB, far: 17.5 },
-  on(t, u) { pares(t, [F[49].start - 1, F[49].start - 0.8, F[49].start - 0.6], false); for (const c of [pana, abu, alc, vec[0]]) c.setFace('triste'); pana.pose({ ...ANIM.idle(t), armL: [-0.5, 0, 0.25], armR: [-2.5, 0, 0.5], head: [0.3, 0, 0] }); },
+// 17 · "Salió horrible." (el panadero desafinado, caras de vergüenza)  "Otra vez." (Lola levanta la soga de nuevo)
+const T17O = W(17, 'otra', 'again');
+plano({ t: F[17].start, set: plzN, cast: [pana, abu, alc, vec[0]], ver: [], niebla: { ...NIEB, far: 17.5 },
+  on(t, u) { pares(t, [F[17].start - 1, F[17].start - 0.8, F[17].start - 0.6], false); for (const c of [pana, abu, alc, vec[0]]) c.setFace('triste'); pana.pose({ ...ANIM.idle(t), armL: [-0.5, 0, 0.25], armR: [-2.5, 0, 0.5], head: [0.3, 0, 0] }); },
   cam: (t, u) => { const p = posR(pana); return { pos: [LC.x + 0.35, 1.5, LC.z + 0.95 - 0.06 * u], look: [p.x, 1.2, p.z], fov: 44 }; } });
-// 50 · "Otra vez." (Lola levanta la soga de nuevo)
-plano({ t: F[50].start, set: plzN, cast: [lola], ver: [soga, tito.g], niebla: { ...NIEB, far: 17.5 },
-  on(t, u) { const e = EASE.back(lin(u, 0.05, 0.45)); lolaC(t, 'enojada', { armL: [-0.42 - 1.6 * e, 0, 0.34], armR: [-0.42 - 1.6 * e, 0, -0.34], head: [-0.05, 0, 0.05] }, -0.2); }, post(t) { sogaEn(lola, 0, 1 - 0.6 * sm(t, F[50].start, F[50].end)); tito_hombro(t); },
-  cam: enc(LC, YL, { d: 1.6, yaw: -0.4, lado: -0.05, fov: 40, arriba: 0.3 }) });
-// 51 · coro 2: más junto y más fuerte; el sonido viaja en anillos por la niebla
-const g51 = GS(51), ph51 = sogaPiso(g51, 9);
+plano({ t: T17O, set: plzN, cast: [lola], ver: [soga, tito.g], niebla: { ...NIEB, far: 17.5 },
+  on(t, u) { const e = EASE.back(clamp((t - T17O) / 0.4, 0, 1)); lolaC(t, 'enojada', { armL: [-0.42 - 1.6 * e, 0, 0.34], armR: [-0.42 - 1.6 * e, 0, -0.34], head: [-0.05, 0, 0.05] }, -0.2); }, post(t) { sogaEn(lola, 0, 1 - 0.6 * sm(t, T17O, F[17].end)); tito_hombro(t); },
+  cam: push(enc(LC, YL, { d: 1.6, yaw: -0.4, lado: -0.05, fov: 40, arriba: 0.3 }), 0.08) });
+// 18 · coro 2: más junto y más fuerte; el sonido viaja en anillos por la niebla
+const g51 = GS(18), ph51 = sogaPiso(g51, 9);
 const N51 = { ...NIEB, far: abreNiebla(g51, 17.5, 2.5), dens: t => 0.7 - 0.12 * g51.reduce((s, g) => s + sm(t, g, g + 0.25), 0) };
-trioHuss(51, { set: plzN, cast: [lola, ...RON], ver: [soga, tito.g, ...ANI], niebla: N51 }, [
+trioHuss(18, { set: plzN, cast: [lola, ...RON], ver: [soga, tito.g, ...ANI], niebla: N51 }, [
   cam2([LC.x - 0.4, 0.6, LC.z + 2.0], [LC.x, 0.95, LC.z - 0.5], [LC.x - 0.35, 0.6, LC.z + 1.85], [LC.x, 0.95, LC.z - 0.5], 50),
   enc(LC, YL, { d: 2.4, yaw: 0.5, lado: 0.2, fov: 46, acerca: 0.15, arriba: 0.22 }),
   cam2([LC.x + 2.5, 3.5, LC.z + 4.5], [LC.x, 0.6, LC.z - 1.0], [LC.x + 2.6, 3.8, LC.z + 4.8], [LC.x, 0.6, LC.z - 1.0], 58),
@@ -850,123 +616,70 @@ trioHuss(51, { set: plzN, cast: [lola, ...RON], ver: [soga, tito.g, ...ANI], nie
 (t, j) => { sogaEn(lola, ph51(t), 0); tito_hombro(t); }, { amp: 0.035, vol: 0.35 });
 golpePiso(g51); g51.forEach(g => lanzarAnillo(g, LC, { dur: 1.5, R: 9, y: 1.3 }));
 
-// ================================================ 52-58 · EL CARTERO VUELVE ================================================
-// 52 · "Y desde las lomas, un timbre." (niebla en las lomas; un ring más cerca, de un solo lado)
-plano({ t: F[52].start, set: afu, cast: [], ver: [ringT[1]], niebla: { ...NLOM, far: 14, dens: 0.9 },
-  post(t) { ringPop(t, ringT[1], mitad(52, 0.45), 1.0, 1.3, 4.5); ringT[1].scale.multiplyScalar(1.4); },
+// ================================================ 19-21 · EL CARTERO VUELVE (el pago) ================================================
+// 19 · "Y desde las lomas, un timbre." (niebla en las lomas; un ring más cerca)  "Más cerca." (plaza: un faro de bicicleta aparece en la niebla)
+const T19R = W(19, 'lomas', 'hills') + 0.1, T19M = W(19, 'mas', 'closer');
+plano({ t: F[19].start, set: afu, cast: [], ver: [ringT[1]], niebla: { ...NLOM, far: 14, dens: 0.9 },
+  post(t) { ringPop(t, ringT[1], T19R, 0.75, 1.35, 5.5); },
   cam: cam2([-0.3, 1.3, 0.5], [0.6, 1.1, 8], [0.4, 1.25, 1.6], [0.9, 1.1, 8], 46) });
-sfx(mitad(52, 0.45), 'clang', 0.3);
-// 53 · "Más cerca." (plaza: un faro de bicicleta aparece en la niebla)
+sfx(T19R, 'clang', 0.3);
 const ENT = { x: -1.2, z: 5.5 };
-plano({ t: F[53].start, set: plzN, cast: [], ver: [biciG, frCart, pañuelo], niebla: { ...NIEB, near: 1.5, far: 11, dens: 0.8, centro: ENT },
+plano({ t: T19M, set: plzN, cast: [], ver: [biciG, frCart, pañuelo], niebla: { ...NIEB, near: 1.5, far: 11, dens: 0.8, centro: ENT },
   on(t, u) { biciG.position.set(ENT.x, 0, ENT.z + 2.5 - 1.2 * u); biciG.rotation.set(0, -PI / 2 + 0.25, 0); rayos.forEach(r => { r.rotation.z = t * 3; }); },
   post() { frascoManubrio(); faro.visible = true; faro.scale.setScalar(1.3); },
   cam: cam2([LC.x + 0.6, 1.1, LC.z + 0.6], [ENT.x, 0.75, ENT.z + 2], [LC.x + 0.1, 1.0, LC.z + 1.4], [ENT.x, 0.75, ENT.z + 2], 42) });
-sfx(F[53].start + 0.1, 'clang', 0.35); sfx(F[53].start + 0.2, 'roll', 0.25);
-// 54 · "Llegó el cartero." (entra a la plaza empujando la bici)  "Lleno de barro." (de cerca: embarrado, el frasco todavía atado)
-const T_LLE = W(54, 'lleno', 'covered');
-const empuja = (t, x, z, yaw, d, cara0 = 'triste') => { biciG.position.set(x + sin(yaw + PI / 2) * 0.0, 0, z); biciG.rotation.set(0, yaw - PI / 2, 0); rayos.forEach(r => { r.rotation.z = -d / 0.3; });
+sfx(T19M + 0.1, 'clang', 0.35); sfx(T19M + 0.2, 'roll', 0.25);
+// 20 · "Llegó el cartero," (entra a la plaza empujando la bici)  "lleno de barro:" (de cerca)  "'Los seguí a ustedes.'" (abraza a la alcaldesa y al panadero)
+const T_LLE = W(20, 'lleno', 'covered'), T_SEG = W(20, 'los', 'i');
+const empuja = (t, x, z, yaw, d, cara0 = 'triste') => { biciG.position.set(x, 0, z); biciG.rotation.set(0, yaw - PI / 2, 0); rayos.forEach(r => { r.rotation.z = -d / 0.3; });
   const lx = x + cos(yaw) * 0.45, lz = z - sin(yaw) * 0.45; put(cartB, lx - sin(yaw) * 0.2, lz - cos(yaw) * 0.2, yaw); cartB.setFace(cara0); cartB.pose({ ...ANIM.step(cartB, d), armL: [-1.0, 0, -0.05], armR: [-1.0, 0, 0.05], lean: 0.12 }); };
 const CEN = { x: LC.x - 0.9, z: LC.z + 1.9 };
-plano({ t: F[54].start, set: plzN, cast: [cartB, lola, ...RON], ver: [biciG, frCart, pañuelo, tito.g, soga], niebla: { ...NIEB, far: 22, dens: 0.5 },
-  on(t, u) { const d = 1.4 * u; empuja(t, CEN.x - 0.4, CEN.z + 1.5 - d, PI, d); ronda(t, 'sorprendida', () => ({}), RON, CEN); lolaC(t, 'sorprendida', { head: [0, 0, 0] }, 0.6); },
+plano({ t: F[20].start, set: plzN, cast: [cartB, lola, ...RON], ver: [biciG, frCart, pañuelo, tito.g, soga], niebla: { ...NIEB, far: 22, dens: 0.5 },
+  on(t, u) { const d = 1.4 * clamp((t - F[20].start) / Math.max(0.3, T_LLE - F[20].start), 0, 1); empuja(t, CEN.x - 0.4, CEN.z + 1.5 - d, PI, d); ronda(t, 'sorprendida', () => ({}), RON, CEN); lolaC(t, 'sorprendida', { head: [0, 0, 0] }, 0.6); },
   post(t) { frascoManubrio(); tito_hombro(t); sogaCuelga(); faro.visible = true; faro.scale.setScalar(0.6); },
   cam: cam2([LC.x + 0.3, 1.4, LC.z + 4.4], [CEN.x - 1.0, 0.95, CEN.z], [LC.x + 0.28, 1.38, LC.z + 4.2], [CEN.x - 1.0, 0.95, CEN.z], 50), zoom: 1 });
 plano({ t: T_LLE, set: plzN, cast: [cartB], ver: [biciG, frCart, pañuelo], niebla: { ...NIEB, far: 22, dens: 0.5 },
-  on(t, u) { empuja(t, CEN.x - 0.4, CEN.z + 0.1 - 0.3 * u, PI, 1.4 + 0.3 * u, 'triste'); },
+  on(t, u) { empuja(t, CEN.x - 0.4, CEN.z + 0.1 - 0.3 * clamp((t - T_LLE) / 1.0, 0, 1), PI, 1.4 + 0.3 * clamp((t - T_LLE) / 1.0, 0, 1), 'triste'); },
   post() { frascoManubrio(); faro.visible = true; faro.scale.setScalar(0.6); },
   cam: (t, u) => { cartB.headTop(_a); return { pos: [_a.x - 0.75, _a.y - 0.35, _a.z - 1.1 + 0.08 * u], look: [_a.x + 0.1, _a.y - 0.45, _a.z], fov: 46 }; } });
-sfx(F[54].start + 0.1, 'step', 0.25); sfx(T_LLE + 0.1, 'step', 0.25);
-// 55 · "'Los seguí a ustedes', dijo." (abraza a la alcaldesa y al panadero)
+sfx(F[20].start + 0.1, 'step', 0.25); sfx(T_LLE + 0.1, 'step', 0.25);
 const ABZ = { x: LC.x + 0.1, z: LC.z + 0.9 };
-plano({ t: F[55].start, set: plzN, cast: [cartB, alc, pana], ver: [], niebla: { ...NIEB, far: 22, dens: 0.4 },
-  on(t, u) { const e = sm(u, 0.1, 0.4); put(cartB, ABZ.x, ABZ.z, PI - 0.7); cartB.setFace('feliz'); cartB.pose({ ...ANIM.idle(t), armL: [-1.4 * e, 0, -0.6 * e], armR: [-1.4 * e, 0, 0.6 * e], lean: 0.1 * e });
+plano({ t: T_SEG, set: plzN, cast: [cartB, alc, pana], ver: [], niebla: { ...NIEB, far: 22, dens: 0.4 },
+  on(t, u) { const e = sm(t, T_SEG + 0.05, T_SEG + 0.5); put(cartB, ABZ.x, ABZ.z, PI - 0.7); cartB.setFace('feliz'); cartB.pose({ ...ANIM.idle(t), armL: [-1.4 * e, 0, -0.6 * e], armR: [-1.4 * e, 0, 0.6 * e], lean: 0.1 * e });
     put(alc, ABZ.x - 0.33, ABZ.z - 0.42, 0.3); alc.setFace('risa'); alc.pose({ ...ANIM.idle(t), armR: [-1.3 * e, 0, 0.5 * e], armL: [-0.3, 0, -0.1] });
     put(pana, ABZ.x - 0.48, ABZ.z + 0.08, PI / 2); pana.setFace('risa'); pana.pose({ ...ANIM.idle(t, 2), armL: [-1.3 * e, 0, -0.5 * e], armR: [-0.3, 0, 0.1] }); },
   cam: cam2([ABZ.x + 1.75, 1.45, ABZ.z - 0.2], [ABZ.x - 0.1, 1.1, ABZ.z - 0.2], [ABZ.x + 1.65, 1.44, ABZ.z - 0.2], [ABZ.x - 0.1, 1.1, ABZ.z - 0.2], 46) });
-// 56 · "'Nunca los había escuchado.'" (mira a cada vecino; ellos se miran entre sí, sorprendidos)
-plano({ t: F[56].start, set: plzN, cast: [cartB, ...RON], ver: [], niebla: { ...NIEB, far: 22, dens: 0.4 },
-  on(t, u) { put(cartB, ABZ.x, ABZ.z, hacia(ABZ, { x: ABZ.x + 1.9, z: ABZ.z + 0.5 }) - 0.4 + 0.5 * sin(t * 1.6)); cartB.setFace('feliz'); cartB.pose({ ...ANIM.talk(t) });
-    ronda(t, 'sorprendida', j => ({ head: [0, 0.6 * sin(j * 1.7 + 1), 0] }), RON, ABZ); },
-  cam: cam2([ABZ.x + 1.9, 1.5, ABZ.z + 0.5], [ABZ.x - 0.3, 1.05, ABZ.z - 0.6], [ABZ.x + 1.8, 1.48, ABZ.z + 0.45], [ABZ.x - 0.3, 1.05, ABZ.z - 0.6], 50) });
-// 57 · "Su frasco seguía cerrado." (desata el frasco del manubrio)  "Ya no le hacía falta." (lo deja en el borde de la fuente, sin abrir)
-const T_YA = W(57, 'ya', 'he');
+// 21 · "Su frasco seguía cerrado." (desata el frasco del manubrio)  "Ya no le hacía falta." (lo deja en el borde de la fuente, sin abrir)
+const T_YA = W(21, 'ya', 'he');
 const BIC = { x: LC.x - 1.2, z: LC.z + 1.0 };
-plano({ t: F[57].start, set: plzN, cast: [cartB], ver: [biciG, frCart, pañuelo], niebla: { ...NIEB, far: 22, dens: 0.35 },
-  on(t, u) { biciG.position.set(BIC.x, 0, BIC.z); biciG.rotation.set(0, PI / 2 - 0.3, 0); put(cartB, BIC.x - 0.2, BIC.z + 0.55, PI - 0.1); cartB.setFace('neutral'); cartB.pose({ ...ANIM.idle(t), armL: [-1.4, 0, -0.1], armR: [-1.4 + 0.2 * sin(t * 12) * (u < 0.6 ? 1 : 0), 0, 0.2], head: [0.45, 0, 0] }); },
-  post(t, u) { frascoManubrio(); if (u > 0.6) { cartB.hand('L', _a); frCart.position.set(_a.x, _a.y - 0.12, _a.z); } pañuelo.visible = u < 0.65; },
+plano({ t: F[21].start, set: plzN, cast: [cartB], ver: [biciG, frCart, pañuelo], niebla: { ...NIEB, far: 22, dens: 0.35 },
+  on(t, u) { const k2 = clamp((t - F[21].start) / Math.max(0.3, T_YA - F[21].start), 0, 1); biciG.position.set(BIC.x, 0, BIC.z); biciG.rotation.set(0, PI / 2 - 0.3, 0); put(cartB, BIC.x - 0.2, BIC.z + 0.55, PI - 0.1); cartB.setFace('neutral'); cartB.pose({ ...ANIM.idle(t), armL: [-1.4, 0, -0.1], armR: [-1.4 + 0.2 * sin(t * 12) * (k2 < 0.6 ? 1 : 0), 0, 0.2], head: [0.45, 0, 0] }); },
+  post(t) { const k2 = clamp((t - F[21].start) / Math.max(0.3, T_YA - F[21].start), 0, 1); frascoManubrio(); if (k2 > 0.6) { cartB.hand('L', _a); frCart.position.set(_a.x, _a.y - 0.12, _a.z); } pañuelo.visible = k2 < 0.65; },
   cam: (t, u) => { biciG.updateMatrixWorld(); _a.copy(MANU).applyMatrix4(biciG.matrixWorld); frCart.getWorldPosition(_b); _a.lerp(_b, 0.5); return { pos: [_a.x + 1.0, _a.y + 0.25, _a.z + 0.15 - 0.05 * u], look: [_a.x, _a.y + 0.05, _a.z + 0.15], fov: 44 }; } });
 const RIMC = { x: LC.x - 0.55, z: FU.z + RR - 0.02 };
-plano({ t: T_YA, set: plzN, cast: [cartB], ver: [frCart, FR.get(alc)], niebla: { ...NIEB, far: 22, dens: 0.35 },
-  on(t, u) { const e = sm(u, 0.1, 0.6); put(cartB, RIMC.x, RIMC.z + 0.6, hacia({ x: RIMC.x, z: RIMC.z + 0.6 }, { x: RIMC.x + 1.5, z: RIMC.z + 0.55 }) - 0.9);
- cartB.setFace(u > 0.6 ? 'feliz' : 'neutral'); cartB.pose({ ...ANIM.idle(t), armL: [-1.1 - 0.15 * e, 0, -0.1], lean: 0.1 * e, crouch: 0.06 * e, head: [0.25, -0.3, 0] }); },
-  post(t, u) { const e = sm(u, 0.1, 0.6); cartB.hand('L', _a); _a.y -= 0.12; frCart.position.copy(_a).lerp(_b.set(RIMC.x, RIM, RIMC.z), e); frCart.rotation.set(0, PI, 0);
-    const f = FR.get(alc); f.position.set(RIMF.x, RIM, RIMF.z); f.rotation.set(0, PI, 0); f.userData.abrir(1); f.userData.nube.visible = false; },
+plano({ t: T_YA, set: plzN, cast: [cartB], ver: [frCart], niebla: { ...NIEB, far: 22, dens: 0.35 },
+  on(t, u) { const e = sm(t, T_YA + 0.1, T_YA + 0.8); put(cartB, RIMC.x, RIMC.z + 0.6, hacia({ x: RIMC.x, z: RIMC.z + 0.6 }, { x: RIMC.x + 1.5, z: RIMC.z + 0.55 }) - 0.9);
+    cartB.setFace(e > 0.8 ? 'feliz' : 'neutral'); cartB.pose({ ...ANIM.idle(t), armL: [-1.1 - 0.15 * e, 0, -0.1], lean: 0.1 * e, crouch: 0.06 * e, head: [0.25, -0.3, 0] }); },
+  post(t, u) { const e = sm(t, T_YA + 0.1, T_YA + 0.8); cartB.hand('L', _a); _a.y -= 0.12; frCart.position.copy(_a).lerp(_b.set(RIMC.x, RIM, RIMC.z), e); frCart.rotation.set(0, PI, 0); },
   cam: cam2([RIMC.x + 2.5, 1.3, RIMC.z + 1.1], [RIMC.x + 0.1, 0.72, RIMC.z + 0.3], [RIMC.x + 2.4, 1.28, RIMC.z + 1.08], [RIMC.x + 0.1, 0.72, RIMC.z + 0.3], 46) });
-
-
-
-
-sfx(T_YA + 0.4, 'clang', 0.2);
-
-// ================================================ 58-62 · AL OTRO DÍA (desenlace + respuesta al gancho) ================================================
-// 58 · "Al otro día, los frascos eran macetas." (ventanas al sol: frascos con flores)
-const FAC = [fachadaVentanas({ cols: 3, pisos: 2, pared: 0xf2cf5b, postigos: 0x1d6fb8, seed: 5 }), fachadaVentanas({ cols: 3, pisos: 2, pared: 0x8cc76a, postigos: 0xe63946, seed: 2 })];
-const FACX = [-22, -27.6]; FAC.forEach((f, i) => { f.group.position.set(FACX[i], 0, -0.55); E.prop(f.group); });
-const ponerFlores = () => { let n = 0; FAC.forEach((f, i) => f.anchors.ventanas.forEach((row, fl) => row.forEach(v => { if (n >= frFlores.length) return; const m = frFlores[n++]; m.position.set(FACX[i] + v.x, fl * f.dims.FH + f.dims.sill + 0.02, -0.55 + 0.08); m.rotation.set(0, 0, 0); m.visible = true; }))); };
-plano({ t: F[58].start, set: cal, cast: [], ver: [...FAC.map(f => f.group), ...frFlores],
-  post() { ponerFlores(); },
-  cam: cam2([-20.9, 1.25, 3.6], [-21.4, 0.85, -0.6], [-23.1, 1.25, 3.6], [-23.0, 0.85, -0.6], 52), zoom: 1 });
-
-
-sfx(F[58].start + 0.1, 'pop', 0.25); sfx(F[58].start + 0.4, 'pop', 0.2);
-// 59 · "Y nadie guarda el último." (plaza de mañana: los vecinos salen y cruzan la plaza, contentos)
-const PAS = [[vec[0], -6.2, 0.6, 1, 0.42], [abu, -1.0, -0.4, -1, 0.33], [vec[1], -5.0, -0.9, 1, 0.38], [pana, -2.2, 1.0, -1, 0.36], [vec[3], -7.0, 1.9, 1, 0.45], [alc, -1.6, -1.6, -1, 0.3], [cart, -4.4, -2.2, 1, 0.4]];
-const pasean = (t, f = 'feliz', t0 = -3) => PAS.forEach(([c, x0, z, dir, v], j) => { const d = v * (t - t0); put(c, x0 + dir * d, z, dir > 0 ? PI / 2 : -PI / 2); c.setFace(typeof f === 'function' ? f(j) : f);
-  c.pose({ ...ANIM.step(c, d), head: [0.04, 0.25 * sin(t * 0.7 + j), 0], ...(j % 3 === 0 ? { armR: [0, 0, -2.4 + 0.3 * sin(t * 9 + j)] } : {}) }); });
-const PASC = PAS.map(p => p[0]);
-plano({ t: F[59].start, set: plz, cast: PASC, ver: [],
-  on(t) { pasean(t, j => (j % 2 ? 'feliz' : 'risa'), F[59].start - 6); },
-  cam: cam2([-3.4, 1.3, 3.6], [-3.0, 1.0, -0.6], [-3.3, 1.28, 3.35], [-3.0, 1.0, -0.6], 50) });
-// 60 · "Se dice el primero." (Lola, con la voz de vuelta, en el medio de la plaza; A CÁMARA)  "Todas las mañanas." (más cerca)
-const T_TOD = W(60, 'todas', 'every');
-const LP = { x: -3.0, z: 2.2 };
-plano({ t: F[60].start, set: plz, cast: [lola, ...PASC], ver: [soga, tito.g],
-  on(t) { pasean(t, 'feliz', F[59].start - 6); put(lola, LP.x, LP.z, 0); lola.setFace('feliz'); lola.pose(lolaIdle(t, { ...brazosSoga(0.8), head: [0.02, 0, 0.06] })); },
-  post(t) { sogaCuelga(); tito_hombro(t, { mira: [0.0, 0.3] }); },
-  cam: enc(LP, YL, { d: 2.1, lado: 0.15, fov: 42, arriba: 0.26 }) });
-plano({ t: T_TOD, set: plz, cast: [lola], ver: [soga, tito.g],
-  on(t) { put(lola, LP.x, LP.z, 0); lola.setFace('picara'); lola.pose(lolaIdle(t, { ...brazosSoga(0.8), head: [0.02, 0, -0.07] })); },
-  post(t) { sogaCuelga(); tito_hombro(t, { mira: [0.05, 0.4] }); },
-  cam: enc(LP, YL, { d: 1.35, lado: -0.04, fov: 38, acerca: 0.1, arriba: 0.38 }) });
-// 61 · "Bueno." (Lola pone los ojos en blanco)  "Algunos todavía desafinan." (el panadero, al fondo, haciendo fuerza con la cara)
-const T_ALG = W(61, 'algunos', 'some');
-const PF = { x: LP.x + 1.1, z: LP.z - 3.0 };
-plano({ t: F[61].start, set: plz, cast: [lola], ver: [soga, tito.g],
-  on(t) { put(lola, LP.x, LP.z, 0.2); lola.setFace('aburrida'); lola.pose(lolaIdle(t, { ...brazosSoga(0.8), head: [-0.2, 0.0, 0.12], eyes: [0, 0.8] })); },
-  post(t) { sogaCuelga(); tito_hombro(t); },
-  cam: enc(LP, YL, { d: 1.6, yaw: 0.35, lado: 0.05, fov: 40, arriba: 0.34 }) });
-plano({ t: T_ALG, set: plz, cast: [lola, pana], ver: [soga, tito.g],
-  on(t) { put(lola, LP.x, LP.z, 0.35); lola.setFace('aburrida'); lola.pose(lolaIdle(t, { ...brazosSoga(0.8), head: [0, 0.5, 0] }));
-    put(pana, PF.x, PF.z, -0.4); pana.setFace('grito'); pana.pose({ ...ANIM.idle(t), crouch: 0.12 + 0.05 * sin(t * 20), lean: 0.12, armL: [-0.4, 0, -0.5], armR: [-0.4, 0, 0.5], head: [-0.15, 0, 0.06 * sin(t * 25)] }); },
-  post(t) { sogaCuelga(); tito_hombro(t); },
-  cam: cam2([LP.x - 0.45, 1.1, LP.z + 1.7], [PF.x - 0.55, 1.0, PF.z], [LP.x - 0.42, 1.09, LP.z + 1.6], [PF.x - 0.55, 1.0, PF.z], 40) });
-
-sfx(T_ALG + 0.3, 'puff', 0.15);
-// 62 · trío final: tres saltos de soga de Lola; todo el pueblo salta con ella en los mismos tres tiempos
-const g62 = GS(62), B62 = g62[0] - 0.06, V62 = 5;
+sfx(T_YA + 0.8, 'clang', 0.2);
+// 22 · trío final: Lola salta la soga en el medio de la plaza y todo el pueblo (el cartero embarrado incluido) salta con ella en los mismos
+//      tres tiempos; la niebla se termina de abrir con cada huss
+const LF = { x: 0, z: 1.7 };
+const g62 = GS(22), B62 = g62[0] - 0.06, V62 = 5;
 const ph62 = t => -2 * PI * vueltasTrio(t, g62, V62);
-const SALTAN = [[pana, 1.4, -1.6], [alc, -1.3, -1.4], [abu, 2.1, -0.6], [vec[0], -2.0, -0.5], [vec[1], 0.3, -2.4], [vec[2], -0.9, -2.6], [vec[3], 1.2, -2.9], [cart, 2.6, -1.9], [vec[5], -2.6, -1.7]];
-const saltan = (t, gs) => SALTAN.forEach(([c, dx, dz], j) => { const p = { x: LP.x + dx, z: LP.z + dz }; put(c, p.x, p.z, hacia(p, { x: LP.x, z: LP.z + 3 }) * 0.6); const s = saltitoHuss(t, gs, { alto: 0.12, sube: 0.13, cae: 0.11, aplaste: 0.15 }), a = s.y / 0.12;
+const SALTAN = [[pana, 1.4, -1.6], [alc, -1.3, -1.4], [abu, 2.1, -0.6], [vec[0], -2.0, -0.5], [vec[1], 0.3, -2.4], [vec[2], -0.9, -2.6], [vec[3], 1.2, -2.9], [cartB, 2.6, -1.9], [vec[5], -2.6, -1.7]];
+const saltan = (t, gs) => SALTAN.forEach(([c, dx, dz], j) => { const p = { x: LF.x + dx, z: LF.z + dz }; put(c, p.x, p.z, hacia(p, { x: LF.x, z: LF.z + 3 }) * 0.6); const s = saltitoHuss(t, gs, { alto: 0.12, sube: 0.13, cae: 0.11, aplaste: 0.15 }), a = s.y / 0.12;
   c.setFace(c === pana && t < gs[2] ? 'grito' : 'risa'); c.pose({ ...ANIM.idle(t, j), y: s.y, crouch: s.crouch, armL: [-0.2, 0, 0.6 + 1.6 * a], armR: [-0.2, 0, -0.6 - 1.6 * a], legL: [0.2 * a, 0, 0.05], legR: [0.25 * a, 0, -0.05] }); });
-trioHuss(62, { set: plz, cast: [lola, ...SALTAN.map(s => s[0])], ver: [soga, tito.g, ...gL] }, [
-  enc(LP, YL, { d: 2.3, lado: 0.35, fov: 46, acerca: 0.1, arriba: 0.22 }),
-  cam2([LP.x - 1.2, 0.45, LP.z + 1.7], [LP.x + 0.2, 0.9, LP.z - 1.2], [LP.x - 1.1, 0.45, LP.z + 1.6], [LP.x + 0.2, 0.9, LP.z - 1.2], 52),
-  cam2([LP.x + 0.3, 2.0, LP.z + 4.2], [LP.x + 0.1, 0.8, LP.z - 1.2], [LP.x + 0.3, 1.9, LP.z + 3.9], [LP.x + 0.1, 0.8, LP.z - 1.2], 50),
-], (t, j) => { saltan(t, g62); put(lola, LP.x, LP.z, 0); lola.setFace(t > g62[2] + 0.25 ? 'risa' : 'grito'); lola.pose(saltaTrio(t, g62, ph62(t))); },
+const N62 = { ...NIEB, far: abreNiebla(g62, 24, 6), dens: t => 0.35 - 0.1 * g62.reduce((s, g) => s + sm(t, g, g + 0.25), 0) };
+trioHuss(22, { set: plzN, cast: [lola, ...SALTAN.map(s => s[0])], ver: [soga, tito.g, ...gL, ...ANI], niebla: N62 }, [
+  enc(LF, YL, { d: 2.3, lado: 0.35, fov: 46, acerca: 0.1, arriba: 0.22 }),
+  cam2([LF.x - 1.2, 0.45, LF.z + 1.7], [LF.x + 0.2, 0.9, LF.z - 1.2], [LF.x - 1.1, 0.45, LF.z + 1.6], [LF.x + 0.2, 0.9, LF.z - 1.2], 52),
+  cam2([LF.x + 0.3, 2.0, LF.z + 4.2], [LF.x + 0.1, 0.8, LF.z - 1.2], [LF.x + 0.3, 1.9, LF.z + 3.9], [LF.x + 0.1, 0.8, LF.z - 1.2], 50),
+], (t, j) => { saltan(t, g62); put(lola, LF.x, LF.z, 0); lola.setFace(t > g62[2] + 0.25 ? 'risa' : 'grito'); lola.pose(saltaTrio(t, g62, ph62(t))); },
 (t, j) => { sogaEn(lola, ph62(t), Math.max(1 - sm(t, B62 - 0.32, B62 - 0.12), colgar(t, g62))); const s2 = saltitoHuss(t, g62, { alto: 0.09 }); tito_hombro(t); tito.g.position.y += 0.05 * (s2.y / 0.09); tito.anim(t, { vuela: s2.y > 0.02 ? 0.8 : 0, aleteo: 7 });
   globos(t, j, g62); });
-g62.forEach(g => sfx(g, 'thud', 0.45));
+g62.forEach(g => sfx(g, 'thud', 0.45)); g62.forEach(g => lanzarAnillo(g, LF, { dur: 1.5, R: 9, y: 1.3 }));
 
 // ---- ningún plano de más de 2,4 s: los largos se parten en dos con otro encuadre (misma acción, mismo tiempo) ----
 { const LIM = 2.4, P = E.planos; P.sort((a, b) => a.t - b.t);
