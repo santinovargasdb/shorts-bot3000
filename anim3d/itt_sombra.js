@@ -1,6 +1,8 @@
 // inthistown — itt_sombra (14-dic, CORTO 55-62 s, parte 24; guion v2 APROBADO por el usuario):
 // "En este pueblo todos tienen sombra… menos yo." (ES y EN). Las sombras del pueblo hacen de todo (siluetas planas animadas, separadas
 // del dueño); Lola no tiene: la busca (cama, panadería, carteles "SE BUSCA SOMBRA"), Tito le presta la suya (chica) y una noche de luna
+// [21-dic, corrección: promesa "Y hoy la voy a encontrar" en la 3; pistas encadenadas: la sombra del panadero señala la panadería,
+// ahí la del cartero señala la luna (10-11); la figura queda en 13 y 18.]
 // enorme la encuentra en un paredón: salta con ella… casi (en la 22 salta una fracción TARDE). Cierre feliz en la plaza: un arbusto del
 // fondo se mueve apenas. LA FIGURA (crearFigura de lib/itt.js, aprobada) nunca se nombra: siempre quieta, al fondo de 11, 13 y 18, cada
 // vez más cerca y nunca en el centro; la 21 es SU punto de vista (desde los arbustos). Los glitches (cara de la figura sobre negro) van
@@ -238,12 +240,13 @@ trio(g2, { set: PZ, cast: [lola, vec[0], vec[1], vec[2]], ver: [...gL] }, [
   put(vec[0], L0.x - 1.25, L0.z - 0.4, 0.5); put(vec[1], L0.x + 1.3, L0.z - 0.5, -0.4); put(vec[2], L0.x - 2.0, L0.z - 2.3, 0.6);
   [vec[0], vec[1], vec[2]].forEach((c, i) => { c.setFace('feliz'); c.pose(ANIM.idle(t, i + 1)); }); },
 (t, j) => globos(gL, t, j, g2, lola));
-// 3 · OPEN LOOP "Y hoy me di cuenta por qué.": a ras del piso, las zapatillas de Lola sin sombra y las sombras largas de los vecinos
+// 3 · PROMESA "Y hoy la voy a encontrar.": contrapicado a Lola decidida (puño arriba, a cámara), sin sombra a sus pies; los vecinos con las suyas
 E.plano({ t: F[2].start, set: PZ, cast: [lola, vec[0], vec[1], vec[2]],
-  on(t) { lolaEn(L0, 0.08, { ...ANIM.idle(t), head: [0.45, 0, 0] }, 'sorprendida');
+  on(t) { const s = sm(t, F[2].start + 0.08, F[2].start + 0.34), b = imp(t, [F[2].start + 0.34], 0.2);
+    lolaEn(L0, 0.08, { ...ANIM.idle(t), head: [-0.06, 0, 0], armL: [0, 0, 0.25], armR: [-0.1, 0, -0.3 - 2.55 * s], lean: 0.05 * s, crouch: 0.06 * b }, 'picara');
     put(vec[0], L0.x - 1.25, L0.z - 0.4, 0.5); put(vec[1], L0.x + 1.3, L0.z - 0.5, -0.4); put(vec[2], L0.x - 2.0, L0.z - 2.3, 0.6);
     [vec[0], vec[1], vec[2]].forEach((c, i) => { c.setFace('feliz'); c.pose(ANIM.idle(t, i + 1)); }); },
-  cam: (t, u) => ({ pos: [L0.x + 1.3 - 0.08 * u, 0.9, L0.z + 1.6 - 0.12 * u], look: [L0.x - 0.2, 0.1, L0.z - 0.3], fov: 54 }) });
+  cam: push([L0.x + 0.35, 0.6, L0.z + 2.7], [L0.x, 0.72, L0.z], 50, F[2].start, 0.1) });
 // 4 · "Aquí las sombras hacen de todo.": dos vecinos quietos charlando y sus sombras en el piso BAILAN (separadas del dueño)
 const VB = [{ x: -0.9, z: 0.2 }, { x: 0.5, z: -0.3 }];
 const dueBaila = [vec[2], vec[4]];
@@ -298,26 +301,34 @@ E.plano({ t: F[8].start, set: CU, cast: [lola],
   on(t, u) { const z = PL.z + 0.2 + 0.85 * u; lolaEn({ x: PL.x, z }, 0.15, ANIM.walk(t, 1.15), 'enojada'); },
   cam: (t, u) => ({ pos: [PL.x + 0.9, 0.95, PL.z + 3.6 - 0.2 * u], look: [PL.x, 0.75, PL.z + 0.6 + 0.85 * u], fov: 46 }) });
 sfx(F[8].start + 0.1, 'tap', 0.25);
-// 10 · "Debajo de la cama." Lola agachada mirando debajo (cámara desde abajo de la cama) · "No." primer plano, cara seca
-const CAMA = CL.anchors.cama, tNo10 = WE(9, 'no', 'no', -1);
-const L10 = { x: CAMA.x + 0.15, z: CAMA.z + 0.75 };
-E.plano({ t: F[9].start, set: CL, cast: [lola],
-  on(t) { lolaEn(L10, PI, { ...ANIM.idle(t), crouch: 0.75, lean: 0.55, head: [0.25, 0, 0], armL: [-1.2, 0, 0.3], armR: [-1.2, 0, -0.3] }, 'sorprendida'); },
-  cam: (t, u) => ({ pos: [L10.x + 1.9 - 0.18 * u, 0.85, L10.z + 0.35], look: [L10.x, 0.4, L10.z - 0.2], fov: 46 }) });
-E.plano({ t: tNo10, set: CL, cast: [lola],
-  on(t) { lolaEn({ x: L10.x, z: L10.z + 0.15 }, 0.3, { ...ANIM.idle(t), head: [0, 0.18 * sin((t - tNo10) * 14) * Math.exp(-2 * (t - tNo10)), 0] }, 'aburrida'); },
-  cam: cara({ x: L10.x, z: L10.z + 0.15 }, { d: 1.3, lado: 0.1, yaw: 0.3, acerca: 0.1, alto: 0.95 }) });
-// 11 · "En la panadería." Lola contra la vidriera; LA FIGURA al fondo de la acera, lejos (1.ª aparición) · "Tampoco." primer plano
-const VID = CU.anchors.vidriera, LV = { x: VID.x, z: -0.3 }, tTamp = WE(10, 'tampoco', 'nope', -1);
-const CAM11 = cm([LV.x - 6.2, 1.25, LV.z + 1.35], [LV.x + 1.6, 0.95, LV.z + 0.15], 30, 0.04);
-const FIG11 = alFondo(CAM11, 17, 0.62, 30);
-E.plano({ t: F[10].start, set: CU, cast: [lola, pana], ver: [fig.g],
-  entrar() { figuraEn(FIG11); },
-  on(t) { lolaEn(LV, PI - 0.2, { ...ANIM.idle(t), armL: [-2.0, 0, 0.1], armR: [-2.0, 0, -0.1], lean: 0.12 }, 'sorprendida'); put(pana, LV.x + 0.2, LV.z - 1.6, 0); pana.setFace('feliz'); pana.pose(ANIM.idle(t, 2)); },
-  cam: CAM11 });
-E.plano({ t: tTamp, set: CU, cast: [lola],
-  on(t) { lolaEn({ x: LV.x, z: LV.z + 0.3 }, 0.3, { ...ANIM.idle(t), head: [0.05, 0.15 * sin((t - tTamp) * 12) * Math.exp(-2.5 * (t - tTamp)), 0] }, 'triste'); },
-  cam: cara({ x: LV.x, z: LV.z + 0.3 }, { d: 1.35, lado: -0.15, yaw: 0.3, acerca: 0.1, alto: 0.95 }) });
+// 10 · "La sombra del panadero me señaló la panadería.": en la fachada de la casa de Lola, la sombra SOLA del panadero (de perfil) le
+//       señala la calle → corte en "panadería": la panadería y Lola que llega caminando
+const ZW = -1.45 + 0.03;                                              // frente de las fachadas de la cuadra (casa de Lola y panadería)
+const sPanC = siluetaPiso(LOOKS.panadero, { padre: CU.group, dir: V(0, 0, -1), largo: 1.15, ancho: 1.15 });
+const sCartC = siluetaPared(LOOKS.cartero, { esc: 1.12, padre: CU.group });
+const SP10 = { x: 3.75, z: 0.95 }, L10 = { x: 2.65, z: 0.3 }, tPan10 = W(9, ['panaderia'], ['bakery']);
+E.plano({ t: F[9].start, set: CU, cast: [lola, sPanC.c],
+  on(t) { const s = sm(t, F[9].start + 0.1, F[9].start + 0.4), g = sm(t, F[9].start + 0.55, F[9].start + 0.85);
+    sPanC.h.position.set(SP10.x, 0.03, SP10.z); put(sPanC.c, 0, 0, 0);
+    sPanC.c.pose({ ...ANIM.idle(t), armR: [0, 0, -0.1 - (1.45 + 0.06 * sin(t * 9)) * s], armL: [0, 0, 0.1], lean: 0 });
+    lolaEn(L10, 0.9 * (1 - g) - 1.35 * g, { ...ANIM.idle(t), head: [0.5 * (1 - g), 0, 0] }, g > 0.5 ? 'picara' : 'sorprendida'); },
+  cam: (t, u) => ({ pos: [3.45 - 0.3 * u, 3.5 - 0.15 * u, 3.2 - 0.2 * u], look: [3.25 - 0.4 * u, 0.1, -0.25], fov: 52 }) });
+E.plano({ t: tPan10, set: CU, cast: [lola],
+  on(t, u) { const x = -0.95 - 0.6 * u; lolaEn({ x, z: -0.15 }, -PI / 2 + 0.25, ANIM.walk(t, 1.1), 'picara'); },
+  cam: (t, u) => ({ pos: [-1.2 + 0.15 * u, 1.55, 5.6 - 0.3 * u], look: [-2.1, 1.85, -1.45], fov: 50 }) });
+// 11 · "Ahí, la del cartero señaló para arriba." en la pared de la panadería, la sombra del cartero (sola) levanta el brazo y señala
+//       arriba · corte en "A la luna.": contra el cielo de la tarde, una luna pálida de día; Lola de espaldas mirándola
+const SC11 = { x: -1.78, z: -1.45 + 0.16 }, L11 = { x: -0.8, z: -0.35 }, tLuna = WE(10, 'a', 'at', -1), tCart11 = WE(10, 'la', 'the');
+const LUNA_D = new THREE.Mesh(new THREE.SphereGeometry(2.6, 32, 20), new THREE.MeshBasicMaterial({ color: 0xfff6ec, fog: false, transparent: true, opacity: 0.9 }));
+LUNA_D.position.set(-3.6, 13, 34); CU.group.add(LUNA_D);
+E.plano({ t: tCart11, set: CU, cast: [lola, sCartC.c],
+  on(t) { const s = sm(t, tCart11 + 0.1, tCart11 + 0.4), m = sm(t, tCart11 + 0.45, tCart11 + 0.7);
+    sCartC.h.position.set(SC11.x, 0, SC11.z); put(sCartC.c, 0, 0, 0);
+    sCartC.c.pose({ ...ANIM.idle(t), armR: [0, 0, -0.15 - 2.95 * s], armL: [0, 0, 0.15], head: [-0.25 * s, 0, 0] });
+    lolaEn(L11, PI - 0.5, { ...ANIM.idle(t), head: [-0.15 - 0.45 * m, 0, 0] }, m > 0.5 ? 'sorprendida' : 'feliz'); },
+  cam: (t, u) => ({ pos: [-1.2 - 0.05 * u, 1.2, 2.9 - 0.2 * u], look: [-1.45, 1.35 + 0.15 * u, -1.3], fov: 52 }) });
+E.plano({ t: tLuna, set: CU, cast: [],
+  cam: (t, u) => ({ pos: [-1.1, 1.4 + 0.05 * u, -1.3 + 0.1 * u], look: [-2.9, 8.2 + 0.5 * u, 34], fov: 46 }) });
 // 12 · "Disculpe, ¿no vio una sombra suelta?" Lola le pregunta a la abuela (con su sombra larga) en la plaza
 const AB = { x: 1.6, z: -0.2 }, L12 = { x: 0.75, z: 0.45 };
 E.plano({ t: F[11].start, set: PZ, cast: [lola, abu],
@@ -454,6 +465,6 @@ const reset = () => { mediodia(false); lolaSombra(false); [vec[2], vec[4], vec[6
 const L_PZN = [PZN.lights.hemi.intensity, PZN.lights.sun.intensity];
 E.planos.forEach(p => { const e0 = p.entrar; p.entrar = () => { reset(); PZN.lights.hemi.intensity = L_PZN[0]; PZN.lights.sun.intensity = L_PZN[1]; if (p.ver && p.ver.includes(HOJAS)) HOJAS.visible = true; if (e0) e0(); }; });
 // ventanita de debug con los tiempos de la figura (para el informe)
-window.FIGURA = { f11: [F[10].start, tTamp], f13: [tComo, F[13].start], f18: [F[17].start, F[18].start], pov21: [F[20].start, F[21].start] };
+window.FIGURA = { f13: [tComo, F[13].start], f18: [F[17].start, F[18].start], pov21: [F[20].start, F[21].start] };
 
 E.iniciar();
