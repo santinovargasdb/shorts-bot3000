@@ -133,16 +133,14 @@
   },
   {
    "parte": 8,
-   "ep": "itt_contados",
+   "ep": "itt_huss",
    "es": {
-    "titulo": "En este pueblo todos tienen un número en la cabeza… menos yo",
-    "descripcion": "Cada número es la cantidad de husses que te quedan. El mío no aparece. Hasta hoy.",
-    "portada_s": 5.17
+    "titulo": "En este pueblo todos dicen huss… menos yo",
+    "descripcion": "Y eso que lo inventé yo. Ahora lo dicen hasta en sesenta pueblos."
    },
    "en": {
-    "titulo": "In this town everybody has a number overhead… except me",
-    "descripcion": "Every number is how many husses you have left. Mine never showed up. Until today.",
-    "portada_s": 5.27
+    "titulo": "In this town everybody says huss… except me",
+    "descripcion": "And I'm the one who invented it. Now sixty towns say it."
    }
   },
   {
@@ -231,14 +229,16 @@
   },
   {
    "parte": 15,
-   "ep": "itt_huss",
+   "ep": "itt_contados",
    "es": {
-    "titulo": "En este pueblo todos dicen huss… menos yo",
-    "descripcion": "Y eso que lo inventé yo. Ahora lo dicen hasta en sesenta pueblos."
+    "titulo": "En este pueblo todos tienen un número en la cabeza… menos yo",
+    "descripcion": "Cada número es la cantidad de husses que te quedan. El mío no aparece. Hasta hoy.",
+    "portada_s": 5.17
    },
    "en": {
-    "titulo": "In this town everybody says huss… except me",
-    "descripcion": "And I'm the one who invented it. Now sixty towns say it."
+    "titulo": "In this town everybody has a number overhead… except me",
+    "descripcion": "Every number is how many husses you have left. Mine never showed up. Until today.",
+    "portada_s": 5.27
    }
   },
   {
