@@ -6,6 +6,9 @@
 // escucha "huss": la única palabra que Tito escuchó toda su vida. La de ella. Solo para ella.
 // Un plano por frase; los tríos son tres mini-planos cortados EN los ataques del huss fijo (golpesHuss). Todo sale de los tiempos de la voz.
 // Los dos "huss" de Tito (frases 53 y 55) y el de la cola son otro archivo (más agudo y bajito): tiempos en episodes/<ep>/tito.json.
+// RECORTE 21-dic (REGLAS_INVESTIGADAS §3, promesa/pago): 62 → 46 frases. Promesa en la frase nueva 3 ("el sábado tiene que hablar en el
+// concurso. Delante de todos."), pago en la última ("Delante de todos, nunca. Solo para mí." + trío). Los números de frase de abajo son los
+// VIEJOS: la tabla NUEVO los traduce; tito.json usa los nuevos (38 y 40). Copia del guion y la escena previos en el scratchpad tito_wk.
 import * as THREE from 'three';
 import { setup } from '/lib/scene.js';
 import { makeBlocky, LOOKS, ANIM, EASE, rbox, toy } from '/lib/blocky.js';
@@ -26,15 +29,22 @@ const TX = { es: { kiosco: 'KIOSCO', pan: 'PANADERÍA', alc: 'ALCALDESA', bingo:
   planilla: ['WHISKERS', 'POLLY', 'BUDDY', 'BUBBLES'], tito: 'TITO', mascota: 'PET', blabla: 'BLAH BLAH BLAH…', repite: 'DEAR TOWN…', paloma: 'THE PIGEON!', zz: 'z z z' } }[lang];
 
 const k = await setup(EP, { fov: 38 });
-const { scene, camera, renderer, sfx } = k;
+const { scene, camera, renderer } = k;
 prepararRender(renderer);
 const E = crearEpisodio(k), F = E.F; E.alejar = 1;
 const DUR = k.timing.duration;
+// ---- RECORTE 21-dic (regla promesa/pago): el guion nuevo tiene 46 frases; la escena sigue escrita con los números VIEJOS (0-61).
+// NUEVO[vieja] = frase nueva. Las viejas que ya no están quedan después del final (sus planos y efectos no entran en el video).
+const NUEVO = { 0: 0, 2: 1, 3: 2, 20: 3, 4: 4, 5: 5, 6: 6, 11: 7, 12: 8, 13: 9, 14: 10, 15: 11, 16: 12, 17: 13, 19: 14, 23: 15, 24: 16, 25: 17, 26: 18,
+  29: 19, 30: 20, 31: 21, 32: 22, 34: 23, 35: 24, 36: 25, 37: 26, 38: 27, 39: 28, 40: 29, 42: 30, 45: 31, 46: 32, 48: 33, 49: 34, 50: 35, 51: 36,
+  52: 37, 53: 38, 54: 39, 55: 40, 56: 41, 58: 42, 59: 43, 60: 44, 61: 45 };
+{ const FN = F.slice(); F.length = 0; for (let j = 0; j < 62; j++) { const n = NUEVO[j]; F.push(n !== undefined ? FN[n] : { start: DUR + 10 + j, end: DUR + 10 + j, text: '' }); } }
+const sfx = (t, ...a) => { if (t < DUR) k.sfx(t, ...a); };
 const HUSS = await fetch(`/episodes/${EP}/huss.json`).then(r => r.ok ? r.json() : null).catch(() => null);
 const TITO = await fetch(`/episodes/${EP}/tito.json`).then(r => r.ok ? r.json() : null).catch(() => null);
-const husses = i => (HUSS && HUSS[i]) || E.palabras(i).map(w => w.start + 0.05);
+const husses = i => (HUSS && HUSS[NUEVO[i]]) || E.palabras(i).map(w => w.start + 0.05);
 const GS = i => golpesHuss(inicioTrioHuss(husses(i)));
-const T_T53 = (TITO && TITO['53']) ?? F[53].start + 0.25, T_T55 = (TITO && TITO['55']) ?? F[55].start + 0.25;
+const T_T53 = (TITO && TITO['38']) ?? F[53].start + 0.25, T_T55 = (TITO && TITO['40']) ?? F[55].start + 0.25;
 const T_COLA = (TITO && TITO.cola) ?? Math.min(DUR - 0.75, GS(61)[2] + 0.55);
 const G = () => new THREE.Group();
 const put = (c, x, z, yaw = 0, y = 0) => { c.root.position.set(x, y, z); c.root.rotation.set(0, yaw, 0); };
@@ -392,14 +402,11 @@ const temblor = (t, gs) => gs.reduce((s, g) => { const f = (t - g) * 30; return 
 
 // ================================================ 3 · LA APUESTA ================================================
 // 3 · "Tito no habla. Nunca habló…" (primerísimo plano de Tito parpadeando)  "…hasta una noche en el techo." (flash del techo de noche)
-const T_HASTA = W(3, 'hasta', 'until'), T_TECHO = W(3, 'techo', 'roof');
+// (21-dic) ahora es "Mi paloma Tito no dice ni pío.": solo el primerísimo plano de Tito; el flash del techo ya no va.
 plano({ t: F[3].start, set: plz, cast: [lola], ver: [tito.g],
   on(t) { lolaPlaza(t, 'neutral', { head: [0.02, 0.2, 0] }); }, post(t, u) { titoHombro(t, { mira: [0, 0.1 * sin(t * 2)] }); tito.hd.scale.y = 1 - 0.5 * bell(u % 1.4, 0.6, 0.75); },
   cam: camA(titoCab, { dx: -0.45, dy: 0.04, dz: 0.7, ly: -0.14, fov: 38, acerca: 0.15 }) });
-plano({ t: T_HASTA, set: plz, cast: [lola], ver: [tito.g],
-  on(t) { lolaPlaza(t, 'neutral', { head: [-0.05, 0.25, 0] }); }, post(t, u) { titoHombro(t, { mira: [-0.35, -0.2] }); tito.hd.scale.y = 1; },
-  cam: camA(titoCab, { dx: 0.62, dy: -0.12, dz: 0.62, ly: 0.0, fov: 40 }) });
-// techo de noche (el mismo plano de la 39)
+// techo de noche
 const LT = { x: 0.3, z: RZ - 0.7 };                     // donde se sienta Lola en el techo (mira hacia -z: la luna)
 const SENT = { legL: [-1.85, 0, 0.12], legR: [-1.85, 0, -0.12] };
 const sentY = () => RT + lola.dims.dep * 0.5 - lola.dims.leg;
@@ -407,15 +414,6 @@ const lolaTecho = (t, cara0, extra = {}) => { put(lola, LT.x, LT.z, PI, sentY())
 const TT = { x: LT.x - 0.42, z: LT.z - 0.05 };          // Tito al lado (a la izquierda de ella, mirando lo mismo)
 const titoTecho = (t, o = {}, esc = 0.95) => titoEn(t, TT.x, RT, TT.z, PI + 0.25, { mira: [0.2, 0], ...o }, esc);
 const camTechoAtras = cam2([LT.x + 0.9, RT + 1.05, LT.z + 2.3], [LT.x - 0.4, RT + 0.6, LT.z - 2.0], [LT.x + 0.8, RT + 1.0, LT.z + 2.1], [LT.x - 0.4, RT + 0.62, LT.z - 2.0], 46);
-if (F[4].start - T_TECHO > 0.3) {
-  plano({ t: T_TECHO, set: teN, cast: [lola], ver: [tito.g],
-    on(t) { lolaTecho(t, 'triste'); }, post(t) { titoTecho(t); }, cam: camTechoAtras });
-  sfx(T_TECHO, 'whoosh', 0.3);
-  const T_VUELVE = Math.min(T_TECHO + 0.55, F[4].start - 0.25);
-  if (F[4].start - T_VUELVE >= 0.25) plano({ t: T_VUELVE, set: plz, cast: [lola], ver: [tito.g],
-    on(t) { lolaPlaza(t, 'neutral', { head: [0.02, 0.2, 0] }); }, post(t) { titoHombro(t, { mira: [0.05, 0.4] }); },
-    cam: camA(titoCab, { dx: 0.1, dy: 0.03, dz: 0.8, ly: -0.04, fov: 38 }) });
-}
 
 // ================================================ 4-11 · LAS MASCOTAS QUE HABLAN ================================================
 // 4 · panadería: "El gato del panadero le avisa cuándo sacar el pan." (el gato sentado frente al horno)
@@ -567,8 +565,15 @@ plano({ t: F[19].start, set: plz, cast: [sen, abu], ver: [gatoN.g, per2.g, B.pss
 plano({ t: F[20].start, set: cal, cast: [], ver: [poste],
   cam: (t, u) => ({ pos: [PO.x + 0.35, 1.65, PO.z + 1.6 - 0.15 * u], look: [PO.x, 1.55, PO.z], fov: 44 }) });
 sfx(F[20].start + 0.05, 'whoosh', 0.25);
+// (21-dic) la promesa: "…Delante de todos." → Lola junto al póster, de frente, asustada, con Tito callado en el hombro
+const T_DELANTE = W(20, 'delante', 'in'), LPO = { x: PO.x - 0.5, z: PO.z + 0.5 };
+plano({ t: T_DELANTE, set: cal, cast: [lola], ver: [poste, tito.g],
+  on(t, u) { put(lola, LPO.x, LPO.z, 0.25); lola.setFace(u > 0.3 ? 'sorprendida' : 'neutral'); lola.pose(lolaIdle(t, { head: [0.02, 0.15 * (1 - sm(u, 0.1, 0.4)), 0.05] })); },
+  post(t) { titoHombro(t, { mira: [0.1, 0.3] }); },
+  cam: push(enc(LPO, YL, { d: 1.15, lado: -0.2, fov: 42, arriba: 0.26 }), 0.08) });
+sfx(T_DELANTE, 'thud', 0.25);
 // 21 · "El de mascotas que hablan." (Lola lee el cartel con Tito)  "Lo gana siempre el loro." (vitrina con trofeos de loros)
-const T_GANA = W(21, 'lo', 'the', 0, 1);
+const T_GANA = W(6, 'siempre', 'always');                 // (21-dic) "…Siempre gana." → la vitrina de copas del loro
 plano({ t: F[21].start, set: cal, cast: [lola], ver: [poste, tito.g],
   on(t) { put(lola, PO.x - 0.35, PO.z + 0.7, PI - 0.4); lola.setFace('picara'); lola.pose(lolaIdle(t, { head: [-0.15, 0, 0] })); }, post(t) { titoHombro(t, { mira: [0.3, 0] }); },
   cam: (t, u) => ({ pos: [PO.x - 0.7, 1.2, PO.z + 2.1 - 0.1 * u], look: [PO.x - 0.15, 1.15, PO.z], fov: 44 }) });
@@ -868,13 +873,13 @@ plano({ t: F[58].start, set: teN, cast: [lola], ver: [tito.g, brillo, brillo2],
     [brillo, brillo2].forEach((b, n) => { b.position.set(_a.x + sin(y) * 0.14 + cos(y) * (n ? -0.07 : 0.07), _a.y + 0.06, _a.z + cos(y) * 0.14 - sin(y) * (n ? -0.07 : 0.07)); b.quaternion.copy(camera.quaternion); b.scale.setScalar(0.35 + 0.25 * Math.abs(sin(t * 5 + n))); }); },
   cam: (t, u) => { lola.headTop(_a); const y = lola.root.rotation.y; return { pos: [_a.x + sin(y) * (0.9 - 0.06 * u), _a.y - 0.1, _a.z + cos(y) * (0.9 - 0.06 * u)], look: [_a.x, _a.y - 0.31, _a.z], fov: 40 }; } });
 // 59 · "No la volvió a decir." (escenario de día; Tito quieto, el público esperando)  "Ni en el concurso." (Lola se ríe bajito al costado)
-const T_NI = W(59, 'ni', 'not');
+const T_NI = W(59, 'nunca', 'never');                     // (21-dic) "Delante de todos, nunca."
 plano({ t: F[59].start, set: plz, cast: PUBLICO, ver: [tar.group, tito.g, foco],
   on(t) { publico(t, 'neutral', j => ({ lean: 0.1, head: [-0.1, 0, 0.05 * sin(j)] })); }, post(t) { titoEsc(t, { mira: [0.1, 0.2 * sin(t)] }); tar.update(t); },
   cam: cam2([T0.x + 2.6, 1.3, T0.z + 1.0], [CEN.x, 0.55, CEN.z], [T0.x + 2.5, 1.28, T0.z + 0.9], [CEN.x, 0.56, CEN.z], 44) });
 plano({ t: T_NI, set: plz, cast: [lola], ver: [tar.group, tito.g, foco],
-  on(t) { put(lola, CEN.x + 1.6, CEN.z + 0.9, -0.7, HT); lola.setFace('picara'); lola.pose(lolaIdle(t, { head: [0, -0.5, 0.06] })); }, post(t) { titoEsc(t, { mira: [0.1, 0.5] }); tar.update(t); },
-  cam: (t, u) => { lola.headTop(_a); return { pos: [_a.x + 0.35, _a.y - 0.1, _a.z + 1.15 - 0.06 * u], look: [_a.x - 0.25, _a.y - 0.3, _a.z], fov: 44 }; } });
+  on(t) { put(lola, CEN.x + 1.6, CEN.z + 0.9, -0.25, HT); lola.setFace('picara'); lola.pose(lolaIdle(t, { head: [0, -0.2, 0.06] })); }, post(t) { titoEsc(t, { mira: [0.1, 0.5] }); tar.update(t); },
+  cam: (t, u) => { lola.headTop(_a); return { pos: [_a.x + 0.1, _a.y - 0.1, _a.z + 1.2 - 0.06 * u], look: [_a.x - 0.02, _a.y - 0.24, _a.z], fov: 44 }; } });
 // 60 · "Solo para mí." (Lola sonriendo A CÁMARA, Tito en el hombro; de noche en el techo)
 const LF = { x: 0.6, z: RZ - 0.5 };
 plano({ t: F[60].start, set: teN, cast: [lola], ver: [tito.g],
@@ -889,7 +894,7 @@ const titoArriba = t => { lola.headTop(_a); const ab = g61.reduce((q, g) => q + 
   tito.g.position.set(_a.x + 0.22, _a.y + 0.22 + s.y + 0.02 * sin(t * 9), _a.z + 0.05); tito.g.rotation.set(0, cola ? -0.5 : 0.2, 0); tito.g.scale.setScalar(0.8);
   titoAnim(t, { vuela: 1, abre: 0.25 + 1.05 * ab + (cola ? 0.4 + 0.5 * Math.abs(sin(t * 20)) : 0), aleteo: 0, mira: [0.2, 0] }); abrePico(picoEn(t, T_COLA, 0.3)); };
 const negroFin = t => sm(t, DUR - 0.28, DUR - 0.05);
-trioHuss(61, { set: teN, cast: [lola], ver: [tito.g, B.hussC, ...gL], fin: negroFin }, [
+trioHuss(61, { set: teN, cast: [lola], ver: [tito.g, B.hussC, ...gL] }, [   // (21-dic) sin fundido a negro (R11)
   enc({ x: LF.x, z: LF.z }, RT + YL, { d: 1.75, lado: 0.12, fov: 44, acerca: 0.1, arriba: 0.34 }),
   cam2([LF.x - 0.9, RT + 0.4, LF.z + 1.5], [LF.x + 0.05, RT + 1.05, LF.z - 0.2], [LF.x - 0.85, RT + 0.4, LF.z + 1.4], [LF.x + 0.05, RT + 1.07, LF.z - 0.2], 52),
   enc({ x: LF.x, z: LF.z }, RT + YL, { d: 2.2, lado: -0.35, fov: 48, acerca: 0.25, arriba: 0.38 }),
@@ -898,6 +903,7 @@ trioHuss(61, { set: teN, cast: [lola], ver: [tito.g, B.hussC, ...gL], fin: negro
 g61.forEach(g => sfx(g, 'thud', 0.35));
 
 // ---- ningún plano de más de 2,4 s: los largos se parten en dos con otro encuadre (misma acción, mismo tiempo) ----
+{ const vivos = E.planos.filter(p => p.t < DUR - 0.05); E.planos.length = 0; E.planos.push(...vivos); }   // (21-dic) fuera los de frases cortadas
 { const LIM = 2.4, P = E.planos; P.sort((a, b) => a.t - b.t);
   const dur = i => (i + 1 < P.length ? P[i + 1].t : k.timing.duration) - P[i].t;
   const nuevos = [];

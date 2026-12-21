@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 10,
+  "titulo": "In this town everybody has a talking pet… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with tons of energy, like an excited host announcing it to the world. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody has a talking pet… except me",
+    "resumen": "On Saturday my pigeon had to talk at the talking pet contest. In front of everybody."
+  },
+  "frases": [
+    "In this town everybody has a talking pet… except me!"
+  ]
+}

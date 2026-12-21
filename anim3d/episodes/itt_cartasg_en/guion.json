@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 9,
+  "titulo": "In this town everybody gets mail from the future… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody gets mail from the future… except me",
+    "resumen": "Everyone gets advice from their older self. I never got any, so I found out why. What would old you tell you?"
+  },
+  "frases": [
+    "In this town everybody gets mail from the future… except me!"
+  ]
+}
