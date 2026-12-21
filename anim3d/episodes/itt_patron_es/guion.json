@@ -6,7 +6,7 @@
   "titulo": "En este pueblo todos hacen lo mismo… menos yo",
   "voz": "gemini:Aoede",
   "direccion": "Interpreta a una chica adolescente, pícara y segura de sí misma, que relata una anécdota propia. Acento neutro de doblaje mexicano, sin rasgos argentinos. Ritmo rápido, tono seco y sarcástico, frases cortadas, sin cantar. Las exclamaciones de tres palabras repetidas van gritadas, rapidísimas y de corrido, sin pausa entre las tres, como alentando en un pique.",
-  "musica": "music/inthistown/fallen_down.mp3",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
   "subtitulo_minuscula": true,
   "caption": {
     "font_size": 78,
@@ -16,18 +16,18 @@
   "cola_s": 1.03,
   "publicar": {
     "titulo": "En este pueblo todos hacen lo mismo… menos yo",
-    "resumen": "Lola nota que en su pueblo todos hacen lo mismo cada día. Investiga: el panadero se traba, la alcaldesa se repite, el pueblo termina en cartón… y abajo hay una palabra flotando. Y ahí te ve a ti."
+    "resumen": "En este pueblo todos hacen lo mismo cada día, menos Lola. Hoy va a averiguar quién lo decide: el panadero se traba, la alcaldesa se repite, el pueblo termina en cartón… y abajo hay una palabra flotando. ¿Y tú, qué harías con tres segundos?"
   },
   "frases": [
     "En este pueblo todos hacen lo mismo… menos yo.",
-    "Yo siempre hago otra cosa.",
+    "Yo hago otra cosa. Y hoy voy a averiguar quién lo decide.",
     "¡Jus jus jus!",
     "Siempre. Cada día.",
     "El lunes, todos compraban pan a la misma hora.",
     "El martes, todos miraban el celular.",
     "El miércoles, todos tenían un perro.",
-    "Hoy me pareció raro.",
-    "Le pregunté al panadero.",
+    "Así que fui a preguntar.",
+    "Primero, al panadero.",
     "\"¿Por qué hacen todos lo mismo?\"",
     "Se quedó duro. Como trabado.",
     "Después le pregunté a la alcaldesa.",

@@ -6,7 +6,7 @@
   "titulo": "In this town everybody does the same thing… except me",
   "voz": "gemini:Aoede",
   "direccion": "Perform as a sassy, confident teenage girl recounting her own story. American accent. Fast pace, deadpan, clipped sentences, no singing. Triple exclamations are shouted, rapid, unbroken, without pauses, like cheering during a race.",
-  "musica": "music/inthistown/fallen_down.mp3",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
   "subtitulo_minuscula": true,
   "caption": {
     "font_size": 78,
@@ -16,18 +16,18 @@
   "cola_s": 1.03,
   "publicar": {
     "titulo": "In this town everybody does the same thing… except me",
-    "resumen": "Lola notices everyone in her town does the same thing every day. She investigates: the baker glitches, the mayor repeats herself, the town ends in cardboard… and down below there's a floating word. And then she sees you."
+    "resumen": "Everyone in this town does the same thing every day, except Lola. Today she's finding out who decides: the baker glitches, the mayor repeats herself, the town ends in cardboard… and down below there's a floating word. What would you do with three seconds?"
   },
   "frases": [
     "In this town, everybody does the same thing… except me.",
-    "I always do something else.",
+    "I do something else. And today I'm finding out who decides.",
     "Huss huss huss!",
     "Always. Every day.",
     "On Monday, everybody bought bread.",
     "On Tuesday, everybody stared at their phones.",
     "On Wednesday, everybody had a dog.",
-    "Today it felt weird.",
-    "I asked the baker.",
+    "So I went asking.",
+    "First, the baker.",
     "\"Why does everyone do the same thing?\"",
     "He froze. Like he was lagging.",
     "Then I asked the mayor.",

@@ -1,4 +1,5 @@
 // inthistown #6 — "En este pueblo todos hacen lo mismo… menos yo." (ES y EN: la misma escena)
+// CORREGIDO 21-dic (parte 16): promesa "y hoy voy a averiguar quién lo decide" en la frase 2, Lola en el cuadro 0, "así que fui a preguntar".
 // Lola nota el patrón (lunes pan, martes celular, miércoles perro), investiga: el panadero se traba, la alcaldesa se repite,
 // todo dura un minuto con la misma canción; llega al borde del pueblo (cartón y vacío), descubre el subtítulo… y a los que miran.
 // Un plano por frase (los "huss huss huss" son tres mini-planos). Todo sale de los tiempos de la voz.
@@ -118,11 +119,19 @@ const notasEn = (t, cx, cy, cz, { r = 0.55, desde = -Infinity, n = 5 } = {}) => 
 const T_MENOS = E.palabra(0, 'menos', 'except') - 0.02;
 const T_SYNC = Math.min(1.35, T_MENOS - 1.0);
 const W0 = [[vec[0], -1.0, 0.35], [vec[1], -2.0, -0.2], [vec[2], -3.0, 0.4], [vec[3], -4.0, -0.15], [vec[4], -0.05, -0.35]];
-plano({ t: 0, set: calleA, cast: W0.map(c => c[0]),
-  on(t) { const w = 1.35 * t; W0.forEach(([c, x0, z]) => { put(c, x0 + w * c.stride(0.42), z, PI / 2);
+// 21-dic: cuadro 0 = Lola adelante, aburrida y de brazos cruzados, mientras atrás los cinco pasan copiados
+const L0 = { x: 0.05, z: 2.15 };
+// corte seco en "todos": misma acción, otra cámara (fórmula de los primeros 4 s: cortes en palabras)
+const T_TODOS = E.palabra(0, 'todos', 'everybody') - 0.03;
+const on0 = t => { put(lola, L0.x, L0.z, 0.59); lola.setFace(t > T_SYNC ? 'picara' : 'aburrida');
+    lola.pose({ ...ANIM.crossArms(t), head: [0.06, -0.55 * sm(t, 0.3, 0.9) + 0.55 * sm(t, T_SYNC, T_SYNC + 0.3), 0.1], eyes: [t > T_SYNC ? 0 : -0.8, 0] });
+    const w = 1.35 * t; W0.forEach(([c, x0, z]) => { put(c, x0 + w * c.stride(0.42), z, PI / 2);
     const s = sm(t, T_SYNC, T_SYNC + 0.25); c.setFace(t > T_SYNC ? 'feliz' : 'neutral');
-    c.pose({ walk: w, swing: 0.42, head: [0.04, -0.75 * s, 0], ...(t > T_SYNC ? { armR: ANIM.wave(t, 0).armR } : {}) }); }); },
-  cam: [{ pos: [1.3, 1.55, 4.0], look: [-1.9, 0.9, 0.0], fov: 42 }, { pos: [1.75, 1.5, 3.75], look: [-0.9, 0.9, 0.0], fov: 42 }] });
+    c.pose({ walk: w, swing: 0.42, head: [0.04, -0.75 * s, 0], ...(t > T_SYNC ? { armR: ANIM.wave(t, 0).armR } : {}) }); }); };
+plano({ t: 0, set: calleA, cast: [lola, ...W0.map(c => c[0])], on: on0,
+  cam: [{ pos: [1.3, 1.55, 4.0], look: [-1.9, 0.9, 0.0], fov: 42 }, { pos: [1.55, 1.52, 3.85], look: [-1.4, 0.9, 0.0], fov: 42 }] });
+plano({ t: T_TODOS, set: calleA, cast: [lola, ...W0.map(c => c[0])], on: on0,
+  cam: [{ pos: [4.6, 1.3, 1.7], look: [-1.5, 0.95, 0.0], fov: 40 }, { pos: [4.3, 1.28, 1.55], look: [-1.5, 0.95, 0.0], fov: 40 }] });
 sfx(0.05, 'tap', 0.4); for (let n = 0; n < 6; n++) sfx(0.15 + n / 2.7, 'step', 0.3); sfx(T_SYNC, 'pop', 0.35);
 
 // 0b · "…menos yo."  (Lola en la plaza, brazos cruzados, cara de pícara: mira a cámara)
@@ -180,11 +189,18 @@ plano({ t: F[6].start, set: calleA, cast: CAM4.map(c => c[0]), ver: [...PERROS.m
   cam: [{ pos: [2.4, 1.0, 4.3], look: [-0.3, 0.45, 0.0], fov: 44 }, { pos: [2.9, 0.95, 4.1], look: [0.7, 0.45, 0.0], fov: 44 }] });
 sfx(F[6].start, 'whoosh', 0.35); sfx(F[6].start + 0.3, 'pop', 0.3);
 
-// 5 · "Y yo siempre hago otra cosa."  (Lola salta la soga en la plaza)
+// 5 · "Yo hago otra cosa."  (Lola salta la soga en la plaza)
+// 5b · PROMESA (21-dic): "Y hoy voy a averiguar quién lo decide."  (deja la soga, A CÁMARA, pícara; atrás pasan los copiados y los mira de reojo)
+const T_HOY = E.palabra(1, 'hoy', 'today') - 0.12, T_DEC = E.palabra(1, 'decide', 'decides');
 plano({ t: F[1].start, set: plz, cast: [lola], ver: [sL.grupo],
   on(t) { lola.setFace('risa'); lolaSalta(t, faseRitmo(t, 2.1), { h: 0.14 }); }, post(t) { sL.girar(faseRitmo(t, 2.1), { vel: 2.1 }); },
   cam: [{ pos: [LZ.x - 1.4, 1.05, LZ.z + 2.6], look: [LZ.x, 0.7, LZ.z], fov: 40 }, { pos: [LZ.x - 0.7, 0.98, LZ.z + 2.3], look: [LZ.x, 0.7, LZ.z], fov: 40 }] });
 sfx(F[1].start, 'whoosh', 0.3); for (let n = 0; n < 2; n++) sfx(F[1].start + 0.24 + n / 2.1, 'thud', 0.22);
+plano({ t: T_HOY, set: plz, cast: [lola, vec[5], vec[6], vec[7]],
+  on(t) { put(lola, LZ.x, LZ.z, 0); const r = sm(t, T_DEC - 0.15, T_DEC + 0.15); lola.setFace('picara');
+    lola.pose({ ...ANIM.crossArms(t), head: [0.06, 0.45 * r, 0.12 * (1 - r)], eyes: [0.9 * r, 0] }); pasanSync(t, T_HOY, [5, 6, 7], LZ.z - 2.4, LZ.x - 2.2); },
+  cam: [{ pos: [LZ.x + 0.12, 1.02, LZ.z + 2.3], look: [LZ.x, 0.86, LZ.z - 0.4], fov: 40 }, { pos: [LZ.x + 0.08, 1.0, LZ.z + 1.95], look: [LZ.x, 0.88, LZ.z - 0.4], fov: 40 }] });
+sfx(T_HOY, 'whoosh', 0.3); sfx(T_DEC, 'tap', 0.35);
 
 // 6 · "¡Huss huss huss!"  (salta la soga: la soga pega en el piso en cada huss; un globo por golpe)
 { const Gs = husses(2), fase = t => faseGolpes(t, Gs, 2.2);
@@ -196,13 +212,15 @@ sfx(F[1].start, 'whoosh', 0.3); for (let n = 0; n < 2; n++) sfx(F[1].start + 0.2
   (t, j) => { sL.girar(fase(t), { vel: 2.2 }); pop(gL[0], lola, t, Gs[j], Infinity, { sube: 0.1, lado: j === 1 ? -0.2 : 0.05, s: 1 + 0.1 * j }); });
   Gs.forEach(g => sfx(g, 'thud', 0.4)); }
 
-// 7 · "Pero hoy me pareció raro."  (Lola quieta, desconfiada: mira de reojo a los vecinos que pasan al mismo paso)
+// 7 · "Así que fui a preguntar." (21-dic)  (Lola mira de reojo a los copiados y sale caminando, decidida, a la derecha)
+const T7W = F[7].start + 0.5 * (F[7].end - F[7].start);
 plano({ t: F[7].start, set: plz, cast: [lola, vec[5], vec[6], vec[7]],
-  on(t, u, kk) { put(lola, LZ.x, LZ.z, 0); lola.setFace(kk > 0.25 ? 'picara' : 'neutral');
-    lola.pose(lolaIdle(t, { head: [0.04, -0.35 * sm(kk, 0.15, 0.4) + 0.5 * sm(kk, 0.55, 0.8), -0.12 * sm(kk, 0.2, 0.5)], eyes: [kk < 0.55 ? -0.8 : 0.8, 0], armL: [0, 0, 0.1], armR: [0, 0, -0.1] }));
+  on(t, u, kk) { lola.setFace(kk > 0.25 ? 'picara' : 'neutral');
+    if (t < T7W) { put(lola, LZ.x, LZ.z, 0); lola.pose(lolaIdle(t, { head: [0.04, -0.35 * sm(kk, 0.1, 0.35), -0.12 * sm(kk, 0.1, 0.4)], eyes: [-0.8, 0], armL: [0, 0, 0.1], armR: [0, 0, -0.1] })); }
+    else camina(lola, LZ.x, LZ.z, PI / 2, t, T7W, 0.45, {}, 1.0);
     pasanSync(t, F[7].start, [5, 6, 7], LZ.z - 2.4, LZ.x - 3.0); },
-  cam: [{ pos: [LZ.x + 0.15, 0.98, LZ.z + 1.75], look: [LZ.x, 0.78, LZ.z - 0.3], fov: 40 }, { pos: [LZ.x + 0.1, 0.96, LZ.z + 1.55], look: [LZ.x, 0.79, LZ.z - 0.3], fov: 40 }] });
-sfx(F[7].start + 0.05, 'whoosh', 0.3); sfx(F[7].start + 0.5, 'tap', 0.25);
+  cam: [{ pos: [LZ.x + 0.15, 0.98, LZ.z + 2.2], look: [LZ.x, 0.78, LZ.z - 0.3], fov: 40 }, { pos: [LZ.x + 0.55, 0.96, LZ.z + 2.0], look: [LZ.x + 0.45, 0.79, LZ.z - 0.3], fov: 40 }] });
+sfx(F[7].start + 0.05, 'whoosh', 0.3); sfx(F[7].start + 0.5, 'tap', 0.25); for (let n = 0; n < 2; n++) sfx(T7W + 0.1 + n * 0.3, 'step', 0.3);
 
 // 8 · "Le pregunté al panadero."  (Lola llega al mostrador; el panadero sonríe)
 const MO = pan.anchors.mostrador, PM = puestoEn(pana, MO.y + 0.13), PX = MO.x + 0.2, PZ = MO.z - PM.z, LP = { x: PX + 0.1, z: MO.z + 0.62 };

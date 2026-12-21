@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 6,
+  "titulo": "En este pueblo todos hacen lo mismo… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente que lo GRITA con muchísima energía, casi anunciándolo a los cuatro vientos, como presentadora emocionada. Acento neutro de doblaje mexicano, sin rasgos argentinos. Rápido, sin cantar.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "En este pueblo todos hacen lo mismo… menos yo",
+    "resumen": "En este pueblo todos hacen lo mismo cada día, menos Lola. Hoy va a averiguar quién lo decide: el panadero se traba, la alcaldesa se repite, el pueblo termina en cartón… y abajo hay una palabra flotando. ¿Y tú, qué harías con tres segundos?"
+  },
+  "frases": [
+    "¡En este pueblo todos hacen lo mismo… menos yo!"
+  ]
+}

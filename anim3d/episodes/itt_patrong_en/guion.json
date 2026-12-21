@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 6,
+  "titulo": "In this town everybody does the same thing… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town everybody does the same thing… except me",
+    "resumen": "Everyone in this town does the same thing every day, except Lola. Today she's finding out who decides: the baker glitches, the mayor repeats herself, the town ends in cardboard… and down below there's a floating word. What would you do with three seconds?"
+  },
+  "frases": [
+    "In this town, everybody does the same thing… except me!"
+  ]
+}
