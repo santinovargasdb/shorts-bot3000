@@ -217,7 +217,7 @@ function posar(t) {
   PISADAS.forEach(([tp, i], n) => {
     const edad = t - tp, u = edad / 0.6; if (!(edad >= 0 && edad < 0.6)) { nubes[n].visible = false; return; }
     const yp = yDe(tp), ap = angDe(yp), lx = (i ? 0.15 : -0.15) * E, r = 0.26 + 0.50 * u;
-    ver(nubes[n], true, LX + Math.cos(ap) * lx, yp + Math.sin(ap) * lx - 0.05, 0.10 + 0.16 * u, 2 * r * 1.5, 2 * r * 0.75, 0.85 * (1 - u) ** 1.2);
+    ver(nubes[n], true, LX + Math.cos(ap) * lx, yp + Math.sin(ap) * lx - 0.05, 0.10 + 0.16 * u, 2 * r * 1.5, 2 * r * 0.75, 0.5 * (1 - u) ** 1.2);     // 0.85 en Blender; acá se ve más fuerte y tapaba las botas
   });
   // el foco sigue al obrero (la distancia de la cámara a su pecho), como la cámara de Blender
   L.post.uniforms.uFoco.value = Math.hypot(CAM.x - LX, CAM.y - y, CAM.z - 1.5);
