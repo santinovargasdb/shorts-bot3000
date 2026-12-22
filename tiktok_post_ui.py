@@ -393,6 +393,7 @@ def page_post(video: Path, ci: dict, duration: float | None) -> bytes:
     cfg = {
         "csrf": S["csrf"], "video": video.name, "ci": ci, "labels": PRIVACY_LABELS,
         "duration": duration, "titleMax": TITLE_MAX,
+        "profile": f"https://www.tiktok.com/@{ci['creator_username']}" if ci.get("creator_username") else "",
     }
     nick = ci.get("creator_nickname") or ci.get("creator_username") or "TikTok account"
     user = ci.get("creator_username")
@@ -460,7 +461,8 @@ def page_post(video: Path, ci: dict, duration: float | None) -> bytes:
     <li id="s3">Published to your TikTok account</li>
   </ul>
   <div id="resMsg" class="note" hidden></div>
-  <div id="resBtns" hidden><a class="btn" href="/videos">Post another video</a>
+  <div id="resBtns" hidden><a class="btn" id="viewTT" target="_blank" rel="noopener" hidden>View on TikTok</a>
+    <a class="btn sec" href="/videos">Post another video</a>
     <button class="btn sec" id="finish">Done</button></div>
 </div>"""
     script = "const CFG=" + json.dumps(cfg).replace("</", "<\\/") + ";" + _POST_JS
@@ -527,7 +529,8 @@ async function poll(){
   if(j.phase==='uploading') step(1);
   else if(j.phase==='processing') step(2);
   else if(j.phase==='done'){ step(4); $('resTitle').textContent='Your video was posted';
-    end(true,'Published to your TikTok account. It may take a few minutes to be visible on your profile.'); return; }
+    end(true,'Published to your TikTok account. It may take a few minutes to be visible on your profile.');
+    if(CFG.profile){ $('viewTT').href=CFG.profile; $('viewTT').hidden=false; } return; }
   else if(j.phase==='failed'){ $('resTitle').textContent='The video could not be posted';
     end(false,j.error||'TikTok could not publish this video.'); return; }
   setTimeout(poll,3000);
