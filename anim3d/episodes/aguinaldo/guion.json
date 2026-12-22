@@ -1,0 +1,47 @@
+{
+  "canal": "historia",
+  "orden": 9,
+  "titulo": "El aguinaldo que los patrones no querían pagar (Argentina, 1945-1946)",
+  "resumen": "el decreto treinta y tres mil trescientos dos, del veinte de diciembre de mil novecientos cuarenta y cinco, crea el sueldo anual complementario; dos mil empresarios reunidos en la bolsa de comercio se niegan a pagarlo, vence el plazo del siete de enero, los empleados ocupan grandes comercios y paran frigoríficos, puerto y trenes; las patronales hacen un cierre de tres días en todo el país; al terminar, las grandes tiendas aceptan primero y después ceden las demás; ese mismo año la ley doce mil novecientos veintiuno lo ratifica",
+  "pregunta": "¿Sabías de dónde salió el aguinaldo?",
+  "fuente": "https://www.argentina.gob.ar/normativa/nacional/decreto_ley-33302-1945-96344/texto (texto oficial del decreto 33.302/45) ; https://www.laizquierdadiario.com/El-lock-out-del-14-15-y-16-de-enero-de-1946 ; https://www.lmneuquen.com/la-historia-del-aguinaldo-que-no-vino-del-cielo-n983352 ; https://www.lagaceta.com.ar/nota/1118188/opinion/cartas-lectores-a-80-anos-creacion-aguinaldo.html (cita a Hugo del Campo) ; https://dialnet.unirioja.es/descarga/articulo/5775512.pdf (luchas en Tucumán, ene-feb 1946) ; https://www.lacapital.com.ar/economia/aguinaldo-que-es-como-nacio-y-quienes-cobran-el-sueldo-anual-complementario-n10103381.html (ley 12.921) (leídas el 21-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "voz": "gemini:Puck",
+  "lote": "lvdl-2",
+  "variante": "control",
+  "publicar": {
+    "titulo": "Cerraron el país 3 DÍAS para no pagar el aguinaldo… y terminaron pagando",
+    "resumen": "El decreto 33.302 (20-dic-1945) creó el sueldo anual complementario: la doceava parte de lo cobrado en el año. Las cámaras patronales se negaron a pagarlo e hicieron un cierre general de 3 días en enero de 1946; los empleados ocuparon comercios y pararon frigoríficos, puerto y trenes, y una por una las empresas cedieron. La ley 12.921 lo ratificó ese mismo año.",
+    "instagram": "Cerraron el país 3 días para no pagar el aguinaldo… y terminaron pagando 💸\n\nArgentina, enero de 1946. Un decreto creó el sueldo anual complementario y las cámaras patronales cerraron fábricas y comercios para no pagarlo. Los empleados ocuparon tiendas, pararon frigoríficos, puerto y trenes, y una por una las empresas cedieron.\n\n#historia #trabajadores #aguinaldo #historiaargentina #laburo"
+  },
+  "notas": [
+    "YouTube: «Cerraron el país 3 DÍAS para no pagar el aguinaldo… y terminaron pagando». IG/TikTok: el texto de publicar.instagram.",
+    "Flojo: los días exactos del cierre. La Izquierda Diario dice 14 al 16 de enero; LM Neuquén dice que las Grandes Tiendas cerraban el 13, 14 y 15. Por eso la voz dice solo «tres días» y el cartel, «Enero de 1946». Que las grandes tiendas aceptaron primero está en dos fuentes; la fecha (18 de enero) solo en una, y no va.",
+    "Dramatizado: la burla del dueño («¡Antes bajo la persiana!») y el empleado que lo festeja. «En Rosario falta pan, leche y hielo» sale de una sola fuente (La Izquierda Diario, cita de prensa de la época). «Casi nadie paga»: La Gaceta dice «ninguna empresa lo pagó». En Tucumán los azucareros cobraron recién el 22 de febrero (dialnet): por eso «una por una».",
+    "Perón no se nombra: el decreto aparece como dato. Ley 12.921 (dic-1946) ratificó el decreto.",
+    "Render 21-dic: 66,4 s, movimiento 12,68, cambio cada 0,9 s, 9 cortes fuertes (uno más que el tope de 8), quieto 0 %. Defectos: 0-0,5 s el farol de la vereda tapa un costado del empleado; en 19,3 s y 31,5 s el zoom pasa por un plano borroso de los estantes; en 66 s las cabezas tapan en parte el cartel PAGAMOS EL AGUINALDO."
+  ],
+  "frases": [
+    "Les prometieron un sueldo extra para fin de año, y los patrones cerraron el país para no pagarlo.",
+    "Y lo que estaba en juego era un mes entero de sueldo.",
+    "Un empleado de tienda lo festeja, pero el dueño se ríe: ¿Un sueldo de regalo? ¡Antes bajo la persiana!",
+    "El decreto era claro: cada año, un sueldo más, la doceava parte de todo lo cobrado.",
+    "Como una alcancía: cada mes se guarda un poquito, y en diciembre se rompe.",
+    "Pero dos mil empresarios se juntan en la Bolsa de Comercio, y dicen que no van a pagar.",
+    "Llega el último día de diciembre, y casi nadie paga.",
+    "Les dan una semana más de plazo. Y tampoco.",
+    "Así que los empleados de los grandes comercios entran a trabajar, y no se van.",
+    "En los frigoríficos, en el puerto y en los trenes, se para el trabajo.",
+    "Pero los patrones redoblan la apuesta: tres días con todo cerrado.",
+    "Fábricas y tiendas de todo el país, con las persianas abajo.",
+    "En Rosario falta el pan, la leche y el hielo.",
+    "Pero una persiana cerrada no vende nada, y una máquina quieta no gana nada.",
+    "Y cuando las persianas suben, los empleados siguen reclamando lo suyo.",
+    "Así que las grandes tiendas son las primeras en aceptar el decreto.",
+    "Detrás ceden las demás, y ese mismo año una ley lo vuelve permanente.",
+    "El dueño subió la persiana, pero para pagar."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "normal", "tension", "intriga", "impacto", "tension", "normal", "tension", "normal", "intriga", "normal", "tension", "impacto", "normal", "remate"]
+}

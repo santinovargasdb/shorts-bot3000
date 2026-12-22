@@ -1,0 +1,45 @@
+{
+  "canal": "historia",
+  "orden": 11,
+  "titulo": "La ley de la silla (vendedoras de tienda, Buenos Aires, 1913-1935)",
+  "resumen": "las vendedoras de las grandes tiendas porteñas atendían de pie jornadas de nueve a once horas, con tacos por la buena presencia, piernas hinchadas y sin poder hablar entre ellas, mientras a la clientela se la invitaba a sentarse; en mil novecientos diecinueve los empleados de una gran tienda hacen huelga por las ocho horas, con boicot de los marítimos, y la pierden; en mil novecientos treinta y cinco la ley doce mil doscientos cinco obliga a tener asientos con respaldo para cada persona en comercios e industrias, con derecho a usarlos y multa por cada asiento que falte; sigue vigente",
+  "pregunta": "¿En tu trabajo te dejan sentarte?",
+  "fuente": "https://www.redalyc.org/pdf/381/38130688003.pdf (Queirolo 2014, 'Vendedoras...': 'Todo el día parada', jornadas de 9 a 11 h según Muzzilli 1913, huelga de 1919) ; https://sociohistorica.fahce.unlp.edu.ar/article/download/SHn19-20a05/1721/2538 (Badoza y Tato 2006: huelga de empleados de comercio y boicot a Gath & Chaves, mayo de 1919) ; https://redproteger.com.ar/wp-content/uploads/2024/10/01-50-Anos-Decreto-ley-19.587.pdf (texto de la ley 12.205, B.O. 5/10/1935, y del decreto 85.474/36) ; https://argentina.gob.ar/sites/default/files/normas_legales_vigentes_sobre_sst_12_08_2022.pdf (normas vigentes: ley 12.205, BO 05/10/1935) ; https://ligadelconsorcista.org/consorcio-ley-de-la-silla-encargado (texto de la ley 12.205) ; https://archive.org/stream/porlasmujeresylo1910pala/porlasmujeresylo1910pala_djvu.txt (ley 5291 de 1907) ; https://www.argentina.gob.ar/normativa/nacional/ley-11317-1924-194070/texto (leídas el 21-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Atendía 11 HORAS de pie… y la silla era para la clienta",
+    "resumen": "En las grandes tiendas de Buenos Aires, las vendedoras atendían de pie jornadas de 9 a 11 horas, mientras a la clientela se la invitaba a sentarse. En 1919 los empleados de una gran tienda hicieron huelga por las 8 horas y la perdieron; en 1935 la ley 12.205, la \"ley de la silla\", obligó a tener un asiento con respaldo por persona en comercios e industrias, con multa por cada uno que faltara. Sigue vigente."
+  },
+  "lote": "lvdl-2",
+  "variante": "control",
+  "notas": [
+    "YouTube: Atendía 11 HORAS de pie… y la silla era para la clienta | IG/TikTok: Atendía 11 HORAS de pie… y la silla era para la clienta 🪑 / Buenos Aires, primeras décadas del siglo XX. Las vendedoras de las grandes tiendas pasaban jornadas de 9 a 11 horas paradas, sobre tacos y sin poder hablar entre ellas. En 1935, la ley 12.205 obligó a poner una silla con respaldo para cada persona que trabaja. Y sigue vigente. / #historia #trabajadoras #BuenosAires #historiareal #laburo",
+    "Dramatizado: la vendedora es un tipo; la frase del jefe es inventada (Queirolo documenta la vigilancia y que no podían conversar); la silla 'para la clienta' sale de las publicidades que describe Queirolo.",
+    "Flojo: 'contrata reemplazos y se pierde' solo en Queirolo; 'los marítimos' solo en Badoza y Tato. No se halló quién presentó la ley 12.205 (la voz dice 'el Congreso'). La silla detrás del mostrador es del decreto 85.474/36 (art. 6), no de la ley.",
+    "Afuera: la ley 5291 (1907) ya pedía asientos para obreras en la Capital y la 11.317 (1924) no lo repitió; la ley 12.205 vale para todo el personal, no solo mujeres. Defectos: compañera cortada contra el borde izquierdo (~21,5 s) y testigos con el hombro cortado en el primer plano del informe (~32 s); 17-18 s el plano del reloj no tiene personaje. Medición: mov 10,9 · cambio 1,5 s · 7 cortes · quieto 0 %."
+  ],
+  "frases": [
+    "Atendía hasta once horas de pie, y a medio metro tenía una silla que no podía usar.",
+    "Porque esa silla era para la clienta.",
+    "El jefe de sección lo deja claro: ¡Vendedora sentada, vendedora que no vende!",
+    "Así que atiende parada y sonriendo, sobre tacos: la tienda exige buena presencia.",
+    "Pero a la tarde se le hinchan las piernas y los pies, y la sangre circula mal.",
+    "Es como hacer la fila del banco, pero todo el día, y sonriendo.",
+    "Y ni siquiera puede charlar con la compañera: el jefe vigila.",
+    "A la noche, en su casa, descansa acostada con las piernas en alto.",
+    "Una militante lo denuncia en un informe: jornadas de nueve a once horas.",
+    "Y en mil novecientos diecinueve, las vendedoras de una gran tienda salen a la calle con sus compañeros.",
+    "Piden la jornada de ocho horas, y los marítimos dejan de descargarle mercadería a la tienda.",
+    "Pero la tienda contrata reemplazos, y la huelga se pierde.",
+    "Aun así, el reclamo no se apaga.",
+    "Hasta que el Congreso aprueba una ley con nombre de mueble: la ley de la silla.",
+    "Cada comercio y cada fábrica debe tener un asiento con respaldo por persona, y derecho a usarlo.",
+    "Y el truco: por cada silla que falte, el patrón paga una multa.",
+    "Mil novecientos treinta y cinco, y sigue vigente.",
+    "La silla cruzó el mostrador."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "tension", "normal", "intriga", "normal", "tension", "normal", "tension", "impacto", "normal", "tension", "normal", "impacto", "normal", "remate"],
+  "voz": "gemini:Puck"
+}

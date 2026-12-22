@@ -1,0 +1,46 @@
+{
+  "canal": "historia",
+  "orden": 10,
+  "titulo": "El 17 de octubre de 1945 contado desde la calle",
+  "resumen": "el diecisiete de octubre de mil novecientos cuarenta y cinco, obreros de los frigoríficos de Berisso y de las fábricas de Avellaneda y del sur caminan desde la madrugada hacia la plaza de mayo; la policía levanta los puentes del riachuelo y cruzan en bote, en balsa y a nado; a la tarde la plaza está desbordada, hace calor y muchos meten los pies en la fuente; esperan hasta pasadas las once de la noche; dos meses después un decreto crea el aguinaldo y el salario mínimo",
+  "pregunta": "¿Habrías cruzado a nado?",
+  "fuente": "https://es.wikipedia.org/wiki/D%C3%ADa_de_la_Lealtad ; https://en.wikipedia.org/wiki/Loyalty_Day_(Argentina) ; https://www.c5n.com/sociedad/hora-hora-asi-ocurrio-el-17-octubre-la-jornada-fundacional-del-peronismo-n216892 ; https://www.infobae.com/sociedad/2021/10/17/17-de-octubre-de-1945-como-fue-la-semana-en-la-que-peron-invento-el-peronismo/ ; https://www.canal26.com/historia/2026/10/17/el-17-de-octubre-de-1945-miles-de-trabajadores-llegaron-a-plaza-de-mayo-bajo-un-calor-agobiante-se-metieron-en-la-fuente-y-crearon-una-de-las-fotos-mas-emblematicas-de-la-historia-argentina/ ; https://www.argentina.gob.ar/normativa/nacional/decreto_ley-33302-1945-96344/texto ; https://www.laizquierdadiario.com/El-discurso-del-10-de-octubre-de-1945-y-el-Decreto-33-302 (leídas el 21-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "voz": "gemini:Puck",
+  "lote": "lvdl-2",
+  "variante": "control",
+  "publicar": {
+    "titulo": "Les levantaron los PUENTES… y cruzaron el río igual",
+    "resumen": "El 17 de octubre de 1945, obreros de los frigoríficos de Berisso y de las fábricas de Avellaneda y del sur caminaron hacia Plaza de Mayo. La policía levantó los puentes del Riachuelo y muchos cruzaron en bote, en balsa o a nado; esperaron en la plaza, con los pies en la fuente, hasta pasadas las 23. Dos meses después, el decreto 33.302 creó el aguinaldo y el salario mínimo.",
+    "instagram": "Les levantaron los puentes… y cruzaron el río igual 🌊\n\nBuenos Aires, 17 de octubre de 1945. Obreros de los frigoríficos de Berisso y de las fábricas del sur caminaron desde la madrugada hacia Plaza de Mayo. La policía levantó los puentes del Riachuelo: cruzaron en bote, en balsa y a nado, y esperaron con los pies en la fuente hasta la noche.\n\n#historia #trabajadores #historiaargentina #17deoctubre #laburo"
+  },
+  "notas": [
+    "YouTube: «Les levantaron los PUENTES… y cruzaron el río igual». IG/TikTok: el texto de publicar.instagram.",
+    "Perón aparece solo como dato (una frase, sin adjetivos; no se lo dibuja: el balcón se ilumina y festeja la gente). Dramatizado: la burla del capataz («¡No llegan ni al puente!») y los personajes son tipos. «De fábrica en fábrica» y el feriado del 12 sin pagar: Wikipedia es + Infobae. Cruce en bote/balsa/a nado: Wikipedia es/en y C5N.",
+    "Flojo: los pies en la fuente están en Infobae y Canal 26 (notas de aniversario), no en historiografía; «a media mañana» sale solo de la crónica hora por hora de C5N (puentes 8 h, cruce 11 h). La cifra se da como rango (Troncoso 100-120 mil; Luna 200-300 mil). El letrero «Puente Pueyrredón» lo nombra solo C5N. El aguinaldo es posterior, no consecuencia directa (decreto 33.302 del 20-dic-1945, texto oficial). Afuera: «30 grados» (solo C5N), antorchas (solo C5N), la frase de los patrones «vayan a reclamarle a Perón» (no se halló en dos fuentes).",
+    "Medición: mov 11,4 · cambio 1,1 s · 9 cortes (uno más que el objetivo) · quieto 0 %. Defectos: extras cortados contra los bordes en los planos de multitud de la plaza (~43-48 s y ~53-55 s); en la fuente (~49-51 s) los sentados se leen más como parados dentro del agua; el bote es una caja simple."
+  ],
+  "frases": [
+    "Les levantaron los puentes para que no llegaran a la plaza, y cruzaron el río igual.",
+    "Y para llegar a ese río, venían caminando desde la madrugada.",
+    "Un capataz se ríe: ¿A la plaza, a pie? ¡No llegan ni al puente!",
+    "Son obreros de los frigoríficos de Berisso y de las fábricas de Avellaneda y del sur.",
+    "Ese día no entran a trabajar: van de fábrica en fábrica, sacando a los compañeros.",
+    "El motivo: días antes, habían detenido a Juan Perón, el exsecretario de Trabajo.",
+    "Y encima, a muchos no les habían pagado el feriado del doce de octubre.",
+    "Así que la columna crece por el camino, y a media mañana llega al Riachuelo.",
+    "Pero la policía levanta los puentes.",
+    "Así que cruzan como pueden: en bote, en balsa, y algunos a nado.",
+    "Hasta que bajan los puentes, y entran a la ciudad con la ropa de trabajo.",
+    "A la tarde, la Plaza de Mayo está desbordada, y hace calor.",
+    "Entre cien mil y trescientas mil personas, según quién las cuente.",
+    "Muchos se sacan los zapatos y meten los pies en la fuente.",
+    "Pero nadie se va: esperan de pie, y se hace de noche.",
+    "Pasadas las once, lo liberan, y sale al balcón.",
+    "Dos meses después, un decreto crea el aguinaldo y el salario mínimo.",
+    "Esa vez, ningún puente los frenó."
+  ],
+  "tonos": ["tension", "intriga", "tension", "normal", "tension", "normal", "intriga", "normal", "impacto", "tension", "normal", "normal", "intriga", "normal", "tension", "impacto", "normal", "remate"]
+}
