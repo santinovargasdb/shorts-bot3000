@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 1,
+  "titulo": "In this town everybody sleeps in the bread line… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "publicar": {
+    "titulo": "In this town everybody sleeps in the bread line… except me",
+    "resumen": "Here the bread line is so long that people sleep standing up. I bake my own, and the baker gave me until Friday to shut my oven down. Would you wait in line?"
+  },
+  "frases": [
+    "In this town everybody sleeps in the bread line… except me!"
+  ],
+  "cola_s": 0.3
+}

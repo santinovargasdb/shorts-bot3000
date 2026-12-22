@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 1,
+  "titulo": "En este pueblo todos duermen en la fila del pan… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente que lo GRITA con muchísima energía, casi anunciándolo a los cuatro vientos, como presentadora emocionada. Acento neutro de doblaje mexicano, sin rasgos argentinos. Rápido, sin cantar.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "publicar": {
+    "titulo": "En este pueblo todos duermen en la fila del pan… menos yo",
+    "resumen": "Acá la fila del pan es tan larga que la gente duerme parada. Yo amaso el mío, y el panadero me dio hasta el viernes para apagar el horno. ¿Tú harías la fila?"
+  },
+  "frases": [
+    "¡En este pueblo todos duermen en la fila del pan… menos yo!"
+  ],
+  "cola_s": 0.3
+}

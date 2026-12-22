@@ -307,12 +307,12 @@
    "parte": 21,
    "ep": "itt_pan",
    "es": {
-    "titulo": "En este pueblo todos compran pan… menos yo",
-    "descripcion": "Todos hacen la fila en la panadería. Yo amaso el mío. Mira lo que pasó."
+    "titulo": "En este pueblo todos duermen en la fila del pan… menos yo",
+    "descripcion": "Acá la fila del pan es tan larga que la gente duerme parada. Yo amaso el mío, y el panadero me dio hasta el viernes para apagar el horno. ¿Tú harías la fila?"
    },
    "en": {
-    "titulo": "In this town everybody buys bread… except me",
-    "descripcion": "Everybody lines up at the bakery. I knead my own. Watch what happened."
+    "titulo": "In this town everybody sleeps in the bread line… except me",
+    "descripcion": "Here the bread line is so long that people sleep standing up. I bake my own, and the baker gave me until Friday to shut my oven down. Would you wait in line?"
    }
   },
   {
