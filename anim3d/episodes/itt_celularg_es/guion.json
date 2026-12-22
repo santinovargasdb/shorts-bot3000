@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 2,
+  "titulo": "En este pueblo todos miran el celular… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente que lo GRITA con muchísima energía, casi anunciándolo a los cuatro vientos, como presentadora emocionada. Acento neutro de doblaje mexicano, sin rasgos argentinos. Rápido, sin cantar.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "En este pueblo todos miran el celular… menos yo",
+    "resumen": "El de la tienda de celulares le dio una semana a Lola para dejar de saltar frente a su vidriera. Lo cumplió… a su manera. ¿Quién de tu casa no levanta la vista del celular?"
+  },
+  "frases": [
+    "¡En este pueblo todos caminan mirando el celular… menos yo!"
+  ]
+}
