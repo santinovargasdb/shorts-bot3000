@@ -160,8 +160,9 @@ def _capturar_remoto(ep: str, c: dict, log) -> None:
     nuevos = [p.relative_to(HERE).as_posix() for p in (HERE / "assets" / "look2d").rglob("*")
               if p.is_file() and "pj_src" not in p.parts and p.stat().st_mtime > marca]
     js = _js_de(ep)
+    # episodes/<ep>/ (huss.json, navidad.json...) también: la página los lee y allá quedaba uno viejo
     rutas = [f"{ep}.html", *([js.relative_to(HERE).as_posix()] if js else []), "lib", "capture.mjs",
-             f"out/{ep}/timing.json", *nuevos]
+             f"out/{ep}/timing.json", *([f"episodes/{ep}"] if (HERE / "episodes" / ep).is_dir() else []), *nuevos]
     t0 = time.time()
     tar = subprocess.Popen([TAR, "-cf", "-", *rutas], cwd=str(HERE), stdout=subprocess.PIPE)
     r = _ssh(c, f'tar -xf - -C "{c["dir"]}"', 900, stdin=tar.stdout, capture_output=True)
