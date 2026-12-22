@@ -1,0 +1,48 @@
+{
+ "canal": "faceless",
+ "orden": 207,
+ "titulo": "Por qué no hay que nadar hacia la orilla si te agarra una corriente de resaca",
+ "resumen": "por qué, si una corriente de resaca arrastra a alguien mar adentro, nadar derecho hacia la orilla lo agota: la corriente puede ir a dos metros y medio por segundo, no hunde sino que arrastra, es angosta y se sale flotando y nadando de costado, paralelo a la playa",
+ "pregunta": "¿Hubieras nadado derecho hacia la orilla?",
+ "fuente": "https://en.wikipedia.org/wiki/Rip_current ; https://oceanservice.noaa.gov/facts/ripcurrent.html ; https://www.noaa.gov/jetstream/ocean/rip-currents/rip-current-safety ; https://www.weather.gov/safety/ripcurrent (leídas el 22-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Puck",
+ "lote": "l2d-2",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Una CORRIENTE lo arrastró mar adentro… y lo único que podía ahogarlo era nadar hacia la orilla",
+  "resumen": "Una corriente de resaca puede ir a 2,5 metros por segundo, más rápido que un nadador olímpico: nadar derecho contra ella agota. No hunde, arrastra; por eso hay que flotar, nadar paralelo a la playa hasta salir de la franja y después volver en diagonal, y si no se puede, pedir ayuda con los brazos."
+ },
+ "notas": [
+  "El nadador y su amigo son personajes inventados para la escena (no es un caso real).",
+  "2,5 m/s es el máximo medido (Wikipedia); lo típico es ~0,5 m/s. NOAA: 'hasta 8 pies por segundo, más rápido que un nadador olímpico'. Que se vea como agua plana, sin olas, es de Wikipedia; que no hunde y que se nada paralelo a la orilla, de NOAA.",
+  "Medición: movimiento 10,0, cambio de plano 2,6 s (objetivo 2,5), 1 corte fuerte, 0 % quieto. Voz a 3,53 palabras/s. Render en la laptop remota: sin objetos negros ni cuadros blancos.",
+  "Defectos menores: el agua es un plano liso de color (se lee como mar por las olas y la espuma); al flotar (~34-38 s) el nadador queda medio tapado por el agua; en el plano final (~52-55 s) el amigo queda cerca del borde izquierdo."
+ ],
+ "frases": [
+  "Una corriente lo arrastraba mar adentro, y lo único que podía ahogarlo era nadar hacia la orilla.",
+  "Y se había metido justo donde el mar parecía más tranquilo.",
+  "Su amigo se ríe desde la arena: ¡Nada derecho, si estás cerquita!",
+  "Pero esa franja tranquila es un río que corre hacia afuera.",
+  "Las olas empujan agua a la playa, y esa agua vuelve al mar por ahí.",
+  "Así que nada hacia la orilla, con todas sus fuerzas.",
+  "Y la orilla se aleja igual.",
+  "Esa corriente puede ir a dos metros y medio por segundo: más rápido que un nadador olímpico.",
+  "Pero los brazos ya le arden, y empieza a tragar agua.",
+  "Ahora tiene que hacer lo más difícil: dejar de pelear.",
+  "Se pone de espaldas y flota, porque la corriente no hunde: solo arrastra.",
+  "Y entonces nada de costado, paralelo a la playa.",
+  "Porque ese río es angosto, como una cinta de agua.",
+  "Unas brazadas al costado, y las mismas olas que lo asustaban lo empujan hacia la arena.",
+  "Su amigo ya no se ríe: saca a todos de esa franja tranquila.",
+  "No lo iba a ahogar el mar. Lo iba a ahogar la orilla."
+ ],
+ "tonos": [
+  "tension", "intriga", "normal", "tension", "normal", "normal", "intriga", "normal",
+  "tension", "intriga", "normal", "tension", "normal", "impacto", "normal", "remate"
+ ]
+}

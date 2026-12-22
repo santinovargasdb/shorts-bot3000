@@ -1,0 +1,46 @@
+{
+ "canal": "misterios",
+ "orden": 210,
+ "titulo": "El cuarto verde que enfermaba a cuatro hermanos (Limehouse, Londres, 1862)",
+ "resumen": "por qué cuatro hermanos de un barrio de londres se enfermaban de la garganta y ningún otro niño se contagiaba, y cómo la respuesta estaba en el papel verde de las paredes de su cuarto, teñido con arsénico",
+ "pregunta": "¿Hubieras sospechado de la pared?",
+ "fuente": "https://en.wikipedia.org/wiki/Scheele%27s_green ; https://www.lucindahawksley.com/could-this-wallpaper-kill-you-victorian-britains-lethal-obsession-with-the-perfect-shade-of-green/ ; https://www.iflscience.com/the-victorians-regularly-died-because-of-how-much-they-loved-the-color-green-67467 ; https://jvc.oup.com/2023/12/14/arsenic-and-old-wallpapers/ ; https://sciencehistory.org/distillations/an-everyday-poison (leídas el 22-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Sadachbia",
+ "lote": "l2d-2",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Cuatro hermanos enfermaron en su CUARTO… y lo único que los mataba estaba colgado en la pared",
+  "resumen": "En 1862, en Limehouse (Londres), los cuatro hijos de un albañil enfermaron uno tras otro y el médico del barrio culpó a la difteria. Un médico de los más respetados de Londres miró el cuarto donde dormían: el papel de las paredes era verde de Scheele, un pigmento hecho con arsénico, y los niños lo arrancaban y lo lamían desde la cama."
+ },
+ "notas": [
+  "Caso real: familia Turner, Limehouse, 1862 (Hawksley; IFLScience; JVC/OUP). Los cuatro hermanos murieron; la voz dice que tres mueren en seis semanas y no cuenta qué pasó con la más chica (murió después). Nombres y fecha exacta solo en el post.",
+  "La frase del médico del barrio resume su diagnóstico documentado (difteria, muy común en Londres); no es una cita textual.",
+  "\"Lo arrancaban y lo lamían\" sale de los diarios de 1862 resumidos por IFLScience y la búsqueda; el polvillo que se respira, de Wikipedia. Afuera por discutido: el gas de los hongos (Gosio): estudios nuevos dicen que la trimetilarsina es poco tóxica.",
+  "Render (local, la laptop no tomó el trabajo): movimiento 11,35; cambio de plano cada 2,1 s; 8 cortes fuertes; quieto 0 %. Voz 52,4 s a 3,34 palabras/s. Defectos menores: 37-38 s el cartel ARSÉNICO queda pegado a la galera del médico; 24-25 s el médico entra por el borde izquierdo; los tres hermanos desaparecen de golpe al empezar 'En seis semanas, mueren tres' (11,1 s)."
+ ],
+ "frases": [
+  "Cuatro hermanos se enfermaron de la garganta, y ningún otro niño del barrio se contagió.",
+  "El médico del barrio ni lo duda: ¡Es difteria, está en todo Londres!",
+  "Pero los niños empeoran, y les cuesta respirar.",
+  "En seis semanas, mueren tres.",
+  "Entonces la más chica, de tres años, empieza con el mismo dolor de garganta.",
+  "Así que llaman a uno de los médicos más respetados de Londres.",
+  "Si ningún vecino se enferma, lo que los enferma tiene que estar adentro.",
+  "Así que entra al cuarto donde dormían los cuatro.",
+  "Las paredes son de un verde brillante, el color de moda.",
+  "Y desde la cama, los niños arrancaban el papel, y lo lamían.",
+  "Se lleva un pedazo, y lo analiza.",
+  "Ese verde brillante se fabricaba con arsénico.",
+  "Y el papel soltaba un polvillo verde, que respiraban toda la noche.",
+  "Era como dormir dentro de una caja pintada con veneno.",
+  "Cada noche en ese cuarto era una dosis más.",
+  "En mil ochocientos sesenta y dos, el caso escandalizó a Londres.",
+  "No era un contagio. Era su pared."
+ ],
+ "tonos": ["tension", "normal", "intriga", "tension", "intriga", "normal", "intriga", "normal", "intriga", "tension", "normal", "impacto", "intriga", "normal", "tension", "normal", "remate"]
+}

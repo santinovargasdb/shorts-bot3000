@@ -378,6 +378,24 @@
    "resumen": "Si un cable eléctrico cae sobre un auto, lo más seguro es quedarse adentro y llamar a emergencias. Solo si hay fuego se sale: saltando con los pies juntos, sin tocar el auto y el suelo a la vez, y arrastrando los pies sin separarlos hasta unos 10 metros, porque el suelo queda electrificado y un paso largo hace pasar la corriente de una pierna a la otra.",
    "aprobado": "2026-12-21",
    "adelantar": true
+  },
+  {
+   "ep": "resaca",
+   "parte": 9142,
+   "video": "output/faceless/una_corriente_lo_arrastr_mar_adentro_y_l.mp4",
+   "titulo": "Una CORRIENTE lo arrastró mar adentro… y lo único que podía ahogarlo era nadar hacia la orilla",
+   "resumen": "Una corriente de resaca puede ir a 2,5 metros por segundo, más rápido que un nadador olímpico: nadar derecho contra ella agota. No hunde, arrastra; por eso hay que flotar, nadar paralelo a la playa hasta salir de la franja y después volver en diagonal, y si no se puede, pedir ayuda con los brazos.",
+   "aprobado": "2026-12-22",
+   "adelantar": true
+  },
+  {
+   "ep": "ventanilla",
+   "parte": 9144,
+   "video": "output/faceless/su_auto_cay_a_un_lago_y_lo_nico_que_pod.mp4",
+   "titulo": "Su AUTO cayó a un lago… y lo único que podía ahogarlo era pedir ayuda",
+   "resumen": "Cuando un auto cae al agua hay alrededor de 1 minuto para salir: la presión del agua no deja abrir la puerta y llamar a emergencias desde adentro hace perder ese minuto. Lo que recomiendan los expertos: sacarse el cinturón, bajar (o romper) la ventanilla enseguida, porque la eléctrica funciona solo al principio, y salir por ahí antes de que el agua llegue al borde.",
+   "aprobado": "2026-12-22",
+   "adelantar": true
   }
  ],
  "historia": [
@@ -766,6 +784,15 @@
    "resumen": "El 6 de diciembre de 1917, el Mont-Blanc, cargado de explosivos, ardía en el puerto de Halifax (Canadá). Vince Coleman, despachador de trenes, salió a escapar, pero volvió al telégrafo para frenar el tren de unos 300 pasajeros que venía de Saint John; murió en la explosión, que mató a más de 1.700 personas.",
    "aprobado": "2026-12-21",
    "adelantar": true
+  },
+  {
+   "ep": "manngulch",
+   "parte": 9141,
+   "video": "output/historia/un_incendio_lo_alcanzaba_cuesta_arriba_y.mp4",
+   "titulo": "Un INCENDIO lo alcanzaba cuesta arriba… y lo único que podía salvarlo era prender otro fuego",
+   "resumen": "Montana, 5 de agosto de 1949: un incendio de pasto alcanzó a 16 bomberos paracaidistas que corrían hacia la cima. El capataz, Wagner Dodge, prendió un fuego delante de él, se acostó en la ceniza y el incendio le pasó por encima sin nada que quemar; los demás siguieron corriendo, murieron 13 y solo 2 se salvaron por una grieta en las rocas.",
+   "aprobado": "2026-12-22",
+   "adelantar": true
   }
  ],
  "misterios": [
@@ -1150,6 +1177,15 @@
    "titulo": "Los GATOS del pueblo bailaban hasta morir… y la fábrica sabía por qué",
    "resumen": "En Minamata (Japón), en los años 50, los gatos convulsionaban como si bailaran y después enfermaron cientos de vecinos. En 1959 el médico de la fábrica Chisso le dio agua de la fábrica al gato n.º 400 y enfermó; la empresa lo hizo parar y siguió tirando mercurio a la bahía hasta 1968, cuando el gobierno reconoció la causa.",
    "aprobado": "2026-12-21",
+   "adelantar": true
+  },
+  {
+   "ep": "papelverde",
+   "parte": 9143,
+   "video": "output/misterios/cuatro_hermanos_enfermaron_en_su_cuarto.mp4",
+   "titulo": "Cuatro hermanos enfermaron en su CUARTO… y lo único que los mataba estaba colgado en la pared",
+   "resumen": "En 1862, en Limehouse (Londres), los cuatro hijos de un albañil enfermaron uno tras otro y el médico del barrio culpó a la difteria. Un médico de los más respetados de Londres miró el cuarto donde dormían: el papel de las paredes era verde de Scheele, un pigmento hecho con arsénico, y los niños lo arrancaban y lo lamían desde la cama.",
+   "aprobado": "2026-12-22",
    "adelantar": true
   }
  ]

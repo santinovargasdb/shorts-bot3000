@@ -1,0 +1,49 @@
+{
+ "canal": "faceless",
+ "orden": 209,
+ "titulo": "Por qué no hay que quedarse a llamar si el auto cae al agua",
+ "resumen": "por qué, si un auto cae a un lago, quedarse adentro a pedir ayuda por teléfono ahoga: hay un minuto antes de que se hunda, el agua aprieta la puerta y no deja abrirla, la ventanilla eléctrica funciona solo al principio, y se sale sacándose el cinturón, bajando la ventanilla y saliendo por ahí antes de que el agua llegue al borde",
+ "pregunta": "¿Hubieras llamado a emergencias primero?",
+ "fuente": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6545703 ; https://apps.mpi.mb.ca/comms/drivershandbook/vehicle-water.html ; https://cluballiance.aaa.com/the-extra-mile/advice/car/how-to-escape-a-sinking-vehicle (leídas el 22-dic-2026)",
+ "rate": "+10%",
+ "caption": {
+  "margin_v": 250
+ },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Puck",
+ "lote": "l2d-2",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Su AUTO cayó a un lago… y lo único que podía ahogarlo era pedir ayuda",
+  "resumen": "Cuando un auto cae al agua hay alrededor de 1 minuto para salir: la presión del agua no deja abrir la puerta y llamar a emergencias desde adentro hace perder ese minuto. Lo que recomiendan los expertos: sacarse el cinturón, bajar (o romper) la ventanilla enseguida, porque la eléctrica funciona solo al principio, y salir por ahí antes de que el agua llegue al borde."
+ },
+ "notas": [
+  "El conductor y el pescador son personajes inventados para la escena (no es un caso real).",
+  "Protocolo SWOC de Gordon Giesbrecht (Univ. de Manitoba, PMC): cinturón, ventanilla, salir; 'cerca de 1 minuto para salir'; llamar a emergencias desde adentro está contraindicado. Manual de conducir de Manitoba (MPI): flota entre 30 s y unos minutos, la presión no deja abrir las puertas y cuando el agua pasa la ventanilla la aprieta contra el marco. AAA: la eléctrica funciona hasta cerca de un minuto. No se dice cuántos kilos aprieta la puerta (ninguna fuente leída da una cifra confiable).",
+  "Sin chicos en el auto a propósito (el protocolo los saca primero): simplifica la escena.",
+  "Medición: movimiento 20,3, cambio de plano 1,3 s, 1 corte fuerte, 0 % quieto. Voz 54,7 s a 3,38 palabras/s. Render en la laptop remota: nada negro ni cuadros blancos.",
+  "Defectos menores: en algunos primeros planos por la ventanilla la mano del conductor queda delante de la boca (~16-17 s); en el plano de '1 minuto' (~6 s) el pescador asoma cortado contra el borde izquierdo, lejos; en el plano final nadador y pescador quedan uno arriba del otro (sin taparse)."
+ ],
+ "frases": [
+  "Su auto cayó a un lago, y lo único que podía ahogarlo era pedir ayuda por teléfono.",
+  "Y tenía apenas un minuto.",
+  "Un pescador le grita desde el muelle: ¡Quédese quieto y llame a emergencias!",
+  "Pero el auto se hunde mucho antes de que llegue alguien.",
+  "Así que suelta el teléfono, y empuja la puerta.",
+  "Y la puerta no se mueve.",
+  "El agua de afuera la aprieta como una mano gigante.",
+  "Pero la ventanilla eléctrica todavía funciona, por poco tiempo.",
+  "Así que se saca el cinturón, y la baja hasta el fondo.",
+  "Entonces el agua entra a chorros, y el auto se hunde más rápido.",
+  "Ahora tiene que hacer lo que da más miedo: meterse en el agua.",
+  "Porque si el agua tapa la ventanilla, la aprieta contra el marco y ya no hay salida.",
+  "Así que pasa el cuerpo por el hueco, antes de que el lago llegue al borde.",
+  "Patea hacia arriba, y detrás de él, el auto desaparece.",
+  "El pescador baja el teléfono: él también se hubiera quedado esperando.",
+  "No lo iba a ahogar el lago. Lo iba a ahogar una llamada."
+ ],
+ "tonos": [
+  "tension", "intriga", "normal", "tension", "normal", "intriga", "normal", "tension",
+  "normal", "tension", "intriga", "normal", "tension", "impacto", "normal", "remate"
+ ]
+}

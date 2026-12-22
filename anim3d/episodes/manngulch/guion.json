@@ -1,0 +1,46 @@
+{
+ "canal": "historia",
+ "orden": 208,
+ "titulo": "El fuego de escape de Mann Gulch (Montana, 1949)",
+ "resumen": "en mil novecientos cuarenta y nueve, en Mann Gulch, Montana, un incendio de pasto alcanza a dieciséis bomberos que corren cuesta arriba; el capataz prende un fuego delante de él, se acuesta en la ceniza y el incendio le pasa por encima sin nada que quemar; los demás no lo siguen: mueren trece y se salvan dos por una grieta en las rocas",
+ "pregunta": "¿Te hubieras tirado en la ceniza con él?",
+ "fuente": "https://en.wikipedia.org/wiki/Mann_Gulch_fire ; https://en.wikipedia.org/wiki/Mann_Gulch_Fire:_Timeline ; https://www.firerescue1.com/firefighting-history/remembering-the-mann-gulch-fire-75-years-later (leídas el 22-dic-2026)",
+ "rate": "+10%",
+ "caption": { "margin_v": 250 },
+ "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+ "voz": "gemini:Puck",
+ "lote": "l2d-2",
+ "variante": "control",
+ "publicar": {
+  "titulo": "Un INCENDIO lo alcanzaba cuesta arriba… y lo único que podía salvarlo era prender otro fuego",
+  "resumen": "Montana, 5 de agosto de 1949: un incendio de pasto alcanzó a 16 bomberos paracaidistas que corrían hacia la cima. El capataz, Wagner Dodge, prendió un fuego delante de él, se acostó en la ceniza y el incendio le pasó por encima sin nada que quemar; los demás siguieron corriendo, murieron 13 y solo 2 se salvaron por una grieta en las rocas."
+ },
+ "notas": [
+  "Distancias y tiempos de la línea de tiempo de Wikipedia (reconstrucción de Rothermel): cima a 200 yardas (~180 m), fuego a 50 yardas (~45 m) de la cola de la columna; el fuego iba a ~12 km/h y la columna a ~6.",
+  "'¡Al diablo con eso, yo me voy de acá!': frase documentada por Dodge ('To hell with that, I'm getting out of here'), dicha por un miembro de la cuadrilla (quizás Hellman). No se dice el nombre.",
+  "Trece muertos incluye a dos que murieron al día siguiente en el hospital y al guardabosques Harrison. El pañuelo mojado sale de la línea de tiempo de Wikipedia. Se descartó que el viento lo levantara del suelo (Wikipedia lo marca como exageración de Maclean).",
+  "Medición: movimiento 15,8, cambio cada 1,3 s, 8 cortes fuertes, quieto 0,2 %. Voz 60,9 s a 3,63 palabras/s (algo rápida; se dejó). Render remoto revisado: nada negro ni cuadros blancos.",
+  "Defectos: el capataz se acuesta de costado (no boca abajo; el pañuelo es la bufanda blanca); a los ~30-31 s queda medio cortado contra el borde derecho; el cielo de la grieta (51-55 s) es un fondo naranja plano."
+ ],
+ "frases": [
+  "Un incendio subía detrás de él por la ladera, y lo único que podía salvarlo era prender otro fuego.",
+  "Y quince hombres corrían con él, cuesta arriba.",
+  "Pero el viento cambia, y las llamas cruzan el cañón hacia ellos.",
+  "Ahora suben por un pasto seco que les llega a las rodillas.",
+  "Así que él les ordena tirar las herramientas, para correr más rápido.",
+  "Pero el fuego ya corre más que ellos.",
+  "La cima está a casi doscientos metros. Las llamas, a menos de cincuenta.",
+  "Entonces él se frena, saca un fósforo, y prende el pasto delante de sus pies.",
+  "Sus hombres lo miran sin entender. Uno grita: ¡Al diablo con eso! ¡Yo me voy de acá!",
+  "Y todos pasan corriendo a su lado, hacia la cima.",
+  "Pero un incendio solo avanza si tiene pasto para quemar.",
+  "Y su fuego chico ya se comió todo el pasto alrededor.",
+  "Así que se tira boca abajo en esa ceniza, con un pañuelo mojado en la cara.",
+  "Es una isla: ahí el incendio no tiene nada que quemar.",
+  "Y la pared de fuego le pasa por encima.",
+  "De los que corrieron, trece mueren. Solo dos se salvan, por una grieta en las rocas.",
+  "Cuando el humo se va, él se sienta en la ceniza. Vivo.",
+  "No lo salvó escapar del fuego. Lo salvó su fuego."
+ ],
+ "tonos": ["tension", "intriga", "tension", "normal", "normal", "tension", "intriga", "impacto", "tension", "normal", "intriga", "normal", "tension", "normal", "tension", "intriga", "normal", "remate"]
+}
