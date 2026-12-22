@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_es",
+  "idioma": "es",
+  "lote": "inthistown",
+  "orden": 3,
+  "titulo": "En este pueblo hasta los perros tienen perro… menos yo",
+  "voz": "gemini:Aoede",
+  "direccion": "Interpreta a una chica adolescente que lo GRITA con muchísima energía, casi anunciándolo a los cuatro vientos, como presentadora emocionada. Acento neutro de doblaje mexicano, sin rasgos argentinos. Rápido, sin cantar.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "En este pueblo hasta los perros tienen perro… menos yo",
+    "resumen": "Acá hasta los perros pasean perro. Yo tengo una paloma, Tito, y la jueza canina me dio hasta el viernes para cambiarlo por un perro. ¿Qué mascota rara tienes tú?"
+  },
+  "frases": [
+    "¡En este pueblo hasta los perros tienen perro… menos yo!"
+  ]
+}

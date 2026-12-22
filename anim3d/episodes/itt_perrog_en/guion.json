@@ -1,0 +1,24 @@
+{
+  "canal": "inthistown_en",
+  "idioma": "en",
+  "lote": "inthistown",
+  "orden": 3,
+  "titulo": "In this town even the dogs have a dog… except me",
+  "voz": "gemini:Aoede",
+  "direccion": "Perform as a teenage girl SHOUTING this with huge energy, almost announcing it to the world, like an excited host. American accent. Fast, no singing.",
+  "musica": "music/inthistown/fallen_down_bucle.mp3",
+  "subtitulo_minuscula": true,
+  "caption": {
+    "font_size": 78,
+    "margin_v": 790,
+    "outline": 6
+  },
+  "cola_s": 0.3,
+  "publicar": {
+    "titulo": "In this town even the dogs have a dog… except me",
+    "resumen": "Here even the dogs walk a dog. I have a pigeon, Tito, and the dog show judge gave me until Friday to trade him for a dog. What's your weirdest pet?"
+  },
+  "frases": [
+    "In this town even the dogs have a dog… except me!"
+  ]
+}
