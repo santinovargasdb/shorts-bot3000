@@ -122,7 +122,9 @@ export const OBJETOS = {
   ClassicNightstand_01: { alto: null, zonas: ['casa'] }, drawer_cabinet: { alto: null, zonas: ['casa', 'oficina'] },
   wooden_bookshelf_worn: { alto: null, zonas: ['casa', 'oficina'] }, Shelf_01: { alto: 1.9, zonas: ['casa', 'negocio'] },
   steel_frame_shelves_01: { alto: 2.0, zonas: ['negocio', 'taller', 'oficina'] }, standing_chalkboard_01: { alto: null, zonas: ['negocio'] },
+  CoffeeTable_01: { alto: null, zonas: ['casa'], centro: true }, WoodenTable_01: { alto: 0.76, zonas: ['casa', 'negocio'], centro: true },
   metal_office_desk: { alto: null, zonas: ['oficina'] }, SchoolChair_01: { alto: null, zonas: ['oficina'] },
+  // (centro: muebles del medio del cuarto; solo con poner(), fila() no los pone contra la pared)
   // al ras del piso (solo con poner(): tapas de alcantarilla en la calle)
   water_manhole_cover: { alto: null, suelo: true, zonas: ['calle'] },
   // poste (fila() los pone cada tanto, aparte)
@@ -131,7 +133,7 @@ export const OBJETOS = {
   industrial_wall_lamp: { pared: 2.9, zonas: ['calle', 'taller'] }, exterior_aircon_unit: { pared: 2.5, alto: 0.6, zonas: ['calle'] },
   power_box_01: { pared: 1.5, zonas: ['calle', 'taller'] }, garden_hose_wall_mounted_01: { pared: 0.9, zonas: ['calle'] },
   security_camera_01: { pared: 3.0, zonas: ['calle', 'negocio'] }, street_lamp_02: { pared: 2.7, zonas: ['calle'] },
-  hanging_picture_frame_01: { pared: 1.6, zonas: ['casa', 'oficina'] }, hanging_picture_frame_02: { pared: 1.6, zonas: ['casa', 'negocio', 'oficina'] },
+  // (los cuadros de Poly Haven salen negros: usar cuadro() de relleno)
   wall_clock: { pared: 2.1, zonas: ['casa', 'negocio', 'oficina'] },
   // techo (colgados: el centro a esa altura)
   ceiling_fan: { techo: true, zonas: ['casa', 'oficina'] }, hanging_industrial_lamp: { techo: true, zonas: ['negocio', 'taller'] },
@@ -181,7 +183,7 @@ export async function relleno(L, zonas, semilla = 11) {
   }
   /** Fila de cosas en el piso, con la espalda contra la línea a-b. Cada ~8 m, un farol si la zona tiene. */
   function fila(zona, a, b, { rot = 0, z = 0, cada = [0.4, 1.6], libre = [], prob = 0.85, postes = 8 } = {}) {
-    const p = recorrer(a, b, rot, cada, libre, prob, o => !o.pared && !o.techo && !o.mesa && !o.poste && !o.suelo, zona,
+    const p = recorrer(a, b, rot, cada, libre, prob, o => !o.pared && !o.techo && !o.mesa && !o.poste && !o.suelo && !o.centro, zona,
       (id, x, y, nx, ny) => { const f = fondo(id) / 2 + 0.05; return poner(id, [x + nx * f, y + ny * f, z], rot + entre(-0.25, 0.25)); });
     const poste = ids.find(id => OBJETOS[id].poste && OBJETOS[id].zonas.includes(zona));
     if (poste && postes) recorrer(a, b, rot, [postes * 0.8, postes * 1.2], libre, 1, o => o.poste, zona,
@@ -226,7 +228,18 @@ export async function relleno(L, zonas, semilla = 11) {
     return recorrer([x - ux * largo / 2, y - uy * largo / 2], [x + ux * largo / 2, y + uy * largo / 2], rot, cada, libre, prob, o => o.mesa, zona,
       (id, px, py) => poner(id, [px, py, z], rot + entre(-0.4, 0.4)));
   }
+  /** Cuadro propio (los de Poly Haven salen negros): marco de madera y una pintura simple de colores. Pared que mira según rot. */
+  const PINT = [[0.85, 0.45, 0.15], [0.20, 0.45, 0.75], [0.25, 0.60, 0.30], [0.90, 0.80, 0.35], [0.75, 0.25, 0.30], [0.55, 0.75, 0.85]];
+  const marcoM = L.liso([0.30, 0.18, 0.08], 0.6);
+  function cuadro([x, y, z], w = 0.6, h = 0.45, rot = 0) {
+    const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.z = rot; L.mundo.add(g);
+    L.caja([w + 0.08, 0.04, h + 0.08], [0, 0, 0], marcoM, [0, 0, 0], g);
+    const fondo = L.toon(PINT[Math.floor(azar() * PINT.length)], 0.85); L.caja([w, 0.045, h], [0, -0.005, 0], fondo, [0, 0, 0], g);
+    for (let i = 0; i < 3; i++) L.caja([entre(0.15, 0.5) * w, 0.05, entre(0.12, 0.4) * h], [entre(-0.25, 0.25) * w, -0.008, entre(-0.25, 0.25) * h],
+      L.toon(PINT[Math.floor(azar() * PINT.length)], 0.85), [0, 0, 0], g);
+    return g;
+  }
   /** Colgado del techo (ventilador, lámpara): centro a z. */
   const techo = (id, [x, y, z]) => poner(id, [x, y, z], 0, { centro: true });
-  return { poner, fila, pared, sobre, techo, suelo, ids };
+  return { poner, fila, pared, sobre, techo, suelo, cuadro, ids };
 }
