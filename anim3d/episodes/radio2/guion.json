@@ -1,0 +1,43 @@
+{
+  "canal": "historia",
+  "orden": 1,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Las chicas del radio (rehecho): el gesto que les enseñaron",
+  "resumen": "desde mil novecientos diecisiete, en la fábrica de la us radium corporation en orange, nueva jersey, a las pintoras de esferas de reloj les enseñan a afinar el pincel con los labios y les dicen que la pintura con radio es segura, mientras los químicos de la empresa usan pinzas, máscaras y pantallas de plomo; enferman de la mandíbula, la empresa culpa a una infección de afuera, una tarda dos años en conseguir abogado, demandan cinco, la empresa posterga el juicio y en mil novecientos veintiocho arreglan por diez mil dólares cada una y una pensión de seiscientos al año; el caso ayudó a que las enfermedades del trabajo se reconocieran por ley",
+  "pregunta": "¿Le hubieras creído a la empresa?",
+  "fuente": "https://en.wikipedia.org/wiki/Radium_Girls ; https://www.historynet.com/glow-dark-tragedy ; https://blogs.loc.gov/headlinesandheroes/2019/03/radium-girls-living-dead-women/ ; https://text-message.blogs.archives.gov/2018/01/04/the-radium-girls-at-the-national-archives ; https://ahf.nuclearmuseum.org/ahf/history/radium-girls/ ; https://www.nist.gov/blogs/taking-measure/new-jerseys-radium-girls-and-nist-trained-scientist-who-came-their-aid ; https://en.wikipedia.org/wiki/Radium (leídas el 23-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Le enseñaron a afinar el pincel con los LABIOS… y eso la mataba",
+    "resumen": "Desde 1917, en la fábrica de la US Radium Corporation en Orange (Nueva Jersey), a las pintoras de esferas de reloj les enseñaban a afinar el pincel con los labios y les decían que la pintura con radio era segura, mientras los químicos de la misma empresa usaban pinzas, máscaras y pantallas de plomo. En 1928, cinco de ellas le arrancaron a la empresa un arreglo de 10.000 dólares cada una más 600 al año, y su caso ayudó a que las enfermedades del trabajo se reconocieran por ley."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('radio') con el molde del cable y el look 2D. Dos fuentes o más por dato: 1917 en Orange (LOC + Archivos), labios por instrucción y 'es seguro' (Wikipedia + HistoryNet + NIST), pinzas/máscaras/plomo de los químicos y uñas/dientes pintados (Wikipedia + HistoryNet), mandíbula (Wikipedia + Archivos), infección/sífilis como excusa (Wikipedia + HistoryNet + Wikipedia Radio), 2 años para el abogado (Wikipedia + HistoryNet), 5 demandantes, postergación, 1928, 10.000 + 600/año (Wikipedia + AHF + Archivos + HistoryNet). Radio en los huesos como el calcio: AHF + Wikipedia Radio.",
+    "La compañera que se ríe y la encargada son tipos inventados (ninguna cita de persona real); no se dice que la que se reía sea una de las cinco demandantes.",
+    "Flojo/afuera: el mes del arreglo (LOC/Archivos dicen junio, Wikipedia otoño: la voz solo dice 1928); 'Five Women Doomed to Die' (solo LOC); 'ninguna vivió más de 2 años' (solo AHF). La ley: Wikipedia dice que el caso fue 'un factor' en la ley de enfermedades laborales; por eso 'ayudó'.",
+    "Época 1917-1928: nada moderno en escena (sin autos, sin plástico, sin aires; la calle se armó sin relleno al azar).",
+    "Render: 59,2 s, movimiento 12,1, cambio cada 1,3 s, quieto 0 %, 10 cortes fuertes (2 más que el tope de 8: 7 cambios de decorado más los saltos de cámara dentro del tribunal). No se re-renderizó: se ve bien."
+  ],
+  "frases": [
+    "Le enseñan a afinar el pincel con los labios, y ese gesto la está matando.",
+    "Porque la pintura brilla en la oscuridad: tiene radio.",
+    "Una compañera se ríe: ¡Tranquila, es seguro! ¡Yo hasta me pinto los dientes!",
+    "Labio, pintura, número. Una y otra vez.",
+    "Pero en el laboratorio, los químicos usan pinzas, máscaras y plomo.",
+    "Como agarrar la olla hirviendo con guantes, y mandar a las demás con la mano.",
+    "Años después, se le aflojan los dientes y le duele el hueso de la mandíbula.",
+    "La empresa dice que es una infección de afuera.",
+    "Así que decide demandarla. Pero tarda dos años en encontrar un abogado que se anime.",
+    "La compañera que se reía ahora también está enferma. Y demandan cinco.",
+    "Cada vez que el pincel tocaba los labios, tragaban un poco de radio. Y el radio se queda en los huesos.",
+    "Pero la empresa consigue postergar el juicio, y a ellas no les sobra tiempo.",
+    "Así que en mil novecientos veintiocho aceptan un arreglo: diez mil dólares cada una y una pensión.",
+    "Y su caso ayudó a que las enfermedades del trabajo se reconocieran por ley.",
+    "No la mataba el reloj. La mataba lo que le enseñaron."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "intriga", "normal", "tension", "normal", "tension", "intriga", "impacto", "tension", "normal", "normal", "remate"]
+}
