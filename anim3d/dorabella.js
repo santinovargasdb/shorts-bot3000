@@ -1,461 +1,526 @@
-// Episodio (misterios): el cifrado Dorabella (carta de Elgar a Dora Penny, 1897, 87 símbolos que nadie resolvió).
-// Decorados lado a lado en x (un mismo "lugar" = se viaja con glide, sin corte):
-//   CASA victoriana: SALON x=0 (Dora, aparador con cajón, reloj)  ·  ESTUDIO x=8 (Elgar, piano, escritorio con acertijos)
-//   CARTA x=80 (la hoja con los 87 símbolos, fondo liso)
-//   SALA moderna: LAB x=120 (descifradores con compu)  ·  CONCURSO x=128 (trofeo y jurado)  ·  TEORÍAS x=136 (tres pedestales)
-// Los símbolos son ILUSTRATIVOS: misma forma (semicírculos girados, 87 en 3 renglones) pero no los del original.
+// "El cifrado Dorabella: la carta que nadie pudo leer" (misterios) — pasado al look nuevo (23-dic).
+// Look fondo 3D + personajes 2D (lib/look2d.js). Coordenadas de Blender: x derecha, y hacia el fondo, z arriba.
+// Decorados (interiores con kitInterior), lado a lado en x:
+//   SALÓN (0): casa victoriana de 1897: chimenea con fuego, espejo, reloj de péndulo, aparador con el cajón, ventana.
+//              Dora (blusa y falda, rodete) con la carta; 40 años después, Dora grande con su libro de 1937.
+//   ESTUDIO (60): el de Elgar: piano vertical con partitura, escritorio, bibliotecas, busto. Las tarjetas de acertijos
+//              y la revista con el código que resolvió.
+//   CARTA (120): el escritorio de cerca: la hoja con los 87 símbolos (ILUSTRATIVOS: misma forma, no los del original).
+//   SALA (190): sala moderna larga (se viaja con glide): descifradores con compus (182), concurso 2007 (190), teorías (198).
 import * as THREE from 'three';
-import { setup, PI, V, lerp, prog, lin, win, clamp01, back, settle, hop, popIn, go, moodAt, alive, talk, blinkAt, breathe, makeToon, flat, outlined, basic, INK } from '/lib/scene.js';
-import { block } from '/lib/toon.js';
-import { tex, surface, picture, windowPic, painting } from '/lib/decor.js';
+import { montar, rad, POSES, mezclar } from '/lib/look2d.js';
+import { rng, lerp, prog, lin, clamp01 } from '/lib/kit.js';
+import { efectos, relleno, back, popIn, hop, settle, vivo, camina, habla, ARRIBA, TAPA, ENCOGE } from '/lib/look2d_kit.js';
+import { kitInterior } from '/lib/look2d_interior.js';
 
-const k = await setup('dorabella', { sky: [[0, '#1b2140'], [1, '#4a3a6a']], light: { ambient: 1.5, sun: 1.5 } });
-const { scene, c, at, END, sfx, tag, BIG } = k;
-k.light.sun.color.set(0xffe6cc);
-const G = k.glyphAt;
-const SX = 0, EX = 8, CX = 80, LX = 120, CoX = 128, TX = 136;
+const k = await montar('dorabella');
+const { L, c, at, END, sfx, tag, BIG } = k;
+const { mundo, caja, cil, liso, toon, plano, texto, personaje, en } = L;
+const XS = 0, XE = 60, XC = 120, XM = 190, XL = XM - 8, XT = XM + 8, F = 5.5;
 
-// ---------------- tiempos ----------------
+// ---------- tiempos ----------
 const T = {
-  garabatos: at('garabatos', 0), semi: at('semic', 0),
+  abre: at('abre', 0), garabatos: at('garabatos', 0),
   cien: at('cien', c[1]), nadie: at('nadie', c[1]),
   compositor: at('compositor', c[2]), acertijos: at('acertijos', c[2]), codigos: at('codigos', c[2]),
   ochenta: at('ochenta', c[3]), tres: at('tres', c[3]), girados: at('girados', c[3]),
-  nunca: at('nunca', c[4]), leerla: at('leerla', c[4]), cajon: at('cajon', c[4]), cuarenta: at('cuarenta', c[4]), publico: at('publico', c[4]), libro: at('libro', c[4]),
+  nunca: at('nunca', c[4]), leerla: at('leerla', c[4]), cajon: at('cajon', c[4]), cuarenta: at('cuarenta', c[4]), publico: at('publico', c[4]),
   raro: at('raro', c[5]), resuelto: at('resuelto', c[5]), imposible: at('imposible', c[5]),
   muchos: at('muchos', c[6]), encontro: at('encontro', c[6]), distinto: at('distinto', c[6]),
-  concurso: at('concurso', c[7]), premio: at('premio', c[7]), ganó: at('gano', c[7]),
+  concurso: at('concurso', c[7]), premio: at('premio', c[7]), nadie7: at('nadie', c[7]), gano: at('gano', c[7]),
   mensaje: at('mensaje', c[8]), melodia: at('melodia', c[8]), dibujo: at('dibujo', c[8]),
-  broma: at('broma', c[9]), dos: at('dos', c[9]),
-  carta: at('carta', c[10]), abrir: at('abrir', c[10]),
+  broma: at('broma', c[9]), carta: at('carta', c[10]), abrir: at('abrir', c[10]),
 };
-const FLY = T.concurso - 0.65;                               // acá arranca la voz del "impacto"
+const CAMINA0 = T.leerla + 0.45, CAMINA1 = CAMINA0 + 0.65;            // Dora va al aparador
+const ABRE = CAMINA1 - 0.05, GUARDA = T.cajon - 0.05, CIERRA = T.cajon + 0.1;
+const RELOJ0 = T.cajon + 0.3, RELOJ1 = T.publico - 0.85;               // pasan 40 años
+const SALE = c[10] - 0.4;                                               // Elgar se va
 
-// ---------------- utilidades de dibujo ----------------
-function cvTex(w, h, paint) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; paint(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+// ---------- utilidades de dibujo (canvas) ----------
+function lienzo(w, h, pintar) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; pintar(cv.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 function rngS(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const plane = (color, w, h, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), basic(color)); m.position.set(x, y, z); scene.add(m); return m; };
-const ink = '#2a1a0e';
+const PI = Math.PI, ink = '#2a1a0e';
 /** Un símbolo Dorabella: 1 a 3 semicírculos apilados, mirando a una de 8 direcciones. */
 function sym(g, cx, cy, r, o, n) {
-  const a = o * PI / 4, dx = Math.cos(a), dy = Math.sin(a);
-  g.beginPath();
-  for (let j = 0; j < n; j++) {
-    const off = (j - (n - 1) / 2) * r * 0.85, x = cx + dx * off, y = cy + dy * off;
-    g.moveTo(x + Math.cos(a - PI / 2) * r, y + Math.sin(a - PI / 2) * r);
-    g.arc(x, y, r, a - PI / 2, a + PI / 2);
-  }
+  const a = o * PI / 4, dx = Math.cos(a), dy = Math.sin(a); g.beginPath();
+  for (let j = 0; j < n; j++) { const off = (j - (n - 1) / 2) * r * 0.85, x = cx + dx * off, y = cy + dy * off;
+    g.moveTo(x + Math.cos(a - PI / 2) * r, y + Math.sin(a - PI / 2) * r); g.arc(x, y, r, a - PI / 2, a + PI / 2); }
   g.stroke();
 }
-function symRow(g, W, H, count, seed, { pad = 0.04, dotAfter = -1 } = {}) {
-  const r = rngS(seed), step = W * (1 - 2 * pad) / count, rad = step * 0.28;
-  g.strokeStyle = ink; g.lineWidth = Math.max(4, step * 0.14); g.lineCap = 'round'; g.lineJoin = 'round';
-  for (let i = 0; i < count; i++) sym(g, W * pad + step * (i + 0.5), H / 2, rad, Math.floor(r() * 8), 1 + Math.floor(r() * 3));
-  if (dotAfter >= 0) { g.fillStyle = ink; g.beginPath(); g.arc(W * pad + step * (dotAfter + 1), H / 2 + rad * 0.9, step * 0.07, 0, 7); g.fill(); }
+function symRow(g, W, H, count, seed, { pad = 0.04, dotAfter = -1, color = ink } = {}) {
+  const r = rngS(seed), step = W * (1 - 2 * pad) / count, rr = step * 0.28;
+  g.strokeStyle = color; g.lineWidth = Math.max(4, step * 0.14); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let i = 0; i < count; i++) sym(g, W * pad + step * (i + 0.5), H / 2, rr, Math.floor(r() * 8), 1 + Math.floor(r() * 3));
+  if (dotAfter >= 0) { g.fillStyle = color; g.beginPath(); g.arc(W * pad + step * (dotAfter + 1), H / 2 + rr * 0.9, step * 0.07, 0, 7); g.fill(); }
 }
-function parchment(g, W, H) {
+function pergamino(g, W, H, borde = true) {
   g.fillStyle = '#efe2bd'; g.fillRect(0, 0, W, H);
-  g.fillStyle = 'rgba(150,110,60,0.12)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc((i * 397) % W, (i * 211) % H, 40 + i * 9, 0, 7); g.fill(); }
-  g.strokeStyle = '#1e1428'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12);
+  g.fillStyle = 'rgba(150,110,60,0.13)'; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc((i * 397) % W, (i * 211) % H, W * 0.03 + i * W * 0.006, 0, 7); g.fill(); }
+  if (borde) { g.strokeStyle = '#1e1428'; g.lineWidth = Math.max(6, W * 0.008); g.strokeRect(3, 3, W - 6, H - 6); }
 }
-/** Carta chica con garabatos grandes (la que Dora tiene en la mano). */
-function smallLetter(seed, w = 0.36, h = 0.5) {
-  const cv = cvTex(256, Math.round(256 * h / w), (g, W, H) => { parchment(g, W, H); for (let i = 0; i < 3; i++) { g.save(); g.translate(0, H * (0.12 + i * 0.28)); symRow(g, W, H * 0.26, 5, seed + i, { pad: 0.07 }); g.restore(); } });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: cv })); m.visible = false; scene.add(m); return m;
+const cartaTex = lienzo(400, 500, (g, W, H) => { pergamino(g, W, H); for (let i = 0; i < 3; i++) { g.save(); g.translate(0, H * (0.12 + i * 0.27)); symRow(g, W, H * 0.24, 6, 11 + i, { pad: 0.07 }); g.restore(); } });
+/** Papel pintado victoriano: rayas y florcitas (MeshStandard para que lo alumbren las luces del cuarto). */
+function papel(base, dibujo, escala = 1.1, tinte = [1, 1, 1]) {
+  const t = lienzo(256, 256, (g, W) => { g.fillStyle = base; g.fillRect(0, 0, W, W); g.fillStyle = dibujo;
+    for (const x of [0, 128]) { g.globalAlpha = 0.35; g.fillRect(x + 8, 0, 14, W); g.fillRect(x + 30, 0, 4, W); }
+    g.globalAlpha = 0.55; for (const [x, y] of [[85, 50], [85, 180], [213, 115], [213, 245], [213, -15]]) { g.beginPath(); g.moveTo(x, y - 20); g.lineTo(x + 13, y); g.lineTo(x, y + 20); g.lineTo(x - 13, y); g.closePath(); g.fill();
+      g.beginPath(); g.arc(x, y - 30, 5, 0, 7); g.arc(x, y + 30, 5, 0, 7); g.fill(); } });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.9, metalness: 0 }); m.color.setRGB(...tinte); m.userData.escala = escala; return m;
 }
-function staffPic(seed, w = 0.7, h = 0.5) {
-  return picture(scene, w, h, 0, -50, 0, (g, W, H) => {
-    g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e1428'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, H - 10);
-    const r = rngS(seed); g.lineWidth = 3;
-    for (let s = 0; s < 2; s++) { const y0 = H * (0.2 + s * 0.4); for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(W * 0.08, y0 + i * H * 0.04); g.lineTo(W * 0.92, y0 + i * H * 0.04); g.stroke(); }
-      for (let n = 0; n < 7; n++) { const x = W * (0.16 + n * 0.11), y = y0 + H * 0.04 * Math.floor(r() * 5); g.fillStyle = '#1e1428'; g.beginPath(); g.ellipse(x, y, 12, 9, -0.3, 0, 7); g.fill(); g.lineWidth = 4; g.beginPath(); g.moveTo(x + 11, y); g.lineTo(x + 11, y - H * 0.14); g.stroke(); g.lineWidth = 3; } }
-  }, 256);
+/** Plano con textura que mira a -y (cuadros, pantallas, partituras). */
+function lamina(tex, w, h, loc, padre, rotZ = 0, brillo = 0.95) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(PI / 2), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+  m.material.color.setScalar(brillo); m.position.set(...loc); m.rotation.z = rotZ; padre.add(m); return m;
+}
+/** Algo que el personaje sostiene delante del pecho (hijo del cuerpo: se mueve con él). Delante del cuerpo, detrás de las manos. */
+function enMano(P, tex, w, h, z = 0.98) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(PI / 2), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+  m.material.color.setScalar(1.05); m.position.set(0, -0.014, z); m.visible = false; P.cuerpo.add(m); return m;
 }
 
-// =====================================================================================
-// CASA victoriana (x = -18 .. 26): pared lisa, zócalo de madera, piso de tablas
-// =====================================================================================
-surface(scene, tex.planks({ base: '#9a6a3c', line: '#6a4624', n: 7, seed: 5 }, 14, 6), 44, 16, 4, 0.001, 0.2, true);
-plane(0xa8707e, 44, 12, 4, 5.4, -2.5);
-block(scene, 0x5a3a2a, -18, 26, 0, 1.0, -2.45, -2.58, 0.02); block(scene, 0x3a2418, -18, 26, 1.0, 1.1, -2.42, -2.6, 0.015);
-{ const rug = new THREE.Mesh(new THREE.CircleGeometry(2.0, 40), new THREE.MeshLambertMaterial({ color: 0x8a2f3f })); rug.rotation.x = -PI / 2; rug.scale.y = 0.55; rug.position.set(0.2, 0.004, 0.2); rug.receiveShadow = true; scene.add(rug);
-  const rug2 = new THREE.Mesh(new THREE.CircleGeometry(1.55, 40), new THREE.MeshLambertMaterial({ color: 0xd9a441 })); rug2.rotation.x = -PI / 2; rug2.scale.y = 0.55; rug2.position.set(0.2, 0.006, 0.2); scene.add(rug2);
-  const rug3 = new THREE.Mesh(new THREE.CircleGeometry(1.2, 40), new THREE.MeshLambertMaterial({ color: 0x8a2f3f })); rug3.rotation.x = -PI / 2; rug3.scale.y = 0.55; rug3.position.set(0.2, 0.008, 0.2); scene.add(rug3);
-  const rugE = new THREE.Mesh(new THREE.CircleGeometry(2.1, 40), new THREE.MeshLambertMaterial({ color: 0x3f6a8a })); rugE.rotation.x = -PI / 2; rugE.scale.y = 0.55; rugE.position.set(EX + 0.2, 0.004, 0.3); rugE.receiveShadow = true; scene.add(rugE); }
-windowPic(scene, 1.0, 1.4, -3.6, 2.7, -2.46, { sky: '#1b2650', curtain: '#6a2a3a' });
-windowPic(scene, 1.0, 1.4, 13.2, 2.7, -2.46, { sky: '#1b2650', curtain: '#6a2a3a' });
-painting(scene, 0.8, 0.6, 4.8, 2.3, -2.46, 2);
-// sillón y mesita (salón)
-block(scene, 0x6a2a3a, -2.4, -1.4, 0, 0.5, -1.7, -0.8, 0.02); block(scene, 0x6a2a3a, -2.4, -1.4, 0.5, 1.2, -1.75, -1.55, 0.02);
-block(scene, 0x5a3a22, -1.15, -0.65, 0, 0.62, -1.5, -1.0, 0.016);
-// aparador con cajón (salón)
-block(scene, 0x6a4426, 1.15, 2.65, 0, 0.95, -1.5, -0.85, 0.02); block(scene, 0x4a2c14, 1.1, 2.7, 0.95, 1.0, -1.55, -0.8, 0.012);
-for (const x of [1.3, 2.5]) block(scene, 0x4a2c14, x - 0.05, x + 0.05, 0, 0.1, -0.86, -0.9, 0.01);
-const drawer = new THREE.Group(); drawer.position.set(1.9, 0.62, -0.84); scene.add(drawer);
-block(drawer, 0x8a5a33, -0.55, 0.55, 0, 0.28, 0.02, -0.05, 0.014); block(drawer, 0xd9a441, -0.05, 0.05, 0.1, 0.18, 0.04, 0.02, 0.008);
-block(drawer, 0x3a2412, -0.5, 0.5, 0.02, 0.24, -0.04, -0.6, 0.01);
-{ const vase = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.07, 0.28, 14), flat(0x3f6ea8)), 0.014); vase.position.set(2.35, 1.14, -1.15); scene.add(vase);
-  for (const [dx, dy] of [[-0.06, 0.2], [0.05, 0.26], [0.0, 0.34]]) { const fl = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), flat(0xd9505a)), 0.01); fl.position.set(2.35 + dx, 1.14 + dy, -1.15); scene.add(fl); } }
-// reloj de pared del salón
-const clockG = new THREE.Group(); clockG.position.set(1.9, 1.55, -2.44); scene.add(clockG);
-{ const face = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 24), flat(0xf4f1e8)), 0.016); face.rotation.x = PI / 2; clockG.add(face); }
-const clockH = [0.14, 0.09].map(l => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.03, l), INK); m.geometry.translate(0, l / 2, 0); m.position.z = 0.04; clockG.add(m); return m; });
-
-// ESTUDIO: piano, partituras, escritorio con acertijos
-const piano = new THREE.Group(); scene.add(piano);
-block(piano, 0x23262d, 5.3, 7.9, 0.62, 1.0, -1.6, -0.3, 0.02);
-for (const x of [5.45, 7.75]) block(piano, 0x23262d, x - 0.05, x + 0.05, 0, 0.62, -0.4, -0.5, 0.012);
-block(piano, 0xf4f1e8, 5.4, 7.8, 0.84, 0.92, -0.3, 0.05, 0.01);
-for (let i = 0; i < 12; i++) block(piano, 0x15171c, 5.55 + i * 0.19, 5.62 + i * 0.19, 0.9, 0.95, -0.12, 0.0, 0.004);
-{ const lid = block(piano, 0x23262d, 5.3, 7.9, 0, 0.04, -0.7, 0.0, 0.016); lid.position.set(6.6, 1.35, -1.6); lid.rotation.x = 0.9; }
-const sheetPiano = staffPic(31, 0.7, 0.5); sheetPiano.position.set(6.6, 1.28, -0.9);
-block(scene, 0x5a3a22, 5.2, 8.0, 0, 0.12, -0.6, -0.9, 0.01);                     // banco
-const stool = block(scene, 0x6a2a3a, 7.0, 7.7, 0.35, 0.5, -0.05, 0.5, 0.012);
-block(scene, 0x4a2c14, 7.1, 7.15, 0, 0.35, 0.0, 0.05, 0.008); block(scene, 0x4a2c14, 7.55, 7.6, 0, 0.35, 0.4, 0.45, 0.008);
-// escritorio alto
-block(scene, 0x6a4426, 8.85, 10.0, 0.7, 0.8, -0.95, -0.05, 0.02); block(scene, 0x4a2c14, 8.9, 9.95, 0, 0.7, -0.9, -0.1, 0.012);
-for (let i = 0; i < 3; i++) { const p = plane(0xf4f1e8, 0.3, 0.22, 9.15 + i * 0.3, 0.84 + i * 0.002, -0.35 - i * 0.12); p.rotation.x = -PI / 2; }
-// tarjetas de acertijos que flotan al costado de Elgar
-function cardPic(kind, seed) {
-  return picture(scene, 0.5, 0.5, 0, -50, 0, (g, W, H) => {
-    g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e1428'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12);
-    if (kind === 'cross') { g.lineWidth = 5; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { const f = (i * 7 + j * 3 + seed) % 5 === 0; g.fillStyle = f ? '#1e1428' : '#fff'; g.fillRect(W * (0.16 + i * 0.136), H * (0.16 + j * 0.136), W * 0.13, H * 0.13); g.strokeRect(W * (0.16 + i * 0.136), H * (0.16 + j * 0.136), W * 0.13, H * 0.13); } }
-    if (kind === 'cipher') { g.save(); g.translate(0, H * 0.1); symRow(g, W, H * 0.3, 5, seed, { pad: 0.08 }); g.translate(0, H * 0.36); symRow(g, W, H * 0.3, 5, seed + 4, { pad: 0.08 }); g.restore(); }
-    if (kind === 'riddle') { g.fillStyle = '#c8443a'; g.font = '800 ' + H * 0.7 + 'px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', W / 2, H * 0.54); }
-  }, 192);
+// ---------- materiales ----------
+const [tablas, ladrillo, tablasOsc] = await Promise.all([L.pbr('brown_planks_05', 0.8), L.pbr('brick_wall_001', 0.6, [1.2, 0.95, 0.85]), L.pbr('brown_planks_05', 0.9, [0.7, 0.55, 0.45])]);
+const revoque = await L.pbr('beige_wall_001', 0.5);
+const pintada = col => { const m = revoque.clone(); m.color.setRGB(...col); return m; };
+const techo = plano([0.93, 0.91, 0.85], false), techoBl = plano([0.95, 0.95, 0.94], false);
+const madera = liso([0.35, 0.20, 0.10], 0.6), maderaC = liso([0.62, 0.42, 0.24], 0.6), maderaT = toon([0.45, 0.26, 0.13], 0.7), maderaOsc = toon([0.28, 0.15, 0.08], 0.7);
+const oro = toon([1.0, 0.78, 0.18], 0.6), negro = toon([0.08, 0.08, 0.10], 0.7), blanco = toon([0.95, 0.95, 0.93], 0.8), crema = toon([0.96, 0.92, 0.80], 0.86);
+const rojo = toon([0.72, 0.12, 0.14], 0.72), verde = toon([0.20, 0.45, 0.28], 0.75), metal = liso([0.6, 0.62, 0.65], 0.3), gris = toon([0.55, 0.57, 0.60], 0.7);
+const vidrio = liso([0.05, 0.07, 0.10], 0.08, [0.45, 0.62, 0.85], 0.25), espejo = liso([0.55, 0.62, 0.68], 0.05);
+const cortinaR = toon([0.55, 0.10, 0.14], 0.7), cortinaV = toon([0.18, 0.36, 0.24], 0.7), papelM = plano([0.97, 0.95, 0.88]);
+await L.cargarPiezas();
+const R = await relleno(L, ['casa', 'oficina'], 23);
+const I = kitInterior(L, R), K = I.K;
+const { figura, ver, bolaTex, llamaTex, chispaTex, cruzTex, llamaEn } = efectos(L);
+const tope = id => (L.medida(id).max.y - L.medida(id).min.y) * R.escalaDe(id);
+const rotulo = (txt, alto, color, x, y, z, ancho, familia = 'cartel') => { const t = texto(txt, alto, color, { ancho, familia }); t.position.set(x, y, z); return t; };
+const grupos = [];
+let gAct = null; const destinoActual = () => gAct;
+const nuevo = X => { const g = en(new THREE.Group()); mundo.add(g); grupos.push([X, g]); gAct = g; return g; };
+/** Ventana en la pared del fondo con cortinas de tela y un cielo de noche/día detrás. */
+function ventanaCortinas(x, z, w, h, cortina, noche = false) {
+  caja([w, 0.04, h], [x, F + 0.01, z], plano(noche ? [0.10, 0.14, 0.32] : [0.55, 0.75, 0.95]));
+  I.ventanaY(x, F - 0.01, z, w, h);
+  for (const s of [-1, 1]) caja([0.34, 0.1, h + 0.5], [x + s * (w / 2 + 0.12), F - 0.14, z + 0.1], cortina);
+  caja([w + 0.9, 0.08, 0.06], [x, F - 0.12, z + h / 2 + 0.3], oro);
+  caja([w + 0.7, 0.1, 0.28], [x, F - 0.16, z + h / 2 + 0.18], cortina);
 }
-const cards = [['cross', 3], ['cipher', 9], ['riddle', 1], ['cross', 8]].map(([kd, sd]) => { const m = cardPic(kd, sd); m.visible = false; return m; });
+/** Araña de techo con velitas (llena el techo, que en vertical se ve mucho). */
+function arana(x, y, z) { cil(0.015, 0.5, [x, y, z + 0.25], oro, 6); cil(0.1, 0.12, [x, y, z], oro, 12);
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.025, 8, 28), oro); aro.position.set(x, y, z - 0.08); destinoActual().add(aro);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 2 * PI; vela(x + Math.cos(a) * 0.45, y + Math.sin(a) * 0.45, z - 0.1, destinoActual()); } }
+/** Velas con llama (la llama se mueve en cada cuadro). */
+const VELAS = [];
+function vela(x, y, z, padre) { cil(0.06, 0.04, [x, y, z + 0.02], oro, 12); cil(0.035, 0.22, [x, y, z + 0.15], crema, 10);
+  const f = figura(llamaTex, [1, 1, 1], padre); VELAS.push({ f, x, y, z: z + 0.27, i: VELAS.length }); }
 
-// =====================================================================================
-// CARTA (x = 80): hoja grande sobre fondo liso, tres renglones de 29 símbolos
-// =====================================================================================
-plane(0x2f4a52, 44, 12, CX + 4, 5.4, -1.5);
-const LW = 1.05, LH = 0.58, LY = 1.25;
-const paper = new THREE.Mesh(new THREE.PlaneGeometry(LW, LH), new THREE.MeshBasicMaterial({ map: cvTex(1830, 1000, (g, W, H) => { parchment(g, W, H); g.strokeStyle = 'rgba(120,90,50,.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2, 12); g.lineTo(W / 2, H - 12); g.stroke(); }) }));
-paper.position.set(CX, LY, 0); scene.add(paper);
-const rowsM = [0, 1, 2].map(i => {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LH * 0.3), new THREE.MeshBasicMaterial({ map: cvTex(1830, 300, (g, W, H) => symRow(g, W, H, 29, 100 + i * 17, { pad: 0.035, dotAfter: i === 2 ? 4 : -1 })), transparent: true }));
-  m.position.set(CX, LY + LH * (0.31 - i * 0.3), 0.005); scene.add(m); return m;
+// ============================== SALÓN (1897) ==============================
+const gS = nuevo(XS);
+caja([7.6, 9, 0.2], [XS, 1, -0.1], tablas);
+I.cuarto(XS, 7.4, F, 3.9, papel('#8a3a44', '#f0c890', 1.1, [1.15, 1.05, 1.0]), techo);
+I.franja(XS, 7.4, F, 1.1, madera); caja([7.4, 0.07, 0.07], [XS, F - 0.04, 1.13], maderaOsc); caja([7.4, 0.12, 0.14], [XS, F - 0.06, 3.82], crema);
+// alfombra
+caja([3.6, 2.6, 0.02], [XS - 0.3, 3.2, 0.01], toon([0.55, 0.14, 0.16], 0.8)); caja([3.1, 2.1, 0.025], [XS - 0.3, 3.2, 0.012], toon([0.85, 0.66, 0.36], 0.8));
+caja([2.5, 1.5, 0.03], [XS - 0.3, 3.2, 0.014], toon([0.30, 0.18, 0.35], 0.8));
+// chimenea con fuego, espejo dorado y velas
+const CHX = XS - 0.7;
+caja([2.0, 0.55, 1.35], [CHX, F - 0.27, 0.675], ladrillo); caja([0.95, 0.08, 0.8], [CHX, F - 0.55, 0.42], negro);
+caja([2.3, 0.7, 0.1], [CHX, F - 0.33, 1.4], maderaOsc); caja([2.1, 0.62, 0.06], [CHX, F - 0.3, 0.03], maderaOsc);
+caja([1.35, 0.05, 1.0], [CHX, F - 0.03, 2.35], oro); caja([1.15, 0.06, 0.8], [CHX, F - 0.05, 2.35], espejo);
+for (const dx of [-0.85, 0.85]) vela(CHX + dx, F - 0.35, 1.45, gS);
+caja([0.3, 0.2, 0.26], [CHX, F - 0.32, 1.58], toon([0.35, 0.55, 0.75], 0.7));        // un jarrón chino sobre la repisa
+const FUEGO = [-0.25, 0.05, 0.3].map(dx => ({ f: figura(llamaTex, [1, 1, 1], gS), dx }));
+for (let i = 0; i < 3; i++) { const l = cil(0.05, 0.6, [CHX - 0.2 + i * 0.2, F - 0.62, 0.1], maderaT, 8); l.rotation.y = PI / 2; }
+const luzFuego = new THREE.PointLight(0xff8a3a, 6, 4, 2); luzFuego.position.set(CHX, F - 1.0, 0.6); gS.add(luzFuego);
+// reloj de péndulo (las agujas giran cuando pasan los 40 años)
+const RLX = XS + 0.75;
+caja([0.7, 0.16, 1.4], [RLX, F - 0.09, 2.45], maderaT); caja([0.78, 0.18, 0.1], [RLX, F - 0.1, 3.18], maderaOsc);
+caja([0.5, 0.04, 0.6], [RLX, F - 0.18, 2.0], vidrio);
+{ const cara = cil(0.25, 0.04, [RLX, F - 0.19, 2.78], blanco, 28); cara.rotation.x = PI / 2; const aro = cil(0.28, 0.03, [RLX, F - 0.18, 2.78], oro, 28); aro.rotation.x = PI / 2; }
+for (let i = 0; i < 12; i++) { const a = i / 12 * 2 * PI; caja([0.02, 0.01, i % 3 ? 0.03 : 0.06], [RLX + Math.sin(a) * 0.2, F - 0.215, 2.78 + Math.cos(a) * 0.2], negro, [0, a, 0]); }
+const aguja = l => { const g = new THREE.Group(); g.position.set(RLX, F - 0.23, 2.78); gS.add(g); caja([0.025, 0.012, l], [0, 0, l / 2], negro, [0, 0, 0], g); return g; };
+const agH = aguja(0.12), agM = aguja(0.19);
+const pendulo = new THREE.Group(); pendulo.position.set(RLX, F - 0.2, 2.5); gS.add(pendulo);
+caja([0.015, 0.01, 0.45], [0, 0, -0.22], oro, [0, 0, 0], pendulo); { const d = cil(0.07, 0.02, [0, 0, -0.48], oro, 16, pendulo); d.rotation.x = PI / 2; }
+// aparador con el cajón; ventana con cortinas arriba
+const APX = XS + 2.05;
+caja([1.6, 0.55, 1.0], [APX, F - 0.3, 0.5], maderaT); caja([1.72, 0.64, 0.06], [APX, F - 0.3, 1.03], maderaOsc);
+for (const dx of [-0.4, 0.4]) { caja([0.72, 0.03, 0.5], [APX + dx, F - 0.585, 0.33], maderaOsc); cil(0.025, 0.04, [APX + dx * 0.25, F - 0.61, 0.38], oro, 8).rotation.x = PI / 2; }
+const cajon = new THREE.Group(); cajon.position.set(APX, F - 0.58, 0.8); gS.add(cajon);
+caja([1.4, 0.04, 0.24], [0, 0, 0], maderaT, [0, 0, 0], cajon); caja([1.36, 0.5, 0.03], [0, 0.26, -0.1], maderaOsc, [0, 0, 0], cajon);
+for (const s of [-1, 1]) caja([0.03, 0.5, 0.2], [s * 0.67, 0.26, 0], maderaOsc, [0, 0, 0], cajon);
+caja([0.14, 0.04, 0.04], [0, -0.03, 0.02], oro, [0, 0, 0], cajon);
+const cartaCajon = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.3), new THREE.MeshBasicMaterial({ map: cartaTex })); cartaCajon.position.set(0.1, 0.24, -0.08); cartaCajon.rotation.z = 0.2; cajon.add(cartaCajon);
+cil(0.12, 0.05, [APX - 0.45, F - 0.3, 1.08], oro, 14); cil(0.08, 0.32, [APX - 0.45, F - 0.3, 1.28], liso([1, 0.95, 0.8], 0.2, [1, 0.85, 0.55], 1.6), 14);   // lámpara de aceite
+cil(0.1, 0.3, [APX + 0.45, F - 0.3, 1.21], toon([0.25, 0.45, 0.70], 0.7), 14);
+for (const [dx, dz, col] of [[-0.06, 0.42, [0.9, 0.3, 0.35]], [0.07, 0.46, [0.95, 0.85, 0.3]], [0.0, 0.52, [0.9, 0.3, 0.35]]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), toon(col, 0.8)); b.position.set(APX + 0.45 + dx, F - 0.3, 1.06 + dz); gS.add(b); }
+ventanaCortinas(APX, 2.45, 1.1, 1.3, cortinaR, true);
+// izquierda: mecedora, mesita con juego de té, cuadros, planta en el rincón; derecha: biblioteca
+R.poner('Rockingchair_01', [XS - 2.55, 4.1, 0], rad(25));
+const hT = I.mesa(XS - 2.1, 2.7, 0.7, 0.6, 0.7, maderaC); R.sobre('casa', [XS - 2.1, 2.7, hT], 0.6, 0, { prob: 1, cada: [0.2, 0.3] });
+for (const [dx, z, w, h] of [[-2.7, 2.3, 0.5, 0.65], [-2.0, 2.45, 0.55, 0.4], [-2.35, 3.05, 0.4, 0.3]]) R.cuadro([XS + dx, F - 0.03, z], w, h);
+I.contra('potted_plant_02', XS - 3.3, F); I.contra('wooden_bookshelf_worn', XS + 3.35, F);
+I.luces(gS, XS, 2.0, 3.5, 16, F); arana(XS - 0.3, 2.8, 3.25);
+en(null);
+
+// ============================== ESTUDIO de Elgar ==============================
+const gE = nuevo(XE);
+caja([7.6, 9, 0.2], [XE, 1, -0.1], tablasOsc);
+I.cuarto(XE, 7.4, F, 3.9, papel('#2f5a44', '#d8c58a', 1.1, [1.25, 1.2, 1.1]), techo);
+I.franja(XE, 7.4, F, 1.05, madera); caja([7.4, 0.07, 0.07], [XE, F - 0.04, 1.08], maderaOsc); caja([7.4, 0.12, 0.14], [XE, F - 0.06, 3.82], crema);
+caja([3.4, 2.4, 0.02], [XE, 3.3, 0.01], toon([0.20, 0.30, 0.50], 0.8)); caja([2.9, 1.9, 0.025], [XE, 3.3, 0.012], toon([0.80, 0.62, 0.32], 0.8));
+// piano vertical con partitura y velas
+const PNX = XE - 1.35;
+caja([1.7, 0.62, 1.35], [PNX, F - 0.33, 0.675], negro); caja([1.8, 0.68, 0.06], [PNX, F - 0.34, 1.37], negro);
+caja([1.6, 0.4, 0.08], [PNX, F - 0.8, 0.86], negro); caja([1.5, 0.3, 0.04], [PNX, F - 0.82, 0.92], blanco);
+for (let i = 0; i < 14; i++) if (i % 7 !== 2 && i % 7 !== 6) caja([0.05, 0.16, 0.035], [PNX - 0.7 + i * 0.105 + 0.05, F - 0.74, 0.955], negro);
+for (const dx of [-0.75, 0.75]) caja([0.08, 0.5, 0.86], [PNX + dx, F - 0.85, 0.43], negro);
+const partituraTex = lienzo(256, 192, (g, W, H) => { g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e1428'; g.lineWidth = 2; const r = rngS(31);
+  for (let s = 0; s < 3; s++) { const y0 = H * (0.15 + s * 0.3); for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(W * 0.06, y0 + i * 7); g.lineTo(W * 0.94, y0 + i * 7); g.stroke(); }
+    for (let n = 0; n < 9; n++) { const x = W * (0.12 + n * 0.09), y = y0 + 3.5 * Math.floor(r() * 9); g.fillStyle = '#1e1428'; g.beginPath(); g.ellipse(x, y, 5, 4, -0.3, 0, 7); g.fill(); g.beginPath(); g.moveTo(x + 5, y); g.lineTo(x + 5, y - 22); g.stroke(); } } });
+lamina(partituraTex, 0.75, 0.55, [PNX, F - 0.68, 1.15], gE, 0, 1.0); caja([0.85, 0.04, 0.05], [PNX, F - 0.66, 0.86], negro);
+for (const dx of [-0.6, 0.6]) vela(PNX + dx, F - 0.35, 1.4, gE);
+caja([1.4, 0.5, 0.5], [PNX, F - 1.5, 0.25], maderaOsc);                                 // banqueta
+R.cuadro([PNX, F - 0.03, 2.55], 0.8, 0.55);
+// busto de Beethoven en su columna
+cil(0.2, 1.1, [XE - 2.75, F - 0.45, 0.55], blanco, 16); caja([0.5, 0.5, 0.08], [XE - 2.75, F - 0.45, 1.14], blanco);
+{ const cab = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), blanco); cab.position.set(XE - 2.75, F - 0.45, 1.55); cab.scale.z = 1.2; gE.add(cab);
+  const hom = new THREE.Mesh(new THREE.SphereGeometry(0.26, 16, 10), blanco); hom.position.set(XE - 2.75, F - 0.45, 1.27); hom.scale.set(1.2, 0.8, 0.6); gE.add(hom); }
+// escritorio con papeles, tintero y lámpara; ventana con cortinas; bibliotecas
+const ESX = XE + 1.55, hE = I.mesa(ESX, 4.55, 1.4, 0.7, 0.76, madera);
+for (let i = 0; i < 4; i++) caja([0.3, 0.22, 0.01], [ESX - 0.55 + i * 0.28, 4.45 + (i % 2) * 0.12, hE + 0.006 + i * 0.002], papelM, [0, 0, (i - 1.5) * 0.25]);
+cil(0.08, 0.12, [ESX + 0.5, 4.6, hE + 0.06], negro, 12); { const pl = cil(0.012, 0.4, [ESX + 0.55, 4.6, hE + 0.25], crema, 6); pl.rotation.y = 0.35; }
+cil(0.12, 0.05, [ESX - 0.75, 4.7, hE + 0.02], oro, 14); cil(0.08, 0.3, [ESX - 0.75, 4.7, hE + 0.2], liso([1, 0.95, 0.8], 0.2, [1, 0.85, 0.55], 1.6), 14);
+R.sobre('oficina', [ESX + 0.1, 4.85, hE], 0.6, 0, { prob: 1, cada: [0.2, 0.3] });
+ventanaCortinas(ESX, 2.55, 1.1, 1.3, cortinaV, false);
+I.contra('wooden_bookshelf_worn', XE + 3.3, F); I.contra('potted_plant_01', XE - 3.35, F);
+I.luces(gE, XE, 2.0, 3.5, 16, F); arana(XE, 2.8, 3.25);
+// tarjetas de acertijos (dibujos que flotan alrededor de Elgar)
+const tarjeta = (tipo, seed) => lienzo(192, 192, (g, W, H) => {
+  g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e1428'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12);
+  if (tipo === 'cruz') { g.lineWidth = 4; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) { g.fillStyle = (i * 7 + j * 3 + seed) % 5 === 0 ? '#1e1428' : '#fff'; g.fillRect(W * (0.16 + i * 0.136), H * (0.16 + j * 0.136), W * 0.13, H * 0.13); g.strokeRect(W * (0.16 + i * 0.136), H * (0.16 + j * 0.136), W * 0.13, H * 0.13); } }
+  if (tipo === 'cifra') { g.save(); g.translate(0, H * 0.12); symRow(g, W, H * 0.3, 4, seed, { pad: 0.1 }); g.translate(0, H * 0.4); symRow(g, W, H * 0.3, 4, seed + 4, { pad: 0.1 }); g.restore(); }
+  if (tipo === 'preg') { g.fillStyle = '#c8443a'; g.font = '800 ' + H * 0.7 + 'px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', W / 2, H * 0.55); } });
+const TARJ = [['cruz', 3], ['cifra', 9], ['preg', 1], ['cifra', 5]].map(([a, b]) => figura(tarjeta(a, b), [1, 1, 1], gE));
+en(null);
+
+// ============================== CARTA (el escritorio de cerca) ==============================
+const gC = nuevo(XC);
+caja([7.6, 9, 0.2], [XC, 1, -0.1], tablas);
+I.cuarto(XC, 7.4, F, 3.9, papel('#7a4a30', '#e8c890', 1.1, [1.2, 1.1, 1.0]), techo);
+I.franja(XC, 7.4, F, 1.1, madera);
+ventanaCortinas(XC - 0.3, 2.5, 1.2, 1.3, cortinaR, true); R.cuadro([XC + 1.6, F - 0.03, 2.5], 0.6, 0.45); R.cuadro([XC - 2.0, F - 0.03, 2.4], 0.45, 0.6);
+caja([4.2, 2.6, 0.08], [XC, 2.6, 1.0], tablasOsc); caja([4.0, 2.4, 0.95], [XC, 2.6, 0.48], maderaT);
+caja([3.2, 1.8, 0.012], [XC, 2.4, 1.045], toon([0.20, 0.38, 0.26], 0.85));            // paño verde del escritorio
+const LW = 1.5, LH = 0.82, LY = 2.35, LZ = 1.055;
+const hoja = new THREE.Mesh(new THREE.PlaneGeometry(LW, LH), new THREE.MeshBasicMaterial({ map: lienzo(1830, 1000, (g, W, H) => { pergamino(g, W, H);
+  g.strokeStyle = 'rgba(120,90,50,.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(W / 2, 12); g.lineTo(W / 2, H - 12); g.stroke(); }) }));
+hoja.position.set(XC, LY, LZ); hoja.rotation.z = 0.02; gC.add(hoja);
+const RENGLON = [0, 1, 2].map(i => { const m = new THREE.Mesh(new THREE.PlaneGeometry(LW * 0.98, LH * 0.28), new THREE.MeshBasicMaterial({ map: lienzo(1830, 300, (g, W, H) => symRow(g, W, H, 29, 100 + i * 17, { pad: 0.035, dotAfter: i === 2 ? 4 : -1 })), transparent: true }));
+  m.position.set(XC, LY + LH * (0.3 - i * 0.3), LZ + 0.002); m.rotation.z = 0.02; gC.add(m); return m; });
+// cosas del escritorio: tintero con pluma, vela, sobre con sello, libros, lupa, reloj de bolsillo
+cil(0.11, 0.14, [XC + 0.55, 3.0, 1.11], negro, 14); { const pl = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.55, 8), crema); pl.position.set(XC + 0.6, 3.0, 1.4); pl.rotation.y = 0.4; gC.add(pl); }
+vela(XC - 0.6, 3.05, 1.04, gC);
+caja([0.5, 0.34, 0.012], [XC + 0.5, 1.7, 1.05], crema, [0, 0, -0.3]); { const s = cil(0.05, 0.015, [XC + 0.5, 1.7, 1.06], rojo, 14); }
+for (let i = 0; i < 3; i++) caja([0.7 - i * 0.05, 0.5, 0.1], [XC - 0.05, 3.35, 1.09 + i * 0.1], [rojo, verde, maderaT][i], [0, 0, i * 0.15]);
+{ const aro = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.02, 8, 24), oro); aro.position.set(XC - 0.5, 1.72, 1.07); gC.add(aro);
+  const v = cil(0.11, 0.005, [XC - 0.5, 1.72, 1.065], vidrio, 20); const m = caja([0.04, 0.3, 0.03], [XC - 0.45, 1.47, 1.07], maderaOsc, [0, 0, 0.3]); }
+cil(0.09, 0.02, [XC + 0.05, 1.68, 1.06], oro, 16); cil(0.075, 0.022, [XC + 0.05, 1.68, 1.062], blanco, 16);
+I.luces(gC, XC, 1.0, 3.4, 14, F);
+en(null);
+
+// ============================== SALA moderna (descifradores · concurso · teorías) ==============================
+const gM = nuevo(XM);
+I.baldosas(XM, 26, -3, F, 0.65, [0.78, 0.80, 0.82], [0.70, 0.72, 0.75]); I.cuarto(XM, 26, F, 3.9, pintada([0.92, 0.95, 1.0]), techoBl);
+I.franja(XM, 26, F, 1.0, toon([0.40, 0.55, 0.72], 0.8));
+for (let x = -11; x <= 11; x += 3.6) for (const y of [1.0, 3.8]) I.tubo(XM + x, y, 3.88);
+// --- descifradores: pizarra con los símbolos, tres escritorios con compu
+const PIZ = lienzo(1830, 300, (g, W, H) => { g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, W, H); symRow(g, W, H, 22, 100, { pad: 0.03, color: '#1e2a5a' }); });
+caja([5.6, 0.05, 1.35], [XL + 0.3, F - 0.03, 2.55], metal); caja([5.45, 0.06, 1.2], [XL + 0.3, F - 0.05, 2.55], blanco);
+lamina(PIZ, 5.1, 0.55, [XL + 0.3, F - 0.085, 2.85], gM, 0, 1.0);
+rotulo('¿A = C?', 0.15, '#c62828', XL - 1.6, F - 0.09, 2.3, 1.2, 'mano'); rotulo('¿E?', 0.15, '#1e3a8a', XL + 0.35, F - 0.09, 2.3, 0.8, 'mano'); rotulo('¿notas?', 0.15, '#2e7d32', XL + 2.1, F - 0.09, 2.3, 1.3, 'mano');
+caja([5.4, 0.08, 0.04], [XL + 0.3, F - 0.1, 1.9], metal);
+const RX = [XL - 1.6, XL, XL + 1.6], RY = 3.9, SOL = ['MENSAJE 1', 'MENSAJE 2', 'MENSAJE 3'], SOLC = ['#ff8a5c', '#59c3a0', '#7aa8ff'];
+const apagada = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.04, 0.05, 0.07) });
+const PANT = RX.map((x, i) => {
+  const dx = x + 0.5, h = I.mesa(dx, 4.85, 1.0, 0.6, 0.76, maderaC);
+  caja([0.08, 0.08, 0.25], [dx, 4.95, h + 0.12], negro); caja([0.66, 0.05, 0.46], [dx, 4.93, h + 0.48], negro);
+  caja([0.45, 0.16, 0.02], [dx - 0.05, 4.7, h + 0.01], gris);                          // teclado
+  const on = new THREE.MeshBasicMaterial({ map: lienzo(256, 176, (g, W, H) => { g.fillStyle = '#10261c'; g.fillRect(0, 0, W, H); g.fillStyle = SOLC[i]; g.fillRect(W * 0.08, H * 0.12, W * 0.84, H * 0.16);
+    g.fillStyle = '#e8f4ec'; g.font = '700 ' + H * 0.2 + 'px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SOL[i], W / 2, H * 0.52);
+    g.fillStyle = 'rgba(232,244,236,.5)'; for (let j = 0; j < 3; j++) g.fillRect(W * 0.15, H * (0.68 + j * 0.09), W * (0.7 - j * 0.15), H * 0.04); }) });
+  on.color.setScalar(1.4);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.38).rotateX(PI / 2), apagada); scr.position.set(dx, 4.9, h + 0.48); gM.add(scr);
+  if (i === 1) R.sobre('oficina', [dx + 0.45, 4.95, h], 0.2, 0, { prob: 1 });
+  return { scr, on, dx, h };
 });
-const shadowL = plane(0x1d3238, LW + 0.08, LH + 0.08, CX + 0.03, LY - 0.03, -0.01);
-
-// =====================================================================================
-// SALA moderna (x = 108 .. 152): pared lisa clara, piso de baldosas
-// =====================================================================================
-surface(scene, tex.tiles({ base: '#aeb8c4', line: '#8793a0', n: 3 }, 14, 8), 44, 16, 130, 0.001, 0.2, true);
-plane(0xcfd9e3, 44, 12, 130, 5.4, -2.5);
-block(scene, 0x7a8896, 108, 152, 0, 0.5, -2.45, -2.58, 0.02);
-const deskL = [118.75, 120, 121.25];
-deskL.forEach(x => { block(scene, 0xe9edf2, x - 0.3, x + 0.9, 0.7, 0.78, -0.4, -1.1, 0.014); block(scene, 0xc4ccd6, x - 0.26, x + 0.86, 0, 0.7, -0.42, -1.08, 0.01); });
-const SOL = ['A', 'B', 'C'], solCol = ['#ff8a5c', '#59c3a0', '#7aa8ff'];
-const mon = deskL.map((x, i) => {
-  const g = new THREE.Group(); g.position.set(x + 0.48, 0.78, -0.75); scene.add(g);
-  block(g, 0x23262d, -0.28, 0.28, 0.1, 0.58, 0.04, -0.04, 0.014); block(g, 0x23262d, -0.04, 0.04, 0, 0.1, 0.03, -0.03, 0.008);
-  const scr = picture(g, 0.5, 0.4, 0, 0.35, 0.045, (cg, W, H) => { cg.fillStyle = '#10261c'; cg.fillRect(0, 0, W, H); cg.fillStyle = solCol[i]; cg.fillRect(W * 0.08, H * 0.12, W * 0.84, H * 0.18); cg.fillStyle = '#e8f4ec'; cg.font = '800 ' + H * 0.44 + 'px Montserrat'; cg.textAlign = 'center'; cg.textBaseline = 'middle'; cg.fillText(SOL[i], W / 2, H * 0.62); }, 256);
-  scr.visible = false; return { g, scr };
+R.poner('wall_clock', [XL - 2.6, F - 0.05, 3.3], 0, { centro: true }); I.contra('steel_frame_shelves_01', XL - 3.4, F);
+for (const z of [0.5, 1.1, 1.7]) for (let i = 0; i < 5; i++) caja([0.08, 0.28, 0.32], [XL - 3.75 + i * 0.17, F - 0.3, z + 0.12], [verde, rojo, blanco][(i + Math.round(z * 3)) % 3]);
+// --- entre medio: puerta de la sociedad, dispenser, planta
+I.puertaY(XM - 4.0, F, [0.55, 0.38, 0.22], 'SOCIEDAD ELGAR');
+caja([0.45, 0.45, 1.0], [XM - 2.7, F - 0.35, 0.5], blanco); cil(0.17, 0.5, [XM - 2.7, F - 0.35, 1.25], liso([0.35, 0.6, 0.9], 0.1), 16);
+I.contra('potted_plant_01', XM + 3.0, F);
+// --- concurso 2007: cartel, mesa del jurado, trofeo sobre su pedestal
+caja([2.9, 0.05, 0.7], [XM, F - 0.04, 3.2], toon([0.12, 0.22, 0.50], 0.8)); rotulo('CONCURSO 2007', 0.3, '#ffd23a', XM, F - 0.08, 3.2, 2.6);
+for (const dx of [-1.9, 1.9]) R.cuadro([XM + dx, F - 0.03, 2.1], 0.5, 0.65);
+const hJ = I.mesa(XM, 4.4, 2.3, 0.6, 0.76, madera);
+caja([2.3 * K + 0.06, 0.6 * K + 0.06, 0.02], [XM, 4.4, hJ + 0.01], toon([0.62, 0.10, 0.14], 0.75)); caja([2.3 * K + 0.06, 0.02, hJ - 0.1], [XM, 4.4 - 0.39, (hJ + 0.1) / 2 + 0.02], toon([0.62, 0.10, 0.14], 0.75));
+for (const [dx, n] of [[-0.75, 'JURADO'], [0.75, 'JURADO']]) { caja([0.5, 0.02, 0.16], [XM + dx, 4.15, hJ + 0.1], blanco, [rad(-15), 0, 0]); rotulo(n, 0.06, '#1e1428', XM + dx, 4.13, hJ + 0.1, 0.42); }
+for (const dx of [-1.1, 1.1]) cil(0.04, 0.14, [XM + dx, 4.5, hJ + 0.08], vidrio, 10);
+caja([0.65, 0.65, 1.0], [XM, 3.0, 0.5], blanco); caja([0.75, 0.75, 0.06], [XM, 3.0, 1.02], gris); caja([0.55, 0.02, 0.18], [XM, 2.66, 0.7], oro);
+rotulo('PREMIO', 0.09, '#1e1428', XM, 2.645, 0.7, 0.48);
+const trofeo = new THREE.Group(); trofeo.position.set(XM, 3.0, 1.05); gM.add(trofeo);
+{ const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.09, 0.32, 20).rotateX(PI / 2), oro); cup.position.z = 0.5; trofeo.add(cup);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.2, 10).rotateX(PI / 2), oro); st.position.z = 0.24; trofeo.add(st);
+  const bs = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.12, 18).rotateX(PI / 2), maderaOsc); bs.position.z = 0.06; trofeo.add(bs);
+  for (const s of [-1, 1]) { const h = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.02, 8, 14).rotateX(PI / 2), oro); h.position.set(s * 0.24, 0, 0.52); trofeo.add(h); } }
+// --- teorías: tres atriles con mensaje, melodía y dibujo
+const ATR = [XT - 1.4, XT + 0.5, XT + 2.4], ATY = 4.3;
+const atrilTex = [
+  lienzo(256, 256, (g, W, H) => { g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.fillStyle = '#2a1a0e'; g.font = '400 34px Mano, Montserrat'; g.textAlign = 'left';
+    ['Querida', 'Dora:', '...', '¿te', 'acordás?'].forEach((s, i) => g.fillText(s, W * 0.14, H * (0.2 + i * 0.15))); }),
+  partituraTex,
+  lienzo(256, 256, (g, W, H) => { g.fillStyle = '#9fd0ea'; g.fillRect(0, 0, W, H); g.fillStyle = '#6dbb58'; g.fillRect(0, H * 0.7, W, H * 0.3); g.fillStyle = '#d9505a'; g.fillRect(W * 0.3, H * 0.42, W * 0.4, H * 0.3);
+    g.fillStyle = '#7a4b2a'; g.beginPath(); g.moveTo(W * 0.26, H * 0.44); g.lineTo(W * 0.5, H * 0.22); g.lineTo(W * 0.74, H * 0.44); g.fill(); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(W * 0.82, H * 0.18, W * 0.08, 0, 7); g.fill(); }),
+];
+const pregTex = lienzo(256, 256, (g, W, H) => { g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.fillStyle = '#c8443a'; g.font = '800 170px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', W / 2, H * 0.55); });
+const ATRILES = ATR.map((x, i) => {
+  for (const [dx, a] of [[-0.3, 0.12], [0.3, -0.12]]) caja([0.05, 0.05, 2.0], [x + dx, ATY + 0.05, 0.98], maderaC, [0, a, 0]);
+  caja([0.05, 0.05, 1.9], [x, ATY + 0.4, 0.92], maderaC, [rad(-14), 0, 0]); caja([0.95, 0.12, 0.05], [x, ATY - 0.02, 1.32], maderaC);
+  const g = new THREE.Group(); g.position.set(x, ATY - 0.06, 1.8); gM.add(g);
+  caja([0.92, 0.04, 0.92], [0, 0.02, 0], maderaOsc, [0, 0, 0], g);
+  const pic = lamina(pregTex, 0.84, 0.84, [0, -0.005, 0], g, 0, 1.0);
+  return { g, pic, x };
 });
-// concurso: trofeo, pedestal, mesa del jurado
-block(scene, 0xe9edf2, CoX - 0.35, CoX + 0.35, 0, 0.95, 0.9, 0.2, 0.018); block(scene, 0xc4ccd6, CoX - 0.45, CoX + 0.45, 0.95, 1.02, 1.0, 0.1, 0.016);
-const prizeSign = k.sign('PREMIO', 0.6, 0.2, { bg: '#ffd23a' }); prizeSign.position.set(CoX, 0.5, 0.905); scene.add(prizeSign);
-const trophy = new THREE.Group(); trophy.position.set(CoX, 1.02, 0.55); scene.add(trophy);
-{ const m = flat(0xffd23a), cup = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.09, 0.3, 20), m), 0.016); cup.position.y = 0.4; trophy.add(cup);
-  const st = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.18, 10), m), 0.012); st.position.y = 0.16; trophy.add(st);
-  const bs = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.08, 18), m), 0.014); bs.position.y = 0.04; trophy.add(bs);
-  for (const s of [-1, 1]) { const h = outlined(new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 8, 14), m), 0.01); h.position.set(s * 0.22, 0.42, 0); h.rotation.z = s * 0.5; trophy.add(h); } }
-block(scene, 0xc4ccd6, CoX - 2.6, CoX + 2.6, 0.7, 0.78, -0.9, -1.6, 0.016); block(scene, 0xe9edf2, CoX - 2.55, CoX + 2.55, 0, 0.7, -0.95, -1.55, 0.012);
-// teorías: tres pedestales con mensaje, melodía y dibujo
-const PEDX = [135.85, 136.7, 137.55];
-PEDX.forEach(x => { block(scene, 0xe9edf2, x - 0.33, x + 0.33, 0, 0.95, -0.2, -0.8, 0.018); block(scene, 0xc4ccd6, x - 0.4, x + 0.4, 0.95, 1.02, -0.12, -0.88, 0.014); });
-const itemMsg = picture(scene, 0.55, 0.55, 0, -50, 0, (g, W, H) => { g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.strokeStyle = '#1e1428'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12); g.fillStyle = '#2a1a0e'; for (let i = 0; i < 5; i++) g.fillRect(W * 0.14, H * (0.2 + i * 0.14), W * (0.72 - (i % 3) * 0.12), H * 0.05); }, 256);
-const itemMus = staffPic(7, 0.62, 0.5);
-const itemDraw = picture(scene, 0.55, 0.55, 0, -50, 0, (g, W, H) => { g.fillStyle = '#9fd0ea'; g.fillRect(0, 0, W, H); g.fillStyle = '#6dbb58'; g.fillRect(0, H * 0.7, W, H * 0.3); g.fillStyle = '#d9505a'; g.fillRect(W * 0.3, H * 0.42, W * 0.4, H * 0.3); g.fillStyle = '#7a4b2a'; g.beginPath(); g.moveTo(W * 0.26, H * 0.44); g.lineTo(W * 0.5, H * 0.22); g.lineTo(W * 0.74, H * 0.44); g.fill(); g.fillStyle = '#ffd23a'; g.beginPath(); g.arc(W * 0.82, H * 0.18, W * 0.08, 0, 7); g.fill(); g.strokeStyle = '#1e1428'; g.lineWidth = 12; g.strokeRect(6, 6, W - 12, H - 12); }, 256);
-const items = [itemMsg, itemMus, itemDraw];
-k.walker({ toon: { shirt: 0x6a8fd0, hair: 0x23262d, detail: ['collar'] }, cx: 130, z: -1.9, speed: 0.6, off: 4, dir: 1, span: 16 });
-k.walker({ toon: { shirt: 0xb5654a, hair: 0x2b2118, hat: { type: 'bowler', color: 0x4a3222 }, detail: ['buttons'] }, cx: 4, z: -2.0, speed: 0.5, off: 7, dir: -1, span: 20 });
+for (const [x, z, w, h] of [[ATR[0] + 0.95, 2.7, 0.5, 0.6], [ATR[1] + 0.95, 2.9, 0.45, 0.35], [ATR[1] - 0.95, 2.6, 0.4, 0.5], [ATR[2] + 0.9, 2.75, 0.4, 0.55]]) R.cuadro([x, F - 0.03, z], w, h);
+I.contra('wooden_bookshelf_worn', XT + 3.4, F); R.poner('wall_clock', [XT - 2.3, F - 0.05, 3.1], 0, { centro: true }); I.contra('potted_plant_02', XT - 2.9, F);
+for (const x of [XL, XM, XT]) I.luces(gM, x, 2.0, 3.4, 13, F);
+en(null);
 
-// ---------------- piezas sueltas ----------------
-const qM = Array.from({ length: 4 }, () => k.glyph('?', '#ffd23a', 0.5));
-const bang = Array.from({ length: 4 }, () => k.glyph('!', '#ffd23a', 0.5));
-const xM = Array.from({ length: 3 }, () => k.glyph('X', '#ff4a4a', 0.6));
-const okM = [k.glyph('✓', '#59c36a', 0.7)];
-const sweat = [0, 1, 2].map(() => { const m = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), flat(0x7cc4f0)), 0.01); m.scale.y = 1.4; m.visible = false; scene.add(m); return m; });
-const letterH = smallLetter(11);                                   // la carta en la mano de Dora
-const env = new THREE.Group(); scene.add(env);
-block(env, 0xf4ecd2, -0.12, 0.12, -0.08, 0.08, 0.015, -0.015, 0.008);
-{ const seal = new THREE.Mesh(new THREE.CircleGeometry(0.03, 14), basic(0xc8443a)); seal.position.set(0, 0, 0.02); env.add(seal); }
-const book = new THREE.Group(); scene.add(book);
-block(book, 0x8a2f3f, -0.15, 0.15, -0.2, 0.2, 0.04, -0.04, 0.012); block(book, 0xe9dcc0, -0.13, 0.15, -0.18, 0.18, 0.05, 0.035, 0.006);
-{ const ttl = k.sign('1937', 0.18, 0.08, { bg: '#ffd23a' }); ttl.position.set(0, 0.08, 0.052); book.add(ttl); }
-const magazine = k.sign('PALL MALL', 0.34, 0.44, { bg: '#f4ecd2' }); scene.add(magazine);
-const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.16, 6), INK); scene.add(pen);
-
-// ---------------- personajes ----------------
-const mk = (o) => { const t = makeToon(o); scene.add(t.root); return t; };
-const DORA = mk({ shirt: 0x7a4a8a, hair: 0x6b3f22, detail: ['collar', 'buttons'], trim: 0xf4f1e8 });
-{ const skirt = outlined(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.4, 0.64, 22, 1, false), flat(0x7a4a8a)), 0.018); skirt.position.y = 0.4; DORA.root.add(skirt);
-  const bun = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), flat(0x6b3f22)), 0.014); bun.position.set(0, 0.27, -0.2); DORA.head.add(bun);
-  const bow = outlined(new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), flat(0xf4f1e8)), 0.01); bow.position.set(0.12, 0.2, -0.16); DORA.head.add(bow); }
-const ELGAR = mk({ shirt: 0x4a4a5c, hair: 0x2b2118, mustache: true, detail: ['collar', 'tie', 'buttons'], trim: 0xf4f1e8 });
-const R = [
-  mk({ shirt: 0xf4f1e8, hair: 0x3a2a1a, detail: ['collar', 'badge'] }),
-  mk({ shirt: 0x3b82c4, hair: 0xe0b050, detail: ['collar', 'buttons'] }),
-  mk({ shirt: 0x4f7a5a, hair: 0x23262d, detail: ['collar', 'badge'] }),
+// ============================== personajes ==============================
+const D = personaje({ ropa: 'blusa_falda', sombrero: 'pelo_rodete_marron', manos: 'mano_clara', calzado: 'zapato' });                 // Dora, 1897
+const DV = personaje({ ropa: 'blusa_falda_marron', sombrero: 'pelo_rodete_gris', extras: ['anteojos'], manos: 'mano_clara', calzado: 'zapato' });   // Dora, 1937
+const E = personaje({ ropa: 'traje', sombrero: 'pelo_marron', extras: ['bigote'], manos: 'mano_clara', calzado: 'zapato' });            // Edward Elgar
+const RS = [
+  personaje({ ropa: 'remera', sombrero: 'pelo_negro', extras: ['anteojos'], manos: 'mano_clara', calzado: 'zapato' }),
+  personaje({ ropa: 'buzo', sombrero: 'pelo_rubio', manos: 'mano_clara', calzado: 'zapato' }),
+  personaje({ ropa: 'remera_celeste', sombrero: 'pelo_largo_negro', manos: 'mano_clara', calzado: 'zapato' }),
 ];
-const J = [
-  mk({ shirt: 0x23262d, hair: 0x9aa0a8, mustache: true, detail: ['collar', 'tie', 'buttons'], trim: 0xffffff }),
-  mk({ shirt: 0x7a2f3a, hair: 0x15171c, detail: ['collar', 'buttons'], trim: 0xf4f1e8 }),
-];
-const ALL = [DORA, ELGAR, ...R, ...J];
-const show = (toon, p, t, kk = 0) => { toon.root.visible = true; toon.pose(alive({ blink: blinkAt(t, kk * 0.7), ...p }, t, kk)); };
-const hd = { dora: V(0, 0, 0), elg: V(0, 0, 0), r: [V(0, 0, 0), V(0, 0, 0), V(0, 0, 0)], j: [V(0, 0, 0), V(0, 0, 0)] };
-const tmp = V(0, 0, 0), tmp2 = V(0, 0, 0);
-const toCam = (x, y = 1.3) => V(x, y, 3.2);
+const J = [personaje({ ropa: 'traje_marron', sombrero: 'pelo_gris', extras: ['anteojos', 'bigote'], manos: 'mano_clara', calzado: 'zapato_marron' }),
+  personaje({ ropa: 'vestido_verde', sombrero: 'pelo_rodete_gris', manos: 'mano_clara', calzado: 'zapato' })];
+const TODOS = [D, DV, E, ...RS, ...J];
+// lo que tienen en la mano
+const cartaD = enMano(D, cartaTex, 0.5, 0.6);
+const revista = enMano(E, lienzo(300, 380, (g, W, H) => { g.fillStyle = '#f4ecd2'; g.fillRect(0, 0, W, H); g.fillStyle = '#b71c1c'; g.fillRect(0, 0, W, H * 0.2);
+  g.fillStyle = '#fff'; g.font = '700 46px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('PALL MALL', W / 2, H * 0.1);
+  g.fillStyle = '#1e1428'; g.font = '700 30px Montserrat'; const L2 = 'XQZBKRMWTPLFHVDS'; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) g.fillText(L2[(i * 4 + j * 5) % 16], W * (0.2 + j * 0.2), H * (0.34 + i * 0.16));
+  g.strokeStyle = '#1e1428'; g.lineWidth = 8; g.strokeRect(4, 4, W - 8, H - 8); }), 0.5, 0.62);
+const libro = enMano(DV, lienzo(300, 390, (g, W, H) => { g.fillStyle = '#7a1f2a'; g.fillRect(0, 0, W, H); g.strokeStyle = '#e8c060'; g.lineWidth = 8; g.strokeRect(16, 16, W - 32, H - 32);
+  g.fillStyle = '#ffd23a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 44px Montserrat'; g.fillText('MEMORIAS', W / 2, H * 0.32); g.font = '800 78px Montserrat'; g.fillText('1937', W / 2, H * 0.62); }), 0.46, 0.6);
+const LEE = [[[-0.27, 1.02], [-0.50, 0.78], [-0.29, 0.92]], [[0.27, 1.02], [0.50, 0.78], [0.29, 0.92]]];
+const LEVANTA = [[[-0.27, 1.02], [-0.52, 1.0], [-0.30, 1.2]], [[0.27, 1.02], [0.52, 1.0], [0.30, 1.2]]];
+const ESCRIBE = [POSES.quieto[0], [[0.27, 1.02], [0.6, 0.78], [0.85, 0.7]]];
+const MANO_CAJON = [POSES.quieto[0], [[0.27, 1.02], [0.6, 0.8], [0.9, 0.55]]];
+const RIE = [[[-0.27, 1.02], [-0.55, 0.75], [-0.25, 0.55]], [[0.27, 1.02], [0.55, 0.75], [0.25, 0.55]]];
 
-// ---------------- agenda ----------------
-const inH = t => t < 12.3 || (t >= c[4] && t < c[6]) || t >= c[9];                 // casa (para saber qué prender)
-const DRAWER_OPEN = 19.0, DRAWER_CLOSE = 19.5, LETTER_IN = 19.2;
-const BOOKT = T.cuarenta + 0.9;
+// signos que flotan junto a las cabezas
+const signoTex = (s, col = '#ffd23a') => lienzo(128, 160, g => { g.font = '800 150px Montserrat'; g.textAlign = 'center'; g.lineJoin = 'round';
+  g.lineWidth = 16; g.strokeStyle = '#1e1428'; g.strokeText(s, 64, 138); g.fillStyle = col; g.fillText(s, 64, 138); });
+const qTex = signoTex('?'), exTex = signoTex('!'), okTex = signoTex('✓', '#59c36a');
+const Q = Array.from({ length: 4 }, () => figura(qTex)), EX = Array.from({ length: 4 }, () => figura(exTex)), OK = figura(okTex);
+const XX = [figura(cruzTex), figura(cruzTex), figura(cruzTex)];
+const CHIS = Array.from({ length: 6 }, () => figura(chispaTex));
+/** Signo al costado de la cabeza (lado s = -1 izquierda, 1 derecha). */
+const signo = (m, P, s, kk, t, esc = 1) => { const e = 0.85 * esc; ver(m, kk > 0.02, P.x + s * 0.62 * esc, P.y - 0.15, (P.alto0 || 0) + 2.45 * esc + 0.05 * Math.sin(t * 5), 0.42 * kk * e, 0.52 * kk * e); m.material.rotation = 0.15 * Math.sin(t * 6 + s); };
+const pose = (P, p, t, f) => { P.alto0 = p.alto || 0; P.posar(vivo(p, t, f)); };
 
-// ---------------- cuadro ----------------
-function frame(t) {
-  ALL.forEach(x => { x.root.visible = false; });
-  qM.concat(bang, xM, okM).forEach(m => { m.visible = false; });
-  sweat.forEach(m => { m.visible = false; }); cards.forEach(m => { m.visible = false; });
-  letterH.visible = false; env.visible = false; book.visible = false; magazine.visible = false; pen.visible = false;
-  mon.forEach(m => { m.scr.visible = false; });
-  // vida de fondo
-  const spin = t > 19.5 && t < 20.9 ? 14 : 0.3;
-  clockH[0].rotation.z = -(t * 0.3 + (t > 19.5 ? Math.min(t - 19.5, 1.4) * 14 : 0)); clockH[1].rotation.z = -(t * 0.025 + (t > 19.5 ? Math.min(t - 19.5, 1.4) * 1.2 : 0));
-  trophy.rotation.y = t * 1.2; trophy.position.y = 1.02 + 0.02 * Math.sin(t * 2.4);
-  items.forEach((m, i) => { m.position.set(PEDX[i], 1.42 + 0.04 * Math.sin(t * 2 + i), -0.5); m.rotation.y = 0.18 * Math.sin(t * 1.3 + i * 2); });
-  drawer.position.z = -0.84 + 0.38 * (back(lin(t, DRAWER_OPEN, DRAWER_OPEN + 0.3)) * (1 - prog(t, DRAWER_CLOSE, DRAWER_CLOSE + 0.2)));
-  // la carta grande: los renglones aparecen uno a uno con rebote (87 = 3 x 29)
-  rowsM.forEach((m, i) => { const kk = back(lin(t, c[3] + 0.15 + i * 0.45, c[3] + 0.55 + i * 0.45)); m.visible = t >= c[3] && t < c[4]; m.scale.set(1, Math.max(kk, 0.001), 1); });
-  paper.visible = shadowL.visible = t >= c[3] - 0.1 && t < c[4];
-
-  // ================= DORA =================
-  if (t < 12.3 || (t >= c[4] && t < c[5]) || t >= c[9]) {
-    let p, kk = 1;
-    if (t < 12.3) {                                              // abre la carta, desconcertada
-      const wave = Math.sin(t * 5) * win(t, 5.2, 7.9, 0.3);
-      p = { x: 0, z: 0, face: 0.22, look: V(0.55, 1.25, 1.5), handL: V(-0.2, 0.95, 0.4), wL: 1, handR: V(0.46, 1.28 + 0.2 * prog(t, 4.95, 5.6) + 0.04 * wave, 0.36), wR: 1, squash: breathe(t), tilt: 0.12 * Math.sin(t * 1.7) + 0.06 * wave,
-        ...moodAt(t, [[0, 'neutral'], [0.9, 'worried'], [T.garabatos, 'surprised'], [c[1], 'worried']]) };
-      Dora_pos(p);
-    } else if (t < c[4] + 1.0) {                                 // la mira, la da vuelta, nada
-      p = { x: 0, z: 0, face: 0.2, look: V(0.5, 1.25, 1.5), handL: V(-0.2, 0.95, 0.4), wL: 1, handR: V(0.46, 1.25, 0.36), wR: 1, tilt: 0.2 * Math.sin(t * 7) * win(t, T.nunca, T.leerla + 0.8, 0.2), squash: breathe(t),
-        ...moodAt(t, [[c[4], 'worried'], [T.leerla, 'angry']]) };
-      Dora_pos(p);
-    } else if (t < c[4] + 1.9) {                                 // camina al aparador
-      const w = go(t, c[4] + 1.0, c[4] + 1.9, 0, 1.2);
-      p = { ...w, z: -0.3, handL: V(w.x - 0.2, 0.9, 0.1), wL: 1, handR: V(w.x + 0.35, 0.72, 0.15), wR: 1, mood: 'worried' };
-      Dora_pos(p);
-    } else if (t < BOOKT - 0.5) {                                 // abre el cajón, guarda la carta, cierra
-      const reach = win(t, DRAWER_OPEN - 0.3, DRAWER_CLOSE + 0.3, 0.25);
-      p = { x: 1.2, z: -0.3, face: 0.55, look: V(1.9, 1.0, 0.7), handR: V(1.75, 0.82, -0.75), wR: reach, handL: V(1.0, 1.0, 0.1), wL: 1, squash: breathe(t) * settle(t, DRAWER_CLOSE + 0.1, 0.08), mood: 'worried' };
-      if (t > DRAWER_CLOSE + 0.4) { p.face = 0.2; p.look = V(1.9, 1.6, 0.4); p.handR = V(1.0, 0.95, 0.1); p.wR = 0.5; }
-      Dora_pos(p);
-    } else {                                                     // vuelve con el libro, orgullosa
-            const up = back(lin(t, BOOKT, BOOKT + 0.4));
-      p = { x: lerp(1.2, 0.95, lin(t, BOOKT - 0.5, BOOKT)), z: -0.1, face: 0.1, look: toCam(0.95, 1.4), handL: V(0.74, 0.78 + 0.1 * up, 0.4), wL: 1, handR: V(1.16, 0.78 + 0.1 * up, 0.4), wR: 1, squash: breathe(t) * settle(t, BOOKT + 0.4, 0.1), y: hop(t, BOOKT + 0.3, 0.12),
-        ...moodAt(t, [[0, 'worried'], [BOOKT + 0.2, 'happy']]) };
-      Dora_pos(p);
-    }
-    function Dora_pos(p) {
-      if (t >= c[9]) {                                           // final: con Elgar y otra vez sola con la carta
-        const meet = t < c[10] - 0.7;
-        const nx = lerp(-0.5, 0, lin(t, c[10] - 0.7, c[10] - 0.1));
-        p = { x: nx, z: 0, face: meet ? 0.5 : 0.22, look: meet ? V(0.5, 1.4, 2.6) : V(0.5, 1.25, 1.5), handL: V(nx - 0.2, 0.95, 0.4), wL: 1, handR: V(nx + 0.46, 1.28, 0.36), wR: 1, squash: breathe(t), tilt: 0.12 * Math.sin(t * 1.7),
-          ...moodAt(t, [[0, 'surprised'], [T.broma + 0.2, 'happy'], [c[10] - 0.7, 'worried']]) };
-        if (meet) p.y = hop(t, T.broma + 1.0, 0.1);
-      }
-      show(DORA, p, t, 1); DORA.head.getWorldPosition(hd.dora);
-      // props: carta en la mano, sobre
-      const holdLetter = t < DRAWER_CLOSE - 0.2 || t >= c[9];
-      if (holdLetter) {
-        const lp = t >= LETTER_IN && t < DRAWER_CLOSE - 0.2 ? DORA.hand(1, tmp).lerp(tmp2.set(1.9, 0.78, -0.6), prog(t, LETTER_IN, DRAWER_CLOSE - 0.25)) : DORA.hand(1, tmp);
-        letterH.visible = true; letterH.position.copy(lp); letterH.position.x += 0.12; letterH.position.y += 0.1; letterH.position.z = Math.max(lp.z, -0.6) + 0.06; letterH.rotation.z = -0.1 + 0.08 * Math.sin(t * 2.3);
-        letterH.scale.setScalar(t >= LETTER_IN && t < DRAWER_CLOSE - 0.2 ? 1 - 0.55 * prog(t, LETTER_IN, DRAWER_CLOSE - 0.25) : 1);
-      }
-      if (t < 12.3) { env.visible = t < 12.3; DORA.hand(0, env.position); env.position.x -= 0.05; env.position.z += 0.05; env.rotation.z = 0.3; }
-      if (t >= BOOKT && t < c[5] + 0.3) { book.visible = true; const mid = tmp.copy(DORA.hand(0, tmp)).lerp(DORA.hand(1, tmp2), 0.5); book.position.copy(mid); book.position.z += 0.1; book.rotation.z = 0.05 * Math.sin(t * 2); }
-    }
-    // signos y gotas, al costado de la cabeza
-    if (t < c[1]) { G(qM[0], hd.dora, 0.55, 0.3, popIn(t, 1.9, T.garabatos + 0.6) * 0.85, 0.12 * Math.sin(t * 6)); G(bang[0], hd.dora, -0.55, 0.3, popIn(t, T.garabatos + 0.7, c[1] - 0.1) * 0.8, 0.1 * Math.sin(t * 7)); }
-    if (t >= c[1] && t < c[2]) G(qM[0], hd.dora, 0.55, 0.3, popIn(t, T.nadie, c[2] - 0.1) * 0.9, 0.12 * Math.sin(t * 6));
-    if (t >= c[4] && t < c[4] + 1.0) sweat.forEach((m, i) => { const u = (t * 1.6 + i / 3) % 1, s = i % 2 ? 1 : -1; m.visible = true; m.position.set(hd.dora.x + s * (0.36 + 0.2 * u), hd.dora.y + 0.15 + 0.3 * u - 0.5 * u * u, 0.5); m.scale.set(1 - u, 1.4 * (1 - u), 1 - u); });
-    if (t >= c[4] && t < c[4] + 1.0) G(xM[0], hd.dora, -0.55, 0.3, popIn(t, T.nunca, T.leerla + 0.9) * 0.9, 0.1 * Math.sin(t * 5));
-    if (t >= BOOKT && t < c[5]) G(bang[1], hd.dora, 0.42, 0.3, popIn(t, BOOKT + 0.1, c[5] - 0.05) * 0.8, 0.1 * Math.sin(t * 6));
-    if (t >= c[10]) G(qM[0], hd.dora, 0.55, 0.3, popIn(t, T.carta + 0.2, END + 5) * 0.85, 0.12 * Math.sin(t * 6));
-  }
-
-  // ================= ELGAR =================
-  const eRoom = (t >= c[2] && t < c[3]) || (t >= c[5] && t < c[6]);
-  if (eRoom || (t >= c[9] && t < c[10] + 1.2)) {
-    let p;
-    if (t >= c[9]) {                                             // risa cómplice en el salón; después se va
-      const leave = lin(t, c[10], c[10] + 1.0);
-      p = { x: lerp(0.85, 3.2, leave), z: 0, face: lerp(-0.5, PI / 2, prog(t, c[10] - 0.1, c[10] + 0.2)), walk: win(t, c[10] - 0.05, c[10] + 1.1, 0.15), phase: leave * 2, look: toCam(0.8, 1.45), squash: breathe(t, 2), y: hop(t, T.broma + 0.6, 0.12),
-        handR: V(0.55, 1.1 + 0.12 * Math.sin(t * 7), 0.4), wR: win(t, T.broma + 0.2, c[10] - 0.3, 0.25), tilt: 0.1 * Math.sin(t * 3),
-        ...moodAt(t, [[0, 'happy'], [T.broma + 0.9, 'sly']]) };
-    } else if (t < c[3]) {                                       // 8.4-12.3: escribe acertijos
-      const wr = Math.sin(t * 10);
-      p = { x: EX + 0.5, z: 0.2, face: 0.3, look: toCam(EX + 0.6, 1.5), handR: V(EX + 1.05, 0.95 + 0.03 * Math.abs(wr), -0.15 + 0.06 * wr), wR: 1, handL: talk(t, EX + 0.5, 0.2, -1, 2), wL: 0.8, squash: breathe(t, 1) * settle(t, T.acertijos, 0.08), y: hop(t, T.acertijos, 0.1),
-        ...moodAt(t, [[c[2], 'neutral'], [T.compositor, 'sly'], [T.acertijos + 0.1, 'happy']]) };
-      pen.visible = true; ELGAR.hand(1, pen.position); pen.position.y += 0.03; pen.rotation.z = 0.5;
-    } else {                                                     // 22.8-27.5: el código de la revista
-      const wr = Math.sin(t * 10) * win(t, T.raro + 0.6, T.resuelto + 0.6, 0.2), cheer = prog(t, T.resuelto, T.resuelto + 0.35);
-      p = { x: EX + 0.5, z: 0.2, face: 0.25, look: t < T.resuelto ? V(EX + 0.2, 1.2, 1.5) : toCam(EX + 0.5, 1.5), handL: V(EX + 0.1, 1.0 + 0.6 * cheer + 0.03 * wr, 0.4), wL: 1, handR: V(EX + 0.95, 0.8 + 0.5 * cheer, 0.5), wR: 1,
-        squash: breathe(t, 1) * settle(t, T.resuelto, 0.1), y: hop(t, T.resuelto, 0.18), tilt: 0.1 * Math.sin(t * 2.2),
-        ...moodAt(t, [[c[5], 'sly'], [T.raro + 0.4, 'worried'], [T.resuelto - 0.1, 'happy'], [T.imposible, 'sly']]) };
-      magazine.visible = true; ELGAR.hand(1, magazine.position); magazine.position.x += 0.05; magazine.position.y += 0.2; magazine.position.z += 0.1; magazine.rotation.z = 0.08 * Math.sin(t * 3) - 0.3 * cheer;
-    }
-    show(ELGAR, p, t, 3); ELGAR.head.getWorldPosition(hd.elg);
-    if (t >= c[9]) {
-      // nada
-    } else if (t < c[3]) {                                       // acertijos que flotan al costado
-      const sk = popIn(t, T.acertijos - 0.1, c[3] - 0.15, 0.4);
-      cards.forEach((m, i) => { m.visible = sk > 0.02; if (!m.visible) return; const s = i % 2 ? 1 : -1, a = t * 0.8 + i * 1.7;
-        m.position.set(EX + 0.5 + s * (0.46 + 0.05 * Math.sin(a)), 0.62 + 0.55 * (i >> 1) + 0.08 * Math.sin(a * 1.3), 1.0 + 0.05 * i); m.rotation.z = 0.2 * Math.sin(a) * s; m.scale.setScalar(Math.max(sk, 0.001) * 0.62); });
-      G(qM[1], hd.elg, 0.55, 0.3, popIn(t, T.compositor + 0.4, T.acertijos) * 0.7, 0.1 * Math.sin(t * 6));
-    } else {
-      G(okM[0], hd.elg, -0.5, 0.12, popIn(t, T.resuelto + 0.05, c[6] - 0.1) * 0.8, 0.06 * Math.sin(t * 5));
-      G(qM[1], hd.elg, 0.5, 0.3, popIn(t, T.raro + 0.1, T.resuelto - 0.1) * 0.8, 0.1 * Math.sin(t * 6));
-    }
-  }
-
-  // ================= LABORATORIO: descifradores =================
-  if (t >= c[6] && t < c[7]) {
-    R.forEach((toon, i) => {
-      const x = deskL[i], type = Math.sin(t * 11 + i * 2), got = prog(t, T.encontro + 0.1 * i, T.encontro + 0.4 + 0.1 * i);
-      show(toon, { x, z: 0.1, face: 0.2 - i * 0.2, look: toCam(x, 1.4), handL: V(x - 0.25, 0.92 + 0.04 * type, 0.4), wL: 1 - got, handR: V(x + 0.25, 0.92 - 0.04 * type, 0.4 + (i ? 0 : 0)), wR: 1, squash: breathe(t, i) * settle(t, T.encontro + 0.1 * i, 0.1), y: hop(t, T.encontro + 0.1 * i + 0.1, 0.12), tilt: 0.08 * Math.sin(t * 1.7 + i),
-        ...moodAt(t, [[c[6], 'worried'], [T.encontro + 0.1 * i, 'happy']]) }, t, 4 + i);
-      toon.head.getWorldPosition(hd.r[i]);
-      if (got > 0.5) { /* ya tiene su solución */ }
-      mon[i].scr.visible = t >= T.encontro + 0.05 + 0.3 * i;
-      mon[i].g.scale.setScalar(1 + 0.12 * win(t, T.encontro + 0.05 + 0.3 * i, T.encontro + 0.55 + 0.3 * i, 0.1));
-    });
-    G(qM[2], hd.r[1], 0.5, 0.3, popIn(t, c[6] + 0.3, T.encontro) * 0.8, 0.1 * Math.sin(t * 6));
-    G(bang[2], hd.r[0], -0.5, 0.3, popIn(t, T.encontro + 0.2, c[7] - 0.4) * 0.8, 0.1 * Math.sin(t * 7));
-    G(bang[3], hd.r[2], 0.5, 0.3, popIn(t, T.encontro + 0.5, c[7] - 0.4) * 0.8, 0.1 * Math.sin(t * 8));
-  }
-
-  // ================= CONCURSO: el jurado =================
-  if (t >= c[7] && t < c[8]) {
-    J.forEach((toon, i) => {
-      const x = CoX + (i ? 0.85 : -0.85), shake = Math.sin(t * 9) * win(t, T.ganó - 0.1, c[8] - 0.2, 0.25), s = i ? -1 : 1;
-      show(toon, { x, z: -0.1, face: 0.55 * s, look: t < T.ganó - 0.1 ? V(CoX, 1.4, 0.8) : toCam(x - s * 0.5, 1.45), handL: V(x - 0.25 * s, 1.0, 0.4), wL: 0.8, handR: talk(t, x, -0.1, s, i), wR: 0.5, squash: breathe(t, i), tilt: 0.1 * Math.sin(t * 2 + i) + 0.2 * shake,
-        ...moodAt(t, [[c[7], 'neutral'], [T.premio, 'surprised'], [T.ganó, 'worried'], [T.ganó + 0.6, 'angry']]) }, t, 7 + i);
-      toon.head.getWorldPosition(hd.j[i]);
-      G(xM[i], hd.j[i], -0.55 * s, 0.3, popIn(t, T.ganó + 0.15 + 0.2 * i, c[8] - 0.05) * 0.9, 0.1 * Math.sin(t * 5 + i));
-    });
-  }
-
-  // ================= TEORÍAS: mensaje, melodía, dibujo =================
-  if (t >= c[8] && t < c[9]) {
-    const aim = t < T.melodia - 0.1 ? 0 : t < T.dibujo - 0.1 ? 1 : 2;
-    show(R[1], { x: 135.0, z: 0.5, face: 0.85, look: V(PEDX[aim], 1.4, 1.2), handR: V(135.4 + 0.4 * aim, 1.3, 0.45), wR: 0.9 * win(t, c[8] + 0.2, c[9], 0.25), handL: talk(t, 135.0, 0.5, -1, 3), wL: 0.5, squash: breathe(t, 5) * settle(t, T.mensaje, 0.08), tilt: 0.08 * Math.sin(t * 2),
-      ...moodAt(t, [[c[8], 'worried'], [T.melodia, 'surprised'], [T.dibujo, 'worried']]) }, t, 5);
-    R[1].head.getWorldPosition(hd.r[1]);
-    G(qM[3], hd.r[1], -0.55, 0.3, popIn(t, c[8] + 0.3, c[9] - 0.1) * 0.85, 0.1 * Math.sin(t * 6));
-  }
-}
-
-// ---------------- cámara ----------------
-const BASE = [
-  // CASA / SALÓN: la joven con la carta (cuadro 0)
-  { t: 0, pos: [0.0, 1.55, 4.7], look: [0, 1.3, 0] },
-  { t: 1.7, pos: [0.22, 1.45, 3.7], look: [0.2, 1.3, 0] },
-  { t: 3.3, pos: [0.22, 1.4, 2.9], look: [0.22, 1.3, 0.3] },
-  { t: c[1] + 0.1, pos: [0.15, 0.6, 3.7], look: [0.15, 1.5, 0] },
-  { t: 6.6, pos: [-0.4, 1.7, 6.2], look: [0, 1.35, 0] },
-  { t: 7.9, pos: [2.2, 1.55, 6.0], look: [2.5, 1.4, 0] },
-  // ESTUDIO (viaje de un tirón desde el salón): Elgar y los acertijos
-  { t: c[2], pos: [8.3, 1.55, 6.4], look: [8.2, 1.4, 0], cut: true },
-  { t: 9.9, pos: [8.5, 1.45, 3.5], look: [8.5, 1.35, 0] },
-  { t: 11.4, pos: [8.9, 1.5, 3.4], look: [8.9, 1.2, 0.3] },
+// ============================== cámara ==============================
+const DX0 = XS - 0.3, DY0 = 3.5, EX0 = XE + 0.3, EY0 = 3.6;
+k.shots([
+  // SALÓN: la joven abre la carta (cuadro 0 ya con la carta y la cámara viajando)
+  { t: 0, pos: [XS + 0.6, 0.7, 2.1], look: [DX0, DY0, 1.75], des: 0.6 },
+  { t: 1.75, pos: [DX0 - 0.15, 1.15, 2.0], look: [DX0, DY0, 1.8], des: 0.7, glide: true },
+  { t: T.garabatos - 0.1, pos: [DX0, 1.6, 2.0], look: [DX0, DY0, 1.85], foco: 1.9, des: 1.4 },
+  { t: c[1], pos: [XS + 0.2, -1.7, 2.2], look: [XS, F, 1.7], des: 0.35 },
+  { t: T.nadie, pos: [DX0 + 0.05, 0.6, 2.15], look: [DX0, DY0, 1.85], des: 0.6 },
+  { t: 7.6, pos: [XS + 1.3, 0.7, 2.05], look: [DX0 - 0.3, DY0 + 0.3, 1.7], des: 0.5 },
+  // ESTUDIO: Elgar y los acertijos
+  { t: c[2], pos: [XE + 0.2, -1.5, 2.2], look: [XE + 0.1, F, 1.7], cut: true, des: 0.35 },
+  { t: T.compositor + 0.3, pos: [EX0 + 0.15, 0.6, 2.1], look: [EX0 + 0.1, EY0, 1.8], des: 0.6 },
+  { t: T.acertijos - 0.1, pos: [EX0, -0.1, 2.15], look: [EX0, EY0, 1.75], des: 0.5 },
   // CARTA: los 87 símbolos
-  { t: c[3], pos: [CX, LY, 2.8], look: [CX, LY, 0], cut: true },
-  { t: 13.85, pos: [CX - 0.1, LY, 2.0], look: [CX - 0.1, LY, 0] },
-  { t: 15.2, pos: [CX + 0.15, LY - 0.05, 2.2], look: [CX + 0.15, LY - 0.05, 0] },
-  // SALÓN: la carta guardada
-  { t: c[4], pos: [0.3, 1.5, 4.0], look: [0.3, 1.3, 0], cut: true },
-  { t: 18.0, pos: [1.3, 1.4, 3.5], look: [1.3, 1.15, 0] },
-  { t: 19.4, pos: [1.3, 0.5, 3.0], look: [1.3, 1.35, 0] },
-  { t: 20.9, pos: [0.95, 1.5, 3.6], look: [0.95, 1.5, 0] },
-  { t: 22.35, pos: [2.4, 1.5, 6.0], look: [2.8, 1.4, 0] },
-  // ESTUDIO: el código imposible
-  { t: c[5], pos: [8.3, 1.55, 6.6], look: [8.3, 1.45, 0], cut: true },
-  { t: 24.4, pos: [8.75, 1.45, 3.6], look: [8.75, 1.35, 0] },
-  { t: 26.0, pos: [8.35, 0.55, 3.4], look: [8.35, 1.5, 0] },
-  // SALA: descifradores
-  { t: c[6], pos: [120, 1.6, 9.6], look: [120, 1.4, 0], cut: true },
-  { t: 29.0, pos: [120, 1.45, 3.7], look: [120, 1.35, 0] },
-  { t: 30.5, pos: [120.25, 1.4, 3.5], look: [120.25, 1.25, 0] },
-  { t: 31.65, pos: [122.5, 1.5, 6.5], look: [123, 1.4, 0] },
-  // CONCURSO
-  { t: c[7], pos: [128, 1.6, 8.2], look: [128, 1.4, 0], glide: true },
-  { t: 33.7, pos: [128, 1.5, 7.4], look: [128, 1.3, 0] },
-  { t: 35.1, pos: [130.5, 1.5, 6.0], look: [131, 1.4, 0] },
-  // TEORÍAS
-  { t: c[8], pos: [136.4, 1.7, 10.0], look: [136.4, 1.5, 0], glide: true },
-  { t: 37.3, pos: [136.7, 1.55, 4.1], look: [136.7, 1.4, 0] },
-  { t: 38.9, pos: [137.55, 1.55, 3.9], look: [137.55, 1.4, 0] },
+  { t: c[3], pos: [XC, 1.0, 2.6], look: [XC, LY + 0.05, LZ], des: 0.8, cut: true },
+  { t: T.tres - 0.2, pos: [XC - 0.4, 1.25, 2.4], look: [XC - 0.4, LY, LZ], des: 1.0 },
+  { t: 15.2, pos: [XC + 0.4, 1.25, 2.4], look: [XC + 0.4, LY, LZ], des: 1.0 },
+  { t: T.girados - 0.5, pos: [XC + 0.1, 1.75, 1.8], look: [XC + 0.1, LY - 0.05, LZ], des: 1.4 },
+  // SALÓN: no la puede leer, el cajón, 40 años, el libro
+  { t: c[4], pos: [DX0 + 0.1, 0.4, 2.15], look: [DX0, DY0, 1.75], cut: true, des: 0.55 },
+  { t: CAMINA0 - 0.1, pos: [XS + 0.8, -1.4, 2.2], look: [XS + 0.8, F, 1.6], des: 0.35 },
+  { t: ABRE + 0.05, pos: [XS + 1.45, 1.0, 2.15], look: [XS + 1.45, F - 0.6, 1.75], des: 0.7 },
+  { t: RELOJ0, pos: [RLX, 3.5, 2.6], look: [RLX, F, 2.62], foco: 2.0, des: 1.6 },
+  { t: RELOJ1 + 0.05, pos: [DX0 + 0.15, 0.3, 2.15], look: [DX0, DY0, 1.8], des: 0.55 },
+  { t: T.publico - 0.1, pos: [DX0, 0.8, 2.1], look: [DX0, DY0, 1.95], des: 0.7 },
+  // ESTUDIO: el código "imposible" de la revista
+  { t: c[5], pos: [XE - 0.1, -1.3, 2.2], look: [XE, F, 1.7], cut: true, des: 0.35 },
+  { t: T.raro + 0.4, pos: [EX0 + 0.1, 0.7, 2.05], look: [EX0, EY0, 1.8], des: 0.6 },
+  { t: T.resuelto - 0.1, pos: [EX0, 1.4, 1.95], look: [EX0, EY0, 1.8], des: 0.8 },
+  { t: T.imposible - 0.2, pos: [XE + 1.5, 0.6, 2.1], look: [EX0 - 0.1, EY0 + 0.2, 1.7], des: 0.5 },
+  // SALA: los descifradores
+  { t: c[6], pos: [XL + 0.2, -2.4, 2.2], look: [XL + 0.2, F, 1.6], cut: true, des: 0.35 },
+  { t: T.probaron = at('probaron', c[6]), pos: [XL + 0.1, 1.4, 2.1], look: [XL + 0.1, RY, 1.75], des: 0.6 },
+  { t: T.encontro - 0.15, pos: [XL + 0.25, -2.6, 2.25], look: [XL + 0.2, F, 1.6], des: 0.35 },
+  { t: T.distinto, pos: [XL + 1.85, 1.4, 2.05], look: [XL + 1.85, RY, 1.65], des: 0.6 },
+  // CONCURSO (viaje por la sala)
+  { t: c[7], pos: [XM - 3.0, -1.2, 2.2], look: [XM - 2.6, F, 1.6], des: 0.35 },
+  { t: T.premio, pos: [XM, -0.6, 2.2], look: [XM, F, 1.55], des: 0.4, glide: true },
+  { t: T.nadie7 - 0.1, pos: [XM, 0.6, 2.15], look: [XM, 4.6, 1.8], des: 0.6 },
+  { t: c[8] - 0.05, pos: [XM + 0.15, 0.8, 2.1], look: [XM + 0.15, 4.6, 1.8], des: 0.6 },
+  // TEORÍAS (viaje): mensaje, melodía, dibujo
+  { t: T.mensaje + 0.05, pos: [ATR[0] - 0.4, 1.0, 2.1], look: [ATR[0] - 0.4, ATY, 1.75], des: 0.6, glide: true },
+  { t: T.melodia - 0.25, pos: [ATR[1], 1.4, 2.0], look: [ATR[1], ATY, 1.8], des: 0.7 },
+  { t: T.dibujo - 0.25, pos: [ATR[2], 1.4, 2.0], look: [ATR[2], ATY, 1.8], des: 0.7 },
   // SALÓN: la broma y la carta que sigue ahí
-  { t: c[9], pos: [0.1, 1.55, 6.5], look: [0.1, 1.35, 0], cut: true },
-  { t: 42.0, pos: [0.9, 1.45, 3.3], look: [0.85, 1.35, 0] },
-  { t: c[10], pos: [0, 1.55, 4.7], look: [0, 1.3, 0] },
-  { t: 44.9, pos: [0.22, 1.45, 3.7], look: [0.22, 1.3, 0] },
-];
-// Más cambios de imagen: entre tomas largas (>= 1,45 s) se mete una toma intermedia con otro encuadre (más cerca / más lejos, corrida al costado).
-const SH = []; let alt = 0;
-BASE.forEach((sh, i) => {
-  SH.push(sh); const n = BASE[i + 1];
-  if (n && !n.glide && !n.cut && n.t - sh.t >= 1.45) {
-    const m = sh.t + (n.t - sh.t) * 0.5, closer = alt++ % 2 === 0;
-    const f = closer ? 0.8 : 1.28, dx = closer ? 0.1 : 0.15;
-    SH.push({ t: +m.toFixed(2), pos: [sh.pos[0] + dx, sh.pos[1] + (closer ? -0.05 : 0.1), sh.look[2] + (sh.pos[2] - sh.look[2]) * f], look: [sh.look[0] + dx * 0.6, sh.look[1], sh.look[2]] });
-  } else if (n && !n.glide && n.cut && n.t - sh.t >= 1.45) {
-    const m = sh.t + (n.t - sh.t) * 0.5;
-    SH.push({ t: +m.toFixed(2), pos: [sh.pos[0] + 0.15, sh.pos[1], sh.look[2] + (sh.pos[2] - sh.look[2]) * 1.12], look: [sh.look[0] + 0.1, sh.look[1], sh.look[2]] });
-  }
-});
-k.shots(SH, { sway: 0.03, push: 0.12, move: 0.3 });
+  { t: c[9], pos: [XS + 0.05, -0.5, 2.2], look: [XS + 0.05, 3.6, 1.8], cut: true, des: 0.4 },
+  { t: T.broma - 0.1, pos: [XS + 0.05, 0.3, 2.15], look: [XS + 0.05, 3.6, 1.8], des: 0.5 },
+  { t: c[10], pos: [XS - 0.4, 0.9, 2.1], look: [XS - 0.45, 3.6, 1.8], des: 0.6 },
+  { t: T.carta + 0.6, pos: [XS - 0.45, 1.55, 2.05], look: [XS - 0.45, 3.6, 1.9], foco: 2.0, des: 1.4 },
+]);
 
-// ---------------- carteles ----------------
-const Tg = (text, from, to, extra = {}) => tag({ text, big: true, off: BIG, from, to, ...extra });
-Tg('Inglaterra, 1897', -0.4, T.garabatos - 0.1);
-Tg('¡Garabatos raros!', T.garabatos - 0.05, c[1] - 0.1);
-Tg('Más de 100 años', c[1] + 0.05, T.nadie - 0.1);
-Tg('Nadie sabe qué dice', T.nadie - 0.05, c[2] - 0.05);
-tag({ text: 'Edward Elgar', at: () => hd.elg, off: [250, -300], from: T.compositor - 0.5, to: T.acertijos - 0.2 });
-Tg('Acertijos y códigos', T.acertijos - 0.1, c[3] - 0.05);
-Tg('87 símbolos', T.ochenta - 0.1, T.tres + 0.1);
-Tg('3 renglones', T.tres + 0.15, T.girados - 0.15);
-Tg('Semicírculos', T.girados - 0.1, T.girados + 1.0);
-Tg('Nunca la leyó', c[4] + 0.05, T.cajon - 0.1);
-Tg('Un cajón…', T.cajon - 0.05, T.cuarenta + 0.1);
-Tg('40 años', T.cuarenta + 0.05, T.publico - 0.2);
-Tg('Su libro, 1937', T.publico - 0.2, c[5] - 0.05);
-Tg('¡Lo más raro!', c[5] + 0.05, T.raro + 1.0);
-Tg('Código “imposible”', T.raro + 1.1, c[6] - 0.05);
-Tg('Muchos probaron', c[6] + 0.1, T.encontro - 0.2);
-Tg('¡Todos distintos!', T.encontro - 0.15, c[7] - 0.05);
-Tg('Concurso, 2007', FLY + 0.1, T.ganó - 0.1);
-Tg('¡Sin ganador!', T.ganó - 0.05, c[8] - 0.05);
-Tg('Un mensaje', c[8] + 0.05, T.melodia - 0.2);
-Tg('Una melodía', T.melodia - 0.15, T.dibujo - 0.2);
-Tg('Un dibujo', T.dibujo - 0.15, c[9] - 0.05);
-Tg('¿Una broma?', c[9] + 0.15, c[10] - 0.05);
-Tg('¿Qué decía?', T.carta + 0.3, END + 1);
+// ---------- carteles (grandes: 3) ----------
+const grande = (text, from, to, size) => { const o = tag({ text, big: true, off: BIG, from, to }); if (size) o.el.style.fontSize = size + 'px'; return o; };
+grande('87 SÍMBOLOS', T.ochenta, T.girados - 0.2, 90);
+grande('¡SIN GANADOR!', T.gano - 0.05, c[8] - 0.05, 86);
+grande('¿QUÉ DECÍA?', T.carta + 0.3, END + 1, 92);
+tag({ text: 'Inglaterra, 1897', en: () => D.punto(0, 1.95), off: [190, -240], from: 2.6, to: c[1] - 0.1 });
+tag({ text: 'Más de 100 años', en: [XS + 0.75, F - 0.2, 3.2], off: [0, -220], from: T.cien - 0.1, to: 7.5 });
+tag({ text: 'Edward Elgar', en: () => E.punto(0, 1.95), off: [210, -230], from: T.compositor - 0.3, to: c[3] - 0.1 });
+tag({ text: 'Nunca la leyó', en: () => D.punto(0, 1.95), off: [-200, -230], from: c[4] + 0.1, to: CAMINA0 - 0.1 });
+tag({ text: 'Un cajón', en: [APX, F - 0.6, 1.0], off: [60, -300], from: GUARDA - 0.1, to: RELOJ0 - 0.05 });
+tag({ text: '40 años', en: [RLX, F - 0.2, 3.25], off: [0, -160], from: RELOJ0 + 0.2, to: RELOJ1 });
+tag({ text: 'Su libro, 1937', en: () => DV.punto(0, 1.95), off: [200, -230], from: T.publico - 0.3, to: c[5] - 0.05 });
+tag({ text: 'Código “imposible”', en: () => E.punto(0, 1.95), off: [-170, -240], from: T.raro + 0.6, to: c[6] - 0.1 });
+tag({ text: 'Cada uno, otro mensaje', en: [XL + 0.3, F - 0.2, 3.4], off: [0, -160], from: T.encontro + 0.4, to: c[7] - 0.1 });
+tag({ text: 'Concurso, 2007', en: [XM, 3.0, 1.9], off: [0, -260], from: T.concurso, to: T.gano - 0.15 });
+tag({ text: 'Un mensaje', en: [ATR[0], ATY, 2.35], off: [0, -230], from: T.mensaje, to: T.melodia - 0.3 });
+tag({ text: 'Una melodía', en: [ATR[1], ATY, 2.35], off: [0, -230], from: T.melodia - 0.2, to: T.dibujo - 0.3 });
+tag({ text: 'Un dibujo', en: [ATR[2], ATY, 2.35], off: [0, -230], from: T.dibujo - 0.2, to: c[9] - 0.05 });
+tag({ text: '¿Una broma?', en: () => E.punto(0, 1.95), off: [190, -230], from: T.broma - 0.2, to: c[10] - 0.1 });
 
-// ---------------- sonidos ----------------
-sfx(0, 'boom', 0.5);
-sfx(c[3] + 0.15, 'tap', 0.5); sfx(c[3] + 0.6, 'tap', 0.5); sfx(c[3] + 1.05, 'tap', 0.5);
-sfx(DRAWER_CLOSE, 'thud', 0.5);
-sfx(T.resuelto, 'pop', 0.7);
-sfx(T.encontro + 0.05, 'tap', 0.5); sfx(T.encontro + 0.35, 'tap', 0.5); sfx(T.encontro + 0.65, 'tap', 0.5);
-sfx(c[7] + 0.55, 'riser_to', 1); sfx(c[7] + 0.55, 'boom', 0.55);
-sfx(T.ganó + 0.15, 'thud', 0.5);
+// ---------- sonidos ----------
+sfx(0.05, 'hiss', 0.25); sfx(T.abre, 'puff', 0.4); sfx(T.garabatos - 0.05, 'riser_to', 0.45); sfx(T.garabatos, 'boom', 0.45);
+sfx(T.acertijos, 'pop', 0.4);
+for (let i = 0; i < 3; i++) sfx(c[3] + 0.15 + i * 0.45, 'tap', 0.5);
+sfx(T.leerla, 'thud', 0.35); sfx(ABRE, 'roll', 0.35); sfx(CIERRA + 0.1, 'thud', 0.55); sfx(RELOJ0, 'riser', 0.45); sfx(T.publico, 'pop', 0.5);
+sfx(T.resuelto - 0.05, 'riser_to', 0.5); sfx(T.resuelto, 'pop', 0.7);
+for (let i = 0; i < 3; i++) sfx(T.encontro + 0.05 + 0.3 * i, 'tap', 0.5);
+sfx(T.concurso - 0.05, 'riser_to', 0.8); sfx(T.concurso, 'boom', 0.5); sfx(T.gano + 0.1, 'thud', 0.55);
+sfx(T.mensaje, 'pop', 0.35); sfx(T.melodia, 'pop', 0.35); sfx(T.dibujo, 'pop', 0.35);
 sfx(c[10], 'boom', 0.35);
+k.destello(T.garabatos, 0.35, '#fff3d0', 0.4); k.sacudir(T.gano + 0.1, 0.05, 0.4);
 
-k.run(frame);
+// ============================== línea de tiempo ==============================
+const oculto = { visible: false };
+function apagarTodo() {
+  TODOS.forEach(p => p.posar(oculto)); cartaD.visible = revista.visible = libro.visible = false;
+  [...Q, ...EX, OK, ...XX, ...CHIS, ...TARJ].forEach(m => { m.visible = false; });
+}
+function velas(t) { for (const v of VELAS) llamaEn(v.f, t, v.x, v.y, v.z, 0.12 * (1 + 0.1 * Math.sin(t * 9 + v.i)), v.i); }
+
+function salon(t) {
+  FUEGO.forEach((l, i) => llamaEn(l.f, t, CHX + l.dx, F - 0.62, 0.08, 0.42 + 0.08 * Math.sin(t * 7 + i * 2), i));
+  luzFuego.intensity = 6 + 1.5 * Math.sin(t * 11) + Math.sin(t * 23);
+  pendulo.rotation.y = 0.35 * Math.sin(t * 3.2);
+  const gira = Math.max(0, Math.min(t, RELOJ1) - RELOJ0) ** 1.3;
+  agM.rotation.y = 0.5 + t * 0.05 + gira * 22; agH.rotation.y = 2.1 + t * 0.004 + gira * 1.8;
+  cajon.position.y = F - 0.58 - 0.42 * back(lin(t, ABRE, ABRE + 0.25)) * (1 - prog(t, CIERRA - 0.05, CIERRA + 0.1));
+  cartaCajon.visible = t > GUARDA;
+  if (t < c[2]) {                                   // abre la carta: no hay palabras
+    const abre = 0.55 + 0.45 * back(lin(t, 0.2, T.abre + 0.5)), sorp = t > T.garabatos - 0.1;
+    pose(D, { x: DX0, y: DY0, cara: t < 0.9 ? 'normal' : sorp ? (t > c[1] + 0.4 ? 'triste' : 'sorpresa') : 'neutro', brazos: LEE,
+      alto: hop(t, T.garabatos - 0.05, 0.1, 0.35), ladeo: t > c[1] ? 6 * Math.sin(t * 2.5) : 0 }, t, 0);
+    cartaD.visible = true; cartaD.scale.set(1, 1, abre); cartaD.rotation.y = 0.06 * Math.sin(t * 2.3);
+    signo(Q[0], D, 1, popIn(t, T.garabatos + 0.2, c[2] - 0.1), t); signo(EX[0], D, -1, popIn(t, T.garabatos + 0.4, c[1] + 0.3), t);
+    signo(Q[1], D, -1, popIn(t, T.nadie, c[2] - 0.1), t);
+  } else if (t >= c[4] && t < c[5]) {
+    if (t < CAMINA0) {                              // la mira, la da vuelta: nada
+      pose(D, { x: DX0, y: DY0, cara: t > T.leerla - 0.1 ? 'enojado' : 'triste', brazos: LEE, ladeo: 10 * Math.sin(t * 7) * prog(t, T.nunca, T.nunca + 0.3) }, t, 0);
+      cartaD.visible = true; cartaD.scale.set(1, 1, 1); cartaD.rotation.y = 0.5 * Math.sin(t * 5) * prog(t, T.nunca, T.nunca + 0.3);
+      signo(XX[0], D, 1, popIn(t, T.leerla, CAMINA0), t);
+    } else if (t < RELOJ0) {                        // va al aparador y la guarda en el cajón
+      const anda = camina(t, CAMINA0, CAMINA1, DX0, XS + 1.05, DY0);
+      const yv = lerp(DY0, 4.4, lin(t, CAMINA0, CAMINA1)), br = t > ABRE ? mezclar(LEE, MANO_CAJON, prog(t, ABRE, ABRE + 0.2)) : LEE;
+      pose(D, { ...anda, y: yv, cara: t > CIERRA ? 'triste' : 'serio', brazos: br, aplastar: settle(t, CIERRA + 0.1, 0.08) }, t, 0);
+      cartaD.visible = t < GUARDA; cartaD.scale.set(1, 1, 1);
+    } else if (t >= RELOJ1 && t < c[5]) {           // 40 años después: su libro
+      const up = back(lin(t, T.publico - 0.15, T.publico + 0.25));
+      pose(DV, { x: DX0, y: DY0, cara: t > T.publico - 0.2 ? 'feliz' : 'sonrisa', brazos: mezclar(LEE, LEVANTA, up), alto: hop(t, T.publico, 0.14, 0.4) }, t, 1);
+      libro.visible = true; libro.position.z = 0.98 + 0.18 * up;
+      signo(EX[1], DV, 1, popIn(t, T.publico + 0.1, c[5] - 0.05), t);
+    }
+  } else if (t >= c[9]) {                           // la broma entre los dos; él se va y la carta sigue ahí
+    const rie = t > T.broma - 0.2 && t < c[10];
+    pose(D, { x: XS - 0.45, y: 3.6, cara: t > c[10] + 0.2 ? 'triste' : rie ? 'feliz' : 'sorpresa', brazos: LEE, alto: rie ? 0.05 * Math.abs(Math.sin(t * 12)) : 0 }, t, 0);
+    cartaD.visible = true; cartaD.scale.set(1, 1, 1); cartaD.rotation.y = 0.05 * Math.sin(t * 2);
+    if (t < SALE) pose(E, { x: XS + 0.6, y: 3.6, cara: rie ? 'feliz' : 'canchero', brazos: rie ? RIE : 'jarras', alto: rie ? 0.06 * Math.abs(Math.sin(t * 13)) : 0, ladeo: rie ? 7 * Math.sin(t * 13) : 0 }, t, 3);
+    else pose(E, { ...camina(t, SALE, SALE + 1.4, XS + 0.6, XS + 3.6, 3.6), cara: 'canchero' }, t, 3);
+    signo(Q[2], D, 1, popIn(t, T.carta + 0.1, END + 5), t);
+  }
+}
+
+function estudio(t) {
+  if (t >= c[2] && t < c[3]) {                      // escribe acertijos y códigos
+    const feliz = t > T.acertijos;
+    pose(E, { x: EX0, y: EY0, cara: t < T.compositor ? 'normal' : feliz ? 'feliz' : 'canchero', brazos: feliz ? mezclar(ESCRIBE, POSES.saludo, 0.5 + 0.5 * Math.sin(t * 4)) : habla(t), alto: hop(t, T.acertijos, 0.1, 0.35) }, t, 3);
+    const kc = popIn(t, T.acertijos - 0.1, c[3] + 0.2, 0.35);
+    TARJ.forEach((m, i) => { const s = i % 2 ? 1 : -1, a = t * 0.9 + i * 1.7, kk = popIn(t, T.acertijos - 0.1 + i * 0.12, c[3] + 0.3, 0.3);
+      ver(m, kk > 0.02, EX0 + s * (0.85 + 0.06 * Math.sin(a)), EY0 - 0.3, 1.2 + 0.75 * (i >> 1) + 0.08 * Math.sin(a * 1.3), 0.42 * kk, 0.42 * kk); m.material.rotation = 0.2 * Math.sin(a) * s; });
+  } else if (t >= c[5] && t < c[6]) {               // la revista: resuelve el código imposible
+    const ok = t > T.resuelto - 0.05;
+    pose(E, { x: EX0, y: EY0, cara: t < T.raro ? 'serio' : ok ? (t > T.imposible ? 'canchero' : 'feliz') : 'sorpresa', brazos: mezclar(LEE, LEVANTA, back(lin(t, T.resuelto - 0.05, T.resuelto + 0.3))),
+      alto: hop(t, T.resuelto, 0.16, 0.4), aplastar: settle(t, T.resuelto + 0.4, 0.1) }, t, 3);
+    revista.visible = true; revista.position.z = 0.98 + 0.2 * back(lin(t, T.resuelto - 0.05, T.resuelto + 0.3)); revista.rotation.y = 0.05 * Math.sin(t * 3);
+    signo(Q[3], E, -1, popIn(t, T.raro, T.resuelto - 0.1), t); signo(OK, E, 1, popIn(t, T.resuelto + 0.05, c[6] - 0.05), t);
+    CHIS.forEach((m, i) => { const u = (t - T.resuelto - i * 0.04) / 0.6, a = i * 1.05; ver(m, u > 0 && u < 1, EX0 + Math.cos(a) * (0.55 + 0.5 * u), EY0 - 0.3, 1.95 + Math.sin(a) * (0.5 + 0.4 * u), 0.15 * (1 - u)); });
+  }
+}
+
+function carta(t) {
+  RENGLON.forEach((m, i) => { const kk = back(lin(t, c[3] + 0.15 + i * 0.45, c[3] + 0.5 + i * 0.45)); m.visible = t > c[3]; m.scale.set(1, Math.max(kk, 0.001), 1); });
+}
+
+function sala(t) {
+  trofeo.rotation.z = t * 1.2; trofeo.position.z = 1.05 + 0.03 * Math.sin(t * 2.4);
+  // descifradores (el del medio se va a las teorías en la frase 8)
+  RS.forEach((P, i) => {
+    if (i === 1 && t >= c[8]) return;
+    const hallo = t > T.encontro + 0.3 * i, x = RX[i];
+    pose(P, { x, y: RY, cara: hallo ? 'feliz' : t > c[6] + 0.5 ? 'serio' : 'neutro', brazos: hallo ? mezclar(POSES.quieto, ARRIBA, back(lin(t, T.encontro + 0.3 * i, T.encontro + 0.3 * i + 0.3)) * (t < c[7] ? 1 : 0.3)) : mezclar(POSES.quieto, ENCOGE, 0.5 + 0.5 * Math.sin(t * 2 + i)),
+      alto: hop(t, T.encontro + 0.3 * i + 0.05, 0.14, 0.4) }, t, 4 + i);
+    PANT[i].scr.material = t > T.encontro + 0.05 + 0.3 * i ? PANT[i].on : apagada;
+    PANT[i].scr.scale.setScalar(1 + 0.15 * Math.max(0, 1 - Math.abs(t - T.encontro - 0.2 - 0.3 * i) * 4));
+    if (t < c[7]) signo(EX[2 + (i % 2)], P, i === 2 ? -1 : 1, popIn(t, T.encontro + 0.3 * i + 0.1, c[7] - 0.1), t);
+  });
+  if (t >= c[6] && t < T.encontro) signo(Q[3], RS[1], 1, popIn(t, c[6] + 0.3, T.encontro), t);
+  // el jurado
+  J.forEach((P, i) => { const s = i ? 1 : -1, no = t > T.nadie7 - 0.05;
+    pose(P, { x: XM + s * 0.75, y: 5.05, cara: t > T.gano ? 'triste' : t > T.premio ? 'sorpresa' : 'serio', brazos: no ? mezclar(POSES.quieto, ENCOGE, back(lin(t, T.nadie7, T.nadie7 + 0.3))) : 'quieto',
+      ladeo: no ? 8 * Math.sin(t * 9 + i) : 0 }, t, 7 + i);
+    if (t >= c[7]) signo(XX[1 + i], P, -s, popIn(t, T.gano + 0.1 + 0.15 * i, c[8] + 0.2), t);
+  });
+  // teorías: cada atril muestra su idea cuando se nombra
+  const tiempos = [T.mensaje, T.melodia, T.dibujo];
+  ATRILES.forEach((a, i) => { const on = t > tiempos[i] - 0.05; a.pic.material.map = on ? atrilTex[i] : pregTex; a.pic.material.needsUpdate = true;
+    const kk = 1 + 0.18 * Math.max(0, 1 - Math.abs(t - tiempos[i] - 0.15) * 3.5); a.g.scale.setScalar(kk); a.g.rotation.z = 0.04 * Math.sin(t * 1.5 + i); });
+  if (t >= c[8] - 0.6) { const aim = t < T.melodia - 0.1 ? 0 : t < T.dibujo - 0.1 ? 1 : 2;
+    pose(RS[1], { x: XT - 2.3, y: 4.0, cara: ['serio', 'sorpresa', 'canchero'][aim], brazos: t > T.mensaje - 0.2 ? 'senala' : 'quieto', alto: hop(t, tiempos[aim], 0.08, 0.3) }, t, 5); }
+}
+
+const SETS = [[XS, salon], [XE, estudio], [XC, carta], [XM, sala]];
+k.run(t => {
+  const x = L.camera.position.x;
+  apagarTodo(); velas(t);
+  for (const [X, g] of grupos) g.visible = Math.abs(x - X) < 30;
+  for (const [X, f] of SETS) if (Math.abs(x - X) < 30) f(t);
+});
