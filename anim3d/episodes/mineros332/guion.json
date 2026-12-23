@@ -21,7 +21,7 @@
     "Flojo: que oían las sondas acercarse lo dice Wikipedia ('For days the miners had heard drills approaching'); la nota de AP/CSMonitor que lo confirma solo se vio en la búsqueda (403). Que varias sondas se desviaron sí está en Wikipedia. 8 kg de promedio: Wikipedia + Interesting Engineering. 688 m, golpes y cinta: Wikipedia + PBS (golpes, Reuters).",
     "Cápsula 54 cm (Wikipedia + Interesting Engineering; Wikipedia también dice 53 en otro lado). Rescate 12-13 oct, 69 días (Wikipedia + IE). El gobierno no aparece: la historia es la de los 33 y los perforistas.",
     "Voz: con la frase 1 empezando por 'Treinta y tres mineros…' Gemini leyó la indicación de estilo dos veces seguidas (79 s); se reordenó a 'Atrapados a setecientos metros…' y salió bien (60,1 s, 3,34 palabras/s).",
-    "Render: 60,1 s, movimiento 12,7, cambio cada 1,1 s, 8 cortes fuertes, quieto 0 %. Defecto: ~22-23 s, en el primer plano del armario (la leche) un minero de remera celeste queda delante, cortado y sin cabeza, ~1 s. No se re-renderizó (un solo full). La roca del refugio sale bastante naranja por las luces cálidas."
+    "Render 2 (pedido por el coordinador): se escondió al minero que quedaba cortado y sin cabeza en el primer plano del armario (~22-23 s) y la roca pasó de naranja a gris tierra. 60,1 s, movimiento 13,1, cambio cada 1,2 s, quieto 0 %, 9 cortes fuertes según la medición (uno más que el tope; las tomas con cut: true son 6)."
   ],
   "frases": [
     "Atrapados a setecientos metros, treinta y tres mineros tienen comida para dos días, y lo que puede matarlos es comérsela.",
