@@ -1,0 +1,67 @@
+{
+  "canal": "historia",
+  "orden": 6,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Chernóbil (rehecho): los tres del sótano inundado",
+  "resumen": "en mayo de mil novecientos ochenta y seis, con el núcleo del reactor cuatro de chernóbil todavía ardiendo y hundiéndose hacia las piscinas de agua de abajo, mandan a un ingeniero que conoce los pasillos del sótano, con su jefe de turno y un compañero con un medidor de radiación, a abrir a mano las válvulas para vaciarlas; el agua les llega a las rodillas, una linterna alumbra el caño que lleva a las válvulas, las abren y los bomberos sacan veinte mil toneladas de agua; diarios y libros dijeron que murieron a los pocos días, pero el jefe de turno murió de un infarto en dos mil cinco y los otros dos seguían vivos cuando ucrania nombró héroes a los tres en dos mil diecinueve",
+  "pregunta": "¿Tú también creías que habían muerto?",
+  "fuente": "https://en.wikipedia.org/wiki/Chernobyl_disaster (sección bubbler pools) ; https://en.wikipedia.org/wiki/Alexei_Ananenko ; https://en.wikipedia.org/wiki/Boris_Baranov ; https://en.wikipedia.org/wiki/Valery_Bespalov ; https://www.history.co.uk/article/the-real-story-of-the-chernobyl-divers ; https://www.exutopia.com/?p=30497 (entrevista a Ananenko) (leídas el 23-dic-2026)",
+  "rate": "+10%",
+  "caption": {
+    "margin_v": 250
+  },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Bajaron al agua bajo un REACTOR en llamas… y los dieron por muertos",
+    "resumen": "Mayo de 1986: con el núcleo del reactor 4 de Chernóbil todavía ardiendo y hundiéndose hacia las piscinas de abajo, tres trabajadores de la planta (el ingeniero Alexei Ananenko, que conocía esos pasillos, el jefe de turno Borís Baránov y Valeri Bespálov con un medidor de radiación) bajaron a un sótano inundado y abrieron a mano las válvulas para vaciarlas; los bomberos sacaron unas 20.000 toneladas de agua. Durante años se contó que murieron a los pocos días: Baránov murió de un infarto en 2005, y Ananenko y Bespálov seguían vivos cuando Ucrania nombró héroes a los tres en 2019."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('chernobil') con el molde del cable y el look 2D. Dos fuentes o más por dato: núcleo fundido que bajaba hacia las piscinas y miedo a una explosión de vapor (Wikipedia Chernobyl + history.co.uk); mandaron al ingeniero porque conocía los pasillos (Wikipedia + history.co.uk + entrevista exutopia); jefe de turno y el del medidor (Wikipedia Chernobyl + Baranov); agua a las rodillas porque los bomberos ya habían sacado una parte (Wikipedia Baranov + exutopia + history.co.uk); trajes impermeables y linternas (Wikipedia + history.co.uk); 20.000 t (Wikipedia Chernobyl + Baranov); 'murieron enseguida' es mito (Wikipedia + history.co.uk); Baránov murió de un infarto en 2005 (Wikipedia + history.co.uk); Héroes de Ucrania 2019 (Wikipedia Ananenko + Bespalov + history.co.uk).",
+    "Ananenko VIVO: Wikipedia lo da vivo a noviembre de 2025 (un dron dañó su edificio en Kyiv, él sin daños) y history.co.uk a 2024; no encontré ninguna noticia de su muerte. Bespálov: vivo en 2019 (Wikipedia) y 'se cree que vive' en 2024 (history.co.uk). Por eso la voz dice 'en dos mil diecinueve... dos seguían vivos'.",
+    "Discutido: ¿voluntarios o mandados? Wikipedia (Baranov) dice voluntarios; Ananenko dice que lo mandaron ('no podía decir que no'): la voz dice 'mandan al ingeniero'. ¿Entró el jefe al agua? Wikipedia dice que fueron los tres; Ananenko cuenta que Baránov se quedó arriba por si hacía falta: en la escena el jefe se queda en la escalera alumbrando y la voz no dice quién pisó el agua. Fecha: 4, 6 o 7 de mayo según la fuente; la voz no dice el día. 'La linterna alumbra un caño y lo reconoce': history.co.uk (Ananenko); en exutopia solo dice que caminaban sobre un caño.",
+    "El compañero que se burla, el que lee el diario y el titular 'MURIERON LOS TRES' son genéricos (no hay cita ni portada real). Época 1986: nada moderno en la planta, la cocina ni la calle (camión de bomberos de caja, sin autos actuales).",
+    "Render: 58,8 s, movimiento 12,3, cambio cada 0,9 s, quieto 0 %, 12 cortes fuertes medidos (6 cambios de decorado; el resto son saltos de cámara dentro del sótano). Defecto: en el plano de 2019 (~55,5 s, 'vivos') el de la izquierda queda medio cortado contra el borde. No se re-renderizó: no es error grave."
+  ],
+  "frases": [
+    "Tres trabajadores deben meterse en el agua bajo un reactor en llamas, y los darán por muertos.",
+    "Porque el núcleo sigue ardiendo, y se hunde hacia esa agua.",
+    "Un compañero se burla: ¡De ahí no sale nadie vivo!",
+    "Pero si el fuego toca el agua, el vapor puede volarlo todo.",
+    "Así que hay que abrir las válvulas, en un sótano inundado.",
+    "Mandan al ingeniero que conoce esos pasillos de memoria.",
+    "Con él, su jefe de turno y otro con un medidor de radiación.",
+    "Trajes impermeables, linternas, y escalera abajo.",
+    "El agua llega a las rodillas, pero está oscuro y lleno de caños.",
+    "Como buscar la llave de paso de una casa ajena, sin luz.",
+    "Entonces la linterna alumbra un caño, y el ingeniero lo reconoce.",
+    "Lo siguen, abren las válvulas a mano, y el agua corre.",
+    "El que se burlaba los ve subir: empapados, y de pie.",
+    "Afuera, los bomberos sacan veinte mil toneladas de agua.",
+    "Después, diarios y libros dicen que murieron enseguida.",
+    "Pero el jefe de turno murió de un infarto, diecinueve años después.",
+    "Y en dos mil diecinueve, Ucrania nombró héroes a los tres: dos seguían vivos.",
+    "La leyenda los enterró. Ellos salieron caminando."
+  ],
+  "tonos": [
+    "tension",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "intriga",
+    "normal",
+    "tension",
+    "normal",
+    "normal",
+    "impacto",
+    "tension",
+    "normal",
+    "normal",
+    "intriga",
+    "tension",
+    "normal",
+    "remate"
+  ]
+}
