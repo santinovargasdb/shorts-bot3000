@@ -121,7 +121,8 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
   }
 
   /** Cuadra de edificios. Pared en x = xp (cara 1 mira a -x, -1 a +x) o en y = yp (cara 0, mira a -y). u de u0 a u1. */
-  function fachada({ xp = 0, yp = 0, cara = 1, u0, u1, z = 0.15, mats, alto = [11, 24], ancho = [6.5, 10], fondo = 8, incendio = 0.35 }) {
+  // propio: [[u0, u1]] tramos donde el episodio pone su planta baja (un kiosco, una entrada especial): ahí no se genera otra.
+  function fachada({ xp = 0, yp = 0, cara = 1, u0, u1, z = 0.15, mats, alto = [11, 24], ancho = [6.5, 10], fondo = 8, incendio = 0.35, propio = [] }) {
     let u = u0;
     while (u < u1 - 2) {
       const w = Math.min(entre(...ancho), u1 - u), h = entre(...alto), m = de(mats), mold = de(MOLD);
@@ -130,7 +131,7 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
       cajaF(f, w, 0.12, 0.9 * K, uc, 0.06, z + 0.45 * K, MOLD[2]);                                              // zócalo
       cajaF(f, w + 0.1, 0.45, 0.3, uc, 0.2, h - 0.25, mold); cajaF(f, w + 0.2, 0.6, 0.12, uc, 0.28, h - 0.06, mold);   // cornisa
       for (let zz = 4.6; zz < h - 1.5; zz += 3.1 * K) cajaF(f, w, 0.08, 0.1, uc, 0.04, zz, mold);              // impostas entre pisos
-      plantaBaja(f, u, u + w);
+      if (!propio.some(([a, b]) => u < b && u + w > a)) plantaBaja(f, u, u + w);
       const cols = Math.max(1, Math.floor((w - 0.8) / (1.9 * K))), paso = (w - 0.4) / cols, wv = Math.min(1.3 * K, paso - 0.6);
       const pisos = []; for (let zz = 4.6 + 1.9 * K; zz < h - 1.6; zz += 3.1 * K) pisos.push(zz);
       for (const zz of pisos) for (let c = 0; c < cols; c++) ventana(f, u + 0.2 + paso * (c + 0.5), zz, wv, 1.6 * K);
