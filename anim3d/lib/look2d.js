@@ -52,6 +52,10 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
   if (bloom) bloom = { fuerza: 0.11, umbral: 1.6, emision: 3.5, ...bloom };
   if (ao === true) ao = {};
   if (ao) ao = { radio: 0.45, fuerza: 0.75, ...ao };
+  // tipografías de los carteles 3D: cargadas ANTES de dibujar cualquier texto (si no, sale la de reserva con serifas)
+  await Promise.all([['Cartel', '/fonts/Fredoka.ttf', '300 700'], ['Mano', '/fonts/PatrickHand-Regular.ttf', '400']].map(async ([n, url, weight]) => {
+    if ([...document.fonts].some(f => f.family === n)) return;
+    const f = new FontFace(n, `url(${url})`, { weight }); await f.load(); document.fonts.add(f); }));
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
   renderer.setSize(W, H); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -169,14 +173,22 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
     const curva = new THREE.CatmullRomCurve3(Array.from({ length: 17 }, (_, i) => punto(i / 16)));
     destino.add(new THREE.Mesh(new THREE.TubeGeometry(curva, 32, radio, 6), mat)); return punto;
   }
-  /** Texto pintado en un plano parado que mira a -Y (girarlo con rotation.z). alto = altura de la letra en metros. */
-  function texto(txt, alto, color, { fuente = '800', padre = destino } = {}) {
+  /** Texto pintado en un plano parado que mira a -Y (girarlo con rotation.z). alto = altura de la letra en metros.
+   *  familia: 'cartel' (Fredoka, redondeada; la de siempre) o 'mano' (Patrick Hand: pizarrones, carteles pintados a mano).
+   *  ancho: lo máximo que puede ocupar en metros (el ancho del cartel menos el margen); si no entra, se achica. Desde el
+   *  23-dic todo cartel pasa su ancho: el texto no puede sobresalir. (Antes era Montserrat y salía con la fuente de reserva
+   *  del navegador, con serifas, porque se dibujaba antes de que cargara.) */
+  function texto(txt, alto, color, { fuente = '600', familia = 'cartel', ancho = null, padre = destino } = {}) {
     const cv = document.createElement('canvas'), g = cv.getContext('2d'), px = 160;
-    g.font = `${fuente} ${px}px Montserrat`; cv.width = Math.ceil(g.measureText(txt).width) + 40; cv.height = Math.ceil(px * 1.3);
-    g.font = `${fuente} ${px}px Montserrat`; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, cv.width / 2, cv.height / 2 + px * 0.04);
+    const peso = familia === 'mano' ? '400' : String(Math.min(700, Number(fuente) || 600));
+    const font = `${peso} ${px}px ${familia === 'mano' ? 'Mano' : 'Cartel'}`;
+    g.font = font; const tw = g.measureText(txt).width; cv.width = Math.ceil(tw) + 40; cv.height = Math.ceil(px * 1.3);
+    g.font = font; g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, cv.width / 2, cv.height / 2 + px * 0.04);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     const h = alto * 1.3 / 0.72, m = new THREE.Mesh(new THREE.PlaneGeometry(h * cv.width / cv.height, h).rotateX(Math.PI / 2),
       new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35 }));
+    const anchoTexto = h * tw / cv.height;
+    if (ancho && anchoTexto > ancho) m.scale.setScalar(ancho / anchoTexto);
     padre.add(m); return m;
   }
 

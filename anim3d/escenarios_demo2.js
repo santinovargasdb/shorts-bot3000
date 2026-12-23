@@ -24,7 +24,8 @@ await L.cargarObjetos(['rollershutter_door']);
 const C = kitCiudad(L, R, 13), I = kitInterior(L, R), K = I.K;
 const personas = [], SETS = [];
 const pj = (o, pose) => { const p = personaje({ manos: 'mano_clara', calzado: 'zapato', ...o }); personas.push([p, pose]); return p; };
-const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alto, color); t.position.set(x, y, z); t.rotation.z = rz; return t; };
+/** Texto sobre un cartel: ancho = lo que mide el cartel (con margen); familia 'mano' para lo escrito a mano. */
+const rotulo = (txt, alto, color, x, y, z, rz = 0, ancho = null, familia = 'cartel') => { const t = texto(txt, alto, color, { ancho, familia }); t.position.set(x, y, z); t.rotation.z = rz; return t; };
 
 // ============================== 0. COCINA de una casa ==============================
 { const g = en(new THREE.Group()); mundo.add(g); const X = 0, F = 5.5;
@@ -50,7 +51,7 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   R.sobre('casa', [X + 0.9, 2.7, hm + 0.012], 1.2, 0, { prob: 1, cada: [0.15, 0.35] });
   I.silla(X + 0.4, 3.55, Math.PI); I.silla(X + 1.95, 2.7, rad(-90));
   R.poner('wall_clock', [X + 3.67, 3.4, 2.7], rad(-90), { centro: true });
-  caja([0.02, 0.4, 0.5], [X + 3.68, 4.6, 1.9], plano([0.98, 0.97, 0.93])); rotulo('DIC', 0.08, '#c62828', X + 3.66, 4.6, 2.05, rad(-90));
+  caja([0.02, 0.4, 0.5], [X + 3.68, 4.6, 1.9], plano([0.98, 0.97, 0.93])); rotulo('DIC', 0.08, '#c62828', X + 3.66, 4.6, 2.05, rad(-90), 0.32);
   I.contra('potted_plant_02', X + 3.0, F);
   I.luces(g, X, 2.0, 3.4, 18, F);
   pj({ ropa: 'vestido_delantal', sombrero: 'pelo_rodete_gris' }, { x: X - 1.0, y: 4.3, cara: 'feliz', brazos: 'saludo' });
@@ -64,9 +65,9 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   I.franja(X, 8, F, 1.3, toon([0.42, 0.62, 0.50], 0.8));                                                  // pintura verde de abajo
   caja([4.4, 0.08, 1.7], [X, F - 0.05, 2.25], madera); caja([4.2, 0.06, 1.55], [X, F - 0.09, 2.25], toon([0.13, 0.27, 0.20], 0.9));   // pizarrón
   caja([4.2, 0.14, 0.04], [X, F - 0.15, 1.42], madera);
-  rotulo('25 DE MAYO DE 1810', 0.15, '#f5f5ee', X - 0.4, F - 0.13, 2.65); rotulo('LA REVOLUCIÓN', 0.12, '#f5f5ee', X - 0.9, F - 0.13, 2.3);
+  rotulo('25 de Mayo de 1810', 0.17, '#f5f5ee', X - 0.4, F - 0.13, 2.65, 0, 3.4, 'mano'); rotulo('La Revolución', 0.14, '#f5f5ee', X - 0.9, F - 0.13, 2.3, 0, 2.0, 'mano');
   for (const [dx, z, w] of [[0.9, 2.0, 0.9], [1.2, 1.8, 0.6], [-1.2, 1.85, 1.1]]) caja([w, 0.02, 0.025], [X + dx, F - 0.13, z], plano([0.9, 0.9, 0.85]));
-  'ABCDEFGH'.split('').forEach((l, i) => { const x = X - 2.6 + i * 0.74; caja([0.5, 0.02, 0.5], [x, F - 0.02, 3.4], toon([[0.9, 0.3, 0.3], [0.3, 0.55, 0.9], [0.95, 0.8, 0.2], [0.35, 0.7, 0.35]][i % 4], 0.8)); rotulo(l, 0.18, '#ffffff', x, F - 0.04, 3.4); });
+  'ABCDEFGH'.split('').forEach((l, i) => { const x = X - 2.6 + i * 0.74; caja([0.5, 0.02, 0.5], [x, F - 0.02, 3.4], toon([[0.9, 0.3, 0.3], [0.3, 0.55, 0.9], [0.95, 0.8, 0.2], [0.35, 0.7, 0.35]][i % 4], 0.8)); rotulo(l, 0.18, '#ffffff', x, F - 0.04, 3.4, 0, 0.4); });
   R.poner('wall_clock', [X + 3.0, F - 0.05, 3.0], 0, { centro: true });
   // bandera argentina en el rincón
   cil(0.03, 2.9, [X - 3.4, F - 0.5, 1.45], metal, 8);
@@ -89,9 +90,9 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   caja([7.6, 9, 0.2], [X, 1, -0.1], tablas); I.cuarto(X, 7.4, F, 3.8, pintada([0.62, 0.20, 0.18]), plano([0.80, 0.74, 0.62], false));
   I.franja(X, 7.4, F, 1.2, madera);
   // contra el fondo: espejo con estantes de botellas, cartel; la barra delante con la cafetera; banquetas
-  caja([4.6, 0.03, 1.4], [X - 1.3, F - 0.02, 2.3], liso([0.55, 0.60, 0.65], 0.05));
-  for (const z of [1.7, 2.25, 2.8]) I.estante(X - 1.3, F - 0.2, z, 4.4);
-  caja([3.4, 0.08, 0.6], [X - 1.3, F - 0.05, 3.35], madera); rotulo('BAR EL TANO', 0.3, '#f3d28a', X - 1.3, F - 0.1, 3.35);
+  caja([4.6, 0.03, 1.3], [X - 1.3, F - 0.02, 2.1], liso([0.55, 0.60, 0.65], 0.05));
+  for (const z of [1.55, 2.05, 2.55]) I.estante(X - 1.3, F - 0.2, z, 4.4);
+  caja([3.4, 0.08, 0.6], [X - 1.3, F - 0.05, 3.42], madera); rotulo('BAR EL TANO', 0.3, '#f3d28a', X - 1.3, F - 0.1, 3.42, 0, 3.0);
   const altoB = 1.1 * K; caja([4.6, 0.7, altoB - 0.06], [X - 1.3, 3.7, (altoB - 0.06) / 2], madera); caja([4.8, 0.85, 0.07], [X - 1.3, 3.7, altoB], liso([0.15, 0.10, 0.07], 0.3));
   caja([0.55, 0.45, 0.5], [X - 2.6, 3.75, altoB + 0.3], metal); for (const dx of [-0.12, 0.12]) cil(0.03, 0.12, [X - 2.6 + dx, 3.5, altoB + 0.17], gris, 8);
   for (let i = 0; i < 4; i++) cil(0.05, 0.1, [X - 2.0 + i * 0.13, 3.55, altoB + 0.09], plano([0.98, 0.98, 0.96]), 12);                 // pocillos
@@ -102,7 +103,7 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   cil(0.35 * K, 0.04, [X + 2.2, 2.4, 0.74 * K], liso([0.15, 0.10, 0.07], 0.3), 24); cil(0.04, 0.74 * K, [X + 2.2, 2.4, 0.37 * K], metal, 8);
   I.silla(X + 1.5, 2.4, rad(90)); I.silla(X + 2.9, 2.6, rad(-90));
   caja([0.9, 0.04, 1.2], [X + 2.3, F - 0.04, 1.75], toon([0.12, 0.12, 0.12], 0.9)); caja([1.0, 0.05, 1.3], [X + 2.3, F - 0.02, 1.75], madera);
-  rotulo('CAFÉ', 0.12, '#f5f5ee', X + 2.3, F - 0.07, 2.2); rotulo('MEDIALUNAS', 0.08, '#f5f5ee', X + 2.3, F - 0.07, 1.95); rotulo('TOSTADO', 0.08, '#f5f5ee', X + 2.3, F - 0.07, 1.75);
+  rotulo('Café', 0.13, '#f5f5ee', X + 2.3, F - 0.07, 2.2, 0, 0.75, 'mano'); rotulo('Medialunas', 0.09, '#f5f5ee', X + 2.3, F - 0.07, 1.95, 0, 0.75, 'mano'); rotulo('Tostado', 0.09, '#f5f5ee', X + 2.3, F - 0.07, 1.75, 0, 0.75, 'mano');
   for (const x of [-2.4, 0.4]) { R.techo('hanging_industrial_lamp', [X + x, 3.4, 3.35]); const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), liso([1, 0.9, 0.7], 0.4, [1, 0.85, 0.6], 2)); b.position.set(X + x, 3.4, 3.0); g.add(b); }
   I.luces(g, X, 2.0, 3.4, 16, F);
   pj({ ropa: 'chaleco', sombrero: 'pelo_negro', extras: ['bigote'] }, { x: X - 1.3, y: 4.45, cara: 'canchero', brazos: 'saludo' });
@@ -117,12 +118,12 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   // recepción con monitor; turnero en la pared; puerta del consultorio; sillas de espera; dispenser de agua; planta y afiche
   const altoR = 1.05 * K; caja([2.4, 0.7, altoR], [X + 1.7, 4.4, altoR / 2], toon([0.96, 0.96, 0.95], 0.8)); caja([2.5, 0.8, 0.05], [X + 1.7, 4.4, altoR + 0.02], toon([0.45, 0.62, 0.78], 0.8));
   caja([0.6, 0.05, 0.4], [X + 1.4, 4.55, altoR + 0.3], liso([0.08, 0.08, 0.09], 0.3)); caja([0.06, 0.06, 0.15], [X + 1.4, 4.58, altoR + 0.1], gris);
-  caja([1.1, 0.06, 0.45], [X + 1.7, F - 0.05, 2.9], liso([0.04, 0.04, 0.04], 0.3)); rotulo('TURNO 23', 0.14, '#ff4d3a', X + 1.7, F - 0.09, 2.9);
+  caja([1.1, 0.06, 0.45], [X + 1.7, F - 0.05, 2.9], liso([0.04, 0.04, 0.04], 0.3)); rotulo('TURNO 23', 0.14, '#ff4d3a', X + 1.7, F - 0.09, 2.9, 0, 0.95);
   I.puertaY(X - 0.6, F, [0.92, 0.92, 0.90], 'CONSULTORIO 2');
   for (const x of [-3.1, -2.35]) R.poner('plastic_monobloc_chair_01', [X + x, 4.7, 0], 0);
   caja([0.45, 0.45, 1.0], [X + 3.25, F - 0.35, 0.5], toon([0.95, 0.95, 0.95], 0.8)); cil(0.17, 0.5, [X + 3.25, F - 0.35, 1.25], liso([0.35, 0.6, 0.9], 0.1), 16);
   I.contra('potted_plant_01', X - 3.25, F, 0); R.cuadro([X - 2.3, F - 0.03, 2.3], 0.6, 0.8);
-  rotulo('LAVATE', 0.06, '#1e3a8a', X - 2.3, F - 0.06, 2.55);
+  rotulo('LAVATE', 0.07, '#1e3a8a', X - 2.3, F - 0.06, 2.55, 0, 0.6);
   R.poner('wall_clock', [X + 0.6, F - 0.05, 3.0], 0, { centro: true });
   for (const x of [-1.8, 1.8]) I.tubo(X + x, 2.5, 3.68);
   I.luces(g, X, 2.0, 3.4, 14, F);
@@ -145,13 +146,13 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   caja([6.2, 46, 0.12], [X + 3.0, 18, ZA + 3.95], chapa);
   const est = new THREE.Group(); est.position.set(X + 2.2, 9, ZA + 3.2); g.add(est);
   caja([2.8, 0.08, 0.6], [0, 0, 0], plano([0.97, 0.97, 0.95]), [0, 0, 0], est); caja([2.9, 0.06, 0.7], [0, 0.02, 0], toon([0.15, 0.25, 0.55], 0.7), [0, 0, 0], est);
-  const te = texto('FLORES', 0.26, '#1c2f6b', { padre: est }); te.position.set(0, -0.05, 0);
+  const te = texto('FLORES', 0.26, '#1c2f6b', { padre: est, ancho: 2.5 }); te.position.set(0, -0.05, 0);
   for (const dx of [-1.1, 1.1]) cil(0.015, 0.6, [X + 2.2 + dx, 9, ZA + 3.62], metal, 6);
   cil(0.3, 0.12, [X + 2.0, 17, ZA + 3.2], liso([0.1, 0.1, 0.1], 0.4), 24).rotation.x = Math.PI / 2;
   const caraR = new THREE.Mesh(new THREE.CircleGeometry(0.26, 24).rotateX(Math.PI / 2), plano([0.97, 0.97, 0.95])); caraR.position.set(X + 2.0, 16.93, ZA + 3.2); g.add(caraR);
   // boletería al fondo del andén, banco, tacho; un tren esperando más adelante en la vía
   caja([0.3, 9, 3.4], [X + 6.45, 6, ZA + 1.7], pintada([0.95, 0.88, 0.70])); caja([0.1, 1.5, 0.9], [X + 6.28, 4.5, ZA + 1.6], vidrio);
-  const bol = texto('BOLETERÍA', 0.14, '#7a2b1a'); bol.position.set(X + 6.26, 4.5, ZA + 2.4); bol.rotation.z = rad(-90);
+  const bol = texto('BOLETERÍA', 0.14, '#7a2b1a', { ancho: 1.4 }); bol.position.set(X + 6.26, 4.5, ZA + 2.4); bol.rotation.z = rad(-90);
   R.poner('painted_wooden_bench', [X + 5.4, 8.5, ZA], rad(-90)); C.tacho(X + 5.5, 11.5, ZA);
   const tren = new THREE.Group(); tren.position.set(X - 2.2, 34, 0.25); g.add(tren);
   caja([2.9, 20, 3.3], [0, 0, 1.9], toon([0.85, 0.85, 0.82], 0.7), [0, 0, 0], tren); caja([2.95, 20, 0.55], [0, 0, 0.95], toon([0.18, 0.32, 0.65], 0.7), [0, 0, 0], tren);
@@ -175,7 +176,7 @@ const rotulo = (txt, alto, color, x, y, z, rz = 0) => { const t = texto(txt, alt
   // el kiosco: ventana con reja y golosinas, cartel pintado a mano
   const yk = 11; caja([0.12, 1.8, 1.3], [X + XF - 0.06, yk, 1.6], vidrio); C.ventana({ xp: X + XF, yp: 0, cara: 1, z: 0.15, mold: marco }, yk, 1.6, 1.8, 1.3, { planta: true });
   caja([0.55, 2.0, 0.08], [X + XF - 0.3, yk, 1.0], madera); for (let i = 0; i < 8; i++) caja([0.15, 0.18, 0.12], [X + XF - 0.35, yk - 0.8 + i * 0.22, 1.1], de(C.VIVOS));
-  caja([0.08, 2.2, 0.55], [X + XF - 0.05, yk, 2.75], plano([0.98, 0.85, 0.20])); rotulo('KIOSCO', 0.26, '#b71c1c', X + XF - 0.1, yk, 2.75, rad(-90));
+  caja([0.08, 2.2, 0.55], [X + XF - 0.05, yk, 2.75], plano([0.98, 0.85, 0.20])); rotulo('Kiosco', 0.3, '#b71c1c', X + XF - 0.1, yk, 2.75, rad(-90), 1.9, 'mano');
   // la casa del kiosquero: puerta de chapa, ventana con reja, medidor de luz, farol y una maceta en la vereda
   const fK = { xp: X + XF, yp: 0, cara: 1, z: 0.15, mold: liso([0.85, 0.82, 0.76], 0.8) };
   caja([0.08, 1.25, 2.6], [X + XF - 0.04, yk - 2.2, 1.45], toon([0.20, 0.32, 0.28], 0.7)); caja([0.14, 1.45, 0.14], [X + XF - 0.07, yk - 2.2, 2.82], fK.mold);

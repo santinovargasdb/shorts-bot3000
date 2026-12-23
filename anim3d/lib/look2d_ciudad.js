@@ -105,7 +105,7 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
       if (f.cara === 0) tol.rotation.x = rad(18); else tol.rotation.y = rad(f.cara * -18);
       for (let i = 0; i < Math.round(w / 0.5); i++) cajaF(f, 0.25, 0.02, 0.18, u - w / 2 + 0.25 + i * 0.5, 1.08 * K, 2.62 * K, i % 2 ? col : MOLD[0]);   // flecos
       cajaF(f, w * 0.9, 0.1, 0.6, u, 0.05, 3.45 * K, MOLD[0]);
-      const t = texto(nombre, 0.34, '#1e1428'); const [x, y] = P(f, u, 0.12); t.position.set(x, y, 3.45 * K); t.rotation.z = rotF(f);
+      const t = texto(nombre, 0.34, '#1e1428', { ancho: w * 0.8 }); const [x, y] = P(f, u, 0.12); t.position.set(x, y, 3.45 * K); t.rotation.z = rotF(f);
       for (let i = 0; i < Math.round(w / 0.45); i++) { const [a, b] = P(f, u - w / 2 + 0.25 + i * 0.45, 0.25); caja([0.3, 0.3, 0.36], [a, b, 0.6 + (i % 3) * 0.45], de(VIVOS)); }
       if (R && si(0.5)) { const [a, b] = P(f, u + w / 2 - 0.4, 0.9); R.poner(de(['standing_chalkboard_01', 'plastic_crate_01', 'potted_plant_02']), [a, b, f.z], rotF(f)); }
     } else if (tipo === 'entrada') {
@@ -214,18 +214,18 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
   function carteles(x, y, a = 'AV. RIVADAVIA', b = 'BELGRANO') {
     cil(0.04, 3.0, [x, y, 1.5], caño, 8);
     for (const [t, r, z] of [[a, 0, 2.85], [b, 90, 2.6]]) { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.z = rad(r); L.mundo.add(g);
-      caja([1.1, 0.03, 0.22], [0.5, 0, 0], verdeCalle, [0, 0, 0], g); const tx = texto(t, 0.1, '#ffffff', { padre: g }); tx.position.set(0.5, -0.02, 0); }
+      caja([1.1, 0.03, 0.22], [0.5, 0, 0], verdeCalle, [0, 0, 0], g); const tx = texto(t, 0.1, '#ffffff', { padre: g, ancho: 1.0 }); tx.position.set(0.5, -0.02, 0); }
   }
   /** Señal redonda o cuadrada en un caño (prohibido estacionar, pare...). */
   function señal(x, y, rot = 0, tipo = de(['pare', 'estacionar', 'flecha'])) {
     cil(0.03, 2.4, [x, y, 1.2], caño, 8);
     const g = new THREE.Group(); g.position.set(x, y, 2.35); g.rotation.z = rot; L.mundo.add(g);
     if (tipo === 'pare') { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.03, 8).rotateX(Math.PI / 2), toon([0.8, 0.08, 0.08], 0.7)); s.position.set(0, -0.03, 0); g.add(s);
-      const t = texto('PARE', 0.1, '#ffffff', { padre: g }); t.position.set(0, -0.05, 0); }
+      const t = texto('PARE', 0.1, '#ffffff', { padre: g, ancho: 0.42 }); t.position.set(0, -0.05, 0); }
     else if (tipo === 'estacionar') { const s = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 24).rotateX(Math.PI / 2), toon([0.85, 0.1, 0.1], 0.7)); s.position.set(0, -0.03, 0); g.add(s);
       const i = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.035, 24).rotateX(Math.PI / 2), toon([0.15, 0.3, 0.75], 0.7)); i.position.set(0, -0.035, 0); g.add(i);
       const d = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, 0.06), toon([0.85, 0.1, 0.1], 0.7)); d.rotation.y = rad(45); d.position.set(0, -0.04, 0); g.add(d); }
-    else { caja([0.6, 0.03, 0.3], [0, -0.02, 0], toon([0.15, 0.3, 0.75], 0.7), [0, 0, 0], g); const t = texto('→', 0.18, '#ffffff', { padre: g }); t.position.set(0, -0.04, 0); }
+    else { caja([0.6, 0.03, 0.3], [0, -0.02, 0], toon([0.15, 0.3, 0.75], 0.7), [0, 0, 0], g); const t = texto('→', 0.18, '#ffffff', { padre: g, ancho: 0.5 }); t.position.set(0, -0.04, 0); }
   }
   /** Buzón del correo (rojo, cilíndrico, sobre pie). */
   function buzon(x, y, rot = 0) {

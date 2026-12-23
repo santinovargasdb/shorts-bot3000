@@ -36,7 +36,7 @@ function negocioX(xp, y, cara, nombre, col) {
   caja([0.1, 3.2, 2.2], [xp - cara * 0.05, y, 1.3], vidrio); caja([0.14, 3.4, 0.14], [xp - cara * 0.07, y, 2.45], marco);
   caja([1.1, 3.6, 0.08], [xp - cara * 0.55, y, 2.85], col, [0, rad(cara * 18), 0]);
   caja([0.12, 3.4, 0.6], [xp - cara * 0.06, y, 3.4], blanco);
-  const t = texto(nombre, 0.32, '#1e1428'); t.position.set(xp - cara * 0.14, y, 3.4); t.rotation.z = rad(cara * -90);
+  const t = texto(nombre, 0.32, '#1e1428', { ancho: 3.0 }); t.position.set(xp - cara * 0.14, y, 3.4); t.rotation.z = rad(cara * -90);
   for (let i = 0; i < 6; i++) caja([0.25, 0.3, 0.35], [xp - cara * 0.35, y - 1.2 + i * 0.48, 0.55], de(VIVOS));      // cosas en la vidriera
 }
 const personas = [];
@@ -124,13 +124,13 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
       if (k < 0.4) cil(0.07, 0.22, [X + x, y, z + 0.14], c, 12); else if (k < 0.75) caja([0.16, 0.12, 0.3], [X + x, y, z + 0.18], c);
       else { cil(0.04, 0.3, [X + x, y, z + 0.18], liso([0.12, 0.38, 0.18], 0.2), 10); cil(0.016, 0.06, [X + x, y, z + 0.36], c, 8); } } }
   for (let x = -3.05; x <= 3.06; x += 1.525) caja([0.06, 0.6, 2.9], [X + x, F - 0.33, 1.45], madera);
-  caja([4.4, 0.06, 0.55], [X, F - 0.62, 3.0], madera); const cartel = texto('ALMACÉN DON TITO', 0.3, '#f3e2b8'); cartel.position.set(X, F - 0.66, 3.0);
+  caja([4.4, 0.06, 0.55], [X, F - 0.62, 3.0], madera); const cartel = texto('ALMACÉN DON TITO', 0.3, '#f3e2b8', { ancho: 4.0 }); cartel.position.set(X, F - 0.66, 3.0);
   caja([3.6, 0.9, 1.0], [X, 3.0, 0.5], maderaC); caja([3.8, 1.0, 0.06], [X, 3.0, 1.03], madera);          // mostrador
   for (let i = 0; i < 5; i++) caja([0.6, 0.04, 0.5], [X - 1.4 + i * 0.7, 2.49, 0.55], de(VIVOS));             // frente con chapas pintadas
   R.sobre('negocio', [X, 3.0, 1.06], 3.4, 0, { prob: 1, cada: [0.08, 0.25] });
   R.poner('steel_frame_shelves_01', [X - 2.75, 3.9, 0], rad(90)); R.poner('Shelf_01', [X + 2.85, 3.9, 0], rad(-90));
   for (const z of [0.5, 1.1, 1.7]) for (let i = 0; i < 4; i++) caja([0.3, 0.3, 0.3], [X - 2.75, 3.4 + i * 0.32, z + 0.1], de(VIVOS));
-  R.poner('standing_chalkboard_01', [X + 2.0, 1.6, 0], rad(-25)); const of = texto('OFERTA', 0.12, '#ffffff'); of.position.set(X + 2.02, 1.55, 1.05); of.rotation.z = rad(-25);
+  R.poner('standing_chalkboard_01', [X + 2.0, 1.6, 0], rad(-25)); const of = texto('OFERTA', 0.12, '#ffffff', { familia: 'mano', ancho: 0.8 }); of.position.set(X + 2.02, 1.55, 1.05); of.rotation.z = rad(-25);
   R.poner('Barrel_01', [X - 2.3, 0.6, 0], 0.4); R.poner('wooden_crate_02', [X - 1.6, 0.2, 0], 0.3); R.poner('cardboard_box_01', [X - 1.6, 0.2, tope('wooden_crate_02')], 0.8);
   for (const x of [-1.2, 1.2]) { R.techo('hanging_industrial_lamp', [X + x, 3.0, 2.75]);
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), liso([1, 0.9, 0.7], 0.4, [1, 0.85, 0.6], 2)); b.position.set(X + x, 3.0, 2.45); g.add(b); }
@@ -146,7 +146,7 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
   for (const [x, y] of [[-1.6, 1.2], [1.6, 1.2], [-1.6, 3.6], [1.6, 3.6]]) { caja([1.3, 0.45, 0.05], [X + x, y, 2.78], liso([1, 1, 1], 0.3, [1, 1, 0.97], 1.4)); caja([1.4, 0.55, 0.04], [X + x, y, 2.8], metal); }
   for (const x of [-2.4, 2.4]) ventanaY(X + x, F - 0.01, 1.7, 1.5, 1.4);
   caja([2.0, 0.05, 1.15], [X, F - 0.03, 1.65], plano([0.97, 0.97, 0.97])); caja([2.1, 0.04, 1.25], [X, F - 0.01, 1.65], metal);
-  const meta = texto('METAS 2027', 0.13, '#1e3a8a'); meta.position.set(X, F - 0.07, 2.02);
+  const meta = texto('METAS 2027', 0.13, '#1e3a8a', { familia: 'mano', ancho: 1.8 }); meta.position.set(X, F - 0.07, 2.02);
   [[-0.6, 0.45, 0.5], [-0.2, 0.45, 0.8], [0.2, 0.45, 1.0], [0.6, 0.45, 0.4]].forEach(([dx, w, h], i) => caja([w * 0.5, 0.03, h * 0.6], [X + dx, F - 0.07, 1.2 + h * 0.3], VIVOS[i]));
   contra('drawer_cabinet', X - 3.0, F); contra('steel_frame_shelves_01', X + 3.0, F);
   for (const z of [0.4, 1.0, 1.6]) for (let i = 0; i < 5; i++) caja([0.08, 0.28, 0.32], [X + 2.6 + i * 0.18, F - 0.3, z + 0.12], de([VIVOS[1], VIVOS[6], VIVOS[0]]));

@@ -41,7 +41,7 @@ export function kitInterior(L, R) {
     const w = 1.0 * K, h = 2.15 * K;
     caja([w + 0.2, 0.1, h + 0.1], [x, F - 0.03, h / 2 + 0.05], marco); caja([w, 0.06, h], [x, F - 0.08, h / 2], toon(color, 0.7));
     cil(0.04, 0.06, [x + w * 0.38, F - 0.13, h * 0.47], metal, 10);
-    if (cartel) { caja([w * 0.7, 0.02, 0.22], [x, F - 0.12, h * 0.75], plano([0.95, 0.95, 0.92])); const t = texto(cartel, 0.09, '#1e2a5a'); t.position.set(x, F - 0.14, h * 0.75); }
+    if (cartel) { caja([w * 0.7, 0.02, 0.22], [x, F - 0.12, h * 0.75], plano([0.95, 0.95, 0.92])); const t = texto(cartel, 0.09, '#1e2a5a', { ancho: w * 0.62 }); t.position.set(x, F - 0.14, h * 0.75); }
   }
   const fondo = id => (L.medida(id).max.z - L.medida(id).min.z) * R.escalaDe(id);
   const tope = id => (L.medida(id).max.y - L.medida(id).min.y) * R.escalaDe(id);

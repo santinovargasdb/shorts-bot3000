@@ -55,6 +55,9 @@ El look no explica la diferencia: **el guion sí**. Leé los dos guiones (`episo
   (lista y medidas: `catalogo_l2d.html`; para sumar otros de Poly Haven: `python look2d_tools/bajar_glb.py <id>`).
 - **Proporciones desde el personaje (mide ~2,6 m):** el kit ya escala todo ×1,25; muebles clave pensados desde él (un sillón
   donde entre acostado = 3 m). Personajes a la misma profundidad que los muebles con los que se comparan. Techos de 3,7 m o más.
+- **Texto de carteles 3D (desde el 23-dic):** `texto(txt, alto, color, { ancho, familia })`. SIEMPRE pasar `ancho` = el ancho
+  del cartel menos el margen (si no entra, se achica; nunca sobresale). Tipografía Fredoka por defecto; `familia: 'mano'`
+  (Patrick Hand) para pizarrones, menús y carteles pintados a mano. Montserrat queda solo para los subtítulos.
 - **Lo justo, no saturar:** la vida sale de pocas cosas cotidianas bien elegidas (plaza: faroles, un par de tachos, un bebedero,
   bancos y árboles). Nada amontonado (lámparas separadas). Ciudades: `lib/look2d_ciudad.js` (fachadas con relieve, autos, buzón...).
 
