@@ -127,6 +127,7 @@ export const OBJETOS = {
   // (centro: muebles del medio del cuarto; solo con poner(), fila() no los pone contra la pared)
   // al ras del piso (solo con poner(): tapas de alcantarilla en la calle)
   water_manhole_cover: { alto: null, suelo: true, zonas: ['calle'] },
+  rollershutter_door: { alto: null, solo: true, zonas: ['calle'] },   // portones de kitCiudad.fachada() (se carga con 'calle')
   // poste (fila() los pone cada tanto, aparte)
   street_lamp_01: { alto: 3.9, poste: true, zonas: ['calle'] },
   // pared

@@ -154,8 +154,8 @@ def _remoto_vivo(c: dict) -> bool:
         return False
 
 
-def _capturar_remoto(ep: str, c: dict, log) -> None:
-    """Manda la página, las librerías, los tiempos y los assets nuevos; dibuja allá; trae video.mp4 y sfx.json."""
+def _mandar(ep: str, c: dict, log) -> None:
+    """Manda a la laptop la página, las librerías, los tiempos y los assets nuevos del episodio."""
     marca = MARCA_ASSETS.stat().st_mtime if MARCA_ASSETS.exists() else 0
     nuevos = [p.relative_to(HERE).as_posix() for p in (HERE / "assets" / "look2d").rglob("*")
               if p.is_file() and "pj_src" not in p.parts and p.stat().st_mtime > marca]
@@ -173,6 +173,12 @@ def _capturar_remoto(ep: str, c: dict, log) -> None:
     log.write(f"[laptop] mandados {len(rutas)} archivos ({len(nuevos)} assets) en {time.time() - t0:.0f} s\n"); log.flush()
     if nuevos:
         MARCA_ASSETS.touch()
+
+
+def _capturar_remoto(ep: str, c: dict, log) -> None:
+    """Manda todo, dibuja allá y trae video.mp4 y sfx.json."""
+    t0 = time.time()
+    _mandar(ep, c, log)
     dirw = c["dir"].replace("/", "\\")
     r = _ssh(c, f'cd /d {dirw} && node capture.mjs --page {ep}.html --out {ep}/video.mp4', 2 * 3600,
              capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -221,10 +227,41 @@ def _capturar(ep: str, log) -> None:
     _node(["--page", f"{ep}.html", "--out", f"{ep}/video.mp4"], log)
 
 
+def _stills_remoto(ep: str, tiempos: list[str], c: dict) -> str:
+    """Cuadros sueltos en la laptop: acá cada página del look nuevo ocupa mucha memoria y, con varios agentes
+    a la vez, la PC de 8 GB se quedaba sin RAM (23-dic). Trae los still_*.jpg a out/<ep>/."""
+    _mandar(ep, c, sys.stdout)
+    dirw = c["dir"].replace("/", "\\")
+    borrar = f"del /q out\\{ep}\\still_*.jpg 2>nul"
+    r = _ssh(c, f'cd /d {dirw} && {borrar} & node capture.mjs --page {ep}.html --stills {" ".join(tiempos)}',
+             1500, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    salida = (r.stdout or "") + (r.stderr or "")
+    errores = [ln for ln in salida.splitlines() if "error en la página" in ln]
+    if errores:
+        raise RuntimeError("falló la captura (laptop):\n" + "\n".join(errores[-15:]))
+    if r.returncode != 0:
+        raise ConnectionError("los cuadros en la laptop no terminaron:\n" + "\n".join(salida.splitlines()[-15:]))
+    ssh = subprocess.Popen(["ssh", "-i", c["llave"], "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", c["host"],
+                            f'tar -cf - -C "{c["dir"]}/out/{ep}" .'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    r2 = subprocess.run([TAR, "-xf", "-", "-C", str(OUT / ep), "--include", "still_*"], stdin=ssh.stdout, capture_output=True, timeout=600)
+    ssh.stdout.close(); ssh.wait(timeout=60)
+    if ssh.returncode or r2.returncode:
+        raise ConnectionError("no se pudieron traer los cuadros de la laptop")
+    return salida
+
+
 def stills(ep: str, tiempos: list[str], cols: int | None = None) -> Path:
     dest = OUT / ep
+    dest.mkdir(parents=True, exist_ok=True)
     with candado("stills", espera_max=1500):
-        salida = _node(["--page", f"{ep}.html", "--stills", *tiempos])
+        c = _cfg_remoto(); salida = None
+        if c and _remoto_vivo(c):
+            try:
+                salida = _stills_remoto(ep, tiempos, c)
+            except (ConnectionError, OSError, subprocess.TimeoutExpired) as e:
+                print(f"[laptop] cuadros fallaron ({e}); sigo local")
+        if salida is None:
+            salida = _node(["--page", f"{ep}.html", "--stills", *tiempos])
     for ln in salida.splitlines():
         if ln.startswith("DEBUG"):
             print(ln)

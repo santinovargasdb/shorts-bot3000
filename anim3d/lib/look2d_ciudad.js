@@ -96,7 +96,8 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
   /** Planta baja: negocio (vidriera, toldo, cartel), entrada de edificio (puerta con escalón, faroles) o portón. */
   const NEGOCIOS = ['FARMACIA', 'KIOSCO', 'PANADERÍA', 'FERRETERÍA', 'PIZZERÍA', 'LIBRERÍA', 'BAZAR', 'CAFÉ', 'VERDULERÍA', 'PELUQUERÍA', 'ALMACÉN', 'LAVADERO'];
   function plantaBaja(f, u0, u1) {
-    const L2 = u1 - u0, tipo = L2 > 4.5 ? de(['negocio', 'negocio', 'entrada', 'porton']) : de(['negocio', 'entrada']), u = (u0 + u1) / 2;
+    const hayPorton = R && R.ids.includes('rollershutter_door');           // se carga con relleno(L, ['calle', ...])
+    const L2 = u1 - u0, tipo = L2 > 4.5 && hayPorton ? de(['negocio', 'negocio', 'entrada', 'porton']) : de(['negocio', 'entrada']), u = (u0 + u1) / 2;
     if (tipo === 'negocio') {
       const w = Math.min(L2 - 0.8, 4.2), col = de(VIVOS), nombre = de(NEGOCIOS);
       cajaF(f, w, 0.06, 2.3 * K, u, 0.03, 0.2 + 1.15 * K, vidrio); cajaF(f, w + 0.2, 0.12, 0.12, u, 0.06, 0.2 + 2.35 * K, marco);
