@@ -1,0 +1,44 @@
+{
+  "canal": "historia",
+  "orden": 7,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "La huelga de las escobas, Buenos Aires 1907 (rehecho)",
+  "resumen": "en la primavera de mil novecientos siete los dueños de los conventillos de buenos aires subieron los alquileres de golpe; en el conventillo los cuatro diques, de la calle ituzaingó, los inquilinos pidieron una rebaja del treinta por ciento y dejaron de pagar, y en semanas decenas de miles de inquilinos de casi toda la ciudad hicieron lo mismo; cuando llegaron los desalojos, las mujeres los resistieron con cacerolas, agua y escobas, y en la boca los chicos marcharon con escobas para barrer a los caseros; un policía mató a un joven obrero en un desalojo, hubo arrestos y expulsiones de militantes extranjeros por la ley de residencia, y familias desalojadas; pero en muchos conventillos los dueños aflojaron y el alquiler bajó, y la prensa la llamó la huelga de las escobas",
+  "pregunta": "¿Tú hubieras dejado de pagar?",
+  "fuente": "https://www.redalyc.org/journal/3794/379482902002/379482902002.pdf (Albornoz y Hora, Boletín del Instituto Ravignani 64, 2026; texto extraído y leído) ; https://es.wikipedia.org/wiki/Huelga_de_inquilinos_de_1907 ; https://en.wikipedia.org/wiki/Tenants%27_strike_of_1907 ; https://www.laizquierdadiario.com/La-huelga-de-las-escobas ; https://www.laizquierdadiario.com/Las-huelgas-inquilinarias-a-comienzos-del-siglo-XX-Parte-II ; https://www.pagina12.com.ar/diario/contratapa/13-112332-2008-09-27.html (Osvaldo Bayer) (leídas el 23-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Su única arma era una ESCOBA… y bajaron el alquiler",
+    "resumen": "Buenos Aires, primavera de 1907: los dueños de los conventillos subieron los alquileres de golpe y, desde el conventillo Los Cuatro Diques de la calle Ituzaingó, que pidió un 30 % menos, decenas de miles de inquilinos dejaron de pagar. Las mujeres resistieron los desalojos con cacerolas, agua y escobas, y los chicos marcharon en La Boca 'para barrer a los caseros'; un policía mató a un joven obrero, hubo arrestos, expulsiones por la Ley de Residencia y familias en la calle, pero en muchos conventillos el alquiler bajó."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('escobas') con el molde del cable y el look 2D. Dos fuentes por dato: suba de alquileres y huelga que nace en un conventillo de la calle Ituzaingó (Wikipedia es/en + Albornoz y Hora + LID); pedido del 30 % menos (Albornoz y Hora + LID); decenas de miles sin pagar (Albornoz y Hora; LID dice 'más de cien mil', Wikipedia en '32.000'); mujeres con cacerolas, agua y escobas (Albornoz y Hora + LID + Wikipedia + Bayer); chicos en La Boca 'para barrer a los caseros' (Wikipedia es/en + LID); joven obrero muerto por un policía el 22-oct (Wikipedia + Albornoz y Hora + LID); arrestos y expulsiones por la Ley de Residencia (Albornoz y Hora + Wikipedia + Bayer); familias en la calle (todas); 'huelga de las escobas' en la prensa (Albornoz y Hora + LID).",
+    "Respaldo más flojo: que el alquiler BAJÓ en muchos conventillos. Albornoz y Hora documentan decenas de arreglos con rebaja de ~30 % (Paseo Colón 1690, Bartolomé Mitre 1674, festejo con barriles de cerveza en Defensa 1254); LID solo dice 'algunas mejoras' y que 'varios propietarios fueron cambiando sus pretensiones'; Wikipedia y Bayer lo dan como derrota. Por eso la voz dice 'en muchos patios' y antes cuenta muerte, expulsiones y desalojos. La voz no da la cifra de la rebaja lograda.",
+    "Afuera: el cuarto de 18 a 25 pesos (solo Albornoz y Hora), los bomberos con agua helada (solo LID), las 132 piezas, los 300 chicos y los nombres (Rinaldi, Falcón, Pepe). Fecha: Wikipedia dice agosto; Albornoz y Hora y LID, septiembre (13-sep en LID): primavera, nunca invierno. El casero que se ríe es un tipo genérico, no una cita real.",
+    "Época 1907: conventillo de patio con piletones, sogas con ropa y faroles a gas; calle de adoquines sin autos, semáforos ni aires (la fachada se arma a mano, sin kitCiudad.fachada())."
+  ],
+  "render": "59,9 s, movimiento 14,1, quieto 0 %, 5 cortes fuertes (solo cambios de decorado; dentro de cada decorado la cámara viaja con glide, por eso la medición da 'cambio cada 10 s'). La laptop falló por tar (lib/pueblo.js Permission denied) y se renderizó local (26 min). Defectos leves: en los viajes de cámara (~7 s, ~20,5 s, ~48 s) alguien queda cortado contra el borde por un instante.",
+  "frases": [
+    "Miles de familias dejan de pagar el alquiler a la vez, y su única arma es una escoba.",
+    "Porque en los conventillos de Buenos Aires, el alquiler sube de golpe.",
+    "El casero se ríe: ¡Con una escoba no se frena un desalojo!",
+    "Pero en un conventillo de la calle Ituzaingó, el patio entero se pone de acuerdo.",
+    "Piden un treinta por ciento menos, y hasta entonces, nadie paga.",
+    "Así que el conventillo de al lado hace lo mismo, y en semanas, decenas de miles.",
+    "Entonces llegan los desalojos, con la policía en la puerta.",
+    "Pero en la puerta esperan las mujeres, con cacerolas, agua y escobas.",
+    "Y en La Boca, los chicos marchan con escobas para barrer a los caseros.",
+    "Como un almacén que sube el pan: si deja de comprar uno, nada. Si deja el barrio, baja.",
+    "Pero en un desalojo, un policía dispara, y muere un joven obrero.",
+    "Hay arrestos, y a militantes extranjeros los echan del país.",
+    "Y hay familias que terminan en la calle.",
+    "Pero en muchos patios, el casero afloja: baja el alquiler, y hay cerveza.",
+    "Los diarios la bautizan la huelga de las escobas.",
+    "Una escoba no frenaba un desalojo. Miles bajaron el alquiler."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "tension", "normal", "tension", "normal", "normal", "tension", "normal", "intriga", "tension", "normal", "remate"]
+}
