@@ -39,8 +39,8 @@ const salvoT = at('salvo', c[16]);
 
 // ---------- materiales ----------
 const [tablas, chapa, ladrillo] = await Promise.all([L.pbr('brown_planks_05', 0.6), L.pbr('corrugated_iron', 0.5, [1.1, 1.05, 1.0]), L.pbr('factory_wall', 0.3)]);
-const rocaM = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.26, 0.20, 0.15), roughness: 1, flatShading: true });
-const rocaC = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.36, 0.30, 0.25), roughness: 1, flatShading: true });
+const rocaM = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.25, 0.22, 0.19), roughness: 1, flatShading: true });
+const rocaC = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.36, 0.32, 0.28), roughness: 1, flatShading: true });
 const rocaD = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(0.42, 0.40, 0.38), roughness: 1, flatShading: true });
 const tierra = toon([0.62, 0.42, 0.26], 0.75), tierraOsc = toon([0.40, 0.27, 0.17], 0.75), arena = toon([0.86, 0.66, 0.44], 0.8);
 const cerro = [toon([0.78, 0.52, 0.32], 0.72), toon([0.70, 0.45, 0.28], 0.72), toon([0.85, 0.60, 0.38], 0.72)];
@@ -146,7 +146,7 @@ caja([3.0, 0.4, 0.5], [MX, MY + 0.85, 0.25], madera);
 R.suelo([XR - 4, -2.8, XR + 4, F - 0.2], { hojas: 0, papeles: 0.03, piedras: 4 });
 for (let i = 0; i < 10; i++) piedra(XR + entre(-3.8, 3.8), F - entre(0.2, 0.7), 0.1, entre(0.15, 0.35), rocaC);
 for (const [x, y] of [[-2.0, 0.5], [1.5, 0.5], [-0.3, 3.6], [2.4, 4.2]]) foco(XR + x, y, ALTO - 0.6);
-const luzR = []; for (const [x, y, kk] of [[-1.5, 0.6, 22], [1.6, 0.8, 18], [0, F - 1.6, 34]]) { const l = new THREE.PointLight(0xffd9a8, kk, 0, 2); l.position.set(XR + x, y, 3.1); gR.add(l); luzR.push([l, kk]); }
+const luzR = []; for (const [x, y, kk] of [[-1.5, 0.6, 22], [1.6, 0.8, 18], [0, F - 1.6, 34]]) { const l = new THREE.PointLight(0xffeedd, kk, 0, 2); l.position.set(XR + x, y, 3.1); gR.add(l); luzR.push([l, kk]); }
 const polvoR = Array.from({ length: 22 }, (_, i) => ({ m: figura(bolaTex, [0.55, 0.45, 0.36], gR), x: entre(-3.8, 3.8), y: entre(-0.5, 4.5), f: i / 22 }));
 const caidaR = Array.from({ length: 14 }, (_, i) => ({ m: figura(bolaTex, [0.5, 0.4, 0.3], gR), x: entre(-2.5, 2.5), y: entre(1.5, 4.5), f: i / 14 }));
 en(null); grupoActual = null;
@@ -376,7 +376,7 @@ function refugio(t) {
   if (t < c[8]) {                                       // la votación y la ración
     const vota = t > votanT - 0.1 && t < c[5];
     M1.posar(vivo({ x: XR - 0.1, y: 3.5, cara: 'serio', brazos: vota ? MANO_ARRIBA : (t > c[5] ? ACERCA : 'quieto') }, t, 0));
-    M3.posar(vivo({ x: XR - 1.9, y: 4.6, cara: vota ? 'serio' : 'neutro', brazos: vota && t > votanT + 0.2 ? MANO_ARRIBA : 'quieto' }, t, 2));
+    M3.posar(t > lecheT - 0.3 && t < cadaT + 0.1 ? oculto : vivo({ x: XR - 1.9, y: 4.6, cara: vota ? 'serio' : 'neutro', brazos: vota && t > votanT + 0.2 ? MANO_ARRIBA : 'quieto' }, t, 2));
     M4.posar(vivo({ x: MX - 0.55, y: MY + 1.3, cara: 'serio', brazos: vota && t > votanT + 0.35 ? MANO_ARRIBA : 'quieto', alto: t > c[5] ? -0.48 : 0 }, t, 3));
     M5.posar(vivo({ x: MX + 0.55, y: MY + 1.35, cara: t > c[7] ? 'triste' : 'serio', brazos: vota && t > votanT + 0.5 ? MANO_ARRIBA : 'quieto', alto: t > c[5] ? -0.48 : 0 }, t, 4));
     const tarde = t > votanT + 0.7;
