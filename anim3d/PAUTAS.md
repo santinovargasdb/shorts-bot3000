@@ -20,6 +20,31 @@ comandos `narrar` / `render stills` / `render full`. Cambia solo cómo se escrib
 **Episodio modelo: `anim3d/l2d_harina.js`** (+ `l2d_harina.html`). Leelo entero antes de escribir el tuyo. Imagen de
 referencia del look: `Downloads\Blender_prueba\intento21_calle.png` (la "21").
 
+### ESCENARIOS DEFINITIVOS (23-dic-2026) — aprobados: "a partir de acá los episodios tienen que salir así"
+Referencias aprobadas, leelas antes de armar el escenario: `escenarios_demo.js` (ciudad, living, almacén, oficina, taller,
+plaza) y `escenarios_demo2.js` (cocina, aula, bar, sala de espera, andén, esquina con kiosco). Las imágenes están en
+`Downloads\escenarios_demo\` y `Downloads\escenarios_demo2\`. Herramientas: `relleno()` y `OBJETOS` de `lib/look2d_kit.js`
+(objetos CC0, suelo con hojas/papeles/piedras, filas, paredes, sobre mesas, techo, `cuadro()`), `kitInterior()` de
+`lib/look2d_interior.js` (cuarto, baldosas, franja de pintura, ventana, puerta con cartel, sillas, mesas, banquetas,
+estantes con botellas, tubos de luz, luces) y `kitCiudad()` de `lib/look2d_ciudad.js` (fachadas con relieve, autos, motos,
+buzón, señales, semáforos, carteles de calle, tachos, árboles de vereda, cables). Reglas, cada una salida de una corrección:
+1. **Encuadre vertical:** solo entra lo que está a menos de ~2 m del eje de cámara. Lo que llena la imagen es el piso
+   cercano, el cordón y **la pared del fondo con sus esquinas**. Nada importante contra las paredes laterales ni pegado a la
+   cámara de costado (no entra). En diagonal, apuntá la toma a lo que querés mostrar.
+2. **Interiores poco profundos:** la pared del fondo a ~5,5 m de la cámara y cargada; luces de `kitInterior().luces()`
+   (sin la luz sobre la pared del fondo, las paredes se ven marrones).
+3. **Proporciones desde el personaje (~2,6 m con la cabeza):** el kit ya escala todo ×1,25. Techos de 3,7 m o más; los
+   muebles clave, pensados desde él (en un sillón tiene que entrar acostado = 3 m). Los personajes van a la misma
+   profundidad que los muebles con los que se comparan.
+4. **Lo justo:** pocas cosas cotidianas que digan "dónde estoy" (bandera en el aula, imanes en la heladera, fútbol en la
+   tele del bar, turnero en el consultorio), bien separadas. No saturar (plaza = faroles, un par de tachos, un bebedero).
+5. **Nada plano:** las fachadas con relieve y vida (balcones, rejas, persianas, macetas, aires, caños); autos estacionados
+   y lo cotidiano de la calle. Si una pared quedó lisa, se le pone lo que tendría en la realidad.
+6. **Luz a favor:** afuera, orientá el sol para que lo que mira la cámara no quede a contraluz ni tapado por la sombra de
+   los edificios.
+7. **Carteles:** `texto(..., { ancho })` siempre, con el ancho del cartel (nunca sobresale). Fredoka por defecto;
+   `familia: 'mano'` para pizarrones, menús y carteles pintados a mano.
+
 ### Cómo se escribe la escena
 - HTML: copiá `anim3d/plantilla_l2d.html` como `<ep>.html` y cambiá `/EPISODIO.js` por `/<ep>.js`.
 - JS:
@@ -398,6 +423,9 @@ k.run(t => { /* posar todo en el instante t */ });
   SOLO si `movimiento` < 8, `quieto_pct` ≥ 1, o en `hoja_final.jpg` hay un error grave (cara tapada, algo roto, texto
   ilegible). Si no llega a los números pero se ve bien, dejalo y anotalo en `notas`.
 - En `hoja_final.jpg`: caras visibles y legibles, nada encimado, carteles legibles, el objeto clave con detalle.
+- Escenario (ver "ESCENARIOS DEFINITIVOS"): en cada toma, ¿el fondo está cargado y se lee el lugar? ¿Hay alguna pared lisa
+  o algún tercio de pantalla vacío? ¿Algo se ve chico o gigante al lado del personaje? ¿Hay algo amontonado? ¿Algún texto
+  sobresale de su cartel? ¿Algo importante quedó a contraluz?
 
 ## Prohibido
 
