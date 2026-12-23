@@ -35,7 +35,9 @@ subtítulos y tiempos aprobados, y ya está en la cola. Solo cambia la escena.
 7. **No hagas commit**: lo hace quien coordina.
 8. Errores conocidos de esta tanda, para no repetirlos: personajes cortados contra los bordes del cuadro, alguno
    tapando el plano, paredes o laderas lisas (regla 5), y demasiados zooms de un tirón (más de 8 cortes fuertes por
-   minuto: preferí glides). Si usás kitCiudad, `relleno` tiene que incluir la zona 'calle'.
+   minuto: preferí glides). Pero tampoco al revés: marfa quedó con un cambio de imagen cada 8 s por usar viajes
+   larguísimos. La meta es que algo cambie en pantalla cada ≤ 2,5 s (planos de 1,5-2,5 s, con glides o zooms
+   suaves dentro del mismo lugar). Si usás kitCiudad, `relleno` tiene que incluir la zona 'calle'.
 
 ## Respuesta final (corta)
 Episodio, qué lugares y personajes armaste, rondas de cuadros, números de la medición del render, si se reemplazó en
