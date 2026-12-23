@@ -1,0 +1,46 @@
+{
+  "canal": "historia",
+  "orden": 4,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Los 33 de la mina San José (rehecho): la comida que no se comieron",
+  "resumen": "el cinco de agosto de dos mil diez se derrumbó la mina san josé, cerca de copiapó, chile, y treinta y tres mineros quedaron atrapados a unos setecientos metros; la comida de emergencia del refugio alcanzaba para dos días; votaron repartirla en partes iguales: dos cucharadas de atún y un sorbo de leche cada cuarenta y ocho horas; durante diecisiete días nadie supo si estaban vivos; oían sondas que se acercaban y preparaban notas; el veintidós de agosto la octava sonda rompió cerca del refugio, la golpearon y le pegaron con cinta el papel estamos bien en el refugio los treinta y tres; bajaron en promedio ocho kilos cada uno; el trece de octubre, a los sesenta y nueve días, los sacaron de a uno en la cápsula fénix, de cincuenta y cuatro centímetros",
+  "pregunta": "¿Tú te habrías aguantado las ganas de comer?",
+  "fuente": "https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident ; https://es.wikipedia.org/wiki/Accidente_de_la_mina_San_Jos%C3%A9 ; https://www.nbcnews.com/id/wbna38830593 ; https://www.nbcnews.com/news/amp/wbna39661669 ; https://cooperativa.cl/noticias/pais/region-de-atacama/mineros-atrapados-san-jose/asi-sobrevivieron-los-mineros-atrapados-bajo-tierra-en-san-jo/2010-08-23/214458.html ; https://www.pbs.org/newshour/world/miners-rescue ; https://interestingengineering.com/culture/improbable-rescue-of-los-33-chilean-miners-trapped-2300-feet-underground (leídas el 23-dic-2026; además la investigación del episodio viejo 'mineros33', leída el 10-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Tenían comida para 2 DÍAS… y lo que los salvó fue no comérsela",
+    "resumen": "El 5 de agosto de 2010 se derrumbó la mina San José, cerca de Copiapó (Chile), y 33 mineros quedaron atrapados a unos 700 metros con la comida de emergencia del refugio, pensada para dos días. Lo votaron entre todos y la repartieron en partes iguales (dos cucharadas de atún y un sorbo de leche cada 48 horas); el día 17 una sonda llegó hasta ellos y subió con el papel \"Estamos bien en el refugio los 33\", y el 13 de octubre, a los 69 días, salieron de a uno en la cápsula Fénix, de 54 cm de ancho."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('mineros33') con el molde del cable y el look 2D. El compañero con hambre es un tipo inventado (ninguna cita de un minero real). La nota la escribió José Ojeda (no se nombra).",
+    "Comida 'para dos días': NBC (dos notas: 'two-day', '48 hours'); Wikipedia e Interesting Engineering dicen 'dos o tres'. Ración: atún (Cooperativa/senadora Allende y NBC/AP); El Tiempo dice jurel: se deja atún. Leche: 'medio vaso' (Cooperativa) o 'un sorbo' (NBC): la voz dice 'un sorbo'. Votación: Wikipedia ('todo se votaba').",
+    "Flojo: que oían las sondas acercarse lo dice Wikipedia ('For days the miners had heard drills approaching'); la nota de AP/CSMonitor que lo confirma solo se vio en la búsqueda (403). Que varias sondas se desviaron sí está en Wikipedia. 8 kg de promedio: Wikipedia + Interesting Engineering. 688 m, golpes y cinta: Wikipedia + PBS (golpes, Reuters).",
+    "Cápsula 54 cm (Wikipedia + Interesting Engineering; Wikipedia también dice 53 en otro lado). Rescate 12-13 oct, 69 días (Wikipedia + IE). El gobierno no aparece: la historia es la de los 33 y los perforistas.",
+    "Voz: con la frase 1 empezando por 'Treinta y tres mineros…' Gemini leyó la indicación de estilo dos veces seguidas (79 s); se reordenó a 'Atrapados a setecientos metros…' y salió bien (60,1 s, 3,34 palabras/s).",
+    "Render: 60,1 s, movimiento 12,7, cambio cada 1,1 s, 8 cortes fuertes, quieto 0 %. Defecto: ~22-23 s, en el primer plano del armario (la leche) un minero de remera celeste queda delante, cortado y sin cabeza, ~1 s. No se re-renderizó (un solo full). La roca del refugio sale bastante naranja por las luces cálidas."
+  ],
+  "frases": [
+    "Atrapados a setecientos metros, treinta y tres mineros tienen comida para dos días, y lo que puede matarlos es comérsela.",
+    "Y arriba, nadie sabe si siguen vivos.",
+    "Un compañero abre la caja: ¡Comamos ahora, total mañana nos sacan!",
+    "Pero el derrumbe tapó la única salida, y arriba no saben dónde buscar.",
+    "Así que lo votan entre todos: la comida se reparte en partes iguales.",
+    "Dos cucharadas de atún y un sorbo de leche. Cada dos días.",
+    "Es como estirar el almuerzo de un día para comer toda la quincena.",
+    "Pero pasan los días, y cada uno baja ocho kilos.",
+    "Entonces escuchan taladros que se acercan por la roca.",
+    "Y que pasan de largo.",
+    "Así que escriben cartas, por si alguno llega.",
+    "El que quería comer ahora cuenta las cucharadas igual que todos.",
+    "El día diecisiete, la punta de un taladro rompe la pared.",
+    "Golpean el hierro para que se escuche arriba, y le pegan un papel con cinta.",
+    "Arriba, el taladro sale, y el papel dice: Estamos bien en el refugio los treinta y tres.",
+    "Al día sesenta y nueve, salen de a uno, en una cápsula de cincuenta y cuatro centímetros.",
+    "La comida no los salvó. Los salvó no comérsela."
+  ],
+  "tonos": ["tension", "intriga", "normal", "tension", "normal", "impacto", "normal", "tension", "intriga", "impacto", "normal", "normal", "tension", "normal", "impacto", "normal", "remate"]
+}
