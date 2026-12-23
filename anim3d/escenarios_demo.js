@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { crearEscenario, rad, POSES } from '/lib/look2d.js';
 import { decorado, relleno, OBJETOS as OBJ } from '/lib/look2d_kit.js';
 import { rng } from '/lib/kit.js';
+import { kitCiudad } from '/lib/look2d_ciudad.js';
 
 const L = await crearEscenario();
 const { mundo, camera, caja, cil, liso, toon, plano, texto, traer, personaje, en } = L;
@@ -19,7 +20,10 @@ const { ventana, arbol, HOJA, mecer } = decorado(L, { marco, vidrio, repisa: mar
 await L.cargarPiezas();
 const R = await relleno(L, ['calle', 'casa', 'negocio', 'oficina', 'taller'], 9);
 await L.cargarObjetos(['rollershutter_door']);
-const tope = id => L.medida(id).max.y - L.medida(id).min.y;              // alto real (para apoyar cosas encima)
+const C = kitCiudad(L, R, 5), auto = C.auto;
+const MOLD_C = liso([0.72, 0.68, 0.62], 0.8), caño_C = liso([0.3, 0.31, 0.32], 0.4);
+const FLOR_C = [[0.95, 0.2, 0.3], [0.98, 0.85, 0.2], [0.95, 0.5, 0.75], [0.6, 0.3, 0.9]].map(c => toon(c, 0.85)), HOJA_C = [[0.25, 0.55, 0.15], [0.35, 0.62, 0.2]].map(c => toon(c, 0.7));
+const tope = id => (L.medida(id).max.y - L.medida(id).min.y) * R.escalaDe(id);   // alto como queda puesto (para apoyar cosas encima)
 
 /** Ventana en una pared que mira a -y (hacia la cámara). */
 function ventanaY(x, y, z, w, h) {
@@ -37,45 +41,42 @@ function negocioX(xp, y, cara, nombre, col) {
 }
 const personas = [];
 const pj = (o, pose) => { const p = personaje(o); personas.push([p, pose]); return p; };
-const SETS = [];
+const SETS = [], SETS_EXTRA = [];
 
-// ============================== 0. CIUDAD: avenida céntrica ==============================
-{ const g = en(new THREE.Group()); mundo.add(g); const X = 0;
-  caja([12, 70, 0.2], [X, 12, -0.1], asfalto);
-  for (let y = -12; y < 46; y += 4) caja([0.15, 2, 0.01], [X, y, 0.004], blanco);
-  for (let x = -5; x <= 5; x += 1.1) caja([0.55, 3, 0.01], [X + x, 3, 0.005], blanco);                 // senda peatonal
-  for (const s of [-1, 1]) { caja([4, 70, 0.25], [X + s * 8, 12, 0.025], vereda); caja([0.15, 70, 0.27], [X + s * 6.05, 12, 0.03], gris); }
-  // edificios a los dos lados: planta baja con negocios, pisos con ventanas
-  const NEG = ['FARMACIA', 'KIOSCO', 'PANADERÍA', 'FERRETERÍA', 'PIZZERÍA', 'LIBRERÍA', 'BAZAR', 'CAFÉ'];
-  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) {
-    const y = -8 + i * 8, h = entre(11, 24), xp = X + s * 10, m = de([...revoques, ladrillo, ladrillo]);
-    caja([8, 7.8, h], [xp + s * 4, y, h / 2], m); caja([8.3, 8.1, 0.4], [xp + s * 4, y, h + 0.2], marco);
-    negocioX(xp, y - 1.6, s, NEG[(i * 2 + (s > 0)) % NEG.length], de(VIVOS));
-    caja([0.12, 1.4, 2.5], [xp - s * 0.06, y + 2.2, 1.25], madera);                                        // puerta del edificio
-    for (let z = 5.4; z < h - 1.5; z += 3.1) for (const dy of [-2.6, 0, 2.6]) ventana(xp, y + dy, z, 1.4, 1.8, s);
-    if (azar() < 0.6) R.poner('exterior_aircon_unit', [xp - s * 0.35, y + entre(-2, 2), entre(6, 9)], rad(s * -90), {});
-  }
-  // al fondo: más edificios mirando a la cámara y un horizonte
-  for (let i = -2; i <= 2; i++) { const h = entre(16, 30), x = X + i * 9, m = de([...revoques, fabrica]);
-    caja([8.6, 6, h], [x, 52, h / 2], m); for (let z = 3; z < h - 2; z += 3.2) for (const dx of [-2.6, 0, 2.6]) ventanaY(x + dx, 48.94, z, 1.4, 1.8); }
-  for (let i = -5; i <= 5; i++) { const h = entre(25, 50); caja([10, 8, h], [X + i * 11, 75 + entre(0, 10), h / 2], de([fabrica, ...revoques])); }
-  // semáforo (luces que brillan), parada de colectivo y kiosco de diarios
-  cil(0.07, 4.2, [X + 6.4, 1, 2.1], marco); caja([0.4, 0.35, 1.1], [X + 6.4, 0.85, 4.0], marco);
-  [[1, 0.1, 0.05], [1, 0.7, 0.05], [0.1, 1, 0.3]].forEach((c, i) => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 10), liso(c, 0.4, c, i === 2 ? 2.5 : 0.15)); b.position.set(X + 6.4, 0.66, 4.35 - i * 0.34); g.add(b); });
-  for (const y of [6, 9]) cil(0.05, 2.5, [X - 6.6, y, 1.4], metal); caja([1.6, 3.6, 0.08], [X - 7.2, 7.5, 2.65], vidrio); caja([1.5, 3.4, 0.1], [X - 7.6, 7.5, 1.4], vidrio);
-  R.poner('painted_wooden_bench', [X - 7.4, 7.5, 0.15], rad(90));
-  caja([1.6, 2.2, 2.1], [X + 7.6, 15, 1.2], toon([0.12, 0.35, 0.22], 0.7)); caja([2.0, 2.6, 0.1], [X + 7.4, 15, 2.35], toon([0.85, 0.15, 0.12], 0.7));
-  for (let i = 0; i < 10; i++) caja([0.05, 0.3, 0.4], [X + 6.78, 14.1 + i * 0.2, 1.1 + (i % 2) * 0.45], de(VIVOS));
-  R.fila('calle', [X + 6.15, -14], [X + 6.15, 44], { rot: rad(90), z: 0.15, cada: [3, 6], prob: 0.5, postes: 9, libre: [[X + 6.4, 1, 1], [X + 7.4, 15, 1.6]] });
-  R.fila('calle', [X - 6.15, 44], [X - 6.15, -14], { rot: rad(-90), z: 0.15, cada: [3, 6], prob: 0.5, postes: 9, libre: [[X - 7, 7.5, 2.2]] });
-  R.suelo([X - 5.9, -14, X + 5.9, 46], { hojas: 0.6, papeles: 0.08, piedras: 0.25 });
-  for (const s of [-1, 1]) R.suelo([X + s * 8 - 2, -14, X + s * 8 + 2, 46], { z: 0.15, hojas: 1, papeles: 0.1, piedras: 0.4 });
-  R.poner('water_manhole_cover', [X + 2.4, 9, 0], 0);
-  pj({ ropa: 'traje', sombrero: 'pelo_negro', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 1.2, y: 3.2, cara: 'sorpresa', brazos: 'abierto' });
-  pj({ ropa: 'vestido_verde', sombrero: 'pelo_largo_rojo', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 1.0, y: 4.4, cara: 'feliz', brazos: 'senala' });
-  pj({ ropa: 'remera', sombrero: 'gorra_azul', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 7.0, y: 8.6, cara: 'serio', escala: 0.82 });
-  SETS.push({ pos: [X + 0.6, -5.2, 1.9], look: [X - 0.2, 8, 3.4], foco: 8.6 });
+// ============================== 0. CIUDAD: calle de barrio céntrico ==============================
+{ const g = en(new THREE.Group()); mundo.add(g); const X = 0, AN = 4.2, VE = 2.6, XF = AN + VE;   // media calzada, vereda, fachada
+  caja([2 * AN, 90, 0.2], [X, 20, -0.1], asfalto);
+  for (let y = -12; y < 60; y += 4) caja([0.12, 2, 0.01], [X, y, 0.004], blanco);
+  for (let x = -AN + 0.5; x <= AN - 0.4; x += 1.0) caja([0.5, 2.6, 0.01], [X + x, 1.0, 0.005], blanco);         // senda peatonal
+  for (const s of [-1, 1]) { caja([VE, 90, 0.25], [X + s * (AN + VE / 2), 20, 0.025], vereda); caja([0.15, 90, 0.27], [X + s * (AN + 0.07), 20, 0.03], gris); }
+  const mats = [...revoques, ladrillo, ladrillo, fabrica];
+  C.fachada({ xp: X + XF, cara: 1, u0: -14, u1: 56, mats });
+  C.fachada({ xp: X - XF, cara: -1, u0: -14, u1: 56, mats });
+  C.fachada({ yp: 60, cara: 0, u0: X - 16, u1: X + 16, mats, alto: [14, 26] });                                // al fondo de la calle
+  for (let i = -4; i <= 4; i++) { const h = entre(28, 55); caja([12, 10, h], [X + i * 13, 85 + entre(0, 12), h / 2], de([fabrica, ...revoques])); }
+  // autos y motos estacionados junto a los dos cordones
+  C.autos(X + AN - 1.05, -12, 56, { libre: [[-1, 3.5]] }); C.autos(X - AN + 1.05, -12, 56, { libre: [[-1, 3.5]] });
+  // vereda: árboles con cantero, faroles, buzón, carteles, señales, semáforo, bolardos, tachos
+  for (let y = 16; y < 56; y += entre(13, 17)) C.arbolVereda(X - AN - 0.8, y, arbol, HOJA, g);              // pocos: que no tapen las fachadas
+  C.semaforo(X + AN + 0.4, -1.2, rad(0)); C.semaforo(X - AN - 0.4, 3.4, rad(180), 0);
+  C.carteles(X + AN + 0.5, -1.9, 'AV. RIVADAVIA', 'MORENO'); C.buzon(X + AN + 0.7, 5.0, rad(-90));
+  C.señal(X - AN - 0.35, 9, 0, 'estacionar'); C.señal(X + AN + 0.35, 13, 0, 'pare');
+  C.bolardos(X - AN - 0.3, -1.5, X - AN - 0.3, 0.5, 3); R.poner('fire_hydrant', [X - AN - 0.6, 6.0, 0.15], rad(70));
+  R.fila('calle', [X + AN + 0.15, -12], [X + AN + 0.15, 56], { rot: rad(90), z: 0.15, cada: [4, 9], prob: 0.45, postes: 11, libre: [[X + AN, 0, 3], [X + AN + 0.7, 5, 0.8]] });
+  R.fila('calle', [X - AN - 0.15, 56], [X - AN - 0.15, -12], { rot: rad(-90), z: 0.15, cada: [4, 9], prob: 0.45, postes: 11, libre: [[X - AN, 1, 3], [X - AN, 9, 0.8]] });
+  C.cables(X - XF, X + XF, [4, 11, 19, 30, 42], 6.8);
+  R.suelo([X - AN + 0.1, -12, X + AN - 0.1, 58], { hojas: 0.7, papeles: 0.08, piedras: 0.25 });
+  for (const s of [-1, 1]) R.suelo([X + s * (AN + VE / 2) - VE / 2, -12, X + s * (AN + VE / 2) + VE / 2, 58], { z: 0.15, hojas: 1.2, papeles: 0.08, piedras: 0.4 });
+  // protagonistas cruzando, y gente del barrio en las veredas (de fondo)
+  pj({ ropa: 'traje', sombrero: 'pelo_negro', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.9, y: 1.4, cara: 'sorpresa', brazos: 'abierto' });
+  pj({ ropa: 'vestido_verde', sombrero: 'pelo_largo_rojo', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.7, y: 2.2, cara: 'feliz', brazos: 'senala' });
+  for (const [x, y, o] of [[AN + 1.4, 9, { ropa: 'remera', sombrero: 'gorra_azul' }], [-AN - 1.2, 14, { ropa: 'blusa_falda', sombrero: 'pelo_rodete_gris' }],
+    [AN + 1.6, 22, { ropa: 'camisa', sombrero: 'pelo_marron' }], [-AN - 1.5, 27, { ropa: 'traje_marron', sombrero: 'bombin' }], [AN + 1.2, 33, { ropa: 'buzo', sombrero: 'pelo_rubio' }]])
+    pj({ ...o, manos: 'mano_clara', calzado: 'zapato' }, { x: X + x, y, cara: de(['normal', 'feliz', 'serio']), brazos: de(['quieto', 'saludo', 'quieto']), escala: entre(0.78, 0.88), alto: 0.15 });
+  SETS.push({ pos: [X + 0.5, -4.6, 1.75], look: [X - 0.1, 12, 3.0], foco: 6.3, sol: [0.12, -0.6, 0.85] });
+  SETS_EXTRA.push({ pos: [X - 2.2, 4.2, 1.8], look: [X + XF, 14, 2.8], foco: 9, sol: [-0.5, -0.5, 0.75] });    // en diagonal hacia la vereda derecha
 }
+
 
 // ---- interiores: en vertical se ve la pared del fondo y sus esquinas; el cuarto es poco profundo para que la llene ----
 /** Cuarto abierto hacia la cámara: piso de y0 a F (cara de la pared del fondo), paredes a ±an/2, techo a alto. */
@@ -91,7 +92,7 @@ function baldosas(X, an, y0, y1, lado, c1, c2) {
   for (let x = -an / 2; x < an / 2 - 0.01; x += lado) for (let y = y0; y < y1 - 0.01; y += lado)
     caja([lado - 0.012, lado - 0.012, 0.02], [X + x + lado / 2, y + lado / 2, 0.01], (Math.round((x + an) / lado) + Math.round((y - y0) / lado)) % 2 ? a : b);
 }
-const fondoDe = id => (L.medida(id).max.z - L.medida(id).min.z) * ((OBJ[id] || {}).alto ? OBJ[id].alto / tope(id) : 1);
+const fondoDe = id => (L.medida(id).max.z - L.medida(id).min.z) * R.escalaDe(id);
 /** Contra la pared del fondo (cara en y = F), mirando a cámara. */
 const contra = (id, x, F, z = 0) => R.poner(id, [x, F - fondoDe(id) / 2 - 0.03, z], 0);
 // adentro no llega el sol: una luz alumbra la pared del fondo (si no, las paredes se ven marrones) y otra el frente
@@ -99,24 +100,24 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
 
 // ============================== 1. LIVING de una casa ==============================
 { const g = en(new THREE.Group()); mundo.add(g); const X = 80, F = 5.5, P = revoque.clone(); P.color.setRGB(1, 0.93, 0.80);
-  caja([6.4, 9, 0.2], [X, 1, -0.1], tablas); cuarto(X, 6, F, 2.8, P, plano([0.93, 0.90, 0.84], false));
+  caja([7.4, 9, 0.2], [X, 1, -0.1], tablas); cuarto(X, 7, F, 3.7, P, plano([0.93, 0.90, 0.84], false));
   caja([3.2, 2.2, 0.02], [X - 0.4, 3.0, 0.01], toon([0.62, 0.18, 0.15], 0.8)); caja([2.8, 1.8, 0.025], [X - 0.4, 3.0, 0.012], toon([0.88, 0.74, 0.50], 0.8));
-  ventanaY(X + 1.0, F - 0.01, 1.65, 1.5, 1.2); for (const dx of [-1.0, 1.0]) caja([0.35, 0.08, 1.9], [X + 1.0 + dx, F - 0.12, 1.75], VIVOS[1]);
-  caja([1.8, 0.06, 0.06], [X + 1.0, F - 0.1, 2.5], marco);
-  contra('sofa_02', X - 1.4, F); for (const [dx, z, w, h] of [[-2.0, 1.75, 0.5, 0.65], [-1.3, 1.85, 0.7, 0.5], [-0.6, 1.7, 0.45, 0.45]]) R.cuadro([X + dx, F - 0.03, z], w, h);
-  contra('wooden_bookshelf_worn', X + 2.4, F); contra('potted_plant_02', X - 2.6, F);
+  ventanaY(X + 1.0, F - 0.01, 2.0, 1.8, 1.6); for (const dx of [-1.15, 1.15]) caja([0.4, 0.08, 2.5], [X + 1.0 + dx, F - 0.12, 2.15], VIVOS[1]);
+  caja([2.3, 0.06, 0.06], [X + 1.0, F - 0.1, 3.05], marco);
+  contra('sofa_02', X - 1.7, F); for (const [dx, z, w, h] of [[-2.6, 2.15, 0.5, 0.65], [-1.7, 2.25, 0.7, 0.5], [-0.85, 2.1, 0.45, 0.45]]) R.cuadro([X + dx, F - 0.03, z], w, h);
+  contra('wooden_bookshelf_worn', X + 2.75, F); contra('potted_plant_02', X - 3.1, F);
   R.poner('CoffeeTable_01', [X - 0.9, 3.4, 0], 0); R.sobre('casa', [X - 0.9, 3.4, tope('CoffeeTable_01')], 0.9, 0, { prob: 1 });
-  R.poner('ClassicNightstand_01', [X + 2.65, 3.6, 0], rad(-90)); R.poner('Television_01', [X + 2.65, 3.6, tope('ClassicNightstand_01')], rad(-110));
-  R.poner('Rockingchair_01', [X - 2.3, 3.4, 0], rad(50)); R.poner('wall_clock', [X + 2.97, 2.6, 2.0], rad(-90), { centro: true });
-  R.techo('ceiling_fan', [X - 0.3, 3.2, 2.5]); luzCalida(g, X, 2.0, 2.5, 14, F);
-  pj({ ropa: 'blusa_falda', sombrero: 'pelo_rodete_marron', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.75, y: 2.1, cara: 'enojado', brazos: 'jarras' });
-  pj({ ropa: 'buzo', sombrero: 'pelo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.45, y: 2.5, cara: 'triste', escala: 0.6 });
-  SETS.push({ pos: [X + 0.35, -2.3, 1.5], look: [X, F, 1.2], foco: 4.5 });
+  R.poner('ClassicNightstand_01', [X + 3.1, 3.4, 0], rad(-90)); R.poner('Television_01', [X + 3.1, 3.4, tope('ClassicNightstand_01')], rad(-110));
+  R.poner('Rockingchair_01', [X - 2.7, 3.2, 0], rad(50)); R.poner('wall_clock', [X + 3.47, 2.6, 2.6], rad(-90), { centro: true });
+  R.techo('ceiling_fan', [X - 0.3, 3.2, 3.25]); luzCalida(g, X, 2.0, 3.3, 20, F);
+  pj({ ropa: 'blusa_falda', sombrero: 'pelo_rodete_marron', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.8, y: 3.7, cara: 'enojado', brazos: 'jarras' });
+  pj({ ropa: 'buzo', sombrero: 'pelo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.25, y: 4.1, cara: 'triste', escala: 0.6 });
+  SETS.push({ pos: [X + 0.35, -2.4, 1.6], look: [X, F, 1.4], foco: 6.1 });
 }
 
 // ============================== 2. ALMACÉN de barrio ==============================
 { const g = en(new THREE.Group()); mundo.add(g); const X = 160, F = 5.5, P = revoque.clone(); P.color.setRGB(0.85, 1, 0.82);
-  baldosas(X, 6.4, -3, F, 0.5, [0.92, 0.86, 0.72], [0.55, 0.22, 0.16]); cuarto(X, 6.4, F, 3.2, P, plano([0.85, 0.83, 0.78], false));
+  baldosas(X, 7.2, -3, F, 0.6, [0.92, 0.86, 0.72], [0.55, 0.22, 0.16]); cuarto(X, 7.2, F, 4.2, P, plano([0.85, 0.83, 0.78], false));
   caja([6.2, 0.08, 2.9], [X, F - 0.04, 1.45], madera);                                                      // estantería del fondo, llena
   for (const z of [0.3, 0.9, 1.5, 2.1, 2.7]) { caja([6.1, 0.55, 0.05], [X, F - 0.33, z], maderaC);
     for (let x = -2.95; x < 2.95; x += entre(0.15, 0.27)) { const k = azar(), c = de(VIVOS), y = F - 0.33;
@@ -141,7 +142,7 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
 
 // ============================== 3. OFICINA ==============================
 { const g = en(new THREE.Group()); mundo.add(g); const X = 240, F = 5.5, P = revoque.clone(); P.color.setRGB(0.95, 0.96, 1);
-  baldosas(X, 7, -3, F, 0.6, [0.30, 0.33, 0.40], [0.26, 0.29, 0.35]); cuarto(X, 7, F, 2.9, P, plano([0.92, 0.92, 0.9], false));
+  baldosas(X, 8, -3, F, 0.7, [0.30, 0.33, 0.40], [0.26, 0.29, 0.35]); cuarto(X, 8, F, 3.7, P, plano([0.92, 0.92, 0.9], false));
   for (const [x, y] of [[-1.6, 1.2], [1.6, 1.2], [-1.6, 3.6], [1.6, 3.6]]) { caja([1.3, 0.45, 0.05], [X + x, y, 2.78], liso([1, 1, 1], 0.3, [1, 1, 0.97], 1.4)); caja([1.4, 0.55, 0.04], [X + x, y, 2.8], metal); }
   for (const x of [-2.4, 2.4]) ventanaY(X + x, F - 0.01, 1.7, 1.5, 1.4);
   caja([2.0, 0.05, 1.15], [X, F - 0.03, 1.65], plano([0.97, 0.97, 0.97])); caja([2.1, 0.04, 1.25], [X, F - 0.01, 1.65], metal);
@@ -161,8 +162,8 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
 
 // ============================== 4. TALLER mecánico ==============================
 { const g = en(new THREE.Group()); mundo.add(g); const X = 320, F = 6;
-  caja([8.4, 10, 0.2], [X, 1, -0.1], liso([0.36, 0.36, 0.35], 0.9)); cuarto(X, 8, F, 3.6, chapa, liso([0.12, 0.11, 0.10], 0.9));
-  for (let y = -2; y < F; y += 1.6) caja([8, 0.18, 0.25], [X, y, 3.42], liso([0.14, 0.09, 0.05], 0.9));    // vigas
+  caja([9.4, 10, 0.2], [X, 1, -0.1], liso([0.36, 0.36, 0.35], 0.9)); cuarto(X, 9, F, 4.6, chapa, liso([0.12, 0.11, 0.10], 0.9));
+  for (let y = -2; y < F; y += 1.6) caja([9, 0.18, 0.25], [X, y, 4.42], liso([0.14, 0.09, 0.05], 0.9));    // vigas
   for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(entre(0.2, 0.7), 20), new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.25, transparent: true, opacity: entre(0.4, 0.75) }));
     m.position.set(X + entre(-3.5, 3.5), entre(0, 5), 0.004); m.receiveShadow = true; g.add(m); }
   traer('rollershutter_door', [X - 1.9, F - 0.35, 0], 0, 1.05);
@@ -186,32 +187,59 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
 
 // ============================== 5. PLAZA del pueblo ==============================
 { const g = en(new THREE.Group()); mundo.add(g); const X = 400;
-  caja([40, 50, 0.2], [X, 12, -0.1], toon([0.30, 0.55, 0.16], 0.72));
-  caja([3, 50, 0.06], [X, 12, 0.03], adoquin); caja([40, 3, 0.061], [X, 8, 0.031], adoquin);
-  cil(2.2, 0.5, [X, 8, 0.25], gris, 32); cil(2.0, 0.08, [X, 8, 0.46], liso([0.15, 0.35, 0.5], 0.05, [0.1, 0.25, 0.4], 0.3), 32);
-  cil(0.35, 1.4, [X, 8, 0.9], gris, 16); cil(0.9, 0.15, [X, 8, 1.6], gris, 24); cil(0.2, 0.7, [X, 8, 1.95], gris, 12);
-  for (const [x, y, r] of [[-3.2, 6.0, 90], [3.2, 6.0, -90], [-3.2, 11.5, 90], [3.2, 11.5, -90], [-1.6, 13.5, 180]]) R.poner('painted_wooden_bench', [X + x, y, 0], rad(r));
-  for (const [x, y] of [[-6, 2], [6, 3], [-7, 13], [7, 14], [-4, 20], [4, 22], [-9, 8], [9, 9]]) arbol(X + x, y, entre(4.5, 6.5), HOJA, g);
-  for (const [x, y] of [[-1.9, 3], [1.9, 3], [-1.9, 14], [1.9, 14]]) R.poner('street_lamp_01', [X + x, y, 0], 0);
-  for (const [x, y] of [[-4.5, 9.5], [4.5, 9.5]]) R.poner('planter_box_02', [X + x, y, 0], rad(90));
-  R.poner('metal_trash_can', [X + 2.0, 6.2, 0], 0.4);
-  for (let i = -3; i <= 3; i++) { const h = entre(6, 9), x = X + i * 6.5; caja([6.2, 5, h], [x, 30, h / 2], de(revoques)); caja([6.5, 5.3, 0.3], [x, 30, h + 0.15], ladrillo);
-    for (const dx of [-1.8, 1.8]) { ventanaY(x + dx, 27.44, 2, 1.2, 1.5); if (h > 7) ventanaY(x + dx, 27.44, 5, 1.2, 1.5); } }
-  const igl = new THREE.Group(); g.add(igl); caja([6, 6, 12], [X + 2, 37, 6], revoques[0]); cil(1.6, 3, [X + 2, 37, 13.5], revoques[0], 8); caja([0.2, 0.2, 2], [X + 2, 37, 16], marco);
-  R.suelo([X - 1.4, -10, X + 1.4, 30], { hojas: 4, papeles: 0.04, piedras: 1 }); R.suelo([X - 15, 6.6, X + 15, 9.4], { hojas: 4, papeles: 0.04, piedras: 1 });
-  R.suelo([X - 12, -6, X + 12, 26], { z: 0, hojas: 1.2, papeles: 0, piedras: 0 });
-  pj({ ropa: 'vestido', sombrero: 'pelo_largo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.5, y: 3.4, cara: 'sonrisa', brazos: 'saludo' });
-  pj({ ropa: 'traje', sombrero: 'bombin', extras: ['bigote'], manos: 'mano_clara', calzado: 'zapato_marron' }, { x: X + 3.0, y: 6.3, cara: 'serio', escala: 0.8 });
-  pj({ ropa: 'buzo', sombrero: 'pelo_negro', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.9, y: 4.6, cara: 'feliz', brazos: 'ARRIBA', escala: 0.6 });
-  SETS.push({ pos: [X + 0.6, -5.5, 2.0], look: [X, 8, 2.2], foco: 9.0 });
+  caja([60, 70, 0.2], [X, 14, -0.1], asfalto);
+  caja([24, 26, 0.24], [X, 10, 0.02], toon([0.30, 0.55, 0.16], 0.72));                                       // la plaza (manzana)
+  caja([24.6, 26.6, 0.22], [X, 10, 0.01], gris);                                                               // cordón
+  caja([2.6, 26, 0.06], [X, 10, 0.15], adoquin); caja([24, 2.6, 0.061], [X, 8, 0.151], adoquin);              // senderos en cruz
+  const ZP = 0.18;
+  cil(2.4, 0.5, [X, 8, ZP + 0.25], gris, 32); cil(2.2, 0.08, [X, 8, ZP + 0.46], liso([0.15, 0.35, 0.5], 0.05, [0.1, 0.25, 0.4], 0.3), 32);
+  cil(0.35, 1.4, [X, 8, ZP + 0.9], gris, 16); cil(0.9, 0.15, [X, 8, ZP + 1.6], gris, 24); cil(0.2, 0.7, [X, 8, ZP + 1.95], gris, 12);
+  // canteros con flores a los lados del sendero, setos y bancos (con vecinos sentados/parados)
+  for (const s of [-1, 1]) for (const y of [2.5, 13.5]) { caja([2.6, 1.2, 0.35], [X + s * 3.2, y, ZP + 0.17], MOLD_C);
+    for (let i = 0; i < 22; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(entre(0.08, 0.14), 8, 6), azar() < 0.5 ? de(FLOR_C) : de(HOJA_C)); b.position.set(X + s * 3.2 + entre(-1.2, 1.2), y + entre(-0.5, 0.5), ZP + 0.4); g.add(b); } }
+  for (const s of [-1, 1]) caja([0.7, 9, 0.8], [X + s * 6.0, 18, ZP + 0.4], toon([0.20, 0.42, 0.13], 0.7));
+  for (const [x, y, r] of [[-1.9, 5.0, 90], [1.9, 5.0, -90], [-1.9, 11.5, 90], [1.9, 11.5, -90], [-4.5, 9.6, 180], [4.5, 9.6, 180]]) R.poner('painted_wooden_bench', [X + x, y, ZP], rad(r));
+  for (const [x, y] of [[-6, 2], [6, 3], [-7, 13], [7, 14], [-4, 20], [4, 21], [-9, 8], [9, 9], [-10, 18], [10, 19]]) arbol(X + x, y, entre(4.5, 6.5), HOJA, g);
+  for (const [x, y] of [[-1.7, 3], [1.7, 3], [-1.7, 14], [1.7, 14], [-6, 8.7], [6, 8.7]]) R.poner('street_lamp_01', [X + x, y, ZP], 0);
+  R.poner('metal_trash_can', [X + 2.2, 6.4, ZP], 0.4); R.poner('metal_trash_can', [X - 2.3, 12.9, ZP], 0.4);
+  // estatua en pedestal y un carrito de helados
+  caja([1.4, 1.4, 1.6], [X - 4.6, 15.5, ZP + 0.8], MOLD_C); caja([1.6, 1.6, 0.2], [X - 4.6, 15.5, ZP + 1.7], MOLD_C);
+  const bronce = toon([0.35, 0.42, 0.32], 0.6); cil(0.28, 1.0, [X - 4.6, 15.5, ZP + 2.3], bronce, 12); const cab = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 10), bronce); cab.position.set(X - 4.6, 15.5, ZP + 3.0); g.add(cab);
+  caja([0.25, 0.25, 0.8], [X - 4.3, 15.5, ZP + 2.9], bronce, [0, rad(-35), 0]);
+  caja([1.2, 0.7, 0.8], [X + 2.6, 2.2, ZP + 0.75], toon([0.95, 0.95, 0.92], 0.8)); caja([1.3, 0.8, 0.08], [X + 2.6, 2.2, ZP + 2.1], toon([0.9, 0.3, 0.45], 0.7));
+  for (const dx of [-0.55, 0.55]) cil(0.025, 1.0, [X + 2.6 + dx, 2.2, ZP + 1.6], caño_C, 6);
+  for (const dx of [-0.45, 0.45]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.05, 8, 16).rotateY(Math.PI / 2), toon([0.1, 0.1, 0.1], 0.7)); w.position.set(X + 2.6 + dx, 2.2, ZP + 0.22); g.add(w); }
+  const hel = texto('HELADOS', 0.14, '#d0315a'); hel.position.set(X + 2.6, 1.83, ZP + 0.85);
+  // palomas en el sendero
+  for (let i = 0; i < 9; i++) { const pg = new THREE.Group(); pg.position.set(X + entre(-1, 1), entre(5.5, 7), ZP + 0.02); pg.rotation.z = entre(0, 6.28); g.add(pg);
+    const cu = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), toon([0.55, 0.56, 0.62], 0.7)); cu.scale.set(1, 1.5, 0.9); cu.position.z = 0.1; pg.add(cu);
+    const ca = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), toon([0.40, 0.42, 0.50], 0.7)); ca.position.set(0, -0.12, 0.2); pg.add(ca); }
+  // calles alrededor con autos, y cuadras con fachadas
+  C.autos(X - 13.9, -6, 26, { prob: 0.7 }); C.autos(X + 13.9, -6, 26, { prob: 0.7 });
+  for (const s of [-1, 1]) caja([3, 70, 0.25], [X + s * 18.5, 14, 0.025], vereda);
+  caja([60, 3, 0.25], [X, 26.5, 0.025], vereda);
+  C.fachada({ yp: 28, cara: 0, u0: X - 26, u1: X + 26, mats: [...revoques, ladrillo], alto: [7, 12], incendio: 0 });
+  for (let i = 0; i < 6; i++) auto(X - 12 + i * 4.8, 23.8, rad(90));
+  const igl = revoques[0]; caja([7, 6, 13], [X + 3, 36, 6.5], igl); cil(1.6, 3, [X + 3, 36, 14.5], igl, 8); caja([0.2, 0.2, 2], [X + 3, 36, 17], marco);
+  R.suelo([X - 1.2, -3, X + 1.2, 23], { z: ZP, hojas: 4, papeles: 0.03, piedras: 1 }); R.suelo([X - 12, 6.8, X + 12, 9.2], { z: ZP, hojas: 4, papeles: 0.03, piedras: 1 });
+  R.suelo([X - 12, -3, X + 12, 23], { z: 0.15, hojas: 1.0, papeles: 0, piedras: 0 });
+  pj({ ropa: 'vestido', sombrero: 'pelo_largo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.4, y: 3.2, cara: 'sonrisa', brazos: 'saludo', alto: ZP });
+  pj({ ropa: 'buzo', sombrero: 'pelo_negro', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.7, y: 4.0, cara: 'feliz', brazos: 'ARRIBA', escala: 0.6, alto: ZP });
+  for (const [x, y, o, b] of [[2.6, 1.3, { ropa: 'delantal_cuero', sombrero: 'gorra_gris' }, 'saludo'], [-1.6, 5.2, { ropa: 'traje', sombrero: 'bombin', extras: ['bigote'] }, 'quieto'],
+    [1.8, 11.0, { ropa: 'blusa_falda', sombrero: 'pelo_rodete_gris' }, 'quieto'], [-3.4, 9.0, { ropa: 'remera', sombrero: 'gorra_azul' }, 'senala'], [-0.9, 16, { ropa: 'vestido_verde', sombrero: 'pelo_largo_negro' }, 'quieto']])
+    pj({ ...o, manos: 'mano_clara', calzado: 'zapato' }, { x: X + x, y, cara: de(['normal', 'feliz', 'serio']), brazos: b, escala: entre(0.78, 0.86), alto: ZP });
+  SETS.push({ pos: [X + 0.5, -4.5, 1.9], look: [X, 9, 2.0], foco: 7.8, sol: [-0.4, -0.5, 0.75] });
 }
 
+C.listo();
+SETS.push(...SETS_EXTRA);                                                                  // 6: ciudad en diagonal
 window.DURATION = SETS.length;
 const w = new THREE.Vector3(), desBase = L.post.uniforms.uK.value;
 window.renderFrame = t => {
   const s = SETS[Math.max(0, Math.min(SETS.length - 1, Math.round(t)))];
   camera.position.set(...s.pos); camera.lookAt(mundo.localToWorld(w.set(...s.look)));
   L.zonaLuz(Math.round(s.look[0] / 4) * 4, Math.round(s.look[1] / 4) * 4);
+  if (s.sol) L.luz.position.copy(L.luz.target.position).addScaledVector(w.set(...s.sol).normalize(), 70);
   L.post.uniforms.uFoco.value = s.foco; L.post.uniforms.uK.value = desBase * 0.5;            // plano general: que se lea el lugar
   for (const [p, pose] of personas) p.posar({ ...pose, brazos: pose.brazos === 'ARRIBA' ? [[[-0.27, 1.02], [-0.64, 1.16], [-0.56, 1.62]], [[0.27, 1.02], [0.64, 1.16], [0.56, 1.62]]] : pose.brazos });
   mecer(t); scene.updateMatrixWorld(); L.render();
