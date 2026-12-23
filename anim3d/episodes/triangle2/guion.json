@@ -1,0 +1,45 @@
+{
+  "canal": "historia",
+  "orden": 8,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Triangle Shirtwaist, Nueva York 1911: la llave que cambió las leyes (rehecho)",
+  "resumen": "el veinticinco de marzo de mil novecientos once, un sábado al cierre de la jornada, se prendió fuego un cajón de retazos en el octavo piso de la fábrica triangle shirtwaist de nueva york; la puerta de la escalera del noveno piso estaba cerrada con llave, los ascensores dejaron de subir, la escalera de incendios se dobló y las escaleras de los bomberos no llegaban; murieron ciento cuarenta y seis trabajadores, ciento veintitrés mujeres y veintitrés hombres; los dueños fueron absueltos, pero la comisión investigadora de fábricas recorrió el estado y salieron decenas de leyes: rociadores, simulacros y puertas sin llave durante el turno; una testigo, frances perkins, fue investigadora de esa comisión y en mil novecientos treinta y tres la primera mujer en un gabinete de estados unidos, como secretaria de trabajo",
+  "pregunta": "¿Sabías que las puertas sin llave de las fábricas salieron de este incendio?",
+  "fuente": "https://en.wikipedia.org/wiki/Triangle_Shirtwaist_Factory_fire ; https://trianglefire.ilr.cornell.edu/story/fire.html ; https://trianglefire.ilr.cornell.edu/legacy/legislativeReform.html ; https://exhibits.library.cornell.edu/frances-perkins-and-the-new-deal/feature/triangle-fire-eb7b5b48-a90d-4c76-8414-b914f16035b4 ; https://en.wikipedia.org/wiki/Frances_Perkins ; https://en.wikipedia.org/wiki/Joseph_Zito_(elevator_operator) ; https://www.pbs.org/wgbh/americanexperience/features/triangle-fire-paying-tribute-triangle-fire-victims ; https://jwa.org/triangle/map/washington-square-park (leídas el 23-dic-2026; además la investigación del episodio viejo 'triangle', leída el 10-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Les cerraban la PUERTA con llave… y esa llave cambió las leyes",
+    "resumen": "25 de marzo de 1911, fábrica Triangle Shirtwaist, Nueva York: un cajón de retazos se prendió fuego en el 8.º piso y la puerta de la escalera del 9.º estaba cerrada con llave. Murieron 146 trabajadores (123 mujeres y 23 hombres, casi todos jóvenes inmigrantes); los dueños fueron absueltos, pero la Comisión Investigadora de Fábricas impulsó decenas de leyes (rociadores, simulacros, puertas sin llave) y una testigo, Frances Perkins, llegó en 1933 a secretaria de Trabajo de EE. UU., la primera mujer en un gabinete."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('triangle') con el molde del cable y el look 2D. El capataz que se ríe es una dramatización genérica (las puertas se cerraban por robos y pausas: Wikipedia, Cornell); no es una cita real. Nunca se muestran víctimas: puerta con candado, ascensor, escalera torcida, escaleras cortas, sillas vacías.",
+    "Escaleras de bomberos: 6.º piso (NYT) o 7.º (Wikipedia); la voz dice 'pisos más abajo'. Ascensor: rieles doblados por el calor (Wikipedia, Firehouse/HistoryNet vía búsqueda). Se sacó 'el capataz de la llave ya había escapado' (solo lo dice Wikipedia).",
+    "Leyes: Cornell 36, Wikipedia 38 (o 60 de 64); la voz dice 'decenas'. Puertas sin llave en horario de trabajo: Cornell (proyecto del 2.º año de la Comisión). Marcha del 5-abr-1911 bajo la lluvia: cifras de 75.000 a 140.000; la voz dice 'una multitud'.",
+    "Perkins: testigo e investigadora de la Comisión (Cornell), secretaria de Trabajo desde el 4-mar-1933 y primera mujer en un gabinete (Wikipedia). La voz no dice su nombre.",
+    "Render: 58,9 s, movimiento 16,0, quieto 0 %, cambio cada 0,7 s, 9 cortes fuertes (uno más que el tope de 8: siete cambios de decorado más los saltos de vuelta). Cielo de sol en la marcha bajo la lluvia (el cielo es fijo). Los bomberos llevan el casco amarillo del vestuario (no hay casco de bombero de 1911)."
+  ],
+  "frases": [
+    "Cerraban la puerta con llave para que nadie saliera antes, y esa llave terminó cambiando las leyes de un país.",
+    "Y adentro hay montañas de tela que arde como papel.",
+    "Un capataz guarda la llave y se ríe: ¡Si la abro, se llevan las telas!",
+    "Pero un sábado, a minutos de la salida, un cajón de retazos se prende fuego.",
+    "Corren a la escalera, pero esa puerta está cerrada con llave.",
+    "Así que los ascensoristas suben y bajan, sacando gente.",
+    "Pero el calor dobla los rieles, y el ascensor ya no puede subir.",
+    "La escalera de incendios tampoco aguanta: se dobla y se cae.",
+    "Y las escaleras de los bomberos se quedan pisos más abajo.",
+    "En media hora, ciento cuarenta y seis trabajadores no vuelven a casa.",
+    "Días después, una multitud marcha bajo la lluvia.",
+    "Así que el estado manda inspectores fábrica por fábrica.",
+    "Con ellos va una joven que vio el incendio.",
+    "Pero en el juicio, el jurado absuelve a los dueños.",
+    "Igual salen decenas de leyes: rociadores, simulacros, puertas sin llave.",
+    "Y aquella joven llega a ministra de Trabajo: la primera mujer en el gabinete.",
+    "La llave era para encerrarlos. Terminó abriendo todas las puertas."
+  ],
+  "tonos": ["tension","intriga","normal","tension","impacto","normal","tension","normal","tension","intriga","normal","tension","normal","impacto","normal","normal","remate"]
+}
