@@ -64,6 +64,25 @@ def agregar(eps: list[str]) -> dict:
     return datos
 
 
+def reemplazar(eps: list[str]) -> None:
+    """Episodio ya encolado y re-renderizado (p. ej. pasado al look nuevo): vuelve a armar su video con el
+    final.mp4 nuevo, en el mismo lugar y con la misma parte. No toca el orden ni lo ya publicado."""
+    datos = _leer()
+    for ep in eps:
+        item = next((i for lista in datos.values() for i in lista if i["ep"] == ep), None)
+        if not item:
+            print(f"{ep}: no está en la cola"); continue
+        video, titulo, _, _ = preparar_video(ep)
+        item["video"] = video.relative_to(ROOT).as_posix(); item["reestilo"] = f"{datetime.now():%Y-%m-%d}"
+        print(f"{ep}: video reemplazado (parte {item['parte']}) -> {item['video']}")
+    APROBADOS.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def preparar_video(ep: str):
+    from anim3d.publicar import preparar
+    return preparar(ep)
+
+
 def ver() -> None:
     estado = json.loads((ROOT / "automation_state.json").read_text(encoding="utf-8"))
     for canal, lista in _leer().items():
@@ -83,5 +102,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "agregar":
         agregar(a[1:])
+    elif a and a[0] == "reemplazar":
+        reemplazar(a[1:])
     else:
         ver()
