@@ -42,7 +42,16 @@ const col = c => new THREE.Color().setRGB(c[0], c[1], c[2]);        // colores e
 // cieloFuerza es más baja que en Blender (0,55): acá el cielo alumbra también dentro de las sombras y las lavaba.
 export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 7.5, color: [1.0, 0.90, 0.76] },
   cieloFuerza = 0.33, cieloSat = 1.75, cieloTinte = [0.78, 1.06, 1.0], cieloGiro = 200, niebla = [[1.0, 0.93, 0.85], 0.0035],
-  foco = 3.24, desenfoque = 10.5, maxDesenfoque = 22, sat = 1.25, vineta = 0.2 } = {}) {
+  foco = 3.24, desenfoque = 10.5, maxDesenfoque = 22, sat = 1.25, vineta = 0.2, bloom = null, ao = null } = {}) {
+  // efectos de prueba (23-dic): bloom (lo que tiene luz propia sangra luz) y sombra de contacto (oclusión ambiental).
+  // Prendidos por defecto desde el 23-dic; un episodio los apaga con bloom: false / ao: false, o la página con ?fx=0.
+  const fx = new URLSearchParams(location.search).get('fx');
+  if (fx) { bloom ??= fx === '1' || fx.includes('bloom'); ao ??= fx === '1' || fx.includes('ao'); }
+  bloom ??= true; ao ??= true;
+  if (bloom === true) bloom = {};
+  if (bloom) bloom = { fuerza: 0.11, umbral: 1.6, emision: 3.5, ...bloom };
+  if (ao === true) ao = {};
+  if (ao) ao = { radio: 0.45, fuerza: 0.75, ...ao };
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
   renderer.setSize(W, H); renderer.setPixelRatio(1);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -298,10 +307,12 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
   const post = new THREE.ShaderMaterial({
     uniforms: { tColor: { value: rt.texture }, tProf: { value: rt.depthTexture }, uPx: { value: new THREE.Vector2(1 / W, 1 / H) },
       uCerca: { value: camera.near }, uLejos: { value: camera.far }, uFoco: { value: foco }, uK: { value: desenfoque }, uMax: { value: maxDesenfoque },
-      uSat: { value: sat }, uGan: { value: new THREE.Vector3(1.05, 1.0, 0.94) }, uVin: { value: vineta } },
+      uSat: { value: sat }, uGan: { value: new THREE.Vector3(1.05, 1.0, 0.94) }, uVin: { value: vineta },
+      tBloom: { value: null }, uBloom: { value: bloom ? bloom.fuerza : 0 }, tAO: { value: null }, uAO: { value: ao ? ao.fuerza : 0 } },
+    defines: { ...(bloom ? { BLOOM: 1 } : {}), ...(ao ? { AO: 1 } : {}) },
     vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
     fragmentShader: `
-      uniform sampler2D tColor, tProf; uniform vec2 uPx; uniform float uCerca, uLejos, uFoco, uK, uMax, uSat, uVin; uniform vec3 uGan; varying vec2 vUv;
+      uniform sampler2D tColor, tProf, tBloom, tAO; uniform vec2 uPx; uniform float uCerca, uLejos, uFoco, uK, uMax, uSat, uVin, uBloom, uAO; uniform vec3 uGan; varying vec2 vUv;
       float dist(vec2 uv) { float d = texture2D(tProf, uv).x; return (uCerca * uLejos) / (uLejos - (uLejos - uCerca) * d); }
       float coc(float d) { return min(abs(1.0 - uFoco / d) * uK, uMax); }
       void main() {
@@ -314,6 +325,14 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
           r += 1.0 / r; ang += 2.39996323;
         }
         c /= tot;
+        #ifdef AO
+        float o = 0.0;                                                     // la oclusión sale con grano: se suaviza 4x4
+        for (int y = -2; y < 2; y++) for (int x = -2; x < 2; x++) o += texture2D(tAO, vUv + (vec2(x, y) + 0.5) * uPx).r;
+        c *= mix(1.0, o / 16.0, uAO);
+        #endif
+        #ifdef BLOOM
+        c += texture2D(tBloom, vUv).rgb * uBloom;
+        #endif
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(mix(vec3(l), c, uSat), 0.0) * uGan;
         vec2 q = (vUv - 0.5) * 2.0 / vec2(0.95, 0.75); float m = 1.0 - smoothstep(0.45, 1.55, length(q));
         c *= 1.0 - uVin * (1.0 - min(1.0, m + 0.25));
@@ -323,11 +342,87 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
       }` });
   const postEscena = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const cuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), post); cuad.frustumCulled = false; postEscena.add(cuad);
+  const pasar = (mat, destino) => { cuad.material = mat; renderer.setRenderTarget(destino); renderer.render(postEscena, postCam); };
+  const vert = `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+  const rtMedio = (w, h) => new THREE.WebGLRenderTarget(Math.max(1, w), Math.max(1, h),
+    { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false });
+
+  // bloom: cadena de mitades (filtro "dual Kawase"). Solo lo que pasa el umbral; lo que tiene emisión se enciende más
+  // para que sea eso (faroles, pantallas, chispas) lo que brilla y no las paredes al sol.
+  let bajar, subir, nivBaja = [], nivSube = [];
+  if (bloom) {
+    for (let i = 1; i <= 6; i++) { nivBaja.push(rtMedio(W >> i, H >> i)); nivSube.push(rtMedio(W >> i, H >> i)); }
+    bajar = new THREE.ShaderMaterial({ vertexShader: vert, uniforms: { tSrc: { value: null }, uTx: { value: new THREE.Vector2() }, uUmbral: { value: -1 } },
+      fragmentShader: `uniform sampler2D tSrc; uniform vec2 uTx; uniform float uUmbral; varying vec2 vUv;
+        vec3 f(vec2 uv) { vec3 c = min(texture2D(tSrc, uv).rgb, vec3(40.0)); if (uUmbral < 0.0) return c;
+          float b = max(c.r, max(c.g, c.b)), k = uUmbral * 0.5, s = clamp(b - uUmbral + k, 0.0, 2.0 * k);
+          return c * max(s * s / (4.0 * k + 1e-5), b - uUmbral) / max(b, 1e-5); }
+        void main() { gl_FragColor = vec4((f(vUv) * 4.0 + f(vUv - uTx) + f(vUv + uTx) + f(vUv + vec2(uTx.x, -uTx.y)) + f(vUv - vec2(uTx.x, -uTx.y))) / 8.0, 1.0); }` });
+    subir = new THREE.ShaderMaterial({ vertexShader: vert, uniforms: { tSrc: { value: null }, tBase: { value: null }, uTx: { value: new THREE.Vector2() } },
+      fragmentShader: `uniform sampler2D tSrc, tBase; uniform vec2 uTx; varying vec2 vUv;
+        void main() { vec2 h = uTx; vec3 s =
+          texture2D(tSrc, vUv + vec2(-2.0 * h.x, 0.0)).rgb + texture2D(tSrc, vUv + vec2(2.0 * h.x, 0.0)).rgb +
+          texture2D(tSrc, vUv + vec2(0.0, -2.0 * h.y)).rgb + texture2D(tSrc, vUv + vec2(0.0, 2.0 * h.y)).rgb +
+          2.0 * (texture2D(tSrc, vUv + h).rgb + texture2D(tSrc, vUv - h).rgb + texture2D(tSrc, vUv + vec2(h.x, -h.y)).rgb + texture2D(tSrc, vUv + vec2(-h.x, h.y)).rgb);
+          gl_FragColor = vec4(s / 12.0 + texture2D(tBase, vUv).rgb, 1.0); }` });
+    post.uniforms.tBloom.value = nivSube[0].texture;
+  }
+  const encendidos = new WeakSet();
+  function encender() {               // una vez por material: solo las luces (emisión >= 1: focos, lámparas); vidrios y tintes quedan igual
+    scene.traverse(o => { const m = o.material; if (!m || Array.isArray(m) || encendidos.has(m)) return; encendidos.add(m);
+      if (m.emissive && m.emissiveIntensity >= 1 && (m.emissive.r + m.emissive.g + m.emissive.b) > 0.05) m.emissiveIntensity *= bloom.emision; });
+  }
+
+  // sombra de contacto: oclusión ambiental a partir de la profundidad (16 muestras en media esfera, con control de
+  // rango para que el borde de un personaje no oscurezca lo que está muy atrás). Se suaviza en la pasada final.
+  let ocl, rtAO;
+  if (ao) {
+    rtAO = rtMedio(W, H);
+    const nucleo = [];
+    for (let i = 0; i < 16; i++) { const v = new THREE.Vector3(Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()).normalize();
+      const s = (i + 1) / 16; v.multiplyScalar(Math.random() * (0.1 + 0.9 * s * s)); nucleo.push(v); }
+    ocl = new THREE.ShaderMaterial({ vertexShader: vert,
+      uniforms: { tProf: { value: rt.depthTexture }, uProy: { value: new THREE.Matrix4() }, uInv: { value: new THREE.Matrix4() },
+        uRadio: { value: ao.radio }, uPx: { value: new THREE.Vector2(1 / (W * ss), 1 / (H * ss)) }, uNucleo: { value: nucleo } },
+      fragmentShader: `uniform sampler2D tProf; uniform mat4 uProy, uInv; uniform float uRadio; uniform vec2 uPx; uniform vec3 uNucleo[16]; varying vec2 vUv;
+        vec3 pos(vec2 uv) { float d = texture2D(tProf, uv).x; vec4 v = uInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return v.xyz / v.w; }
+        void main() {
+          float d = texture2D(tProf, vUv).x; if (d >= 1.0) { gl_FragColor = vec4(1.0); return; }
+          vec3 p = pos(vUv);
+          vec3 px = pos(vUv + vec2(uPx.x, 0.0)) - p, nx = p - pos(vUv - vec2(uPx.x, 0.0));
+          vec3 py = pos(vUv + vec2(0.0, uPx.y)) - p, ny = p - pos(vUv - vec2(0.0, uPx.y));
+          vec3 n = normalize(cross(abs(px.z) < abs(nx.z) ? px : nx, abs(py.z) < abs(ny.z) ? py : ny));
+          if (dot(n, p) > 0.0) n = -n;                                       // la normal mira a la cámara
+          float a = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.2831853;
+          vec3 r = vec3(cos(a), sin(a), 0.0), t = normalize(r - n * dot(r, n)), b = cross(n, t);
+          float oc = 0.0;
+          for (int i = 0; i < 16; i++) {
+            vec3 s = p + mat3(t, b, n) * uNucleo[i] * uRadio;
+            vec4 q = uProy * vec4(s, 1.0); vec2 uv = q.xy / q.w * 0.5 + 0.5;
+            float z = pos(uv).z;
+            oc += (z >= s.z + 0.02 ? 1.0 : 0.0) * smoothstep(0.0, 1.0, uRadio / abs(p.z - z));
+          }
+          float lejos = smoothstep(25.0, 45.0, -p.z);                     // lejos no aporta y la profundidad pierde precisión
+          gl_FragColor = vec4(vec3(mix(1.0 - oc / 16.0, 1.0, lejos)), 1.0);
+        }` });
+    post.uniforms.tAO.value = rtAO.texture;
+  }
+
   const pc = new THREE.Vector3();
   function render() {
     camera.updateMatrixWorld(true); cielo.position.copy(camera.getWorldPosition(pc));
+    if (bloom) encender();
     renderer.setRenderTarget(rt); renderer.render(scene, camera);
-    renderer.setRenderTarget(null); renderer.render(postEscena, postCam);
+    if (ao) { ocl.uniforms.uProy.value.copy(camera.projectionMatrix); ocl.uniforms.uInv.value.copy(camera.projectionMatrixInverse); pasar(ocl, rtAO); }
+    if (bloom) {
+      let src = rt;
+      nivBaja.forEach((d, i) => { bajar.uniforms.tSrc.value = src.texture; bajar.uniforms.uTx.value.set(0.5 / d.width, 0.5 / d.height);
+        bajar.uniforms.uUmbral.value = i === 0 ? bloom.umbral : -1; pasar(bajar, d); src = d; });
+      src = nivBaja[nivBaja.length - 1];
+      for (let i = nivBaja.length - 2; i >= 0; i--) { subir.uniforms.tSrc.value = src.texture; subir.uniforms.tBase.value = nivBaja[i].texture;
+        subir.uniforms.uTx.value.set(0.5 / src.width, 0.5 / src.height); pasar(subir, nivSube[i]); src = nivSube[i]; }
+    }
+    pasar(post, null);
   }
 
   return { renderer, scene, mundo, camera, luz, post, render, SOMBRA_DIR, ss, en, zonaLuz,
