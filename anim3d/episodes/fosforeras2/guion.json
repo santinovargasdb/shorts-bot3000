@@ -1,0 +1,43 @@
+{
+  "canal": "historia",
+  "orden": 2,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Las fosforeras de Bryant & May, Londres 1888: el papel que no firmaron (rehecho)",
+  "resumen": "en la fábrica de fósforos bryant and may, en bow, londres, el vapor del fósforo blanco les enfermaba la mandíbula a las obreras y les descontaban multas del sueldo; después del artículo de annie besant del veintitrés de junio de mil ochocientos ochenta y ocho la empresa les pidió firmar un papel que lo desmentía; se negaron, despidieron a una con otro pretexto y unas mil cuatrocientas pararon antes de que terminara el día; la empresa ofreció reincorporarla pero ellas pidieron más; el seis de julio paró toda la fábrica y el dieciséis de julio se acordó el fin de las multas, un cuarto aparte para comer lejos del fósforo y las quejas directas a la gerencia; ese año formaron el sindicato de mujeres más grande del país",
+  "pregunta": "¿Vos hubieras firmado el papel?",
+  "fuente": "https://en.wikipedia.org/wiki/London_matchgirls_strike_of_1888 ; https://www.sfu.ca/union-memory/issues-themes/collective-action-and-strikes/UK/Matchgirl.html (leídas el 23-dic-2026); además la investigación del episodio viejo 'fosforeras' (Phossy jaw en Wikipedia, blogs.kent.ac.uk/history/?p=745, victorianweb.org, leídas el 10-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Firmar un papel salvaba su TRABAJO… y no firmarlo les ganó todo",
+    "resumen": "En la fábrica de fósforos Bryant & May (Bow, Londres), el vapor del fósforo blanco les enfermaba la mandíbula a las obreras y además les descontaban multas del sueldo. En julio de 1888, después del artículo de Annie Besant, se negaron a firmar que era mentira, despidieron a una y unas 1.400 pararon: el 16 de julio ganaron el fin de las multas y un cuarto aparte para comer, y ese año formaron el sindicato de mujeres más grande del país."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('fosforeras') con el molde del cable y el look 2D. El capataz que se ríe es un tipo genérico: las fuentes dicen que a la que se quejaba de una muela le decían que se la sacara o la echaban (Wikipedia + SFU); no es una cita real. La enfermedad no se muestra: solo una mano en la mejilla.",
+    "Papel para desmentir el artículo, despido 'con otro pretexto', ~1.400 antes de que termine el día, oferta de reincorporarla y pedido de más, fábrica entera parada el 6-jul, acuerdo del 16-jul (multas, cuarto aparte para comer, quejas directas), sindicato de mujeres más grande del país: Wikipedia + SFU. Multas por hablar, llegar tarde y pies sucios: Wikipedia + SFU.",
+    "'A las dos semanas': del despido (~2-jul) al acuerdo (16-jul). Lo que NO ganaron: el fósforo blanco siguió en la empresa hasta 1901 y se prohibió desde 1911 (ley de 1908); por eso la voz dice 'lejos del veneno', no 'sin veneno'. Afuera: horas exactas, montos de multas, mortalidad.",
+    "Render (laptop, 2 pasadas): 55,6 s, movimiento 19,7, quieto 0 %, 6 cortes fuertes (los 6 cambios de decorado), cambio de plano cada 0,8 s. La 1.ª pasada dio 15 cortes fuertes: los zooms de un tirón que cruzaban la multitud o iban de primer plano a plano general se pasaron a viajes suaves y tomas altas por encima de las cabezas. Época 1888: faroles a gas, sin barriles con calcomanías modernas. Defecto leve: en algún tirón de cámara (~9-12 s) el capataz queda un instante contra el borde."
+  ],
+  "frases": [
+    "Para no perder el trabajo, alcanzaba con firmar un papel, y firmarlo era lo que las condenaba.",
+    "Y el vapor de los fósforos les enferma la mandíbula.",
+    "Una se queja de una muela, y el capataz se ríe: ¡Sácatela, o te vas a la calle!",
+    "Y encima les cobran multas: por hablar, por llegar tarde, por tener los pies sucios.",
+    "Pero una escritora las escucha y lo cuenta todo en un periódico.",
+    "Así que la fábrica les pone un papel delante: firmen que es mentira.",
+    "Pero ellas no firman.",
+    "Entonces la fábrica despide a una, con otra excusa.",
+    "Y antes de que termine el día, mil cuatrocientas dejan de trabajar.",
+    "La fábrica ofrece devolverle el puesto, pero ellas ahora quieren que se terminen las multas.",
+    "Así que en pocos días, toda la fábrica se queda quieta.",
+    "El capataz ya no se ríe: sin ellas, no sale ni un fósforo.",
+    "A las dos semanas, la empresa cede: se acaban las multas.",
+    "Y comen en un cuarto aparte, lejos del veneno.",
+    "Y forman el sindicato de mujeres más grande del país.",
+    "Las salvó el papel que nunca firmaron."
+  ],
+  "tonos": ["tension","intriga","tension","normal","tension","normal","impacto","tension","normal","tension","normal","intriga","tension","normal","normal","remate"]
+}
