@@ -101,3 +101,132 @@ export function decorado(L, mats = {}, semilla = 7) {
   const mecer = t => copas.forEach(m => { m.position.x = m.userData.x0 + 0.05 * Math.sin(t * 1.3 + m.userData.f); });
   return { ventana, arbol, HOJA, copas, mecer };
 }
+
+// ---------------- relleno de escenarios (23-dic) ----------------
+// Objetos CC0 de Poly Haven (look2d_tools/bajar_glb.py) con alto de destino en metros (null = el suyo) y dónde van.
+// pared: altura del centro sobre el piso. Las zonas eligen qué objetos salen al azar en fila() / pared() / sobre().
+export const OBJETOS = {
+  // piso
+  Barrel_01: { alto: 0.9, zonas: ['calle', 'negocio', 'taller'] }, metal_trash_can: { alto: 0.9, zonas: ['calle'] },
+  fire_hydrant: { alto: 0.75, zonas: ['calle'] }, wooden_crate_01: { alto: null, zonas: ['calle', 'negocio', 'taller'] },
+  wooden_crate_02: { alto: null, zonas: ['calle', 'negocio', 'taller'] }, cardboard_box_01: { alto: null, zonas: ['calle', 'negocio', 'oficina', 'taller'] },
+  plastic_crate_01: { alto: null, zonas: ['calle', 'negocio', 'taller'] }, trashbag: { alto: 0.6, zonas: ['calle'] },
+  old_tyre: { alto: null, zonas: ['calle', 'taller'] }, painted_wooden_bench: { alto: null, zonas: ['calle'] },
+  planter_box_01: { alto: null, zonas: ['calle', 'casa'] }, planter_box_02: { alto: null, zonas: ['calle'] },
+  potted_plant_01: { alto: 1.2, zonas: ['calle', 'casa', 'oficina', 'negocio'] }, potted_plant_02: { alto: 0.8, zonas: ['calle', 'casa', 'oficina', 'negocio'] },
+  plastic_monobloc_chair_01: { alto: null, zonas: ['calle', 'casa'] }, outdoor_table_chair_set_01: { alto: null, zonas: ['calle'] },
+  utility_box_01: { alto: null, zonas: ['calle', 'taller'] }, WetFloorSign_01: { alto: null, zonas: ['negocio', 'oficina'] },
+  street_rat: { alto: null, zonas: ['calle'], raro: true }, wooden_bucket_01: { alto: null, zonas: ['calle', 'taller', 'casa'] },
+  hand_truck: { alto: null, zonas: ['calle', 'negocio', 'taller'], raro: true }, shrub_02: { alto: 1.0, zonas: ['calle'] },
+  Rockingchair_01: { alto: null, zonas: ['casa'] }, sofa_02: { alto: null, zonas: ['casa'] },
+  ClassicNightstand_01: { alto: null, zonas: ['casa'] }, drawer_cabinet: { alto: null, zonas: ['casa', 'oficina'] },
+  wooden_bookshelf_worn: { alto: null, zonas: ['casa', 'oficina'] }, Shelf_01: { alto: 1.9, zonas: ['casa', 'negocio'] },
+  steel_frame_shelves_01: { alto: 2.0, zonas: ['negocio', 'taller', 'oficina'] }, standing_chalkboard_01: { alto: null, zonas: ['negocio'] },
+  metal_office_desk: { alto: null, zonas: ['oficina'] }, SchoolChair_01: { alto: null, zonas: ['oficina'] },
+  // al ras del piso (solo con poner(): tapas de alcantarilla en la calle)
+  water_manhole_cover: { alto: null, suelo: true, zonas: ['calle'] },
+  // poste (fila() los pone cada tanto, aparte)
+  street_lamp_01: { alto: 3.9, poste: true, zonas: ['calle'] },
+  // pared
+  industrial_wall_lamp: { pared: 2.9, zonas: ['calle', 'taller'] }, exterior_aircon_unit: { pared: 2.5, alto: 0.6, zonas: ['calle'] },
+  power_box_01: { pared: 1.5, zonas: ['calle', 'taller'] }, garden_hose_wall_mounted_01: { pared: 0.9, zonas: ['calle'] },
+  security_camera_01: { pared: 3.0, zonas: ['calle', 'negocio'] }, street_lamp_02: { pared: 2.7, zonas: ['calle'] },
+  hanging_picture_frame_01: { pared: 1.6, zonas: ['casa', 'oficina'] }, hanging_picture_frame_02: { pared: 1.6, zonas: ['casa', 'negocio', 'oficina'] },
+  wall_clock: { pared: 2.1, zonas: ['casa', 'negocio', 'oficina'] },
+  // techo (colgados: el centro a esa altura)
+  ceiling_fan: { techo: true, zonas: ['casa', 'oficina'] }, hanging_industrial_lamp: { techo: true, zonas: ['negocio', 'taller'] },
+  // sobre mesas y mostradores
+  CashRegister_01: { mesa: true, alto: 0.35, zonas: ['negocio'], uno: true }, bananas: { mesa: true, zonas: ['negocio', 'casa'] },
+  food_apple_01: { mesa: true, zonas: ['negocio', 'casa'] }, wine_bottles_01: { mesa: true, zonas: ['negocio', 'casa'] },
+  tea_set_01: { mesa: true, alto: 0.15, zonas: ['casa'] }, book_encyclopedia_set_01: { mesa: true, zonas: ['casa', 'oficina'] },
+  Television_01: { mesa: true, zonas: ['casa'], uno: true }, desk_lamp_arm_01: { mesa: true, alto: 0.6, zonas: ['oficina', 'casa'] },
+  ceramic_vase_01: { mesa: true, alto: 0.3, zonas: ['casa', 'oficina'] },
+};
+
+/** Viste escenarios con objetos al azar (siempre los mismos para la misma semilla).
+ *    const R = await relleno(L, ['calle', 'casa']);
+ *    R.fila('calle', [6.4, -12], [6.4, 20], { rot: rad(-90), libre: [[6, 3, 1.5]] });  // de espaldas a la pared x = 6.4
+ *    R.pared('calle', [7.0, -12], [7.0, 20], { rot: rad(-90) });                       // cosas colgadas en esa pared
+ *    R.sobre('negocio', [0, 4, 1.0], 2.4, 0);                                         // mostrador de 2,4 m a 1 m de alto
+ *  rot: hacia dónde miran (0 = a cámara, que está en -y; rad(-90) = hacia -x, para la pared de la derecha).
+ *  libre: [[x, y, radio]] donde no se pone nada (donde se paran o caminan los personajes, puertas, ventanas). */
+export async function relleno(L, zonas, semilla = 11) {
+  const ids = Object.keys(OBJETOS).filter(id => OBJETOS[id].zonas.some(z => zonas.includes(z)));
+  await L.cargarObjetos(ids);
+  const caj = {}; for (const id of ids) caj[id] = L.medida(id);
+  const azar = rng(semilla), entre = (a, b) => a + (b - a) * azar(), usados = new Set();
+  const escalaDe = id => { const o = OBJETOS[id], h = caj[id].max.y - caj[id].min.y; return o.alto ? o.alto / h : 1; };
+
+  /** Pone un objeto apoyado en z (o con el centro a esa altura si centro = true). */
+  function poner(id, [x, y, z = 0], rot = 0, { escala = escalaDe(id), centro = false } = {}) {
+    const b = caj[id], zz = centro ? z - (b.min.y + b.max.y) / 2 * escala : z - b.min.y * escala;
+    return L.traer(id, [x, y, zz], rot, escala);
+  }
+  const fondo = id => (caj[id].max.z - caj[id].min.z) * escalaDe(id), ancho = id => (caj[id].max.x - caj[id].min.x) * escalaDe(id);
+  const libreEn = (libre, x, y, r) => !libre.some(([lx, ly, lr]) => Math.hypot(x - lx, y - ly) < lr + r);
+  const elegir = (zona, filtro) => { const l = ids.filter(id => OBJETOS[id].zonas.includes(zona) && filtro(OBJETOS[id])
+    && !(OBJETOS[id].uno && usados.has(id)) && (!OBJETOS[id].raro || azar() < 0.25)); return l[Math.floor(azar() * l.length)]; };
+  // recorre el tramo a-b dejando espacio entre objetos; ubica(id, x, y, nx, ny) los pone (n = hacia dónde miran)
+  function recorrer(a, b, rot, cada, libre, prob, filtro, zona, ubica) {
+    const dx = b[0] - a[0], dy = b[1] - a[1], largo = Math.hypot(dx, dy), ux = dx / largo, uy = dy / largo;
+    const nx = Math.sin(rot), ny = -Math.cos(rot);                        // rot 0 mira a -y; rad(-90) a -x
+    let s = entre(0.2, cada[1]); const puestos = [];
+    while (s < largo - 0.3) {
+      const id = elegir(zona, filtro); if (!id) break;
+      const w = ancho(id), x = a[0] + ux * (s + w / 2), y = a[1] + uy * (s + w / 2);
+      if (s + w < largo && azar() < prob && libreEn(libre, x, y, w / 2)) { puestos.push(ubica(id, x, y, nx, ny)); usados.add(id); }
+      s += w + entre(cada[0], cada[1]);
+    }
+    return puestos;
+  }
+  /** Fila de cosas en el piso, con la espalda contra la línea a-b. Cada ~8 m, un farol si la zona tiene. */
+  function fila(zona, a, b, { rot = 0, z = 0, cada = [0.4, 1.6], libre = [], prob = 0.85, postes = 8 } = {}) {
+    const p = recorrer(a, b, rot, cada, libre, prob, o => !o.pared && !o.techo && !o.mesa && !o.poste && !o.suelo, zona,
+      (id, x, y, nx, ny) => { const f = fondo(id) / 2 + 0.05; return poner(id, [x + nx * f, y + ny * f, z], rot + entre(-0.25, 0.25)); });
+    const poste = ids.find(id => OBJETOS[id].poste && OBJETOS[id].zonas.includes(zona));
+    if (poste && postes) recorrer(a, b, rot, [postes * 0.8, postes * 1.2], libre, 1, o => o.poste, zona,
+      (id, x, y, nx, ny) => poner(id, [x + nx * 0.5, y + ny * 0.5, z], rot));
+    return p;
+  }
+  /** Piso con vida: hojas secas, papeles y piedritas tirados en el rectángulo [x0, y0, x1, y1] (z = alto del piso).
+   *  Es lo que más se ve: en vertical la cámara mira mucho piso y las veredas de los costados casi no entran. */
+  function suelo([x0, y0, x1, y1], { z = 0, densidad = 1, hojas = 6, papeles = 0.08, piedras = 2, colores = null } = {}) {
+    const g = new THREE.Group(); L.mundo.add(g);
+    const area = Math.abs((x1 - x0) * (y1 - y0)) * densidad;           // cantidades por metro cuadrado
+    [hojas, papeles, piedras] = [hojas, papeles, piedras].map(n => Math.round(n * area));
+    const hoja = new THREE.Shape(); hoja.moveTo(0, -0.07); hoja.quadraticCurveTo(0.05, 0, 0, 0.07); hoja.quadraticCurveTo(-0.05, 0, 0, -0.07);
+    const tipos = [
+      [new THREE.ShapeGeometry(hoja), hojas, colores || [[0.85, 0.42, 0.06], [0.75, 0.22, 0.05], [0.90, 0.65, 0.12], [0.50, 0.30, 0.10]], [1.3, 2.4]],
+      [new THREE.PlaneGeometry(0.16, 0.21), papeles, [[0.62, 0.60, 0.55], [0.58, 0.54, 0.46], [0.50, 0.53, 0.56]], [0.7, 1.2]],
+      [new THREE.IcosahedronGeometry(0.035, 0), piedras, [[0.38, 0.35, 0.32], [0.50, 0.47, 0.42], [0.28, 0.27, 0.26]], [0.8, 2.0]],
+    ];
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    for (const [geo, n, cols, esc] of tipos) {
+      if (!n) continue;
+      const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.85, side: THREE.DoubleSide }), n);
+      m.receiveShadow = true;
+      for (let i = 0; i < n; i++) {
+        // las hojas se juntan contra los bordes (cordones) y quedan menos en el medio
+        let x = entre(x0, x1); if (geo.type === 'ShapeGeometry' && azar() < 0.55) x = azar() < 0.5 ? x0 + Math.abs(entre(-1, 1)) ** 2 * 1.2 : x1 - Math.abs(entre(-1, 1)) ** 2 * 1.2;
+        o.position.set(x, entre(y0, y1), z + 0.006); o.rotation.set(entre(-0.15, 0.15), entre(-0.15, 0.15), entre(0, 6.28));
+        o.scale.setScalar(entre(...esc)); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
+        const k = cols[Math.floor(azar() * cols.length)]; m.setColorAt(i, c.setRGB(k[0] * entre(0.85, 1.1), k[1] * entre(0.85, 1.1), k[2] * entre(0.85, 1.1)));
+      }
+      g.add(m);
+    }
+    return g;
+  }
+  /** Cosas colgadas en la pared a-b (cada una a su altura). La línea es la cara de la pared. */
+  const pared = (zona, a, b, { rot = 0, z = 0, cada = [1.5, 4], libre = [], prob = 0.8 } = {}) =>
+    recorrer(a, b, rot, cada, libre, prob, o => o.pared, zona,
+      (id, x, y, nx, ny) => { const f = fondo(id) / 2 + 0.02; return poner(id, [x + nx * f, y + ny * f, z + OBJETOS[id].pared], rot, { centro: true }); });
+  /** Cosas sobre una mesa o mostrador: centro [x, y, alto de la tabla], largo y hacia dónde mira. */
+  function sobre(zona, [x, y, z], largo, rot = 0, { cada = [0.15, 0.5], prob = 0.9, libre = [] } = {}) {
+    const ux = Math.cos(rot), uy = Math.sin(rot);
+    return recorrer([x - ux * largo / 2, y - uy * largo / 2], [x + ux * largo / 2, y + uy * largo / 2], rot, cada, libre, prob, o => o.mesa, zona,
+      (id, px, py) => poner(id, [px, py, z], rot + entre(-0.4, 0.4)));
+  }
+  /** Colgado del techo (ventilador, lámpara): centro a z. */
+  const techo = (id, [x, y, z]) => poner(id, [x, y, z], 0, { centro: true });
+  return { poner, fila, pared, sobre, techo, suelo, ids };
+}

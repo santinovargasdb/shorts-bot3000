@@ -45,6 +45,14 @@ El look no explica la diferencia: **el guion sí**. Leé los dos guiones (`episo
 - Cuadro 0: el peligro YA está en pantalla (el cable chispeando sobre el auto), cámara moviéndose, protagonista visible.
 - El escéptico y la escalada tienen que **verse** (personaje distinto, humo/agua/grietas reales en la escena).
 - Planos de 1,5-2,5 s desde el arranque; nadie cortado contra el borde (el cable tuvo al vecino cortado a los 26 s).
+- **Escenario lleno (desde el 23-dic, el usuario los vio vacíos):** usar `relleno()` de `lib/look2d_kit.js` (ejemplo en
+  `cablecaido.js`, bloque "relleno"). En vertical las veredas de los costados casi no entran en cuadro: lo que se ve es
+  **el piso cercano, el cordón y el fondo detrás de los personajes**. Por eso, siempre:
+  `RL.suelo(...)` sobre el piso que mira la cámara (hojas/papeles/piedras; en interiores `{ hojas: 0, papeles: 0.03, piedras: 0 }`),
+  `RL.fila(...)` sobre el cordón con faroles (`postes: 7`) y contra la pared del fondo, `RL.pared(...)` en esa pared,
+  y en interiores `fila`/`pared`/`sobre`/`techo` con las zonas `casa`, `negocio`, `oficina` o `taller`.
+  Dejar `libre` donde se paran los personajes, puertas y ventanas. Hay 55 objetos más en `assets/look2d/models`
+  (lista y medidas: `catalogo_l2d.html`; para sumar otros de Poly Haven: `python look2d_tools/bajar_glb.py <id>`).
 
 ## Respuesta final
 La de L2D-1, más: la frase 1, el escéptico, la escalada y la frase final, para que se vea el molde.

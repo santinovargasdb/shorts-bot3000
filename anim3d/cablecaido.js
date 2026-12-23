@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { montar, rad, POSES, PIERNAS, mezclar, piernasCaminando, brazosCaminando } from '/lib/look2d.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { rng, lerp, prog, lin, clamp01 } from '/lib/kit.js';
-import { efectos, decorado, back, popIn, hop, settle, vivo, camina, ARRIBA, TAPA, OIDOS, ENCOGE, SENALA_IZQ } from '/lib/look2d_kit.js';
+import { efectos, decorado, relleno, back, popIn, hop, settle, vivo, camina, ARRIBA, TAPA, OIDOS, ENCOGE, SENALA_IZQ } from '/lib/look2d_kit.js';
 
 const k = await montar('cablecaido');
 const { L, c, at, END, sfx, tag, BIG } = k;
@@ -99,6 +99,24 @@ traer('fire_hydrant', [-5.5, 6.5, 0.18], 1.1); traer('metal_trash_can', [-5.6, -
 // postes y cables: el tramo de adelante perdió un cable (el que cae)
 const POSTES = [-9, 9, 23], A = V(-6.0, 9, 8.4), Bp = V(-6.0, -9, 8.4);
 for (const y of POSTES) traer('modular_electricity_poles', [-6.0, y, 0.18], rad(90));
+// relleno (23-dic): veredas y paredes con más cosas, sin tapar puertas, ventanas, postes, árboles ni lo que ya estaba
+const RL = await relleno(L, ['calle'], 5);
+const VENT_D = Array.from({ length: 8 }, (_, i) => [7.2, -7 + i * 4.2, 1.1]), CASAS_I = Array.from({ length: 7 }, (_, i) => -14 + i * 6.2);
+RL.fila('calle', [7.15, -21], [7.15, 28], { rot: rad(-90), z: 0.18, postes: 0, libre: [[7, 4.5, 1.6], [6.5, 2.4, 0.7], [6.5, 6.6, 0.6],
+  [6.4, 7.6, 0.5], [5.8, -4.5, 0.6], [6.3, 9.5, 0.7], [6.5, -9.4, 0.6], [5.9, 23, 0.8]] });
+RL.fila('calle', [-7.2, 28], [-7.2, -21], { rot: rad(90), z: 0.18, postes: 0, libre: [[-5.5, 6.5, 0.6], [-5.6, -3.2, 0.6], [-6.2, 11.2, 0.6],
+  ...POSTES.map(y => [-6, y, 0.8]), ...[1.5, 14.5, 26, -12].map(y => [-6.3, y, 0.7]), ...CASAS_I.map(y => [-7.2, y, 0.8])] });
+RL.pared('calle', [7.2, -21], [7.2, 28], { rot: rad(-90), libre: [...VENT_D, [7.2, 4.5, 2.6], ...[-3, 11, 19].map(y => [7.2, y, 0.5])] });
+RL.pared('calle', [-7.2, 28], [-7.2, -21], { rot: rad(90), libre: CASAS_I.flatMap(y => [[-7.2, y - 1.6, 0.8], [-7.2, y, 0.7], [-7.2, y + 1.6, 0.8]]) });
+// el fondo de la calle es lo que más se ve detrás de los personajes: cosas contra esa pared y en ella
+RL.fila('calle', [-10, 30.5], [10, 30.5], { rot: 0, cada: [0.2, 0.9], prob: 0.95, postes: 0, libre: [[0, 30.5, 2.4], [-4.5, 30.5, 1.0]] });
+RL.pared('calle', [-10, 30.5], [10, 30.5], { rot: 0, cada: [0.8, 2.2], prob: 0.95, libre: [[0, 30.5, 2.4]] });
+RL.suelo([-4.9, -21, 4.9, 30.4]);
+for (const x of [-6.1, 6.1]) RL.suelo([x - 1.0, -21, x + 1.0, 30], { z: 0.18, densidad: 1.5 });
+// sobre el cordón (esto sí entra en cuadro en vertical): faroles cada ~7 m y alguna cosa suelta
+RL.fila('calle', [5.05, -21], [5.05, 28], { rot: rad(90), z: 0.18, cada: [3, 7], prob: 0.6, postes: 7, libre: [[5, 4.5, 1.8], [5.8, -4.5, 0.7], [5.9, 23, 0.8]] });
+RL.fila('calle', [-5.05, 28], [-5.05, -21], { rot: rad(-90), z: 0.18, cada: [3, 7], prob: 0.6, postes: 7, libre: [[-5.5, 6.5, 0.7], [-5.6, -3.2, 0.7], ...POSTES.map(y => [-6, y, 1.0])] });
+for (const [x, y] of [[-2.2, -6], [2.6, 17]]) RL.poner('water_manhole_cover', [x, y, 0], 0, { escala: 1 });
 for (const dz of [0, 0.35, 0.7]) { cable([-6.0, 9, 8.4 + dz], [-6.0, 23, 8.4 + dz]); if (dz) cable([-6.0, -9, 8.4 + dz], [-6.0, 9, 8.4 + dz]); }
 const hebra = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute([-0.012, 0, 0, 0.012, 0, 0, 0, 0, 1], 3));
 const pasto = new THREE.InstancedMesh(hebra, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), 7000), o3 = new THREE.Object3D(), c3 = new THREE.Color();

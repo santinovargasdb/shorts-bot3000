@@ -183,6 +183,8 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
   // ---------------- objetos de Poly Haven (.glb) ----------------
   const glbs = {}, gl2 = new GLTFLoader();
   const cargarObjetos = ids => Promise.all(ids.map(async id => { glbs[id] = (await gl2.loadAsync(`${R}/models/${id}.glb`)).scene; }));
+  /** Caja del objeto tal como viene (metros de glTF: x ancho, y alto, z fondo). */
+  const medida = id => new THREE.Box3().setFromObject(glbs[id]);
   function traer(id, loc, rot = 0, escala = 1) {
     const raiz = new THREE.Group(), g = glbs[id].clone(true); g.rotation.x = Math.PI / 2;      // glTF (y arriba) -> Blender
     g.traverse(o => { if (o.isMesh) sombras(o); });
@@ -426,7 +428,7 @@ export async function crearEscenario({ ss = 2, sol = { rx: -48, rz: 9, energia: 
   }
 
   return { renderer, scene, mundo, camera, luz, post, render, SOMBRA_DIR, ss, en, zonaLuz,
-    pbr, liso, toon, plano, caja, cil, cable, texto, cargarObjetos, traer, cargarPiezas, carta, trazo, personaje2d, personaje };
+    pbr, liso, toon, plano, caja, cil, cable, texto, cargarObjetos, traer, medida, cargarPiezas, carta, trazo, personaje2d, personaje };
 }
 
 // ---------------- movimiento de los personajes ----------------
