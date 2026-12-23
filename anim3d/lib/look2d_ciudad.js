@@ -67,15 +67,30 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
     if (si(0.12)) { const [x, y] = P(f, u, 0.02); const t = plano([0.95, 0.95, 0.92]); caja(f.cara === 0 ? [0.32, 0.02, 0.22] : [0.02, 0.32, 0.22], [x, y, z + 0.1], t); }  // cartel "se alquila"
   }
 
-  /** Escalera de incendio de hierro en la columna u (zigzag de descansos con baranda). */
+  /** Escalera de incendio de hierro en la columna u: descansos de listones con baranda (pasamanos, travesaño y barrotes),
+   *  tramos de escalera con zancas y escalones entre un piso y el de abajo, y la escalera rebatible colgando del último. */
   function escaleraIncendio(f, u, zs, ancho = 2.4) {
-    for (const z of zs) {
-      cajaF(f, ancho, 0.8, 0.05, u, 0.4, z - 0.2, hierro);
-      for (let i = 0; i <= 16; i++) { const [x, y] = P(f, u - ancho / 2 + i * ancho / 16, 0.78); barra(x, y, z - 0.18, 0.85, 0.02); }
-      cajaF(f, ancho, 0.04, 0.04, u, 0.78, z + 0.66, hierro);
-      const [x, y] = P(f, u, 0.45); const e = caja(f.cara === 0 ? [ancho * 0.8, 0.5, 0.06] : [0.5, ancho * 0.8, 0.06], [x, y, z - 1.7], hierro);
-      if (f.cara === 0) e.rotation.y = rad(35); else e.rotation.x = rad(35 * f.cara);
-    }
+    const prof = 0.9, run = ancho - 0.7, eje0 = f.cara === 0;
+    const largo = (du, ds, dz) => eje0 ? [du, ds, dz] : [ds, du, dz];
+    zs.forEach((z, k) => {
+      for (let i = 0; i < 6; i++) cajaF(f, ancho, 0.11, 0.035, u, 0.1 + i * 0.15, z, hierro);              // listones del descanso
+      for (const s of [0.04, prof]) cajaF(f, ancho, 0.04, 0.07, u, s, z, hierro);                              // marco
+      for (const dz of [0.5, 1.0]) cajaF(f, ancho + 0.04, 0.035, 0.035, u, prof, z + dz, hierro);            // pasamanos y travesaño
+      for (const s of [-1, 1]) for (const dz of [0.5, 1.0]) cajaF(f, 0.035, prof, 0.035, u + s * ancho / 2, prof / 2, z + dz, hierro);
+      for (let i = 0; i <= Math.round(ancho / 0.16); i++) { const [x, y] = P(f, u - ancho / 2 + i * ancho / Math.round(ancho / 0.16), prof); barra(x, y, z, 1.0, 0.018); }
+      for (const s of [-1, 1]) for (let i = 1; i < 6; i++) { const [x, y] = P(f, u + s * ancho / 2, i * prof / 6); barra(x, y, z, 1.0, 0.018); }
+      if (k === 0) {                                                                                             // escalera rebatible
+        for (const s of [-1, 1]) cajaF(f, 0.04, 0.04, 2.2, u - ancho / 2 + 0.45 + s * 0.22, 0.55, z - 1.1, hierro);
+        for (let i = 1; i < 8; i++) cajaF(f, 0.44, 0.03, 0.03, u - ancho / 2 + 0.45, 0.55, z - i * 0.28, hierro);
+        return;
+      }
+      const H = z - zs[k - 1], ang = Math.atan2(H, run), len = Math.hypot(H, run), uc = u + 0.05, zc = z - H / 2;
+      const rot = eje0 ? [0, -ang, 0] : [ang, 0, 0];
+      for (const s of [0.28, 0.72]) { const [x, y] = P(f, uc, s); caja(largo(len, 0.04, 0.14), [x, y, zc], hierro, rot); }   // zancas
+      const n = Math.round(H / 0.24);
+      for (let i = 1; i < n; i++) { const t = i / n, [x, y] = P(f, uc - run / 2 + run * t, 0.5); caja(largo(0.22, 0.44, 0.03), [x, y, zc - H / 2 + H * t], hierro); }
+      const [x, y] = P(f, uc, 0.28); caja(largo(len, 0.03, 0.03), [x, y, zc + 0.9], hierro, rot);           // pasamanos del tramo
+    });
   }
 
   /** Planta baja: negocio (vidriera, toldo, cartel), entrada de edificio (puerta con escalón, faroles) o portón. */
@@ -125,21 +140,53 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
     }
   }
 
-  /** Auto a escala real (4 m), estacionado: x, y del centro; rot 0 = el frente hacia -y. */
-  const COLAUTO = [[0.75, 0.10, 0.08], [0.85, 0.85, 0.85], [0.12, 0.13, 0.15], [0.15, 0.30, 0.65], [0.55, 0.57, 0.60], [0.95, 0.80, 0.25], [0.20, 0.45, 0.30], [0.95, 0.95, 0.93]];
-  const llanta = toon([0.06, 0.06, 0.07], 0.8), cromo = toon([0.80, 0.82, 0.85], 0.6), farol = plano([1, 0.95, 0.7]), freno = toon([0.8, 0.1, 0.08], 0.6), vidrioA = toon([0.12, 0.18, 0.26], 0.85);
+  /** Auto a escala real (~4,2 m), estacionado: x, y del centro; rot 0 = el frente hacia -y. La carrocería es la silueta
+   *  de costado extruida (capó bajo, parabrisas inclinado, techo, luneta, baúl, pasaruedas) con bordes redondeados. */
+  const COLAUTO = [[0.62, 0.06, 0.05], [0.80, 0.80, 0.80], [0.07, 0.08, 0.09], [0.10, 0.22, 0.52], [0.42, 0.44, 0.47], [0.85, 0.66, 0.15], [0.14, 0.34, 0.22], [0.92, 0.92, 0.90]];
+  const goma = liso([0.04, 0.04, 0.045], 0.85), llantaM = liso([0.62, 0.64, 0.68], 0.3), cromo = liso([0.75, 0.77, 0.80], 0.25), negroP = liso([0.05, 0.05, 0.055], 0.6);
+  const vidrioA = liso([0.04, 0.06, 0.09], 0.06), farol = liso([0.95, 0.95, 0.9], 0.15, [1, 0.97, 0.85], 0.3), freno = liso([0.55, 0.04, 0.03], 0.2, [0.6, 0.03, 0.02], 0.25);
+  const RUEDA_X = 1.33, RUEDA_R = 0.33, ANCHO = 1.62;
+  const siluetaAuto = (() => {                                       // (x = largo, y = alto), frente en -x
+    const s = new THREE.Shape(); s.moveTo(-2.12, 0.32);
+    s.lineTo(-2.17, 0.52); s.quadraticCurveTo(-2.18, 0.76, -1.98, 0.80); s.lineTo(-0.88, 0.92);
+    s.quadraticCurveTo(-0.62, 1.12, -0.32, 1.38); s.quadraticCurveTo(-0.22, 1.45, 0.05, 1.46); s.lineTo(0.95, 1.45);
+    s.quadraticCurveTo(1.15, 1.44, 1.3, 1.30); s.lineTo(1.72, 1.00); s.lineTo(2.08, 0.96); s.quadraticCurveTo(2.18, 0.92, 2.17, 0.70); s.lineTo(2.14, 0.32);
+    for (const cx of [RUEDA_X, -RUEDA_X]) { s.lineTo(cx + 0.44, 0.32); s.absarc(cx, 0.34, 0.44, 0, Math.PI, false); }
+    s.lineTo(-2.12, 0.32); return s;
+  })();
+  const geoAuto = new THREE.ExtrudeGeometry(siluetaAuto, { depth: ANCHO, bevelEnabled: true, bevelThickness: 0.09, bevelSize: 0.07, bevelSegments: 4, curveSegments: 20 })
+    .translate(0, 0, -ANCHO / 2).rotateX(Math.PI / 2).rotateZ(Math.PI / 2);
+  // ventanillas de costado (delantera y trasera, separadas por el parante) y parabrisas / luneta
+  const poli = pts => { const s = new THREE.Shape(); s.moveTo(...pts[0]); pts.slice(1).forEach(p => s.lineTo(...p)); return s; };
+  const ventCostado = [poli([[-0.80, 0.97], [-0.36, 1.33], [0.08, 1.38], [0.08, 0.97]]), poli([[0.18, 0.97], [0.18, 1.38], [0.92, 1.37], [1.22, 1.24], [1.58, 0.99]])]
+    .map(sh => new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: false }).rotateX(Math.PI / 2).rotateZ(Math.PI / 2));
   function auto(x, y, rot = 0, color = null) {
     const g = new THREE.Group(); g.position.set(x, y, 0); g.rotation.z = rot; g.scale.setScalar(1 + (K - 1) * 0.6); L.mundo.add(g);
-    const c = toon(color || de(COLAUTO), 0.7), largo = entre(3.8, 4.4), alto = entre(1.35, 1.6);
-    const rb = (s, p, m, r) => { const k = new THREE.Mesh(new RoundedBoxGeometry(s[0], s[1], s[2], 3, r), m); k.position.set(...p); k.castShadow = k.receiveShadow = true; g.add(k); return k; };
-    rb([1.78, largo, 0.62], [0, 0, 0.55], c, 0.14); rb([1.6, largo * 0.52, alto - 0.86], [0, largo * 0.06, 0.86 + (alto - 0.86) / 2 - 0.02], c, 0.16);
-    rb([1.62, largo * 0.5, (alto - 0.86) * 0.7], [0, largo * 0.06, 0.86 + (alto - 0.86) * 0.42], vidrioA, 0.1);
-    for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.24, 18).rotateZ(Math.PI / 2), llanta);
-      w.position.set(sx * 0.82, sy * largo * 0.31, 0.33); w.castShadow = true; g.add(w); const t = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.25, 12).rotateZ(Math.PI / 2), cromo); t.position.copy(w.position); g.add(t); }
-    for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.14), farol); f.position.set(s * 0.6, -largo / 2 - 0.005, 0.66); g.add(f);
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 0.12), freno); b.position.set(s * 0.62, largo / 2 + 0.005, 0.7); g.add(b); }
-    for (const s of [-1, 1]) rb([1.84, 0.14, 0.16], [0, s * largo / 2, 0.38], cromo, 0.06);
-    const pat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.14), plano([0.95, 0.95, 0.95])); pat.position.set(0, -largo / 2 - 0.08, 0.38); g.add(pat);
+    const pintura = liso(color || de(COLAUTO), 0.28);
+    const add = (geo, mat, p = [0, 0, 0]) => { const m = new THREE.Mesh(geo, mat); m.position.set(...p); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
+    add(geoAuto, pintura);
+    const media = ANCHO / 2 + 0.085;
+    for (const s of [-1, 1]) for (const v of ventCostado) add(v, vidrioA, [s * media + (s > 0 ? 0.01 : -0.01), 0, 0]);
+    const vidrioInclinado = (a, b) => { const len = Math.hypot(b[0] - a[0], b[1] - a[1]), m = add(new THREE.BoxGeometry(ANCHO - 0.1, len, 0.02), vidrioA, [0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.035]);
+      m.rotation.x = Math.atan2(b[1] - a[1], b[0] - a[0]); return m; };
+    vidrioInclinado([-0.86, 0.94], [-0.30, 1.38]); vidrioInclinado([1.32, 1.28], [1.70, 1.01]);
+    for (const s of [-1, 1]) {
+      add(new THREE.BoxGeometry(0.012, 0.012, 0.52), negroP, [s * (media + 0.002), 0.12, 0.62]);                    // línea de puertas
+      add(new THREE.BoxGeometry(0.012, 0.012, 0.5), negroP, [s * (media + 0.002), 1.15, 0.64]);
+      add(new THREE.BoxGeometry(0.03, 0.14, 0.03), cromo, [s * (media + 0.012), -0.1, 0.82]);                      // manijas
+      add(new THREE.BoxGeometry(0.03, 0.14, 0.03), cromo, [s * (media + 0.012), 0.95, 0.82]);
+      add(new RoundedBoxGeometry(0.16, 0.1, 0.1, 2, 0.03), pintura, [s * (media + 0.06), -0.72, 1.0]);              // espejos
+      add(new RoundedBoxGeometry(0.34, 0.06, 0.14, 2, 0.025), farol, [s * 0.55, -2.2, 0.66]);                     // faros
+      add(new RoundedBoxGeometry(0.3, 0.06, 0.13, 2, 0.025), freno, [s * 0.58, 2.2, 0.74]);                       // luces de atrás
+      for (const sy of [-1, 1]) {                                                                                  // ruedas: cubierta, llanta y centro
+        const w = add(new THREE.CylinderGeometry(RUEDA_R, RUEDA_R, 0.22, 24).rotateZ(Math.PI / 2), goma, [s * 0.74, sy * RUEDA_X, RUEDA_R]);
+        add(new THREE.CylinderGeometry(0.19, 0.19, 0.225, 16).rotateZ(Math.PI / 2), llantaM, [s * 0.745, sy * RUEDA_X, RUEDA_R]);
+        add(new THREE.CylinderGeometry(0.06, 0.06, 0.23, 10).rotateZ(Math.PI / 2), negroP, [s * 0.75, sy * RUEDA_X, RUEDA_R]); }
+    }
+    for (const sy of [-1, 1]) add(new RoundedBoxGeometry(ANCHO + 0.16, 0.16, 0.18, 3, 0.07), negroP, [0, sy * 2.17, 0.42]);   // paragolpes
+    add(new THREE.BoxGeometry(0.9, 0.04, 0.16), negroP, [0, -2.24, 0.6]);                                           // parrilla
+    add(new THREE.BoxGeometry(0.5, 0.03, 0.13), plano([0.95, 0.95, 0.95]), [0, -2.27, 0.42]);                      // patente
+    add(new THREE.BoxGeometry(0.5, 0.03, 0.13), plano([0.95, 0.95, 0.95]), [0, 2.27, 0.5]);
     return g;
   }
   /** Fila de autos estacionados sobre la línea x = xc (paralelos al cordón), con huecos al azar. libre: [[y0, y1]]. */
@@ -151,8 +198,8 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
   }
   /** Moto / scooter estacionada. */
   function moto(x, y, rot = rad(entre(-30, 30))) {
-    const g = new THREE.Group(); g.position.set(x, y, 0); g.rotation.z = rot; L.mundo.add(g); const c = toon(de(COLAUTO), 0.7);
-    for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.07, 8, 16).rotateY(Math.PI / 2), llanta); w.position.set(0, s * 0.62, 0.3); g.add(w); }
+    const g = new THREE.Group(); g.position.set(x, y, 0); g.rotation.z = rot; L.mundo.add(g); const c = liso(de(COLAUTO), 0.3);
+    for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.07, 8, 16).rotateY(Math.PI / 2), goma); w.position.set(0, s * 0.62, 0.3); g.add(w); }
     const b = new THREE.Mesh(new RoundedBoxGeometry(0.34, 1.0, 0.36, 2, 0.1), c); b.position.set(0, 0.05, 0.55); b.castShadow = true; g.add(b);
     const a = new THREE.Mesh(new RoundedBoxGeometry(0.3, 0.55, 0.12, 2, 0.05), toon([0.08, 0.08, 0.08], 0.7)); a.position.set(0, 0.25, 0.8); g.add(a);
     const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.7), hierro); m.position.set(0, -0.5, 0.75); m.rotation.x = rad(-15); g.add(m);
@@ -193,6 +240,10 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
   }
   /** Árbol de vereda con su cantero. */
   const arbolVereda = (x, y, arbol, hojas, padre, z = 0.15) => { caja([1.0, 1.0, 0.12], [x, y, z + 0.02], MOLD[2]); caja([0.8, 0.8, 0.13], [x, y, z + 0.025], toon([0.25, 0.17, 0.10], 0.9)); arbol(x, y, entre(4.5, 6), hojas, padre); };
+  /** Tacho de basura municipal: cesto verde en un caño (el metal_trash_can de Poly Haven son dos tachos con las tapas tiradas). */
+  function tacho(x, y, z = 0.15) { cil(0.04, 0.9, [x, y, z + 0.45], caño, 8); const v = toon([0.12, 0.38, 0.22], 0.7);
+    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.6, 18, 1, true).rotateX(Math.PI / 2), v); c.material.side = THREE.DoubleSide; c.position.set(x, y + 0.27, z + 0.85); c.castShadow = true; L.mundo.add(c);
+    cil(0.22, 0.02, [x, y + 0.27, z + 0.56], v, 18); }
   /** Bolardos (pilotes bajos) en línea. */
   const bolardos = (x0, y0, x1, y1, n = 5, z = 0.15) => { for (let i = 0; i < n; i++) cil(0.08, 0.7, [x0 + (x1 - x0) * i / (n - 1), y0 + (y1 - y0) * i / (n - 1), z + 0.35], hierro, 10); };
   /** Cables que cruzan la calle de vereda a vereda (de fachada a fachada), con algo de caída. */
@@ -205,5 +256,5 @@ export function kitCiudad(L, R, semilla = 3, K = 1.25) {
     barras.forEach(([x, y, z, alto, gr], i) => { m4.compose(v1.set(x, y, z + alto / 2), q.identity(), v2.set(gr, gr, alto)); im.setMatrixAt(i, m4); });
     L.mundo.add(im); barras.length = 0;
   }
-  return { fachada, ventana, plantaBaja, escaleraIncendio, auto, autos, moto, carteles, señal, buzon, semaforo, arbolVereda, bolardos, cables, listo, VIVOS };
+  return { fachada, ventana, plantaBaja, escaleraIncendio, auto, autos, moto, carteles, señal, buzon, semaforo, arbolVereda, bolardos, cables, tacho, listo, VIVOS };
 }

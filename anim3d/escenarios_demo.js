@@ -21,7 +21,7 @@ await L.cargarPiezas();
 const R = await relleno(L, ['calle', 'casa', 'negocio', 'oficina', 'taller'], 9);
 await L.cargarObjetos(['rollershutter_door']);
 const C = kitCiudad(L, R, 5), auto = C.auto;
-const MOLD_C = liso([0.72, 0.68, 0.62], 0.8), caño_C = liso([0.3, 0.31, 0.32], 0.4);
+const MOLD_C = liso([0.72, 0.68, 0.62], 0.8), caño_C = liso([0.3, 0.31, 0.32], 0.4), cromoD = liso([0.75, 0.77, 0.8], 0.25);
 const FLOR_C = [[0.95, 0.2, 0.3], [0.98, 0.85, 0.2], [0.95, 0.5, 0.75], [0.6, 0.3, 0.9]].map(c => toon(c, 0.85)), HOJA_C = [[0.25, 0.55, 0.15], [0.35, 0.62, 0.2]].map(c => toon(c, 0.7));
 const tope = id => (L.medida(id).max.y - L.medida(id).min.y) * R.escalaDe(id);   // alto como queda puesto (para apoyar cosas encima)
 
@@ -104,15 +104,15 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
   caja([3.2, 2.2, 0.02], [X - 0.4, 3.0, 0.01], toon([0.62, 0.18, 0.15], 0.8)); caja([2.8, 1.8, 0.025], [X - 0.4, 3.0, 0.012], toon([0.88, 0.74, 0.50], 0.8));
   ventanaY(X + 1.0, F - 0.01, 2.0, 1.8, 1.6); for (const dx of [-1.15, 1.15]) caja([0.4, 0.08, 2.5], [X + 1.0 + dx, F - 0.12, 2.15], VIVOS[1]);
   caja([2.3, 0.06, 0.06], [X + 1.0, F - 0.1, 3.05], marco);
-  contra('sofa_02', X - 1.7, F); for (const [dx, z, w, h] of [[-2.6, 2.15, 0.5, 0.65], [-1.7, 2.25, 0.7, 0.5], [-0.85, 2.1, 0.45, 0.45]]) R.cuadro([X + dx, F - 0.03, z], w, h);
+  contra('sofa_02', X - 1.6, F); for (const [dx, z, w, h] of [[-2.6, 2.15, 0.5, 0.65], [-1.7, 2.25, 0.7, 0.5], [-0.85, 2.1, 0.45, 0.45]]) R.cuadro([X + dx, F - 0.03, z], w, h);
   contra('wooden_bookshelf_worn', X + 2.75, F); contra('potted_plant_02', X - 3.1, F);
-  R.poner('CoffeeTable_01', [X - 0.9, 3.4, 0], 0); R.sobre('casa', [X - 0.9, 3.4, tope('CoffeeTable_01')], 0.9, 0, { prob: 1 });
+  R.poner('CoffeeTable_01', [X - 1.6, 2.9, 0], 0); R.sobre('casa', [X - 1.6, 2.9, tope('CoffeeTable_01')], 1.2, 0, { prob: 1 });
   R.poner('ClassicNightstand_01', [X + 3.1, 3.4, 0], rad(-90)); R.poner('Television_01', [X + 3.1, 3.4, tope('ClassicNightstand_01')], rad(-110));
   R.poner('Rockingchair_01', [X - 2.7, 3.2, 0], rad(50)); R.poner('wall_clock', [X + 3.47, 2.6, 2.6], rad(-90), { centro: true });
   R.techo('ceiling_fan', [X - 0.3, 3.2, 3.25]); luzCalida(g, X, 2.0, 3.3, 20, F);
-  pj({ ropa: 'blusa_falda', sombrero: 'pelo_rodete_marron', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.8, y: 3.7, cara: 'enojado', brazos: 'jarras' });
-  pj({ ropa: 'buzo', sombrero: 'pelo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.25, y: 4.1, cara: 'triste', escala: 0.6 });
-  SETS.push({ pos: [X + 0.35, -2.4, 1.6], look: [X, F, 1.4], foco: 6.1 });
+  pj({ ropa: 'blusa_falda', sombrero: 'pelo_rodete_marron', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.55, y: 4.55, cara: 'enojado', brazos: 'jarras' });
+  pj({ ropa: 'buzo', sombrero: 'pelo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.75, y: 3.6, cara: 'triste', escala: 0.6 });
+  SETS.push({ pos: [X - 0.3, -2.6, 1.7], look: [X - 0.4, F, 1.45], foco: 6.8 });
 }
 
 // ============================== 2. ALMACÉN de barrio ==============================
@@ -165,7 +165,7 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
   caja([9.4, 10, 0.2], [X, 1, -0.1], liso([0.36, 0.36, 0.35], 0.9)); cuarto(X, 9, F, 4.6, chapa, liso([0.12, 0.11, 0.10], 0.9));
   for (let y = -2; y < F; y += 1.6) caja([9, 0.18, 0.25], [X, y, 4.42], liso([0.14, 0.09, 0.05], 0.9));    // vigas
   for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(entre(0.2, 0.7), 20), new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.25, transparent: true, opacity: entre(0.4, 0.75) }));
-    m.position.set(X + entre(-3.5, 3.5), entre(0, 5), 0.004); m.receiveShadow = true; g.add(m); }
+    m.position.set(X + entre(-3.5, 3.5), entre(2.5, 5.5), 0.004); m.scale.setScalar(0.6); m.receiveShadow = true; g.add(m); }
   traer('rollershutter_door', [X - 1.9, F - 0.35, 0], 0, 1.05);
   caja([2.8, 0.8, 0.08], [X + 2.3, F - 0.45, 0.95], madera); for (const dx of [-1.3, 1.3]) caja([0.08, 0.7, 0.9], [X + 2.3 + dx, F - 0.45, 0.45], madera);
   caja([2.8, 0.05, 1.3], [X + 2.3, F - 0.04, 1.85], liso([0.5, 0.4, 0.28], 0.8));
@@ -173,61 +173,38 @@ const luzCalida = (g, x, y, z, i = 20, F = y + 3) => { for (const [yy, k] of [[y
   R.sobre('taller', [X + 2.3, F - 0.45, 0.99], 2.4, 0, { prob: 0 });
   for (const [x, y] of [[-3.5, 5.3], [-3.3, 4.5], [3.5, 3.8]]) R.poner('Barrel_01', [X + x, y, 0], entre(0, 6));
   let z = 0; for (let i = 0; i < 4; i++) { R.poner('old_tyre', [X - 1.7, 1.3, z], entre(0, 6)); z += 0.2; }      // pila de cubiertas (en vertical solo entra lo de |x| < ~2)
-  R.poner('Barrel_01', [X + 1.8, 1.9, 0], 1.2); R.poner('metal_trash_can', [X + 2.3, 4.2, 0], 0.5);
+  R.poner('Barrel_01', [X + 2.0, 2.4, 0], 1.2);
   R.poner('hand_truck', [X + 3.2, 1.0, 0], rad(-60)); R.poner('wooden_crate_01', [X + 3.4, 5.2, 0], 0.2); R.poner('power_box_01', [X - 0.4, F - 0.2, 1.5], 0, { centro: true });
   R.poner('industrial_wall_lamp', [X + 0.3, F - 0.15, 2.9], 0, { centro: true });
-  for (const x of [-1.6, 1.6]) { R.techo('hanging_industrial_lamp', [X + x, 2.8, 2.95]);
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), liso([1, 0.95, 0.8], 0.4, [1, 0.9, 0.7], 2)); b.position.set(X + x, 2.8, 2.65); g.add(b); }
+  for (const x of [-3.0, 3.0]) { R.techo('hanging_industrial_lamp', [X + x, 4.2, 3.9]);                     // separadas: pegadas se veía amontonado
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 8), liso([1, 0.95, 0.8], 0.4, [1, 0.9, 0.7], 2)); b.position.set(X + x, 4.2, 3.55); g.add(b); }
   luzCalida(g, X, 1.0, 2.6, 8, F);
-  R.suelo([X - 3.9, -2, X + 3.9, F - 0.1], { hojas: 0, papeles: 0.04, piedras: 1.2 });
+  R.suelo([X - 3.9, 1.5, X + 3.9, F - 0.1], { hojas: 0, papeles: 0.03, piedras: 0.5 });
   pj({ ropa: 'mameluco', sombrero: 'gorra_gris', manos: 'mano_clara', calzado: 'bota' }, { x: X + 0.7, y: 2.8, cara: 'canchero', brazos: 'jarras' });
   pj({ ropa: 'remera_celeste', sombrero: 'pelo_marron', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.7, y: 2.4, cara: 'triste', brazos: 'abierto' });
   SETS.push({ pos: [X + 0.4, -2.4, 1.7], look: [X, F, 1.4], foco: 5.0 });
 }
 
-// ============================== 5. PLAZA del pueblo ==============================
-{ const g = en(new THREE.Group()); mundo.add(g); const X = 400;
+// ============================== 5. PLAZA del pueblo (austera: faroles, tachos, bebedero, bancos y árboles) ==============================
+{ const g = en(new THREE.Group()); mundo.add(g); const X = 400, ZP = 0.18;
   caja([60, 70, 0.2], [X, 14, -0.1], asfalto);
-  caja([24, 26, 0.24], [X, 10, 0.02], toon([0.30, 0.55, 0.16], 0.72));                                       // la plaza (manzana)
-  caja([24.6, 26.6, 0.22], [X, 10, 0.01], gris);                                                               // cordón
-  caja([2.6, 26, 0.06], [X, 10, 0.15], adoquin); caja([24, 2.6, 0.061], [X, 8, 0.151], adoquin);              // senderos en cruz
-  const ZP = 0.18;
-  cil(2.4, 0.5, [X, 8, ZP + 0.25], gris, 32); cil(2.2, 0.08, [X, 8, ZP + 0.46], liso([0.15, 0.35, 0.5], 0.05, [0.1, 0.25, 0.4], 0.3), 32);
-  cil(0.35, 1.4, [X, 8, ZP + 0.9], gris, 16); cil(0.9, 0.15, [X, 8, ZP + 1.6], gris, 24); cil(0.2, 0.7, [X, 8, ZP + 1.95], gris, 12);
-  // canteros con flores a los lados del sendero, setos y bancos (con vecinos sentados/parados)
-  for (const s of [-1, 1]) for (const y of [2.5, 13.5]) { caja([2.6, 1.2, 0.35], [X + s * 3.2, y, ZP + 0.17], MOLD_C);
-    for (let i = 0; i < 22; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(entre(0.08, 0.14), 8, 6), azar() < 0.5 ? de(FLOR_C) : de(HOJA_C)); b.position.set(X + s * 3.2 + entre(-1.2, 1.2), y + entre(-0.5, 0.5), ZP + 0.4); g.add(b); } }
-  for (const s of [-1, 1]) caja([0.7, 9, 0.8], [X + s * 6.0, 18, ZP + 0.4], toon([0.20, 0.42, 0.13], 0.7));
-  for (const [x, y, r] of [[-1.9, 5.0, 90], [1.9, 5.0, -90], [-1.9, 11.5, 90], [1.9, 11.5, -90], [-4.5, 9.6, 180], [4.5, 9.6, 180]]) R.poner('painted_wooden_bench', [X + x, y, ZP], rad(r));
-  for (const [x, y] of [[-6, 2], [6, 3], [-7, 13], [7, 14], [-4, 20], [4, 21], [-9, 8], [9, 9], [-10, 18], [10, 19]]) arbol(X + x, y, entre(4.5, 6.5), HOJA, g);
-  for (const [x, y] of [[-1.7, 3], [1.7, 3], [-1.7, 14], [1.7, 14], [-6, 8.7], [6, 8.7]]) R.poner('street_lamp_01', [X + x, y, ZP], 0);
-  R.poner('metal_trash_can', [X + 2.2, 6.4, ZP], 0.4); R.poner('metal_trash_can', [X - 2.3, 12.9, ZP], 0.4);
-  // estatua en pedestal y un carrito de helados
-  caja([1.4, 1.4, 1.6], [X - 4.6, 15.5, ZP + 0.8], MOLD_C); caja([1.6, 1.6, 0.2], [X - 4.6, 15.5, ZP + 1.7], MOLD_C);
-  const bronce = toon([0.35, 0.42, 0.32], 0.6); cil(0.28, 1.0, [X - 4.6, 15.5, ZP + 2.3], bronce, 12); const cab = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 10), bronce); cab.position.set(X - 4.6, 15.5, ZP + 3.0); g.add(cab);
-  caja([0.25, 0.25, 0.8], [X - 4.3, 15.5, ZP + 2.9], bronce, [0, rad(-35), 0]);
-  caja([1.2, 0.7, 0.8], [X + 2.6, 2.2, ZP + 0.75], toon([0.95, 0.95, 0.92], 0.8)); caja([1.3, 0.8, 0.08], [X + 2.6, 2.2, ZP + 2.1], toon([0.9, 0.3, 0.45], 0.7));
-  for (const dx of [-0.55, 0.55]) cil(0.025, 1.0, [X + 2.6 + dx, 2.2, ZP + 1.6], caño_C, 6);
-  for (const dx of [-0.45, 0.45]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.05, 8, 16).rotateY(Math.PI / 2), toon([0.1, 0.1, 0.1], 0.7)); w.position.set(X + 2.6 + dx, 2.2, ZP + 0.22); g.add(w); }
-  const hel = texto('HELADOS', 0.14, '#d0315a'); hel.position.set(X + 2.6, 1.83, ZP + 0.85);
-  // palomas en el sendero
-  for (let i = 0; i < 9; i++) { const pg = new THREE.Group(); pg.position.set(X + entre(-1, 1), entre(5.5, 7), ZP + 0.02); pg.rotation.z = entre(0, 6.28); g.add(pg);
-    const cu = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), toon([0.55, 0.56, 0.62], 0.7)); cu.scale.set(1, 1.5, 0.9); cu.position.z = 0.1; pg.add(cu);
-    const ca = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 6), toon([0.40, 0.42, 0.50], 0.7)); ca.position.set(0, -0.12, 0.2); pg.add(ca); }
-  // calles alrededor con autos, y cuadras con fachadas
-  C.autos(X - 13.9, -6, 26, { prob: 0.7 }); C.autos(X + 13.9, -6, 26, { prob: 0.7 });
+  caja([24, 26, 0.24], [X, 10, 0.02], toon([0.30, 0.55, 0.16], 0.72)); caja([24.6, 26.6, 0.22], [X, 10, 0.01], gris);
+  caja([2.6, 26, 0.06], [X, 10, 0.15], adoquin); caja([24, 2.6, 0.061], [X, 8, 0.151], adoquin);
+  for (const [x, y, r] of [[-1.9, 5.4, 90], [1.9, 11.2, -90]]) R.poner('painted_wooden_bench', [X + x, y, ZP], rad(r));
+  for (const [x, y] of [[-6, 3], [6.5, 4], [-7, 14], [7, 15], [-4, 21], [4.5, 22]]) arbol(X + x, y, entre(5, 6.5), HOJA, g);
+  for (const [x, y] of [[-1.8, 3.2], [1.8, 8.9], [-1.8, 15]]) R.poner('street_lamp_01', [X + x, y, ZP], 0);
+  C.tacho(X + 1.75, 4.2, ZP); C.tacho(X - 1.75, 12.2, ZP);
+  // bebedero: columna con canilla y pileta
+  const hormigon = liso([0.62, 0.60, 0.56], 0.85); caja([0.5, 0.5, 0.95], [X + 1.95, 6.6, ZP + 0.47], hormigon); caja([0.75, 0.6, 0.12], [X + 1.95, 6.6, ZP + 1.0], hormigon);
+  caja([0.55, 0.42, 0.04], [X + 1.95, 6.6, ZP + 1.07], liso([0.25, 0.27, 0.3], 0.3)); cil(0.025, 0.18, [X + 1.95, 6.78, ZP + 1.15], cromoD, 8);
+  C.fachada({ yp: 28, cara: 0, u0: X - 26, u1: X + 26, mats: [...revoques, ladrillo], alto: [8, 13], incendio: 0 });
   for (const s of [-1, 1]) caja([3, 70, 0.25], [X + s * 18.5, 14, 0.025], vereda);
   caja([60, 3, 0.25], [X, 26.5, 0.025], vereda);
-  C.fachada({ yp: 28, cara: 0, u0: X - 26, u1: X + 26, mats: [...revoques, ladrillo], alto: [7, 12], incendio: 0 });
-  for (let i = 0; i < 6; i++) auto(X - 12 + i * 4.8, 23.8, rad(90));
-  const igl = revoques[0]; caja([7, 6, 13], [X + 3, 36, 6.5], igl); cil(1.6, 3, [X + 3, 36, 14.5], igl, 8); caja([0.2, 0.2, 2], [X + 3, 36, 17], marco);
-  R.suelo([X - 1.2, -3, X + 1.2, 23], { z: ZP, hojas: 4, papeles: 0.03, piedras: 1 }); R.suelo([X - 12, 6.8, X + 12, 9.2], { z: ZP, hojas: 4, papeles: 0.03, piedras: 1 });
-  R.suelo([X - 12, -3, X + 12, 23], { z: 0.15, hojas: 1.0, papeles: 0, piedras: 0 });
-  pj({ ropa: 'vestido', sombrero: 'pelo_largo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.4, y: 3.2, cara: 'sonrisa', brazos: 'saludo', alto: ZP });
-  pj({ ropa: 'buzo', sombrero: 'pelo_negro', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.7, y: 4.0, cara: 'feliz', brazos: 'ARRIBA', escala: 0.6, alto: ZP });
-  for (const [x, y, o, b] of [[2.6, 1.3, { ropa: 'delantal_cuero', sombrero: 'gorra_gris' }, 'saludo'], [-1.6, 5.2, { ropa: 'traje', sombrero: 'bombin', extras: ['bigote'] }, 'quieto'],
-    [1.8, 11.0, { ropa: 'blusa_falda', sombrero: 'pelo_rodete_gris' }, 'quieto'], [-3.4, 9.0, { ropa: 'remera', sombrero: 'gorra_azul' }, 'senala'], [-0.9, 16, { ropa: 'vestido_verde', sombrero: 'pelo_largo_negro' }, 'quieto']])
-    pj({ ...o, manos: 'mano_clara', calzado: 'zapato' }, { x: X + x, y, cara: de(['normal', 'feliz', 'serio']), brazos: b, escala: entre(0.78, 0.86), alto: ZP });
+  for (let i = 0; i < 3; i++) auto(X - 9 + i * 8.5, 23.8, rad(90));
+  R.suelo([X - 1.2, -3, X + 1.2, 23], { z: ZP, hojas: 2.5, papeles: 0.02, piedras: 0.6 }); R.suelo([X - 12, -3, X + 12, 23], { z: 0.15, hojas: 0.6, papeles: 0, piedras: 0 });
+  pj({ ropa: 'vestido', sombrero: 'pelo_largo_rubio', manos: 'mano_clara', calzado: 'zapato' }, { x: X - 0.4, y: 3.4, cara: 'sonrisa', brazos: 'saludo', alto: ZP });
+  pj({ ropa: 'buzo', sombrero: 'pelo_negro', manos: 'mano_clara', calzado: 'zapato' }, { x: X + 0.7, y: 4.2, cara: 'feliz', brazos: 'ARRIBA', escala: 0.6, alto: ZP });
+  pj({ ropa: 'traje', sombrero: 'bombin', extras: ['bigote'], manos: 'mano_clara', calzado: 'zapato' }, { x: X - 1.4, y: 12, cara: 'serio', escala: 0.82, alto: ZP });
   SETS.push({ pos: [X + 0.5, -4.5, 1.9], look: [X, 9, 2.0], foco: 7.8, sol: [-0.4, -0.5, 0.75] });
 }
 

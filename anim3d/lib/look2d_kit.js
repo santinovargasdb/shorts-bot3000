@@ -118,11 +118,11 @@ export const OBJETOS = {
   utility_box_01: { alto: null, zonas: ['calle', 'taller'] }, WetFloorSign_01: { alto: null, zonas: ['negocio', 'oficina'] },
   street_rat: { alto: null, zonas: ['calle'], raro: true }, wooden_bucket_01: { alto: null, zonas: ['calle', 'taller', 'casa'] },
   hand_truck: { alto: null, zonas: ['calle', 'negocio', 'taller'], raro: true }, shrub_02: { alto: 1.0, zonas: ['calle'] },
-  Rockingchair_01: { alto: null, zonas: ['casa'] }, sofa_02: { alto: null, zonas: ['casa'] },
+  Rockingchair_01: { alto: null, zonas: ['casa'] }, sofa_02: { largo: 3.0, zonas: ['casa'] },   // largo: que el personaje (2,6 m) entre acostado
   ClassicNightstand_01: { alto: null, zonas: ['casa'] }, drawer_cabinet: { alto: null, zonas: ['casa', 'oficina'] },
   wooden_bookshelf_worn: { alto: null, zonas: ['casa', 'oficina'] }, Shelf_01: { alto: 1.9, zonas: ['casa', 'negocio'] },
   steel_frame_shelves_01: { alto: 2.0, zonas: ['negocio', 'taller', 'oficina'] }, standing_chalkboard_01: { alto: null, zonas: ['negocio'] },
-  CoffeeTable_01: { alto: null, zonas: ['casa'], centro: true }, WoodenTable_01: { alto: 0.76, zonas: ['casa', 'negocio'], centro: true },
+  CoffeeTable_01: { largo: 1.9, zonas: ['casa'], centro: true }, WoodenTable_01: { alto: 0.76, zonas: ['casa', 'negocio'], centro: true },
   metal_office_desk: { alto: null, zonas: ['oficina'] }, SchoolChair_01: { alto: null, zonas: ['oficina'] },
   // (centro: muebles del medio del cuarto; solo con poner(), fila() no los pone contra la pared)
   // al ras del piso (solo con poner(): tapas de alcantarilla en la calle)
@@ -141,7 +141,7 @@ export const OBJETOS = {
   CashRegister_01: { mesa: true, alto: 0.35, zonas: ['negocio'], uno: true }, bananas: { mesa: true, zonas: ['negocio', 'casa'] },
   food_apple_01: { mesa: true, zonas: ['negocio', 'casa'] }, wine_bottles_01: { mesa: true, zonas: ['negocio', 'casa'] },
   tea_set_01: { mesa: true, alto: 0.15, zonas: ['casa'] }, book_encyclopedia_set_01: { mesa: true, zonas: ['casa', 'oficina'] },
-  Television_01: { mesa: true, zonas: ['casa'], uno: true }, desk_lamp_arm_01: { mesa: true, alto: 0.6, zonas: ['oficina', 'casa'] },
+  Television_01: { alto: null, solo: true, zonas: ['casa'] },   // solo con poner(): al azar quedaba repetida en la mesa desk_lamp_arm_01: { mesa: true, alto: 0.6, zonas: ['oficina', 'casa'] },
   ceramic_vase_01: { mesa: true, alto: 0.3, zonas: ['casa', 'oficina'] },
 };
 
@@ -160,7 +160,9 @@ export async function relleno(L, zonas, semilla = 11, { mundo = ESCALA_MUNDO } =
   await L.cargarObjetos(ids);
   const caj = {}; for (const id of ids) caj[id] = L.medida(id);
   const azar = rng(semilla), entre = (a, b) => a + (b - a) * azar(), usados = new Set();
-  const escalaDe = id => { const o = OBJETOS[id], h = caj[id].max.y - caj[id].min.y; return (o.alto ? o.alto / h : 1) * mundo; };
+  const escalaDe = id => { const o = OBJETOS[id], h = caj[id].max.y - caj[id].min.y;
+    if (o.largo) return o.largo / (caj[id].max.x - caj[id].min.x);                     // largo final pensado desde el personaje
+    return (o.alto ? o.alto / h : 1) * mundo; };
 
   /** Pone un objeto apoyado en z (o con el centro a esa altura si centro = true). */
   function poner(id, [x, y, z = 0], rot = 0, { escala = escalaDe(id), centro = false } = {}) {
@@ -186,7 +188,7 @@ export async function relleno(L, zonas, semilla = 11, { mundo = ESCALA_MUNDO } =
   }
   /** Fila de cosas en el piso, con la espalda contra la línea a-b. Cada ~8 m, un farol si la zona tiene. */
   function fila(zona, a, b, { rot = 0, z = 0, cada = [0.4, 1.6], libre = [], prob = 0.85, postes = 8 } = {}) {
-    const p = recorrer(a, b, rot, cada, libre, prob, o => !o.pared && !o.techo && !o.mesa && !o.poste && !o.suelo && !o.centro, zona,
+    const p = recorrer(a, b, rot, cada, libre, prob, o => !o.pared && !o.techo && !o.mesa && !o.poste && !o.suelo && !o.centro && !o.solo, zona,
       (id, x, y, nx, ny) => { const f = fondo(id) / 2 + 0.05; return poner(id, [x + nx * f, y + ny * f, z], rot + entre(-0.25, 0.25)); });
     const poste = ids.find(id => OBJETOS[id].poste && OBJETOS[id].zonas.includes(zona));
     if (poste && postes) recorrer(a, b, rot, [postes * 0.8, postes * 1.2], libre, 1, o => o.poste, zona,

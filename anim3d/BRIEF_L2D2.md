@@ -53,6 +53,10 @@ El look no explica la diferencia: **el guion sí**. Leé los dos guiones (`episo
   y en interiores `fila`/`pared`/`sobre`/`techo` con las zonas `casa`, `negocio`, `oficina` o `taller`.
   Dejar `libre` donde se paran los personajes, puertas y ventanas. Hay 55 objetos más en `assets/look2d/models`
   (lista y medidas: `catalogo_l2d.html`; para sumar otros de Poly Haven: `python look2d_tools/bajar_glb.py <id>`).
+- **Proporciones desde el personaje (mide ~2,6 m):** el kit ya escala todo ×1,25; muebles clave pensados desde él (un sillón
+  donde entre acostado = 3 m). Personajes a la misma profundidad que los muebles con los que se comparan. Techos de 3,7 m o más.
+- **Lo justo, no saturar:** la vida sale de pocas cosas cotidianas bien elegidas (plaza: faroles, un par de tachos, un bebedero,
+  bancos y árboles). Nada amontonado (lámparas separadas). Ciudades: `lib/look2d_ciudad.js` (fachadas con relieve, autos, buzón...).
 
 ## Respuesta final
 La de L2D-1, más: la frase 1, el escéptico, la escalada y la frase final, para que se vea el molde.
