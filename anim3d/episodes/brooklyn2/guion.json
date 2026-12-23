@@ -1,0 +1,45 @@
+{
+  "canal": "historia",
+  "orden": 5,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Los cajones del puente de Brooklyn, 1871-1872: subir despacio (rehecho)",
+  "resumen": "entre mil ochocientos setenta y mil ochocientos setenta y dos, los obreros del puente de brooklyn cavaron los cimientos dentro de cajones gigantes de madera hundidos en el lecho del east river, llenos de aire a presión para que no entrara el agua; el de manhattan llegó a casi veinticuatro metros; al salir, muchos se doblaban de dolor o quedaban paralizados: la enfermedad de los cajones; el médico andrew smith trató ciento diez casos entre enero y mayo de mil ochocientos setenta y dos y al menos tres murieron; alargó el tiempo de salida en la esclusa y el jefe acortó los turnos; el ingeniero jefe washington roebling enfermó, no volvió a la obra y la siguió desde la ventana de su cuarto mientras su esposa emily llevaba sus órdenes; roebling frenó la excavación a veintitrés coma nueve metros; en mil ochocientos setenta y ocho paul bert mostró que eran burbujas de nitrógeno que se forman al bajar la presión, y hoy se sube por etapas",
+  "pregunta": "¿Tú habrías esperado en la esclusa o subido rápido?",
+  "fuente": "https://en.wikipedia.org/wiki/Brooklyn_Bridge ; https://en.wikipedia.org/wiki/History_of_decompression_research_and_development ; https://en.wikipedia.org/wiki/Decompression_sickness ; https://www.structuremag.org/article/brooklyn-bridge-part-2/ ; https://www.lindahall.org/about/news/scientist-of-the-day/washington-a-roebling/ ; https://enttoday.org/?p=24279 ; https://isdhf.visitcaymanislands.com/hall-of-fame/members/paul-bert (leídas el 23-dic-2026; además la investigación del episodio viejo 'brooklyn', leída el 10-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Salir RÁPIDO del río los doblaba de dolor… y subir despacio los salvó",
+    "resumen": "En 1871-1872, los obreros del puente de Brooklyn cavaron los cimientos dentro de cajones de madera hundidos en el lecho del East River, llenos de aire a presión; el del lado de Manhattan llegó a 23,9 m. Al salir, muchos se doblaban de dolor: el médico Andrew Smith trató 110 casos de la 'enfermedad de los cajones' entre enero y mayo de 1872 y al menos 3 murieron; se alargó el tiempo de salida en la esclusa, se acortaron los turnos, y el ingeniero jefe Washington Roebling, enfermo, dirigió la obra desde su ventana mientras Emily Roebling llevaba sus órdenes. Recién en 1878 Paul Bert mostró que la causa eran burbujas de nitrógeno que se forman al bajar la presión."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('brooklyn') con el molde del cable y el look 2D. El compañero que se ríe es un tipo inventado (no es una cita real). En 1872 nadie sabía la causa: la voz lo dice ('nadie sabe por qué'; 'años después se entiende') y el médico 'prueba' la salida lenta, no la deduce.",
+    "Dos fuentes por dato: cajón de Manhattan a 23,9 m y Roebling que frena la excavación por el riesgo (Wikipedia + Structure Magazine: 78 ft 6 in); 110 casos de Smith (Wikipedia Brooklyn Bridge + Wikipedia historia de la descompresión); 3 muertos ene-may 1872 (Wikipedia; Structure estima 5: la voz dice 'al menos tres'); más tiempo de descompresión en la esclusa (Structure: 'his doctor on staff... increased the time') y turnos más cortos (Structure + ENT Today); Roebling enfermo de los cajones en 1872, no vuelve a la obra y la ve desde su ventana, Emily lleva sus órdenes (Wikipedia + Linda Hall + Structure).",
+    "Respaldo más flojo: 'paralizado' (solo Wikipedia; Linda Hall habla de dolor, sordera y vista, sin parálisis): la voz dice 'no vuelve a la obra'. El catalejo (solo Wikipedia) no se nombra. Bert 1878 = burbujas de nitrógeno al bajar la presión (Wikipedia historia + ISDHF; la recomendación de bajar despacio solo en resúmenes vistos en la búsqueda). 'Hoy suben por etapas' = tablas de Haldane (1908), no se fecha en la voz.",
+    "Época 1872: llamas de gas, madera y hierro remachado; sin barriles de metal ni nada eléctrico. La soda de la analogía es una botella de vidrio con tapón.",
+    "Voz: la primera versión ('Cavan en el fondo…') hizo leer a Gemini la indicación de estilo (84,6 s); con 'En el fondo de un río…' salió bien. Render 2 (el 1 dio 11 cortes fuertes por zooms de primer plano a general; pasados a glide): 59,6 s, movimiento 13,6, cambio cada 1,9 s, 6 cortes fuertes (solo cambios de decorado), quieto 0 %. Defectos leves: ~22 s un obrero sale de la esclusa detrás de otro; ~36-37 s el de barba queda a medias contra el borde izquierdo."
+  ],
+  "frases": [
+    "En el fondo de un río, unos obreros cavan, y lo que los dobla de dolor es lo que todos quieren: salir rápido.",
+    "Y nadie sabe por qué.",
+    "Un compañero se ríe: ¡Despacio suben las tortugas! ¡Yo me voy ya!",
+    "Son los cimientos de un puente: una caja gigante hundida en el lecho del río.",
+    "Le meten aire a presión para que el agua no entre.",
+    "Pero cuanto más hondo cavan, más aprieta ese aire.",
+    "Así que al salir, se doblan: rodillas que arden, mareos, piernas que no responden.",
+    "Entonces cae hasta el ingeniero jefe, y no vuelve a la obra.",
+    "La sigue desde su ventana, y su esposa lleva sus órdenes.",
+    "Un médico anota ciento diez enfermos, y al menos tres mueren.",
+    "Así que prueba algo raro: hacerlos esperar mientras el aire baja de a poco.",
+    "Y a casi veinticuatro metros, el jefe frena: no se cava más.",
+    "Hasta el que se reía espera, sentado, sin apurarse.",
+    "Años después se entiende: el aire apretado mete gas en la sangre.",
+    "Como una soda: si se abre de golpe, se llena de burbujas.",
+    "Hoy, los que trabajan bajo presión suben por etapas.",
+    "Salir rápido los doblaba. Salir despacio los salvaba."
+  ],
+  "tonos": ["tension", "intriga", "normal", "normal", "normal", "tension", "normal", "impacto", "normal", "tension", "normal", "tension", "normal", "intriga", "normal", "normal", "remate"]
+}
