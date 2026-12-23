@@ -1,0 +1,42 @@
+{
+  "canal": "historia",
+  "orden": 3,
+  "lote": "lvdl-1b",
+  "variante": "control",
+  "voz": "gemini:Puck",
+  "titulo": "Pan y rosas, Lawrence 1912 (rehecho): despedirse de los hijos",
+  "resumen": "el primero de enero de mil novecientos doce una ley de massachusetts bajó la semana de cincuenta y seis a cincuenta y cuatro horas y las fábricas textiles de lawrence descontaron esas horas del sueldo; más de veinte mil obreros, inmigrantes de decenas de países y muchas mujeres, pararon en pleno invierno; la fábrica les tiró agua con mangueras y ellos respondieron con hielo; para aguantar el hambre mandaron a sus hijos con familias solidarias de otras ciudades; las autoridades lo prohibieron y el veinticuatro de febrero la policía y la milicia apalearon a madres y niños en la estación y se los llevaron detenidos; la prensa estaba ahí, el país se indignó, el congreso hizo audiencias donde declararon niños de la huelga y el doce de marzo la american woolen company aceptó las demandas, con un aumento de alrededor del quince por ciento",
+  "pregunta": "¿Tú hubieras subido a tus hijos a ese tren?",
+  "fuente": "https://en.wikipedia.org/wiki/Lawrence_textile_strike ; https://www.massmoments.org/moment-details/bread-and-roses-strike-begins/submoment/mill-owners-settle-with-workers-to-end-bread-and-roses-strike.html ; https://nvdatabase.swarthmore.edu/content/lawrence-ma-factory-workers-strike-bread-and-roses-us-1912 ; https://libcom.org/article/lawrence-textile-strike-1912-sam-lowry (leídas el 23-dic-2026; además la investigación del episodio viejo 'panyrosas', leída el 10-dic-2026)",
+  "rate": "+10%",
+  "caption": { "margin_v": 250 },
+  "musica": "music/explicativo/numbers_temporex_instrumental.mp3",
+  "publicar": {
+    "titulo": "Despedirse de sus HIJOS era lo más duro… y eso les ganó la huelga",
+    "resumen": "Lawrence (Massachusetts), 1912: una ley bajó la semana de 56 a 54 horas y las fábricas textiles descontaron esas horas del sueldo. Más de 20.000 obreros, inmigrantes de decenas de países y muchas mujeres, pararon en pleno invierno y, para que el hambre no los rindiera, mandaron a sus hijos con familias solidarias de otras ciudades. El 24 de febrero la policía cargó contra madres y niños en la estación; la prensa lo contó, el Congreso abrió audiencias y el 12 de marzo las fábricas aceptaron subir los sueldos."
+  },
+  "notas": [
+    "Rehecho del lote 1 ('panyrosas') con el molde del cable y el look 2D. El capataz que se ríe es una dramatización genérica, no una cita real. La violencia de la estación se muestra sin morbo: empujones y separación, nada de sangre.",
+    "56 a 54 horas, más de 20.000, niños con familias de otras ciudades, la estación del 24-feb y las audiencias: Wikipedia + Mass Moments + Swarthmore (+ libcom). Mangueras y hielo: Wikipedia + libcom (el hielo también Swarthmore). 'Decenas de países' (solo en la descripción): Wikipedia (51 nacionalidades); Mass Moments dice 'más de una docena de idiomas'. Las 56/54 horas van en el tablero de la fábrica, no en la voz. Cartel 'Nueva York': Wikipedia + Swarthmore + libcom. El regreso de los chicos en tren del final es imagen, no se dice.",
+    "Aumento: 15 % según Mass Moments y libcom, 'hasta 20 %' en Nueva Inglaterra según Wikipedia: la voz no da cifra. Cantidad de niños en la estación: 46, cerca de 100 o 150 según la fuente: no se dice. Fuera por flojo: el origen de la frase 'Pan y rosas' (asociación posterior), los muertos de la huelga y el aborto de una madre en la estación."
+  ],
+  "frases": [
+    "Para ganar la huelga, estas obreras tienen que hacer lo más duro: despedirse de sus hijos.",
+    "El capataz se ríe: ¡Con hambre, en una semana vuelven todas!",
+    "Pelean porque una ley les bajó dos horas por semana, y la fábrica se las descontó del sueldo.",
+    "Así que más de veinte mil obreros dejan los telares, en pleno invierno.",
+    "La fábrica les tira agua con mangueras, y ellos responden con hielo.",
+    "Pero sin sueldo, se acaba la comida, y los niños pasan hambre.",
+    "Así que hacen lo impensable: suben a sus hijos a un tren.",
+    "En otra ciudad, familias que apoyan la huelga les dan de comer.",
+    "Como dejarlos con la abuela mientras se arregla el techo.",
+    "Entonces las autoridades prohíben que salgan más niños.",
+    "Igual, en febrero, las madres llevan otro grupo a la estación.",
+    "Y ahí las espera la policía: a empujones, las separan de sus hijos.",
+    "Pero hay periodistas, y al otro día todo el país lo lee.",
+    "Así que el Congreso llama a los niños a declarar.",
+    "En marzo, las fábricas ceden y suben los sueldos. El capataz las ve volver, pero con aumento.",
+    "Despedirse de sus hijos era lo más duro. Y eso les ganó la huelga."
+  ],
+  "tonos": ["tension", "normal", "normal", "tension", "normal", "tension", "impacto", "normal", "normal", "tension", "normal", "impacto", "tension", "normal", "normal", "remate"]
+}
